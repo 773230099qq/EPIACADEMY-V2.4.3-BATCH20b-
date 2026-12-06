@@ -153,3 +153,7 @@ Full report: `../platform-fixed-v6/BATCH-C-E2-REPORT.md`. Cumulative file: `../p
 
 - All executable D-8 items complete. Remaining blockers are human/scientific: standard-setting panel (cut score), external expert review (recommended before P4), real-browser verification (owner device), calibration dossiers + dual rating (P3–P4, needs human raters).
 - PR #1 remains Draft.
+
+## Final QA (v6) — ALL PASS (2026-12-06)
+
+30-point final inspection passed. Two checker artifacts investigated and ruled out (React's literal `"<script><\/script>"` sanitization string; single storage-key constant in the shim). **v6 is the final cumulative candidate for use**: SHA-256 `71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183`, 744,918 B. Lineage: original (498f3156…, 663,352 B, untouched) → v2 (675,503) → v3 (702,187) → v4 (706,804) → v5 (744,648) → **v6 (744,918)**, every step with a verified recovery copy.

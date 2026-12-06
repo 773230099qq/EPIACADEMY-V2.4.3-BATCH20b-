@@ -39,3 +39,15 @@ The remaining executable items were (a) Batch C content leftovers, (b) the last 
 - v6 is the current cumulative candidate; v5 and v4 remain untouched on disk with their verified fingerprints.
 - PR #1 stays **Draft**; OUTB-101, OUTB-102, the Rubric page, and v6 itself are candidates, not approved.
 - With this batch, all executable D-8 items are done; the remaining blockers are scientific (cut score, certification) or environmental (real-browser check, external expert review, human raters).
+
+---
+
+## Final QA pass (2026-12-06, after batch completion) — ALL PASS
+
+30-point inspection of the shipped v6 file: HTML structure (title/`</html>`/balanced real script tags), all v2–v5 regression anchors (shim key, Wilson CI helper, `pushAudit` audit trail on all four mutation routes, no `--muted-soft` bug, input clamps), nav entries + section branches for lesson101/lesson102/rubric, progress IDs (each exactly 2 occurrences), v6 changes present exactly once each (ECF note, Cochrane source, transfer wording; fiveable absent), all platform scientific numbers intact (45÷150=30.0%, 10÷100=10.0%, 55÷250=22.0%, CFR 3.3%/4.0%), CONTROL CRITERIA card's five criteria intact after de-duplication, and byte delta vs v5 = exactly 270 B (the five intended edits, nothing else).
+
+Two initial check "failures" were investigated and are **checker artifacts, not platform defects**:
+1. `<script` count 6 vs `</script>` 5 — the 6th is a literal string inside the bundled React DOM sanitization code (`"<script><\/script>"`); real tags are 5 open / 5 close.
+2. `epiacademy.v1` occurs once — by design: it is a single storage-key constant used throughout the shim (shim verified 12/12 and byte-identical to v5/v4).
+
+**Designation: `EPIACADEMY-Platform-Fixed-v6.html` (SHA-256 `71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183`, 744,918 B) is the final cumulative candidate for use** — pending the owner's real-browser checklist run and the open scientific items (cut-score panel, external review, calibration dossiers), which no code change can substitute for. Certification remains disabled by design.
