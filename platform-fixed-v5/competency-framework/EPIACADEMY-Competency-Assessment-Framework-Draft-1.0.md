@@ -19,6 +19,14 @@
 | D-7 | Out-of-scope COHFE domains (surveillance, laboratory, One Health, leadership, training) | Declared roadmap boundaries (§3.2): they require new task types, not more rubric criteria on the same dossier. | S1 COHFE 14-domain structure | Recorded as scope law for future batches. |
 | D-8 | Next implementable steps under this adoption | Permitted without violating the null-cut-score block: (a) rater manual with provisional anchors; (b) calibration-dossier specifications; (c) in-product adoption note on the Rubric page in the next governed batch that already touches it (economical-batch rule — no standalone rebuild). | S9 (rater calibration), §10 P2–P3 | Queued; not executed in this commit. |
 
+### 0.1 Adoption acceptance and decision-stability rule (2026-12-06)
+
+The owner accepted ECF 1.0 **as a governing design standard, not an empirically validated one**, and set the strategic policy for all subsequent batches:
+
+1. **Decision-stability rule:** D-1…D-8 are **closed decisions**. No batch re-opens the rubric roles, the C6 rule, the weights, the mastery ladder, or the scope law. Reopening any of them requires new empirical evidence and passes through the P7 governance gate (§10) — not through routine development.
+2. **Acceptance caveat (recorded verbatim in substance):** the acceptance was given on the basis of the presented decision report; the owner did **not** independently inspect the framework file or PR #1 contents, so execution and fingerprints are not independently confirmed. This strengthens (does not weaken) the standing recommendation that external expert review precede the P4 pilot.
+3. **Work focus from this point:** building the application and calibration evidence — rater manual, calibration dossiers, dual-rating pilot (P4), psychometric analysis (P5) — per D-8. Documentation-only; no engine, weight, lesson, or rule changes.
+
 ---
 
 ## 1. Purpose and method

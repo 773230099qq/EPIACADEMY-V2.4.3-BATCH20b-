@@ -106,3 +106,24 @@ Document: `../platform-fixed-v5/competency-framework/EPIACADEMY-Competency-Asses
 
 **Integrity:** platform code, weights, lessons, and rules are untouched by this adoption — v5 SHA-256 `d41ce46d1271e242d02cfe3fd1c61a32737abc0c3cae522d712680e7ebf96c40` (744,648 B) and recovery v4 `4deb51bd2a884d3068467af94a9cbfccdaf06e3e0924651c993e289e7eddd1a1` (706,804 B) verified unchanged.
 **Honest limits:** design adoption only — no reliability/validity claims; external expert review still recommended before the P4 pilot; certification blocked until §6 standard setting completes.
+
+---
+
+# E1 — Documentation batch: calibration apparatus (2026-12-06, owner acceptance + strategic directive)
+
+Owner action recorded: **accepted ECF 1.0 as governing design standard (not empirically validated)** and directed that (a) the framework stays stable — no batch re-opens the core decisions, and (b) work moves to building application, calibration, and validation evidence. The acceptance was given on the presented report; the owner did not independently inspect the document file or PR #1 — recorded as a caveat in ECF §0.1, external expert review recommendation stands.
+
+## Additions (documentation only — zero code changes)
+
+1. `../platform-fixed-v5/competency-framework/RATER-MANUAL-0.9.md` — rater manual (D-8a): gate-then-score protocol, anchor-cited integer scoring, C6 non-compensatory gate procedure, adjudication (resolve, never blend), rater prohibitions (no cut-score inference), append-only records, calibration entry requirement. Uses the D-5 provisional anchors, verified verbatim against Annex A.
+2. `../platform-fixed-v5/competency-framework/CALIBRATION-DOSSIER-SPEC-1.0.md` — calibration dossier specifications (D-8b): 3-dossier set (near-floor / borderline / near-ceiling) on platform-verified numbers only, consensus-key schema, within-1-on-all-12 rater-pool entry rule, key immutability + SHA-256 discipline, explicit non-goals.
+3. ECF 1.0 §0.1 added: decision-stability rule (D-1…D-8 closed; reopening only via P7 with new evidence) + verbatim-substance record of the owner's acceptance and its caveat.
+
+## Integrity
+
+- Platform code untouched: v5 SHA-256 `d41ce46d1271e242d02cfe3fd1c61a32737abc0c3cae522d712680e7ebf96c40` (744,648 B); recovery v4 `4deb51bd2a884d3068467af94a9cbfccdaf06e3e0924651c993e289e7eddd1a1` (706,804 B).
+- No engine, weight, lesson, or rule changes; PR #1 remains Draft.
+
+## Next permitted work (D-8 remaining item)
+
+- In-product adoption note on the Rubric page — only in the next governed batch that already touches that page (economical-batch rule).
