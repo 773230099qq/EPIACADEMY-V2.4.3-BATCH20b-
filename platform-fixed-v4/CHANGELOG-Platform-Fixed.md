@@ -83,4 +83,26 @@ Full report: `../platform-fixed-v5/BATCH-B-D1-REPORT.md`. Cumulative file: `../p
 1. Approval decisions for OUTB-101 and OUTB-102
 2. Real-browser (Chromium, phone + desktop) verification — impossible in the build environment
 3. Batch C leftovers: de-duplicate Control-criteria/Exposure-period texts, replace Fiveable source, remaining claim→source mappings
-4. Research phase (no code): EPIACADEMY Competency Assessment Framework — Draft 1.0 (`../platform-fixed-v5/competency-framework/`) — science-based institutional standard, for review before any engine/weight/cut-score implementation
+4. ~~Research phase (no code)~~ → **Superseded by the adoption decision below** (same document, now ECF 1.0).
+
+---
+
+# ECF 1.0 — Adoption decision (2026-12-06, owner delegation: "القرار للمنصة وحسب المراجع العلمية والعالمية")
+
+Document: `../platform-fixed-v5/competency-framework/EPIACADEMY-Competency-Assessment-Framework-Draft-1.0.md` (now titled **EPIACADEMY Competency Assessment Framework — 1.0**; filename retained for traceability).
+
+**Status: ADOPTED as the platform's governing competency-assessment standard (design-adopted, empirically unvalidated).** The Decision Record (§0) binds every decision to its cited scientific basis:
+
+| # | Decision |
+|---|---|
+| D-1 | Rubric roles confirmed (7-criteria = screening gate; C1–C6 = scoring rubric) — already shipped in v5; no change |
+| D-2 | C6 non-compensatory **retained** with 4 binding mitigations (behavioral anchors; dual rating; flag-rate monitoring with ~10% recalibration trigger; operational fail rule = "either rater ≤ 2" pending pilot data) |
+| D-3 | **Cut score remains null** — standard setting requires a qualified human expert panel (Cizek & Bunch 2007; Norcini 2003); Competent stays impossible to issue; non-negotiable block |
+| D-4 | Weights 20/20/20/15/15/10 **unchanged**; formal adjustment only via a CVR panel exercise in a governed batch |
+| D-5 | Annex A anchors adopted as **provisional working anchors** for rater-manual development only; external panel ratification open; not shipped into any assessment product |
+| D-6 | Mastery ladder M0–M3 adopted; M2 machinery already implemented (training mode); M3 certification stays **disabled** |
+| D-7 | Out-of-scope COHFE domains declared roadmap boundaries (scope law for future batches) |
+| D-8 | Permitted next steps (queued, not executed): rater manual with provisional anchors; calibration-dossier specifications; in-product adoption note on the Rubric page in the next governed batch that already touches it |
+
+**Integrity:** platform code, weights, lessons, and rules are untouched by this adoption — v5 SHA-256 `d41ce46d1271e242d02cfe3fd1c61a32737abc0c3cae522d712680e7ebf96c40` (744,648 B) and recovery v4 `4deb51bd2a884d3068467af94a9cbfccdaf06e3e0924651c993e289e7eddd1a1` (706,804 B) verified unchanged.
+**Honest limits:** design adoption only — no reliability/validity claims; external expert review still recommended before the P4 pilot; certification blocked until §6 standard setting completes.

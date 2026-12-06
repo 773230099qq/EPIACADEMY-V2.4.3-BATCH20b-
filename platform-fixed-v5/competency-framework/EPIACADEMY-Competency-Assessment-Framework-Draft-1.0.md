@@ -1,8 +1,23 @@
-# EPIACADEMY Competency Assessment Framework — Draft 1.0
+# EPIACADEMY Competency Assessment Framework — 1.0
 
-**Status:** DRAFT for scientific review — **NOT adopted**. No rubric engine, weight, threshold, lesson, or certification rule has been changed by this document.
-**Date:** 2026-12-06 · **Lineage:** Platform-Fixed (v5 cumulative) · **Scope authority:** delegated by platform owner ("القرار لك بما لديك من صلاحية…"), with the explicit constraint that implementation awaits review.
-**Compliance with constraints:** rubric engine unchanged · weights unchanged · OUTB-101/OUTB-102 untouched · no OUTB-103 started · cumulative file and recovery copies untouched · no code produced in this phase.
+**Status:** ADOPTED as the platform's governing competency-assessment standard (design-adopted, **empirically unvalidated**) — per owner delegation of 2026-12-06: "القرار للمنصة وحسب المراجع العلمية والعالمية". The Decision Record below binds every adoption decision to its cited scientific basis. **Certification remains disabled** (cut score = null) until the validation plan (§10) completes; the shipped rubric engine, weights, lessons, and rules are unchanged by this adoption.
+**Date:** 2026-12-06 · **Lineage:** Platform-Fixed (v5 cumulative) · **Supersedes:** Draft 1.0 (same content; status and Decision Record added).
+**Compliance with constraints:** rubric engine unchanged · weights unchanged · OUTB-101/OUTB-102 untouched · no OUTB-103 started · cumulative file and recovery copies untouched.
+
+---
+
+## 0. Decision Record — 2026-12-06 (platform authority, grounded in cited references)
+
+| # | Question delegated to the platform | Decision | Scientific basis | Implementation status |
+|---|---|---|---|---|
+| D-1 | Role of the two rubrics | Confirmed: 7-criteria instrument = dossier screening gate; C1–C6/100 = scoring rubric. The mapping table (§3.1) shows the same construct space; role separation is the defensible resolution. | S3 (product-checklist assessment), S6 (EPA framing), S9 (rater synthesis) | **Already shipped in v5** (Rubric & Decision Engine page). No further change. |
+| D-2 | C6 non-compensatory rule | **Retained** as platform rule, with the four binding mitigations of §5 (behavioral anchors; dual rating on C6; flag-rate monitoring with ~10% recalibration trigger; operational fail rule = "either rater ≤ 2" until pilot data may justify the post-adjudication rule). | Necessity-of-component logic: S13, S12, S14; cost acknowledged and managed per S11 | Already enforced structurally in v5; §5 conditions now binding governance. |
+| D-3 | Cut score | **Remains null.** Standard setting requires a qualified human expert panel (S15, S16); no simulation, and no platform authority, can substitute for it. Competent stays impossible to issue until §6 executes. | S15 Cizek & Bunch 2007; S16 Norcini 2003 (defensibility criteria) | Non-negotiable block, by design. |
+| D-4 | Weights (20/20/20/15/15/10) | **Unchanged.** Documented rationale (§4.4) recorded; formal adjustment only via CVR panel exercise in a governed batch. | S4 (Technical-Core emphasis); §4.4 rationale | No change. |
+| D-5 | Behavioral anchors (Annex A) | **Adopted as provisional working anchors** for rater-manual development (P2/P3 preparation) — draft anchors are scientifically superior to none (unanchored scales are the dominant reliability threat, §3.2 F4). **Ratification by external expert panel remains an open P1/P2 item**; anchors are not yet shipped into any assessment product. | S8 (scoring-inference evidence), S15 (anchored descriptors in Angoff) | Documentation only; no engine change. |
+| D-6 | Mastery ladder | **Adopted:** M0 knowledge-ready → M1 supervised practice → M2 competent for the task → M3 entrustable. M2 decision machinery is implemented (training mode); M3 certification requires ≥2 independent competent dossiers + field sign-off and stays disabled. | S5 Miller; S7 ten Cate 2021; S2 COHFE-04 | Platform principle "completion ≠ competency ≠ certification" now scientifically grounded. |
+| D-7 | Out-of-scope COHFE domains (surveillance, laboratory, One Health, leadership, training) | Declared roadmap boundaries (§3.2): they require new task types, not more rubric criteria on the same dossier. | S1 COHFE 14-domain structure | Recorded as scope law for future batches. |
+| D-8 | Next implementable steps under this adoption | Permitted without violating the null-cut-score block: (a) rater manual with provisional anchors; (b) calibration-dossier specifications; (c) in-product adoption note on the Rubric page in the next governed batch that already touches it (economical-batch rule — no standalone rebuild). | S9 (rater calibration), §10 P2–P3 | Queued; not executed in this commit. |
 
 ---
 
@@ -64,7 +79,7 @@ EPIACADEMY currently carries two assessment instruments that emerged with the pl
 - **F1 — No construct conflict.** The two instruments cover the same construct space; the conflict was *functional* (both presented as scoring systems), already resolved in v5 by role separation (gate → scoring). Content consistency between the two is itself a (weak) content-validity signal.
 - **F2 — Granularity difference.** Mun separates "Defense"; K9 merges it. Recommendation (proposed, needs approval): keep the merge for scoring but write an explicit Defense indicator under C3/C4 (§4.2) so the behavior remains observable.
 - **F3 — Neither instrument has a documented derivation.** Mun's thresholds (Core ≥ 2 / Supporting ≥ 1) and K9's weights (20/20/20/15/15/10) appear to be expert-judgment artifacts of the original build. This is a legitimacy gap this framework addresses (§4.4, §6) — without changing them unilaterally.
-- **F4 — Scale anchor absence.** Both scales (1–3 and 1–5) are unanchored: no behavioral definition of what a 1, 3, or 5 looks like. Unanchored scales are the largest single threat to inter-rater reliability. → Annex A provides draft anchors.
+- **F4 — Scale anchor absence.** Both scales (1–3 and 1–5) are unanchored: no behavioral definition of what a 1, 3, or 5 looks like. Unanchored scales are the largest single threat to inter-rater reliability. → Annex A provides provisional working anchors (D-5).
 - **F5 — Both instruments are outcome-dossier-bound.** They measure the "shows how / does" band (S5) via authentic products — consistent with S3's product-checklist model and S6's EPA logic. They do **not** measure knowledge directly (covered separately by lesson knowledge checks) — appropriate division, matching the platform's Learning-Completion vs Competency-Assessment separation (S2).
 - **F6 — C6 risk.** Ethics and confidentiality are folded into C6 together with documentation; COHFE treats Ethics as a standalone functional domain (S1). Managed in §5 and §4.3.
 
@@ -265,7 +280,7 @@ Evaluated with Kane's inference structure + Messick's sources (S8):
 ## 9. Gaps and limitations (explicit)
 
 1. **No empirical data yet** — every reliability/validity statement above is a plan, not a finding.
-2. **Anchors missing** in the shipped rubric (Annex A is a draft for panel review, not shipped content).
+2. **Anchors not ratified** — Annex A is adopted as provisional working anchors for rater-manual development only (Decision D-5); they are not shipped into any assessment product and external panel ratification remains open.
 3. **Cut score null** — by design, until §6 completes.
 4. **Mun thresholds unvalidated** (F3) — gate minima need the same panel justification; include the gate in the standard-setting exercise.
 5. **Defense behavior** under-instrumented in K9 (F2) — proposed indicator D3-4; no engine change proposed.
@@ -281,7 +296,7 @@ Evaluated with Kane's inference structure + Messick's sources (S8):
 
 | Phase | Work | Entry criterion | Exit criterion |
 |---|---|---|---|
-| P1 | **Expert content review** of this draft (owner + external field epidemiologist(s)) | This document | Review verdict; revision list |
+| P1 | **Expert content review** of this framework (owner + external field epidemiologist(s)) | This document | Review verdict; revision list. **Status note (2026-12-06):** the platform-side review trigger is satisfied by the owner's delegation of the adoption decision (Decision Record, §0), which produced D-1…D-8. This is an internal design adoption, **not** an external expert review; independent expert review of the framework and Annex A anchors remains a recommended entry criterion before P4 pilot. |
 | P2 | **Anchor finalization** (Annex A → ratified anchors for C1–C6 and the Mun gate) | P1 verdict | Anchors ratified; no rubric arithmetic changed |
 | P3 | **Rater apparatus**: rater manual; 3 calibration dossiers; calibration protocol | P2 | Raters reach within-1 agreement on calibration set |
 | P4 | **Pilot**: dual blind rating of real learner dossiers (OUTB-101/102 tasks) on the platform | P3 + learners | ≥10–15 dually-rated dossiers with records retained |
@@ -293,7 +308,9 @@ Nothing in P2–P7 modifies the shipped engine, weights, lessons, or certificati
 
 ---
 
-## Annex A — Draft behavioral anchors (for panel review; NOT shipped)
+## Annex A — Provisional working anchors (Decision D-5)
+
+**Status:** adopted as provisional working anchors for rater-manual development (P2/P3 preparation) only; external panel ratification remains an open P1/P2 item; **NOT shipped into any assessment product**.
 
 Format: what a 1 / 3 / 5 looks like in dossier evidence (2 anchors the mid-point around; 4 = strong at 3 with minor lapses).
 
