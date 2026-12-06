@@ -127,3 +127,29 @@ Owner action recorded: **accepted ECF 1.0 as governing design standard (not empi
 ## Next permitted work (D-8 remaining item)
 
 - In-product adoption note on the Rubric page — only in the next governed batch that already touches that page (economical-batch rule).
+
+---
+
+# v6 — Batch C + E2 (2026-12-06, delegated authority, one governed batch)
+
+Full report: `../platform-fixed-v6/BATCH-C-E2-REPORT.md`. Cumulative file: `../platform-fixed-v6/EPIACADEMY-Platform-Fixed-v6.html`
+(SHA-256 `71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183`, 744,918 B; pre-batch recovery copy `../platform-fixed-v6/recovery/recovery-copy-v5.html` verified byte-identical to v5).
+
+## Changes (five one-occurrence-verified replacements; zero deletions without a pointer)
+
+1. **(C) Fiveable → Cochrane**: Home resource replaced with Cochrane Handbook v6.5.1 Ch. 10 §10.14 (verified live by fetch 2026-12-04/06); description text unchanged.
+2. **(C) CONTROL CRITERIA de-dup**: verbatim duplicate summary now points to the dedicated card (pre-approved Batch C item).
+3. **(C) EXPOSURE PERIOD de-dup**: same pattern, same rationale.
+4. **(C) Transfer-scenario wording**: "among the remaining verified records" → "3 of these verified records" (removes the additionality ambiguity; arithmetic untouched).
+5. **(E2/D-8c) In-product ECF adoption note** on the Rubric page: this was the last executable D-8 item; shipped here because this batch is the governed batch that touches that page (economical-batch rule satisfied).
+
+## Verification
+
+- `platform-fixed-v6/tests/test_learner_v6.mjs` — **26/26** (run in build workspace and from the repo; R1 updated deliberately to 5 governance notes + ECF-note assertions)
+- Shim byte-identical to v5/v4 (12,445 B, `cmp` verified) → 12/12 shim suite carries over by identity
+- Engine, weights, C6 rule, cut score (`null`), E03 map: unchanged
+
+## Status after this batch
+
+- All executable D-8 items complete. Remaining blockers are human/scientific: standard-setting panel (cut score), external expert review (recommended before P4), real-browser verification (owner device), calibration dossiers + dual rating (P3–P4, needs human raters).
+- PR #1 remains Draft.
