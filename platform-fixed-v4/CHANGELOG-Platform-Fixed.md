@@ -83,3 +83,4 @@ Full report: `../platform-fixed-v5/BATCH-B-D1-REPORT.md`. Cumulative file: `../p
 1. Approval decisions for OUTB-101 and OUTB-102
 2. Real-browser (Chromium, phone + desktop) verification — impossible in the build environment
 3. Batch C leftovers: de-duplicate Control-criteria/Exposure-period texts, replace Fiveable source, remaining claim→source mappings
+4. Research phase (no code): EPIACADEMY Competency Assessment Framework — Draft 1.0 (`../platform-fixed-v5/competency-framework/`) — science-based institutional standard, for review before any engine/weight/cut-score implementation
