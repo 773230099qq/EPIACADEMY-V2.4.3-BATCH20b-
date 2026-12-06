@@ -1,5 +1,39 @@
 # EPIACADEMY — Cumulative Changelog
 
+## BATCH20d — Learner-UI polish (2026-12-06)
+File: `EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html` (same filename, updated content; 4,654,750 bytes · 4.44 MB)
+Recovery baseline: `recovery/EPIACADEMY-V2.4.3-BATCH20c-RECOVERY.html` (SHA-256 13da6774db7c3da158c0e613915af9d63a9e06336339ed2314682a083ed3f73d, identical to the delivered BATCH20c)
+
+### Scope
+Additive UI/UX polish only — zero text, zero JavaScript, zero data changes. Applied as one appended stylesheet (`<style id="uiux-polish-d">`, last in cascade) + one self-contained favicon. No CSS rule was edited or deleted.
+
+### Changes (T9)
+1. **Favicon (identity)**: inline SVG data-URI echoing the existing "E+" brand mark (teal rounded square) — the browser tab now carries the academy identity; fully offline, no external resource.
+2. **Header identity accent**: 4px teal→green→gold gradient bar across the top of the header card (via `header::before`, clipped by `overflow:hidden` so corners stay rounded).
+3. **Section transitions**: gentle 0.28s fade/rise when a learner section is shown (`main>section.card:not(.hidden)`), fully disabled under `prefers-reduced-motion:reduce`.
+4. **Accessibility**: visible keyboard focus ring (3px teal) for links, buttons, selects, inputs, textareas, summaries and `[tabindex]` elements.
+5. **Touch feel**: `-webkit-tap-highlight-color:transparent` on buttons/summaries (no grey flash boxes on Android taps).
+6. **Text selection**: teal-soft selection background matching the palette.
+7. **Media safety**: `img,svg,video{max-width:100%;height:auto}` guard.
+8. **`summary{cursor:pointer}`**: all collapsible records now clearly afford clicking.
+9. **Mobile (≤768px)**: wide tables inside cards become horizontally scrollable (`display:block;overflow-x:auto;-webkit-overflow-scrolling:touch`) instead of overflowing the screen; slightly tighter header bottom padding.
+
+### Content safety
+- Data hashes unchanged: units `354c8d962d715c25`, dictionary `d50e16fb221a974d`, renderDeep `5cd34047587a7275`. Scripts: 81 (unchanged). All content, calculators, quizzes, lessons, labs untouched.
+- Structure intact: 736 section tags, 90 main sections (68 learner + 22 admin), no duplicate ids, div balance 996/996.
+
+### Verification performed (Node 22 smoke harness + BeautifulSoup; no browser in this environment)
+- `node tools/smoke.js`: ERRORS: NONE ✓ — 29 interactive calls, 15 calculator assertions, data hashes identical, 81 scripts parse & execute.
+- Favicon is a valid self-contained data URI (no external fetch).
+- Learner/admin environment split untouched (22 admin-tagged sections; gate script unchanged).
+
+### Not claimed / not measured
+- No Chrome/Android browser testing was possible (no browser in this environment). Recommend one manual open-in-Chrome pass (desktop + Android), including a check of the tab icon and wide tables on a phone.
+
+### SHA-256
+- Before (BATCH20c): 13da6774db7c3da158c0e613915af9d63a9e06336339ed2314682a083ed3f73d
+- After  (BATCH20d): 678e6ee5aebfd060016b6c0605d3705f9faae91de90bb2b3f5af3af7c5e708fa
+
 ## BATCH20c — Learner Interface separation / UI-UX (2026-12-06)
 File: `EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html` (4,653,437 bytes · 4.44 MB)
 Recovery baseline: `recovery/EPIACADEMY-V2.4.3-BATCH20b-RECOVERY.html` (SHA-256 b74ab54aebc24ecc6bd8c1f0ca2f9279c1a508747d6c9df6f15e93e166644c89, identical to BATCH20b)
