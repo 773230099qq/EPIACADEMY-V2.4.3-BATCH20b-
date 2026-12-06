@@ -54,3 +54,32 @@ Built incrementally from v3 with one-occurrence-verified replacements only; four
 1. Final review/approval of OUTB-101
 2. Mother-platform identity: Platform-Fixed lineage vs. the V2.4.3 BATCH20 files in this repository
 3. Rubric conflict resolution (7-criteria/21-point vs C1–C6/100) and a C6 cut score — required before any assessment work (Batch B)
+
+---
+
+# v5 — Batch B + D1 (2026-12-06, delegated authority)
+
+Full report: `../platform-fixed-v5/BATCH-B-D1-REPORT.md`. Cumulative file: `../platform-fixed-v5/EPIACADEMY-Platform-Fixed-v5.html`
+(SHA-256 `d41ce46d1271e242d02cfe3fd1c61a32737abc0c3cae522d712680e7ebf96c40`, 744,648 B; pre-batch recovery copy `../platform-fixed-v5/recovery/recovery-copy-v4.html` verified identical to v4).
+
+## Additions (strictly additive — nothing deleted)
+
+1. **(B) Rubric & Decision Engine page** (`rubric` nav entry) — resolves item 3 above by role separation, under delegated authority:
+   - 7-criteria instrument documented as the dossier **screening gate** (pass/fail); C1–C6 documented as the **scoring rubric** (two independent raters, composite Σ score×weight/100)
+   - gate→C1–C6 mapping table shipped in-product
+   - C6 non-compensatory rule enforced structurally (C6 ≤ 2 by either rater → fail flag blocks Competent)
+   - cut score remains `null`: the engine never issues Competent and never invents a threshold
+   - rater-independence disclaimer; weights/records/certification rules unchanged
+2. **(D1) Lesson OUTB-102 — Attack Rates, Risk Ratios, and Measures of Association** (`lesson102` nav entry): full 12-part teaching unit on verified platform numbers (45/150=30.0%, 10/100=10.0%, 55/250=22.0%, RR 3.0, RD 20pp, AR% 66.7% conditional, CFR 2/61=3.3% & 2/50=4.0%, unknown-exposure rule) + new transfer scenario with a denominator trap (plant shifts 15/75 vs 9/45 → RR 1.0; agency AR not computable; CFR 3/24=12.5%) + references with claim→source mapping + COMP-02 linkage.
+
+## Verification (VM simulation, NOT a real browser)
+
+- `platform-fixed-v5/tests/test_learner_v5.mjs` — 26/26 (incl. 11 OUTB-101 regression tests unchanged)
+- `platform-fixed-v4/tests/test_shim_v4.mjs` — 12/12 (shim byte-identical to v4)
+- `platform-fixed-v4/tests/audit_transfer_scenario.mjs` — AUDIT PASSED (regression)
+
+## Still pending (owner)
+
+1. Approval decisions for OUTB-101 and OUTB-102
+2. Real-browser (Chromium, phone + desktop) verification — impossible in the build environment
+3. Batch C leftovers: de-duplicate Control-criteria/Exposure-period texts, replace Fiveable source, remaining claim→source mappings
