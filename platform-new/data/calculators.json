@@ -1,0 +1,222 @@
+[
+  {
+    "id": "incidence_density",
+    "legacy_ref": "calc1",
+    "title_en": "Incidence density",
+    "title_ar": "كثافة الحدوث",
+    "template": "ratio",
+    "inputs": [
+      {"key": "c1a", "label_en": "New cases", "label_ar": "الحالات الجديدة"},
+      {"key": "c1b", "label_en": "Person-time", "label_ar": "زمن أشخاص"}
+    ],
+    "params": {
+      "multiplier": 1,
+      "decimals": 4,
+      "out_en": "Incidence = {v} per person-time.",
+      "out_ar": "الحدوث = {v} لكل زمن أشخاص.",
+      "tip": "State the person-time unit (e.g. per 1,000 person-years).",
+      "missing": "Enter both values"
+    }
+  },
+  {
+    "id": "prevalence",
+    "legacy_ref": "calc2",
+    "title_en": "Prevalence (point)",
+    "title_ar": "الانتشار",
+    "template": "percent",
+    "inputs": [
+      {"key": "c2a", "label_en": "Existing cases", "label_ar": "الحالات الموجودة"},
+      {"key": "c2b", "label_en": "Population", "label_ar": "السكان"}
+    ],
+    "params": {
+      "decimals": 2,
+      "out_en": "Prevalence = {v}%.",
+      "out_ar": "الانتشار = {v}%.",
+      "tip": "State point vs period prevalence.",
+      "missing": "Enter both",
+      "upper_guard": "Protection: existing cases cannot exceed population. / حماية: الحالات الموجودة لا يمكن أن تتجاوز السكان."
+    }
+  },
+  {
+    "id": "cfr",
+    "legacy_ref": "calc3",
+    "title_en": "Case fatality rate",
+    "title_ar": "إماتة الحالات",
+    "template": "percent",
+    "inputs": [
+      {"key": "c3a", "label_en": "Deaths", "label_ar": "الوفيات"},
+      {"key": "c3b", "label_en": "Cases", "label_ar": "الحالات"}
+    ],
+    "params": {
+      "decimals": 2,
+      "out_en": "CFR = {v}%.",
+      "out_ar": "إماتة الحالات = {v}%.",
+      "tip": "CFR is a proportion, not a rate; state the follow-up period.",
+      "missing": "Enter both",
+      "upper_guard": "Protection: deaths cannot exceed cases. / حماية: الوفيات لا يمكن أن تتجاوز الحالات."
+    }
+  },
+  {
+    "id": "attack_rate",
+    "legacy_ref": "calc4",
+    "title_en": "Attack rate",
+    "title_ar": "معدل الهجوم",
+    "template": "percent",
+    "inputs": [
+      {"key": "c4a", "label_en": "Cases", "label_ar": "الحالات"},
+      {"key": "c4b", "label_en": "Exposed", "label_ar": "المعرضون"}
+    ],
+    "params": {
+      "decimals": 2,
+      "out_en": "Attack rate = {v}%.",
+      "out_ar": "معدل الهجوم = {v}%.",
+      "tip": "During the outbreak period.",
+      "missing": "Enter both",
+      "upper_guard": "Protection: cases cannot exceed exposed. / حماية: الحالات لا يمكن أن تتجاوز المعرضين."
+    }
+  },
+  {
+    "id": "risk_ratio",
+    "legacy_ref": "calc5",
+    "title_en": "Relative risk (RR)",
+    "title_ar": "نسبة الخطر",
+    "template": "rr",
+    "inputs": [
+      {"key": "c5a", "label_en": "Risk in exposed (0–1)", "label_ar": "الخطر في المعرضين"},
+      {"key": "c5b", "label_en": "Risk in unexposed (0–1)", "label_ar": "الخطر في غير المعرضين"}
+    ],
+    "params": {
+      "decimals": 3,
+      "range_guard": "Protection: risks must be between 0 and 1. / حماية: المخاطر يجب أن تكون بين 0 و 1.",
+      "missing": "Enter both",
+      "hi": " Higher risk in exposed. / خطر أعلى في المعرضين.",
+      "eq": " No association. / لا ارتباط.",
+      "lo": " Lower risk in exposed. / خطر أقل في المعرضين."
+    }
+  },
+  {
+    "id": "odds_ratio",
+    "legacy_ref": "calc6",
+    "title_en": "Odds ratio (2×2)",
+    "title_ar": "نسبة الأرجحية",
+    "template": "odds_ratio",
+    "inputs": [
+      {"key": "c6a", "label_en": "a (exposed cases)", "label_ar": "a"},
+      {"key": "c6b", "label_en": "b (exposed non-cases)", "label_ar": "b"},
+      {"key": "c6c", "label_en": "c (unexposed cases)", "label_ar": "c"},
+      {"key": "c6d", "label_en": "d (unexposed non-cases)", "label_ar": "d"}
+    ],
+    "params": {
+      "decimals": 3,
+      "missing": "Enter a,b,c,d",
+      "zero_cell": " Zero cell - OR unstable; consider 0.5 continuity correction / exact method."
+    }
+  },
+  {
+    "id": "diagnostic_accuracy",
+    "legacy_ref": "calc7",
+    "title_en": "Sensitivity / Specificity / PPV / NPV",
+    "title_ar": "الحساسية والنوعية والقيم التنبؤية",
+    "template": "diagnostic",
+    "inputs": [
+      {"key": "c7a", "label_en": "TP", "label_ar": "موجب صحيح"},
+      {"key": "c7b", "label_en": "FP", "label_ar": "موجب كاذب"},
+      {"key": "c7c", "label_en": "FN", "label_ar": "سالب كاذب"},
+      {"key": "c7d", "label_en": "TN", "label_ar": "سالب صحيح"}
+    ],
+    "params": {
+      "missing": "Enter TP,FP,FN,TN",
+      "tip": "PPV/NPV depend on prevalence in the tested population."
+    }
+  },
+  {
+    "id": "sample_size_proportion",
+    "legacy_ref": "calc8",
+    "title_en": "Sample size for a proportion",
+    "title_ar": "حجم العينة لنسبة",
+    "template": "sample_size_prop",
+    "inputs": [
+      {"key": "c8a", "label_en": "Expected proportion p (0–1)", "label_ar": "النسبة المتوقعة p"},
+      {"key": "c8b", "label_en": "Precision d", "label_ar": "الدقة d"}
+    ],
+    "params": {
+      "z2": 3.8416,
+      "missing": "Enter p and d (d not 0)",
+      "p_range_guard": "Protection: p must be strictly between 0 and 1. / حماية: يجب أن تكون p بين 0 و 1 حصراً.",
+      "d_guard": "Protection: precision d must be positive. / حماية: الدقة d يجب أن تكون موجبة.",
+      "tip": "Z = 1.96 fixed (95% confidence)."
+    }
+  },
+  {
+    "id": "proportion_ci",
+    "legacy_ref": "calc9",
+    "title_en": "95% CI for a proportion (Wald)",
+    "title_ar": "فترة الثقة 95% لنسبة",
+    "template": "wald_ci",
+    "inputs": [
+      {"key": "c9a", "label_en": "Cases", "label_ar": "الحالات"},
+      {"key": "c9b", "label_en": "n", "label_ar": "n"}
+    ],
+    "params": {
+      "missing": "Enter cases and n",
+      "range_guard": "Protection: require 0 <= cases <= n and n > 0. / حماية: يجب أن تكون 0 <= الحالات <= n وأن تكون n > 0.",
+      "small_n_tip": " For small n or p near 0/1, use Wilson/exact (Clopper-Pearson) interval."
+    }
+  },
+  {
+    "id": "vaccine_efficacy",
+    "legacy_ref": "calc10",
+    "title_en": "Vaccine efficacy (VE)",
+    "title_ar": "فعالية اللقاح",
+    "template": "vaccine_efficacy",
+    "inputs": [
+      {"key": "c10a", "label_en": "Risk in vaccinated (0–1)", "label_ar": "الخطر في المطعّمين"},
+      {"key": "c10b", "label_en": "Risk in unvaccinated (0–1)", "label_ar": "الخطر في غير المطعّمين"}
+    ],
+    "params": {
+      "decimals": 1,
+      "range_guard": "Protection: risks must be between 0 and 1. / حماية: المخاطر يجب أن تكون بين 0 و 1.",
+      "missing": "Enter both, denominator not 0",
+      "neg_note": " Higher risk in vaccinated - investigate, do not present as efficacy. / خطر أعلى في المطعّمين - تحقق، لا تقدّمها كفعالية.",
+      "pos_note": " Trial efficacy vs field effectiveness: this is efficacy only if from a trial."
+    }
+  },
+  {
+    "id": "rate_per_1000",
+    "legacy_ref": "calc11",
+    "title_en": "Rate per 1,000 person-time",
+    "title_ar": "المعدل لكل 1,000 زمن أشخاص",
+    "template": "ratio",
+    "inputs": [
+      {"key": "c11a", "label_en": "Events", "label_ar": "الأحداث"},
+      {"key": "c11b", "label_en": "Person-time", "label_ar": "زمن أشخاص"}
+    ],
+    "params": {
+      "multiplier": 1000,
+      "decimals": 2,
+      "out_en": "Rate = {v} per 1,000 person-time.",
+      "out_ar": "المعدل = {v} لكل 1,000 زمن أشخاص.",
+      "tip": "State the person-time unit.",
+      "missing": "Enter both"
+    }
+  },
+  {
+    "id": "standardized_rate",
+    "legacy_ref": "calc12",
+    "title_en": "Standardised rate",
+    "title_ar": "المعدل الموحد",
+    "template": "standardized_rate",
+    "inputs": [
+      {"key": "c12a", "label_en": "Rate 1", "label_ar": "المعدل 1"},
+      {"key": "c12b", "label_en": "Standard pop stratum 1", "label_ar": "شريحة السكان المعياريين 1"},
+      {"key": "c12c", "label_en": "Rate 2", "label_ar": "المعدل 2"},
+      {"key": "c12d", "label_en": "Standard pop stratum 2", "label_ar": "شريحة السكان المعياريين 2"}
+    ],
+    "params": {
+      "decimals": 4,
+      "missing": "Enter all, denominator not 0",
+      "strata_guard": "Protection: both standard-population strata must be > 0. / حماية: يجب أن تكون كلتا شريحتَي السكان المعياريين > 0.",
+      "tip": "Same unit as input rates; use the same standard population for all groups compared."
+    }
+  }
+]

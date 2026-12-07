@@ -1,4 +1,6 @@
-/* EPIACADEMY core — learner shell. Content loads on demand from data/. */
+/* EPIACADEMY core — learner shell. Content loads on demand from data/.
+   Data paths resolve relative to site/, with fallback to platform-new root,
+   so the app works whether served from /site/ or from platform-new root. */
 (function () {
   "use strict";
 
@@ -6,13 +8,15 @@
     { id: "L1", name: "Foundation — التأسيسي", desc: "لغة الوبائيات الأساسية: الوصف، القياس الأولي، أساسيات الترصد." },
     { id: "L2", name: "Intermediate — المتوسط", desc: "الانتقال إلى القياس والتفسير: مقاييس الارتباط، الإحصاء الاستدلالي، تصميم الدراسات." },
     { id: "L3", name: "Advanced — المتقدم", desc: "التحليل المتقدم والاستدلال السببي ونقد الأدلة وإدارة الفاشيات." },
-    { id: "L4", name: "Professional — المهني", desc: "ممارسة مهنية كاملة: إدارة بيانات، تحليل ترصد، تقييم برامج، قيادة وقرار. (قيد التأسيس — مسودة منهج بانتظار الاعتماد)" },
-    { id: "L5", name: "Expert — الخبير", desc: "بحث أصيل، تركيب أدلة، سياسات صحية وقيادة منظومات. (قيد التأسيس)" }
+    { id: "L4", name: "Professional — المهني", desc: "ممارسة مهنية كاملة: إدارة بيانات، تحليل ترصد، تقييم برامج، قيادة وقرار. (قيَد التأسيس — مسودة منهج بانتظار الاعتماد)" },
+    { id: "L5", name: "Expert — الخبير", desc: "بحث أصيل، تركيب أدلة، سياسات صحية وقيادة منظومات. (قيَد التأسيس)" }
   ];
 
   var state = {
     units: null,
     dict: null,
+    quiz: null,
+    calcs: null,
     done: JSON.parse(localStorage.getItem("epiacademy.done") || "{}")
   };
 
@@ -39,12 +43,27 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- data loading (multi-base path resolution) ---------- */
+  function dataCandidates(name) {
+    return ["data/" + name, "../data/" + name];
+  }
   function fetchJSON(url) {
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
       return r.json();
     });
   }
+  function fetchFirst(candidates) {
+    var idx = 0;
+    function attempt() {
+      if (idx >= candidates.length) {
+        return Promise.reject(new Error("Not found at any data path: " + candidates.join(", ")));
+      }
+      return fetchJSON(candidates[idx++]).catch(attempt);
+    }
+    return attempt();
+  }
+  function fetchData(name) { return fetchFirst(dataCandidates(name)); }
 
   /* ---------- Levels ---------- */
   function renderLevels() {
@@ -57,7 +76,7 @@
         : null;
       var card = el("div", "card");
       var badge = el("span", "level-badge" + (count ? "" : " tbd"),
-        count ? lv.id + " · " + count + " وحدة" : lv.id + " · قيد التأسيس");
+        count ? lv.id + " · " + count + " وحدة" : lv.id + " · قيَد التأسيس");
       card.appendChild(badge);
       card.appendChild(el("h3", null, lv.name));
       card.appendChild(el("p", null, lv.desc));
@@ -66,7 +85,7 @@
     });
     root.appendChild(el("h2", null, "المستويات الأكاديمية الخمسة"));
     root.appendChild(el("p", "empty-note",
-      "الربط الأولي للوحدات معتمد كأساس عمل قابل للنقض ويُراجع وحدة-وحدة قبل الاعتماد النهائي."));
+      "الربط الأولي للوحدات معتمد كأساس عمل قابل للنقض ويُراجع وحدة-بوحدة قبل الاعتماد النهائي."));
     root.appendChild(grid);
   }
 
@@ -127,8 +146,7 @@
     if (u.id <= 63) {
       var openBtn = el("button", "open-lesson", "فتح الدرس الكامل");
       openBtn.addEventListener("click", function () {
-        fetch("data/lessons/u" + u.id + ".html")
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+        fetchFirst(dataCandidates("lessons/u" + u.id + ".html"))
           .then(function (html) {
             var full = el("div", "lesson-body");
             full.innerHTML = html;
@@ -146,7 +164,7 @@
   /* ---------- Dictionary ---------- */
   function renderDictionary() {
     var root = $("#view-dictionary");
-    if (root.children.length) return;
+    if (root.children.length) { show("dictionary"); return; }
     root.appendChild(el("h2", null, "قاموس المصطلحات العلمية — 1000 مصطلح"));
     var input = el("input", "search-box");
     input.type = "search";
@@ -158,6 +176,7 @@
       dictSearch(input.value.trim(), results);
     });
     dictSearch("", results);
+    show("dictionary");
   }
 
   function dictSearch(q, results) {
@@ -181,8 +200,147 @@
       results.appendChild(card);
     });
     if (state.dict.length > 60 && ql === "") {
-      results.appendChild(el("p", "empty-note", "اعرض أول 60 مصطلحاً — ابحث لتضييق النتائج."));
+      results.appendChild(el("p", "empty-note", "اعرض أول 60 مصطلحًا — ابحث لتضييق النتائج."));
     }
+  }
+
+  /* ---------- Calculators (independent component) ---------- */
+  function renderCalculators() {
+    if (state.calcs) { buildCalculators(); return; }
+    fetchData("calculators.json").then(function (defs) {
+      state.calcs = defs;
+      buildCalculators();
+    }).catch(function (e) {
+      show("calculators");
+      $("#view-calculators").appendChild(
+        el("p", "empty-note", "تعذر تحميل تعريفات الحاسبات: " + e.message));
+    });
+  }
+
+  function buildCalculators() {
+    var root = $("#view-calculators");
+    root.innerHTML = "";
+    root.appendChild(el("h2", null, "الحاسبات الوبائية — 12 حاسبة"));
+    root.appendChild(el("p", "empty-note",
+      "معادلات ورسائل الحماية مطابقة للحاسبات المتحقَّق منها (اختبار تكافؤ 15/15)."));
+    var grid = el("div", "grid");
+    state.calcs.forEach(function (def) {
+      var card = el("div", "card calc-card");
+      card.appendChild(el("span", "level-badge", def.legacy_ref));
+      card.appendChild(el("h3", null, def.title_en + " — " + def.title_ar));
+      var form = el("div", "calc-inputs");
+      def.inputs.forEach(function (inp) {
+        var field = el("label", "calc-field");
+        field.appendChild(el("span", null, inp.label_en + " / " + inp.label_ar));
+        var input = el("input");
+        input.type = "number";
+        input.step = "any";
+        input.dataset.key = inp.key;
+        field.appendChild(input);
+        form.appendChild(field);
+      });
+      card.appendChild(form);
+      var runBtn = el("button", "open-lesson", "احسب");
+      var out = el("p", "calc-out", "");
+      runBtn.addEventListener("click", function () {
+        var values = {};
+        var inputs = form.querySelectorAll("input");
+        for (var i = 0; i < inputs.length; i++) values[inputs[i].dataset.key] = inputs[i].value;
+        try {
+          out.textContent = window.EPIACADEMY_CALC.compute(def, values);
+        } catch (err) {
+          out.textContent = "خطأ: " + err.message;
+        }
+      });
+      card.appendChild(runBtn);
+      card.appendChild(out);
+      grid.appendChild(card);
+    });
+    root.appendChild(grid);
+    show("calculators");
+  }
+
+  /* ---------- Knowledge check (independent component) ---------- */
+  var QUIZ_BANKS = [
+    { id: "F", name: "أساسيات (Foundation)" },
+    { id: "I", name: "متوسط (Intermediate)" },
+    { id: "E", name: "متقدم (Advanced)" }
+  ];
+
+  function renderQuiz() {
+    if (state.quiz) { buildQuiz("F"); return; }
+    fetchData("quizzes.json").then(function (banks) {
+      state.quiz = banks;
+      buildQuiz("F");
+    }).catch(function (e) {
+      show("quiz");
+      $("#view-quiz").appendChild(
+        el("p", "empty-note", "تعذر تحميل بنوك الأسئلة: " + e.message));
+    });
+  }
+
+  function buildQuiz(bankId) {
+    var root = $("#view-quiz");
+    root.innerHTML = "";
+    root.appendChild(el("h2", null, "فحص معرفة"));
+    var tabs = el("div", "quiz-tabs");
+    QUIZ_BANKS.forEach(function (b) {
+      var n = state.quiz[b.id] ? state.quiz[b.id].length : 0;
+      var btn = el("button", "quiz-tab" + (b.id === bankId ? " active" : ""),
+        b.name + " (" + n + ")");
+      btn.addEventListener("click", function () { buildQuiz(b.id); });
+      tabs.appendChild(btn);
+    });
+    root.appendChild(tabs);
+
+    var items = state.quiz[bankId] || [];
+    var answers = [];
+    items.forEach(function (item, qi) {
+      var card = el("div", "card quiz-item");
+      card.appendChild(el("h3", null, (qi + 1) + ". " + item.q));
+      var chosen = { v: null };
+      answers.push(chosen);
+      var opts = el("div", "quiz-opts");
+      item.a.forEach(function (opt, oi) {
+        var lab = el("label", "quiz-opt");
+        var radio = el("input");
+        radio.type = "radio";
+        radio.name = "q" + qi;
+        radio.value = String(oi);
+        radio.addEventListener("change", function () { chosen.v = oi; });
+        lab.appendChild(radio);
+        lab.appendChild(document.createTextNode(opt));
+        opts.appendChild(lab);
+      });
+      card.appendChild(opts);
+      root.appendChild(card);
+    });
+
+    var scoreBtn = el("button", "open-lesson", "تصحيح");
+    var feedback = el("div", "quiz-feedback", "");
+    scoreBtn.addEventListener("click", function () {
+      var score = 0;
+      feedback.innerHTML = "";
+      items.forEach(function (item, qi) {
+        var line = el("p", null, "");
+        if (answers[qi].v === item.c) {
+          score++;
+          line.textContent = "✓ " + (qi + 1) + " — صحيح. " + item.ex;
+          line.className = "quiz-ok";
+        } else {
+          line.textContent = "✗ " + (qi + 1) + " — الإجابة الصحيحة: " + item.a[item.c] + ". " + item.ex;
+          line.className = "quiz-bad";
+        }
+        feedback.appendChild(line);
+      });
+      var total = el("p", "quiz-score", "النتيجة: " + score + " / " + items.length);
+      feedback.insertBefore(total, feedback.firstChild);
+    });
+    root.appendChild(scoreBtn);
+    root.appendChild(feedback);
+    root.appendChild(el("p", "empty-note",
+      "تنبيه: هذا تدريب معرفة فقط — ليس بوابة انتقال بين المستويات. الانتقال يتطلب نظام التقييم الكامل (تطبيق عملي + Rubrics + أدلة أداء)."));
+    show("quiz");
   }
 
   /* ---------- Progress ---------- */
@@ -212,8 +370,8 @@
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     Promise.all([
-      fetchJSON("data/units.json"),
-      fetchJSON("data/dictionary.json")
+      fetchData("units.json"),
+      fetchData("dictionary.json")
     ]).then(function (res) {
       state.units = res[0];
       state.dict = res[1];
@@ -221,7 +379,9 @@
       renderDictionary();
     }).catch(function (e) {
       $("#view-levels").appendChild(
-        el("p", "empty-note", "تعذر تحميل بيانات المنصة: " + e.message));
+        el("p", "empty-note",
+          "تعذر تحميل بيانات المنصة: " + e.message +
+          " — شغّل المنصة من جذر platform-new ثم افتح /site/ (أو من أي جذر يجعل data/ و site/ متجاورين)."));
     });
 
     document.getElementById("mainNav").addEventListener("click", function (ev) {
@@ -229,7 +389,9 @@
       if (!btn) return;
       var v = btn.getAttribute("data-view");
       if (v === "progress") renderProgress();
-      else if (v === "dictionary") show("dictionary");
+      else if (v === "dictionary") renderDictionary();
+      else if (v === "calculators") renderCalculators();
+      else if (v === "quiz") renderQuiz();
       else show(v);
     });
 

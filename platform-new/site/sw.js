@@ -1,16 +1,24 @@
-/* EPIACADEMY offline shell — cache core + core datasets; cache lessons on demand. */
-var CACHE = "epiacademy-v1";
+/* EPIACADEMY offline shell — cache core + core datasets; cache everything
+   else same-origin on demand (lessons, calculator/quiz data). */
+var CACHE = "epiacademy-v2";
 var CORE = [
   "./",
   "index.html",
   "core.css",
   "core.js",
+  "calculators.js",
   "../data/units.json",
-  "../data/dictionary.json"
+  "../data/dictionary.json",
+  "../data/calculators.json",
+  "../data/quizzes.json"
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(CORE.map(function (u) {
+      return c.add(u).catch(function () {});
+    }));
+  }));
   self.skipWaiting();
 });
 
@@ -24,11 +32,11 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
     caches.match(e.request).then(function (hit) {
       var network = fetch(e.request).then(function (res) {
-        if (res && res.ok && (url.pathname.indexOf("/lessons/") >= 0 || CORE.indexOf("./" + url.pathname.split("/").pop()) >= 0)) {
+        if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
         }

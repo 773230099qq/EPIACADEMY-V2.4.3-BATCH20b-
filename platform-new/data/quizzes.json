@@ -1,0 +1,173 @@
+{
+ "F": [
+  {
+   "q": "What is incidence?",
+   "a": [
+    "New cases among people at risk during a stated period",
+    "Existing cases at one time",
+    "Deaths / cases",
+    "Cases / exposed only"
+   ],
+   "c": 0,
+   "ex": "Incidence counts new cases arising in people at risk over a stated period; prevalence counts existing cases at a time. A rate additionally divides by person-time."
+  },
+  {
+   "q": "What is prevalence?",
+   "a": [
+    "New cases",
+    "Existing cases / population",
+    "Deaths / population",
+    "OR"
+   ],
+   "c": 1,
+   "ex": "Prevalence = existing / population."
+  },
+  {
+   "q": "CFR = ?",
+   "a": [
+    "Cases / exposed",
+    "Deaths / cases",
+    "Risk exp / unexp",
+    "TP / (TP+FN)"
+   ],
+   "c": 1,
+   "ex": "CFR = deaths among cases / cases."
+  },
+  {
+   "q": "In an outbreak, the attack-rate denominator is?",
+   "a": [
+    "People at risk at the start of the outbreak",
+    "Everyone in the country",
+    "All deaths",
+    "Person-time only"
+   ],
+   "c": 0,
+   "ex": "Attack rate = new cases / people at risk (in an outbreak, the exposed, susceptible group) over the outbreak period; it is a proportion, not a rate."
+  },
+  {
+   "q": "Epi curve x-axis?",
+   "a": [
+    "District",
+    "Onset date",
+    "Age",
+    "Exposure"
+   ],
+   "c": 1,
+   "ex": "Epi curve by onset date."
+  },
+  {
+   "q": "Case definition includes?",
+   "a": [
+    "Person, place, time, clinical/lab",
+    "Only lab",
+    "Only age",
+    "Only district"
+   ],
+   "c": 0,
+   "ex": "A usable case definition specifies person, place, time, and clinical features, with laboratory criteria when available/applicable; a single element (lab only, age only, district only) cannot define a case."
+  },
+  {
+   "q": "Training/synthetic data must be labelled as?",
+   "a": [
+    "Synthetic / illustrative",
+    "Real surveillance",
+    "Real burden",
+    "Confirmed cases"
+   ],
+   "c": 0,
+   "ex": "Synthetic data are made for training; presenting them as real surveillance would fabricate burden. Label them synthetic/illustrative/formative."
+  }
+ ],
+ "I": [
+  {
+   "q": "Confounder is?",
+   "a": [
+    "Any associated factor",
+    "Pre-exposure common cause",
+    "Result of exposure",
+    "Random error"
+   ],
+   "c": 1,
+   "ex": "A confounder is a pre-exposure common cause (or proxy) of exposure and outcome, not on the causal pathway; that is why a result of exposure (a mediator/collider) is not a confounder."
+  },
+  {
+   "q": "Selection bias is from?",
+   "a": [
+    "How participants selected",
+    "Lab error",
+    "Chance",
+    "Confounding only"
+   ],
+   "c": 0,
+   "ex": "Who enters study."
+  },
+  {
+   "q": "Standardisation is for?",
+   "a": [
+    "Fair comparison across age structures",
+    "Increasing sample",
+    "Hiding bias",
+    "Replacing DAG"
+   ],
+   "c": 0,
+   "ex": "Direct/indirect standardisation re-weights rates to a common standard age structure so populations with different age structures can be compared fairly; it does not increase sample size or substitute for a DAG."
+  },
+  {
+   "q": "OR in case-control approximates RR when?",
+   "a": [
+    "Outcome common",
+    "Outcome rare",
+    "Exposure rare",
+    "Always"
+   ],
+   "c": 1,
+   "ex": "Rare outcome assumption."
+  },
+  {
+   "q": "p-value is?",
+   "a": [
+    "Prob null true",
+    "Prob data at least as extreme if null true",
+    "Prob alternative true",
+    "Effect size"
+   ],
+   "c": 1,
+   "ex": "Not prob null true."
+  }
+ ],
+ "E": [
+  {
+   "q": "Exchangeability means?",
+   "a": [
+    "Same sample size",
+    "Same outcome if exposure swapped",
+    "No measurement error",
+    "Same p-value"
+   ],
+   "c": 1,
+   "ex": "Exchangeability = the compared groups would have had the same potential outcomes had exposure been swapped, i.e. no confounding conditional on measured covariates; randomisation is one way to achieve it."
+  },
+  {
+   "q": "Positivity means?",
+   "a": [
+    "Positive result",
+    "Every stratum has chance of each exposure",
+    "No bias",
+    "Large sample"
+   ],
+   "c": 1,
+   "ex": "Positivity: 0 < P(exposure | covariates) < 1 for every covariate stratum - every type of person in the analysis must have had a chance of each exposure compared; otherwise there is no one to compare."
+  },
+  {
+   "q": "DAG is drawn?",
+   "a": [
+    "After analysis",
+    "Before analysis, from assumptions",
+    "Never",
+    "Only for RCT"
+   ],
+   "c": 1,
+   "ex": "Draw the DAG from assumptions before analysis to choose the adjustment set (and do not redraw it to fit the results); revising it means revising the stated assumptions, transparently."
+  }
+ ]
+}
