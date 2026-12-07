@@ -17,6 +17,8 @@
     dict: null,
     quiz: null,
     calcs: null,
+    labs: null,
+    comps: null,
     done: JSON.parse(localStorage.getItem("epiacademy.done") || "{}")
   };
 
@@ -343,6 +345,84 @@
     show("quiz");
   }
 
+  /* ---------- Labs (independent component) ---------- */
+  var LAB_FAMILIES = [
+    { id: "lab", name: "مختبرات أساسية" },
+    { id: "applied", name: "وحدات تطبيقية" },
+    { id: "skills", name: "مختبرات مهارات (بيانات اصطناعية)" },
+    { id: "stub", name: "مخططات لم تكتمل بعد" }
+  ];
+  var LAB_STATUS = {
+    ready: "جاهز للتدريب",
+    under_correction: "تحت التصحيح — لا يُدرَّس كما هو",
+    synthetic_training: "بيانات تدريبية اصطناعية فقط",
+    stub: "مخطط — بانتظار التأليف"
+  };
+
+  function renderLabs() {
+    if (state.labs) { buildLabs(); return; }
+    Promise.all([
+      fetchData("labs.json"),
+      fetchData("competencies.json")
+    ]).then(function (res) {
+      state.labs = res[0];
+      state.comps = res[1];
+      buildLabs();
+    }).catch(function (e) {
+      show("labs");
+      $("#view-labs").appendChild(
+        el("p", "empty-note", "تعذر تحميل المختبرات: " + e.message));
+    });
+  }
+
+  function buildLabs() {
+    var root = $("#view-labs");
+    root.innerHTML = "";
+    root.appendChild(el("h2", null, "المختبرات والتطبيقات العملية"));
+
+    var compCard = el("div", "card comp-card");
+    compCard.appendChild(el("h3", null, "الكفاءات العملية الست — مخرجات قابلة للتقييم"));
+    var compList = el("ul");
+    state.comps.forEach(function (c) {
+      var li = el("li");
+      li.appendChild(el("strong", null, c.id + " — " + c.name_ar + ": "));
+      li.appendChild(document.createTextNode(c.task_ar));
+      compList.appendChild(li);
+    });
+    compCard.appendChild(compList);
+    root.appendChild(compCard);
+
+    LAB_FAMILIES.forEach(function (fam) {
+      var items = state.labs.filter(function (l) { return l.family === fam.id; });
+      if (!items.length) return;
+      root.appendChild(el("h3", "lab-family-title", fam.name));
+      var grid = el("div", "grid");
+      items.forEach(function (lab) {
+        var card = el("div", "card lab-card");
+        var badge = el("span", "level-badge lab-status-" + lab.status, LAB_STATUS[lab.status] || lab.status);
+        card.appendChild(badge);
+        card.appendChild(el("h3", null, lab.title_en || lab.title_ar));
+        if (lab.title_ar && lab.title_en) card.appendChild(el("p", null, lab.title_ar));
+        var detail = el("div", "lab-detail");
+        detail.innerHTML = lab.html;
+        detail.style.display = "none";
+        var openBtn = el("button", "open-lesson", "عرض المختبر");
+        openBtn.addEventListener("click", function () {
+          var open = detail.style.display !== "none";
+          detail.style.display = open ? "none" : "block";
+          openBtn.textContent = open ? "عرض المختبر" : "إخفاء";
+        });
+        card.appendChild(openBtn);
+        card.appendChild(detail);
+        grid.appendChild(card);
+      });
+      root.appendChild(grid);
+    });
+    root.appendChild(el("p", "empty-note",
+      "جميع بيانات المختبرات تدريبية اصطناعية. المختبرات 6–8 مخططات لم تكتمل، والتطبيق ب تحت تصحيح موثق — تُعرض بحالتها الحقيقية دون إخفاء."));
+    show("labs");
+  }
+
   /* ---------- Progress ---------- */
   function renderProgress() {
     var root = $("#view-progress");
@@ -392,6 +472,7 @@
       else if (v === "dictionary") renderDictionary();
       else if (v === "calculators") renderCalculators();
       else if (v === "quiz") renderQuiz();
+      else if (v === "labs") renderLabs();
       else show(v);
     });
 

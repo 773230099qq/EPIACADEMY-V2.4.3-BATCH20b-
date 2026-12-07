@@ -1,6 +1,6 @@
 /* EPIACADEMY offline shell — cache core + core datasets; cache everything
    else same-origin on demand (lessons, calculator/quiz data). */
-var CACHE = "epiacademy-v2";
+var CACHE = "epiacademy-v3";
 var CORE = [
   "./",
   "index.html",
@@ -10,7 +10,9 @@ var CORE = [
   "../data/units.json",
   "../data/dictionary.json",
   "../data/calculators.json",
-  "../data/quizzes.json"
+  "../data/quizzes.json",
+  "../data/labs.json",
+  "../data/competencies.json"
 ];
 
 self.addEventListener("install", function (e) {

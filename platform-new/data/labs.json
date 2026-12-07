@@ -1,0 +1,197 @@
+[
+ {
+  "id": "lab_a",
+  "family": "lab",
+  "status": "ready",
+  "title_en": "Lab A — Line List QC",
+  "title_ar": "المختبر أ",
+  "html": "<h3>Lab A — Line List QC / المختبر أ — ضبط جودة قائمة الحالات</h3> <p class=\"en\"><b>Dataset (synthetic):</b> District A: 1,000 at risk, 3 cases. District B: 800 at risk, 4 cases after removing duplicate B001. Rates: A = 3/1,000 = 3.0/1,000; B = 4/800 = 5.0/1,000. <b>Steps:</b> 1) Do not edit raw. 2) Report duplicate B001. 3) Flag impossible date 2026-11-31. 4) Do not drop B002 from case count for missing onset, but do not use it in onset curve before verification. 5) Extract cases by training definition, calculate rates with unified denominators. 6) Show missing exposure separately.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>مجموعة البيانات (تدريبية):</b> المنطقة أ: 1,000 معرض، 3 حالات. المنطقة ب: 800 معرض، 4 حالات بعد إزالة المكرر B001. المعدلات: أ = 3/1,000 = 3.0/1,000؛ ب = 4/800 = 5.0/1,000. <b>الخطوات:</b> 1) لا تعدّل الخام. 2) أبلغ عن المكرر B001. 3) ضع علامة على التاريخ المستحيل 2026-11-31. 4) لا تُسقط B002 من عدد الحالات لفقد بدء الأعراض، لكن لا تستخدمه في منحنى البدء قبل التحقق. 5) استخرج الحالات بتعريف التدريب واحسب المعدلات بمقامات موحدة. 6) اعرض التعرض المفقود منفصلًا.</p> <table><thead><tr><th>ID</th><th>District</th><th>Onset</th><th>Exposure</th><th>Status</th></tr></thead><tbody> <tr><td>A001</td><td>A</td><td>2026-11-02</td><td>Water=Y</td><td>Confirmed</td></tr> <tr><td>A002</td><td>A</td><td>2026-11-03</td><td>Water=Y</td><td>Probable</td></tr> <tr><td>A003</td><td>A</td><td>2026-11-31 — IMPOSSIBLE</td><td>Water=N</td><td>Verify source</td></tr> <tr><td>B001</td><td>B</td><td>2026-11-02</td><td>Water=Y</td><td>Keep one; remove duplicate</td></tr> <tr><td>B002</td><td>B</td><td>Missing</td><td>Water=Y</td><td>Count, not in onset curve</td></tr> <tr><td>B003</td><td>B</td><td>2026-11-04</td><td>Unknown</td><td>Probable</td></tr> <tr><td>B005</td><td>B</td><td>2026-11-05</td><td>Water=N</td><td>Confirmed</td></tr> </tbody></table> ",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Lab A \\u2014 ",
+    "end_heading": "<h3[^>]*>Lab B \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "lab_b",
+  "family": "lab",
+  "status": "ready",
+  "title_en": "Lab B — Epi Curve + Rates",
+  "title_ar": "المختبر ب",
+  "html": "<h3>Lab B — Epi Curve + Rates / المختبر ب — المنحنى الوبائي + المعدلات</h3> <p class=\"en\"><b>Task:</b> Build epi curve by onset date (exclude missing/impossible onset, note exclusion). Calculate district rates with denominators above. Interpret: B higher rate, but small numbers, uncertainty large. State limitations.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>المهمة:</b> ابنِ المنحنى الوبائي حسب تاريخ بدء الأعراض (استبعد المفقود/المستحيل واذكر الاستبعاد). واحسب معدلات المناطق بالمقامات أعلاه. وفسّر: معدل ب أعلى، لكن الأعداد صغيرة وعدم اليقين كبير. واذكر القيود.</p> <textarea placeholder=\"Write your QC log here — اكتب سجل ضبط الجودة هنا\" rows=\"4\"></textarea>\n",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Lab B \\u2014 ",
+    "end_heading": "<h3[^>]*>Lab C \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "lab_c",
+  "family": "lab",
+  "status": "ready",
+  "title_en": "Lab C — 2x2 Table",
+  "title_ar": "المختبر ج",
+  "html": "<h3>Lab C — 2x2 Table / المختبر ج — جدول 2×2</h3> <p class=\"en\"><b>Synthetic:</b> Exposed: 40 ill / 60 well. Unexposed: 10 ill / 90 well. Calculate RR, OR, AR. Use calculators above. Interpret with CI and confounding discussion.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>تدريبي:</b> معرضون: 40 مريض / 60 سليم. غير معرضين: 10 مرضى / 90 سليم. احسب RR و OR و AR. واستخدم الحاسبات أعلاه. وفسّر مع فترة الثقة ونقاش الإرباك.</p> </section> <section class=\"card hidden\" id=\"sec-quiz\">",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Lab C \\u2014 ",
+    "end_heading": "<h2[^>]*>Quizzes"
+   }
+  }
+ },
+ {
+  "id": "applied_a",
+  "family": "applied",
+  "status": "ready",
+  "title_en": "Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت",
+  "title_ar": "",
+  "html": "<h3>Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت</h3> <p class=\"en\"><b>Question:</b> Is District B surveillance usable? <b>Synthetic data:</b> Expected reports 20, received 16 → completeness 80%. On-time 10/16 → timeliness 62.5%. <b>Calculation:</b> Completeness = 16/20×100 = 80%; Timeliness (among received) = 10/16×100 = 62.5%; on-time completeness (among expected) = 10/20×100 = 50%. <b>Interpretation:</b> Completeness acceptable for trend, timeliness weak for early warning. <b>Limits:</b> No info on representativeness, PPV, or data quality. <b>Action:</b> Follow up 4 missing sites, check delay causes, do not claim outbreak absence from incomplete data.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>السؤال:</b> هل ترصد المنطقة ب قابل للاستخدام؟ <b>بيانات تدريبية:</b> تقارير متوقعة 20 ومستلمة 16 ← اكتمال 80%. وفي الوقت 10/16 ← حسن توقيت 62.5%. <b>الحساب:</b> الاكتمال = 16/20×100 = 80%؛ وحسن التوقيت (بين المستلمة) = 10/16×100 = 62.5%؛ والاكتمال في الوقت (بين المتوقعة) = 10/20×100 = 50%. <b>التفسير:</b> الاكتمال مقبول للاتجاه وحسن التوقيت ضعيف للإنذار المبكر. <b>القيود:</b> بلا معلومات عن التمثيل أو القيمة التنبؤية أو جودة البيانات. <b>الفعل:</b> متابعة 4 مواقع مفقودة وفحص أسباب التأخر ولا تدّعِ عدم وجود فاشية من بيانات غير مكتملة.</p> ",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Applied A \\u2014 ",
+    "end_heading": "<h3[^>]*>Applied B \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "applied_b",
+  "family": "applied",
+  "status": "under_correction",
+  "title_en": "Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة",
+  "title_ar": "",
+  "html": "<h3>Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة</h3> <p class=\"en\"><b>⚠ Under correction — do not teach as written:</b> The intro states 20 ill, but the Food X table sums to 34 ill (30 + 4). The Food Y table sums to 20 ill and matches the intro. The Food X counts are inconsistent with the intro; the intended counts are pending author confirmation. Use Food Y only until reconciled.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>⚠ تحت التصحيح — لا تُدرَّس كما هي:</b> المقدمة تذكر 20 مريضًا، لكن جدول غذاء X مجموعه 34 مريضًا (30 + 4). وجدول غذاء Y مجموعه 20 مريضًا ويطابق المقدمة. وأعداد غذاء X غير متسقة مع المقدمة؛ والأعداد المقصودة بانتظار تأكيد المؤلف. استخدم غذاء Y فقط حتى التسوية.</p> <p class=\"en\"><b>Question:</b> Which food? <b>Synthetic data:</b> 130 exposed, 20 ill. Food X: ate 50, ill 30 → AR 60%. Did not eat: 80, ill 4 → AR 5%. Food Y: ate 70, ill 15 → AR 21.4%; not eat 60, ill 5 → AR 8.3%. <b>Calculation:</b> RR_X = 60/5 = 12.0. RR_Y = 21.4/8.3 = 2.6. <b>Interpretation:</b> Food X strongly associated; Food Y weak, likely confounded by co-eating. <b>Limits:</b> Recall bias, small numbers, no lab yet, no multivariable control. <b>Action:</b> Remove Food X, interview, collect specimens, do not blame vendor publicly without verification.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>السؤال:</b> أي غذاء؟ <b>بيانات تدريبية:</b> 130 معرضًا و20 مريضًا. غذاء X: أكل 50 ومرض 30 ← AR 60%. لم يأكل: 80 ومرض 4 ← AR 5%. غذاء Y: أكل 70 ومرض 15 ← AR 21.4%؛ لم يأكل 60 ومرض 5 ← AR 8.3%. <b>الحساب:</b> RR_X = 60/5 = 12.0. و RR_Y = 21.4/8.3 = 2.6. <b>التفسير:</b> غذاء X مرتبط بقوة؛ وغذاء Y ضعيف ومن المرجح مربك بالأكل المشترك. <b>القيود:</b> تحيز تذكر وأعداد صغيرة وبلا مختبر بعد وبلا ضبط متعدد. <b>الفعل:</b> إزالة غذاء X والمقابلة وجمع عينات ولا تلم البائع علنًا دون تحقق.</p> ",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Applied B \\u2014 ",
+    "end_heading": "<h3[^>]*>Applied C \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "applied_c",
+  "family": "applied",
+  "status": "ready",
+  "title_en": "Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك",
+  "title_ar": "",
+  "html": "<h3>Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك</h3> <p class=\"en\"><b>Question:</b> Does exposure E increase disease D? <b>Synthetic data:</b> Crude: Exposed 40/100 ill, Unexposed 10/100 ill → RR crude 4.0. Stratified by smoking (given illustrative values; stratum 2×2 tables not shown — compute CI in full analysis): Non-smokers RR 1.5, Smokers RR 1.5. <b>Interpretation:</b> Crude inflated by smoking (smokers more exposed + higher risk). Adjusted RR ≈ 1.5. <b>Limits:</b> Residual confounding, measurement error, no CI shown here — calculate CI in full analysis. <b>Action:</b> Report stratified + adjusted, state assumptions, do not claim causality from one cohort alone.</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>السؤال:</b> هل التعرض E يزيد المرض D؟ <b>بيانات تدريبية:</b> خام: معرضون 40/100 مرضى وغير معرضين 10/100 مرضى ← RR خام 4.0. ومقسم حسب التدخين (قيم توضيحية معطاة؛ وجداول 2×2 الطبقية غير معروضة — احسب CI في التحليل الكامل): غير مدخنين RR 1.5 ومدخنون RR 1.5. <b>التفسير:</b> الخام متضخم بالتدخين (مدخنون أكثر تعرضًا + خطر أعلى). و RR المعدل ≈ 1.5. <b>القيود:</b> إرباك متبقٍ وخطأ قياس وبلا CI هنا — احسب CI في التحليل الكامل. <b>الفعل:</b> أبلغ عن المقسم + المعدل واذكر الافتراضات ولا تدّعِ سببية من أتراب واحد وحده.</p> ",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Applied C \\u2014 ",
+    "end_heading": "<h3[^>]*>Applied D \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "applied_d",
+  "family": "applied",
+  "status": "ready",
+  "title_en": "Applied D — Intervention Evaluation: Coverage + Effectiveness — التطبيق د — تقييم تدخل: التغطية + الفعالية",
+  "title_ar": "",
+  "html": "<h3>Applied D — Intervention Evaluation: Coverage + Effectiveness — التطبيق د — تقييم تدخل: التغطية + الفعالية</h3> <p class=\"en\"><b>Question:</b> Did hand-hygiene campaign work? <b>Synthetic data:</b> Pre: 200 at risk, 40 cases → risk 20%. Post: 200 at risk, 20 cases → risk 10%. Coverage: 140/200 = 70% reached. <b>Calculation:</b> RR post/pre = 0.10/0.20 = 0.50; reduction 50%; before–after risk reduction = 50% (not VE; no control group, so not a causal effectiveness estimate). <b>Interpretation:</b> Suggestive, not conclusive. <b>Limits:</b> No control group, seasonality, regression to mean, Hawthorne, missing data, no randomisation. <b>Action:</b> Do not claim campaign caused reduction. Recommend controlled evaluation, sustained monitoring, equity check: who was not reached (30%)?</p> <p class=\"ar\" dir=\"rtl\" lang=\"ar\"><b>السؤال:</b> هل حملة نظافة الأيدي نجحت؟ <b>بيانات تدريبية:</b> قبل: 200 معرض و40 حالة ← خطر 20%. بعد: 200 معرض و20 حالة ← خطر 10%. التغطية: 140/200 = 70% وُصل إليهم. <b>الحساب:</b> RR بعد/قبل = 0.10/0.20 = 0.50؛ والانخفاض 50%؛ وانخفاض خطر قبل-بعد = 50% (ليس VE؛ لا مجموعة ضابطة، فليس تقديرًا سببيًا للفعالية). <b>التفسير:</b> موحٍ لا قاطع. <b>القيود:</b> بلا مجموعة ضابطة وموسمية وانحدار للمتوسط وهاوثورن وبيانات مفقودة وبلا عشوائية. <b>الفعل:</b> لا تدّعِ أن الحملة سببت الانخفاض. وأوصِ بتقييم مضبوط ومراقبة مستدامة وفحص عدالة: من لم يُوصل إليهم (30%)؟</p> </section> <section class=\"card hidden\" id=\"sec-gaps\" data-env=\"admin\">",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>Applied D \\u2014 ",
+    "end_heading": "<h2[^>]*>Gap Closure"
+   }
+  }
+ },
+ {
+  "id": "skills_lab_1",
+  "family": "skills",
+  "status": "synthetic_training",
+  "title_en": "Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance",
+  "title_ar": "",
+  "html": "<h4>Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance</h4><p style=\"line-height:1.8\">Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance. Complements the existing F-105 facility-level audit lab; does not repeat it. All data SYNTHETIC TRAINING — invented for teaching, not real surveillance data. This lab is new content; no prior content was deleted, shortened, or replaced to make room for it. If this pack is printed alone, this lab is complete and self-contained. Applied Skills Lab 1 — Row-Level Data Cleaning &amp;amp; Quality Assurance (G-64-11, SYNTHETIC TRAINING) Scenario (shared across Labs 1–5, each lab stands alone): Training Outbreak — Village Wells. A rural training area (3 areas: North, East, South; total population 1,010) reported a cluster of acute watery diarrhoea. A field team collected a line list. All data are SYNTHETIC TRAINING — invented for teaching, not real surveillance data. No real person, village, or well is described. Deaths: 0 reported. Hospitalisation: not collected in this line list — do not report a number. This lab uses the same scenario as the other G-64-11 labs but teaches a DIFFERENT skill; the dataset it needs is reproduced here in full. Not a duplicate. The existing F-105 Lab audits data quality at FACILITY level (completeness/timeliness of 12 facilities). The existing I-206 Lab covers a data dictionary, cleaning log, linkage, and reproducibility. This lab is different: ROW-LEVEL cleaning of a dirty line list — finding and correcting record-level errors with documented rules. It complements, not repeats, those labs. Measurable LOs. LO1 Detect the 5 planted error types in a dirty line list (duplicate, missing onset, implausible age, invalid date, missing exposure). LO2 Apply the 6 documented cleaning rules without guessing. LO3 Produce a complete cleaning log (every change: record, field, before, after, rule). LO4 State the correct denominator for each analysis (total / onset-known / source-known / age-known). LO5 Distinguish a correctable error from a must-flag (set Unknown) error. Variables &amp;amp; data source. ID (text, unique), OnsetDate (date, 2026-03-01 to 2026-03-11), Area (North / East / South), Age (years, 0–120), Sex (M / F), WaterSource (Well A / Well B / Piped). Source: field-team line list, training scenario. Denominators (training): areas North 320, East 280, South 410; sources Well A 440, Well B 350, Piped 220; ages 0–14: 300, 15–44: 450, 45+: 260. Dataset — DIRTY line list (27 rows as received). Find the errors. ID Onset date Area Age Sex Water source C-01 2026-03-01 North 34 M Well A C-02 2026-03-02 North 28 F Well A C-03 2026-03-03 East 41 M Well A C-04 2026-03-03 North 19 F Well B C-05 2026-03-04 North 52 M Well A C-06 2026-03-04 East 33 F Well A C-06 2026-03-04 East 33 F Well A C-07 2026-03-04 South 9 M Piped C-08 2026-03-05 North 45 F Well A C-09 2026-03-05 North 38 M Well A C-10 2026-03-05 East 29 F Well B C-11 2026-03-05 South 61 M Well B C-12 2026-03-06 North 24 F Well A C-13 2026-03-06 East 47 M Well A C-14 2026-03-06 North 31 F Well A C-15 2026-03-06 South 36 M Well A C-16 2026-03-07 East 22 F Well B C-17 2026-03-07 South 58 M Piped C-18 2026-03-07 North 44 F Well B C-19 2026-03-08 East 39 M Well A C-20 2026-03-08 South 12 F Well B C-21 2026-03-09 North 49 M Well A C-22 2026-03-09 East 30 F Piped C-23 2026-03-10 South 55 M Well B C-24 (blank) North 150 F Well A C-25 2026-03-32 East 42 M Well A C-26 2026-03-11 South 37 F (blank) Cleaning rules (documented — apply exactly these). R1 Duplicate Record ID → keep the first, delete the second, log it. R2 Missin</p><p style=\"color:#64748b;font-size:13px\">المصدر: V0-73 - G-64-11 - بيانات تدريبية SYNTHETIC</p></article><article style=\"border:1px solid #dbe3ea;border-radius:12px;padding:14px;margin:12px 0;background:#fff\">",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h4[^>]*>Applied Skills Lab 1 \\u2014 ",
+    "end_heading": "<h4[^>]*>Applied Skills Lab 2 \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "skills_lab_2",
+  "family": "skills",
+  "status": "synthetic_training",
+  "title_en": "Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software",
+  "title_ar": "",
+  "html": "<h4>Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software</h4><p style=\"line-height:1.8\">Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software. Computational companion to the existing I-201 design lab; does not repeat it. All data SYNTHETIC TRAINING — invented for teaching, not real surveillance data. This lab is new content; no prior content was deleted, shortened, or replaced to make room for it. If this pack is printed alone, this lab is complete and self-contained. Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software (G-64-11, SYNTHETIC TRAINING) Scenario (shared across Labs 1–5, each lab stands alone): Training Outbreak — Village Wells. A rural training area (3 areas: North, East, South; total population 1,010) reported a cluster of acute watery diarrhoea. A field team collected a line list. All data are SYNTHETIC TRAINING — invented for teaching, not real surveillance data. No real person, village, or well is described. Deaths: 0 reported. Hospitalisation: not collected in this line list — do not report a number. This lab uses the same scenario as the other G-64-11 labs but teaches a DIFFERENT skill; the dataset it needs is reproduced here in full. Not a duplicate. The existing I-201 Lab teaches DESIGN choice + 2×2 audit. The existing I-205 Lab teaches one table → one full chain → one decision. The existing A-302 Lab teaches logistic modelling. This lab is different: the SOFTWARE WORKFLOW — import, describe, build the 2×2, compute measures + CIs in Epi Info / R / Stata / Excel, and produce an interpretable results table. It is the computational companion to I-201 design, not a repeat of it. Honest limit — read before you start. This platform does NOT run R, Stata, Epi Info, Excel, or QGIS. You execute the steps in YOUR software. The model solution is the expected output. If your output differs, re-check the cleaning log and the denominators first — do not adjust the software output to match the solution. Measurable LOs. LO1 Import the cleaned line list into statistical software and describe it (counts by source, area, age, sex; epi-curve counts). LO2 Build the Well A vs Piped 2×2 from the cleaned data. LO3 Compute attack rates, RR, RD, OR + 95% CIs. LO4 Interpret a CI that includes 1 (suggestive, not proven). LO5 Produce an interpretable results table with denominators. Variables &amp;amp; data source. Same cleaned line list as Lab 1 (26 records, reproduced below) + denominators: sources Well A 440, Well B 350, Piped 220; areas North 320, East 280, South 410; ages 0–14: 300, 15–44: 450, 45+: 260. Analysis denominators: source-known 25, onset-known 24, age-known 25. Dataset — CLEANED line list (26 rows). ID Onset date Area Age Sex Water source C-01 2026-03-01 North 34 M Well A C-02 2026-03-02 North 28 F Well A C-03 2026-03-03 East 41 M Well A C-04 2026-03-03 North 19 F Well B C-05 2026-03-04 North 52 M Well A C-06 2026-03-04 East 33 F Well A C-07 2026-03-04 South 9 M Piped C-08 2026-03-05 North 45 F Well A C-09 2026-03-05 North 38 M Well A C-10 2026-03-05 East 29 F Well B C-11 2026-03-05 South 61 M Well B C-12 2026-03-06 North 24 F Well A C-13 2026-03-06 East 47 M Well A C-14 2026-03-06 North 31 F Well A C-15 2026-03-06 South 36 M Well A C-16 2026-03-07 East 22 F Well B C-17 2026-03-07 South 58 M Piped C-18 2026-03-07 North 44 F Well B C-19 2026-03-08 East 39 M Well A C-20 2026-03-08 South 12 F Well B C-21 2026-03-09 North 49 M Well A C-22 2026-03-09 East 30 F Piped C-23 2026-03-10 South 55 M Well B C-24 Unknown North Unknown F Well A C-25 Unknown East 42 M Well A C-26 2026-03-11 So</p><p style=\"color:#64748b;font-size:13px\">المصدر: V0-73 - G-64-11 - بيانات تدريبية SYNTHETIC</p></article><article style=\"border:1px solid #dbe3ea;border-radius:12px;padding:14px;margin:12px 0;background:#fff\">",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h4[^>]*>Applied Skills Lab 2 \\u2014 ",
+    "end_heading": "<h4[^>]*>Applied Skills Lab 3 \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "skills_lab_3",
+  "family": "skills",
+  "status": "synthetic_training",
+  "title_en": "Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)",
+  "title_ar": "",
+  "html": "<h4>Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)</h4><p style=\"line-height:1.8\">Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING) Scenario (shared across Labs 1–5, each lab stands alone): Training Outbreak — Village Wells. A rural training area (3 areas: North, East, South; total population 1,010) reported a cluster of acute watery diarrhoea. A field team collected a line list. All data are SYNTHETIC TRAINING — invented for teaching, not real surveillance data. No real person, village, or well is described. Deaths: 0 reported. Hospitalisation: not collected in this line list — do not report a number. This lab uses the same scenario as the other G-64-11 labs but teaches a DIFFERENT skill; the dataset it needs is reproduced here in full. Not a duplicate. The existing F-104 Lab includes a hand-plotted spot map from a 12-row line list. GIS is mentioned only 3 times in the file; no GIS lab exists. This lab is different: a GIS workflow — geocode, join denominators, choropleth with stated classes, and spatial interpretation with the ecological-fallacy warning. It extends the spot map into GIS; it does not repeat it. Honest limit — read before you start. This platform does NOT run QGIS. You execute the steps in YOUR software. The model solution is the expected output. If your output differs, re-check the cleaning log and the denominators first — do not adjust the software output to match the solution. Measurable LOs. LO1 Build an area table with denominators. LO2 Geocode areas on a schematic grid and join population. LO3 Draw a choropleth with stated class breaks. LO4 Interpret the spatial pattern and name the ecological fallacy. LO5 State map limits (schematic, not real geography). Variables &amp;amp; data source. Area table below (from the cleaned line list + area populations). Coordinates are a SCHEMATIC TRAINING GRID (X, Y) — not real geography, not real villages. Do not present them as a real map. Dataset — Area table (copy this into your GIS as CSV). Area Population Cases Attack rate X (schematic) Y (schematic) Well A users share North 320 11 3.44% 2 3 180/320 = 56% East 280 8 2.86% 3 2 120/280 = 43% South 410 7 1.71% 2 1 140/410 = 34% Step-by-step (QGIS). 1) Save the area table as CSV. 2) Layer → Add Delimited Text Layer → X = X field, Y = Y field. 3) Open the attribute table; add a field AR = Cases / Population × 100. 4) Symbology → Graduated → Value = AR → Classes: 1.0–2.0%, 2.0–3.0%, 3.0–4.0% (state the breaks). 5) Add: title (“Village Wells — Attack rate by area, SYNTHETIC TRAINING”), legend, “Denominator: area population”, “Schematic grid — not real geography”, “n = 26 cases, 1–11 Mar 2026”. 6) Overlay the Well A share column (or a second small table) to compare pattern vs source. Expected outputs. (i) Choropleth with stated classes + title + legend + denominator note + schematic warning. (ii) One interpretation paragraph. (iii) One limits paragraph. Model solution — Map description + interpretation. North is darkest (3.44%), then East (2.86%), then South lightest (1.71%). The darkness follows the Well A user share (North 56%, East 43%, South 34%) — the spatial pattern tracks WATER SOURCE, not geography. Correct reading: “Areas with more Well A users have higher attack rates.” Incorrect reading: “North is inherently dangerous” or “Living in North causes illness” — that is the ECOLOGICAL FALLACY (an area rate does not prove individual risk). Limits: schematic grid, 3 areas only, 26 cases, no household locations, no water-test results. Common errors. (1) Mapping case COUNTS not r</p><p style=\"color:#64748b;font-size:13px\">المصدر: V0-73 - G-64-11 - بيانات تدريبية SYNTHETIC</p></article><article style=\"border:1px solid #dbe3ea;border-radius:12px;padding:14px;margin:12px 0;background:#fff\">",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h4[^>]*>Applied Skills Lab 3 \\u2014 ",
+    "end_heading": "<h4[^>]*>Applied Skills Lab 4 \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "skills_lab_4",
+  "family": "skills",
+  "status": "synthetic_training",
+  "title_en": "Applied Skills Lab 4 — Outbreak SitRep",
+  "title_ar": "",
+  "html": "<h4>Applied Skills Lab 4 — Outbreak SitRep</h4><p style=\"line-height:1.8\">Applied Skills Lab 4 — Outbreak SitRep. An OUTBREAK SitRep (line list + curve + map + rates); distinct from the existing I-204 routine surveillance SitRep and the I-207 communication SitRep. All data SYNTHETIC TRAINING — invented for teaching, not real surveillance data. This lab is new content; no prior content was deleted, shortened, or replaced to make room for it. If this pack is printed alone, this lab is complete and self-contained. Applied Skills Lab 4 — Outbreak SitRep (G-64-11, SYNTHETIC TRAINING) Scenario (shared across Labs 1–5, each lab stands alone): Training Outbreak — Village Wells. A rural training area (3 areas: North, East, South; total population 1,010) reported a cluster of acute watery diarrhoea. A field team collected a line list. All data are SYNTHETIC TRAINING — invented for teaching, not real surveillance data. No real person, village, or well is described. Deaths: 0 reported. Hospitalisation: not collected in this line list — do not report a number. This lab uses the same scenario as the other G-64-11 labs but teaches a DIFFERENT skill; the dataset it needs is reproduced here in full. Not a duplicate. The existing I-204 Lab SitRep is a ROUTINE surveillance SitRep built from weekly aggregates (completeness/timeliness/trend). The existing I-207 Lab SitRep is a RISK-COMMUNICATION product (message + rumour). This lab is different: an OUTBREAK SitRep built from a cleaned line list + epi curve + map + attack rates, with a fixed professional template, version control, and a “what changed / next update” section. Different inputs, different template, different purpose. Measurable LOs. LO1 Assemble only verified outputs (cleaned counts, curve, map, rates). LO2 Write a 1-page SitRep on the fixed template. LO3 State what changed + next update. LO4 Distinguish confirmed vs pending. LO5 Avoid overclaim when the CI includes 1. Variables &amp;amp; data source. Verified outputs of Labs 1–3 + 5, reproduced here so this lab stands alone: 26 cleaned cases (27 dirty rows − 1 duplicate); onset-known 24; source-known 25; epi curve 1,1,2,3,4,4,3,2,2,1,1 (1–11 Mar 2026) + 2 onset unknown; attack rates Well A 3.41% (15/440), Well B 2.00% (7/350), Piped 1.36% (3/220); RR Well A vs Piped 2.50 (95% CI 0.73–8.54); area rates North 3.44%, East 2.86%, South 1.71%; deaths 0; hospitalisation NOT collected — do not report a number. Step-by-step. 1) Fill the header: SitRep No. 1, date/time of issue, reporting period (1–11 Mar 2026), prepared by role (no invented names). 2) Key points: 3 bullets, numbers verified. 3) Cases + curve description (rise Mar 1–6, fall after). 4) By source / area / age with denominators. 5) Actions taken + recommended (precautionary: boil/treat, use piped where available; active case finding; water testing). 6) Limitations (CI includes 1; 2 onset unknown; 1 source unknown; hospitalisation not collected). 7) Next update (date/time + what will be added). 8) Self-check: every number traceable to the verified outputs above. Expected outputs. One-page SitRep on the template below. No invented names, owners, or decisions. Model solution — SitRep No. 1 (training). OUTBREAK SITREP No. 1 — Village Wells (TRAINING) — Reporting period 1–11 Mar 2026. Key points. 26 cleaned cases of acute watery diarrhoea (27 rows received, 1 duplicate removed). No deaths reported. Cases rose 1–6 Mar, then fell. Well A users had the highest attack rate (3.41%) vs piped (1.36%), RR 2.50, but the 95% CI (0.73–8.54) includes 1 — suggestive, not proven. Case</p><p style=\"color:#64748b;font-size:13px\">المصدر: V0-73 - G-64-11 - بيانات تدريبية SYNTHETIC</p></article><article style=\"border:1px solid #dbe3ea;border-radius:12px;padding:14px;margin:12px 0;background:#fff\">",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h4[^>]*>Applied Skills Lab 4 \\u2014 ",
+    "end_heading": "<h4[^>]*>Applied Skills Lab 5 \\u2014 "
+   }
+  }
+ },
+ {
+  "id": "skills_lab_5",
+  "family": "skills",
+  "status": "synthetic_training",
+  "title_en": "Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)",
+  "title_ar": "",
+  "html": "<h4>Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)</h4><p style=\"line-height:1.8\">Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING) Scenario (shared across Labs 1–5, each lab stands alone): Training Outbreak — Village Wells. A rural training area (3 areas: North, East, South; total population 1,010) reported a cluster of acute watery diarrhoea. A field team collected a line list. All data are SYNTHETIC TRAINING — invented for teaching, not real surveillance data. No real person, village, or well is described. Deaths: 0 reported. Hospitalisation: not collected in this line list — do not report a number. This lab uses the same scenario as the other G-64-11 labs but teaches a DIFFERENT skill; the dataset it needs is reproduced here in full. Not a duplicate. The existing F-104 Lab builds ONE epidemic curve. No chart-selection lab exists. This lab is different: CHART LITERACY — matching chart to question, building curve + bar charts correctly, detecting 5 misleading-chart tricks, fixing two misleading charts, and interpreting without overclaim. It extends the F-104 curve into full chart selection; it does not repeat it. Measurable LOs. LO1 Match chart type to question. LO2 Build an epi curve + a bar chart correctly (axis from 0, title, denominator). LO3 Detect 5 misleading-chart tricks. LO4 Interpret charts without overclaim. LO5 Write a 3-sentence figure caption (what, denominator, limit). Variables &amp;amp; data source. Epi-curve counts: 1, 1, 2, 3, 4, 4, 3, 2, 2, 1, 1 (onset 1–11 Mar 2026; n = 24, 2 onset unknown). Attack rates: source Well A 3.41% (15/440), Well B 2.00% (7/350), Piped 1.36% (3/220); area North 3.44%, East 2.86%, South 1.71%. Step-by-step. 1) For each question, choose the chart: trend over time → epi curve (bar chart, x = onset date, y = cases); compare sources → bar chart of attack rates; compare areas → bar chart of attack rates (or choropleth — Lab 3); age pattern → bar chart of attack rates by age. 2) Build the epi curve: bars start at 0, title, “n = 24, 2 onset unknown”. 3) Build the source bar chart: y = attack rate, axis from 0, title, denominators in caption. 4) Fix Misleading Chart A: a bar chart of source attack rates with the y-axis starting at 1.0% (exaggerates Well A vs Piped) → redraw with the axis from 0. 5) Fix Misleading Chart B: a 3D pie of case counts by source (no denominators, distorted slices) → replace with the attack-rate bar chart. 6) Write a 3-sentence caption for each chart: what it shows, denominator/n, limit. Expected outputs. (i) Correct epi curve (spec + data table). (ii) Correct source bar chart. (iii) Two fixed charts with a one-line note of what was wrong. (iv) Captions. (v) One interpretation paragraph. Model solution — Chart specs + interpretation. Epi curve: x = onset date 1–11 Mar, y = cases, bars 1,1,2,3,4,4,3,2,2,1,1; caption: “Epi curve, Village Wells, 1–11 Mar 2026. n = 24 with known onset; 2 onset unknown. Shape rises to a peak 5–6 Mar then falls — consistent with a point-source-like pattern, but with 24 cases do not over-interpret shape.” Source bar chart: Well A 3.41%, Well B 2.00%, Piped 1.36%, axis from 0; caption: “Attack rate by water source. Denominators: Well A 440, Well B 350, Piped 220. Well A highest, but RR 2.50, 95% CI 0.73–8.54 includes 1 — suggestive, not proven.” Misleading A fixed: axis from 0 — the gap shrinks to its true size. Misleading B fixed: counts → rates; pie → bars. Common errors. (1) Truncated axis (exaggerates differences). (2) Plotting counts instead of rates for comparisons. (3) 3D</p><p style=\"color:#64748b;font-size:13px\">المصدر: V0-73 - G-64-11 - بيانات تدريبية SYNTHETIC</p></article> ",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h4[^>]*>Applied Skills Lab 5 \\u2014 ",
+    "end_heading": "<h3[^>]*>3\\) \\u0628\\u064a\\u0627\\u0646\\u0627\\u062a \\u0644\\u062d\\u062c"
+   }
+  }
+ },
+ {
+  "id": "labs_6_8",
+  "family": "stub",
+  "status": "stub",
+  "title_en": "د) مختبرات جديدة — Labs 6-8 — إضافية، لا تحل محل Labs 1-5",
+  "title_ar": "",
+  "html": "<h3>د) مختبرات جديدة — Labs 6-8 — إضافية، لا تحل محل Labs 1-5</h3> <p><b>Lab 6 — تقييم ترصد:</b> خذ نظام ترصد تدريبيا، احسب حساسية و PPV وحسن توقيت، واكتب توصية واحدة قابلة للتنفيذ في أسبوع. <b>Lab 7 — تحقيق فاشية:</b> من بلاغ 30 حالة، ابنِ تعريف حالة، وجدول خط، ومنحنى وبائيا، وفرضية واحدة، واختبارا واحدا. <b>Lab 8 — من الدليل إلى الفعل:</b> من جدول F-101 (20% مقابل 5%): احسب RR و RD و AF و NNT، ثم اكتب موجز سياسات في 5 أسطر: المشكلة، الرقم بمقامه، الخيارات، التوصية، حدود الدليل.</p> ",
+  "source": {
+   "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+   "locator": {
+    "start_heading": "<h3[^>]*>\\u062f\\) \\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a \\u062c\\u062f\\u064a\\u062f\\u0629",
+    "end_heading": "<h3[^>]*>\\u0647\\) \\u062a\\u0642\\u064a\\u064a\\u0645 \\u0634\\u0627\\u0645\\u0644"
+   }
+  }
+ }
+]

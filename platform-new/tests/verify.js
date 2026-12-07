@@ -69,6 +69,51 @@ check("calculator defs well-formed (id/title/template/inputs/params)",
     Array.isArray(c.inputs) && c.inputs.length > 0 &&
     c.inputs.every(i => i.key && i.label_en && i.label_ar) && c.params));
 
+const labs = JSON.parse(fs.readFileSync(path.join(DATA, "labs.json"), "utf8"));
+check("labs count == 13 (3 lab + 4 applied + 5 skills + 1 stub)",
+  labs.length === 13 &&
+  labs.filter(l => l.family === "lab").length === 3 &&
+  labs.filter(l => l.family === "applied").length === 4 &&
+  labs.filter(l => l.family === "skills").length === 5 &&
+  labs.filter(l => l.family === "stub").length === 1,
+  JSON.stringify(labs.reduce((a, l) => (a[l.family] = (a[l.family] || 0) + 1, a), {})));
+check("labs well-formed (id/title/status/html + honest flags)",
+  labs.every(l => l.id && l.title_en && l.status && l.html.length > 150 && l.source?.file));
+const appliedB = labs.find(l => l.id === "applied_b");
+check("Applied B stays under_correction with warning intact",
+  appliedB.status === "under_correction" && appliedB.html.includes("Under correction"));
+check("labs ids unique", new Set(labs.map(l => l.id)).size === 13);
+
+const comps = JSON.parse(fs.readFileSync(path.join(DATA, "competencies.json"), "utf8"));
+check("six practical competencies PC-1..PC-6",
+  comps.length === 6 && comps.every((c, i) => c.id === `PC-${i + 1}` && c.name_ar && c.task_ar && c.html));
+
+const courses = JSON.parse(fs.readFileSync(path.join(DATA, "courses.json"), "utf8"));
+check("course register: 31 full headings, unique codes",
+  courses.courses.length === 31 &&
+  new Set(courses.courses.map(c => c.code)).size === 31,
+  String(courses.courses.length));
+check("course register: provisional + reconciliation recorded",
+  courses.provisional === true &&
+  courses.reconciliation.full_headings_found === 31 &&
+  Array.isArray(courses.not_found_in_file ?? courses.reconciliation.not_found_as_full_heading));
+check("course register: curriculum map has 5 level rows",
+  courses.curriculum_map_levels.length === 5 &&
+  courses.curriculum_map_levels.every(r => r.courses_declared && r.learning_outcomes_ar));
+
+const linkage = JSON.parse(fs.readFileSync(path.join(DATA, "linkage.json"), "utf8"));
+check("linkage covers all 99 units, all provisional",
+  linkage.length === 99 && linkage.every(l => l.provisional === true));
+check("linkage ids match units 1..99",
+  linkage.every((l, i) => l.unit_id === i + 1));
+check("linkage 3 axes present per unit",
+  linkage.every(l => l.axis1_thinking?.bloom_max && Array.isArray(l.axis2_competency_domains) &&
+    l.axis3_evidence && Array.isArray(l.axis3_evidence.labs) &&
+    Array.isArray(l.axis3_evidence.calculators) && l.axis3_evidence.quiz_bank));
+check("linkage doc exists",
+  fs.existsSync(path.join(ROOT, "docs", "linkage-matrix.md")) &&
+  fs.statSync(path.join(ROOT, "docs", "linkage-matrix.md")).size > 1000);
+
 const siteDir = path.join(ROOT, "site");
 ["index.html", "core.css", "core.js", "sw.js", "calculators.js"].forEach(f => {
   const p = path.join(siteDir, f);
@@ -81,8 +126,9 @@ check("calculators engine loads in Node & computes",
 const core = fs.readFileSync(path.join(siteDir, "core.js"), "utf8");
 check("core.js uses multi-base data path resolution (fetchFirst)",
   core.includes("fetchFirst") && core.includes("../data/"));
-check("core.js wires calculators + quiz + dictionary + progress views",
+check("core.js wires calculators + quiz + labs + dictionary + progress views",
   core.includes("renderCalculators") && core.includes("buildQuiz") &&
+  core.includes("renderLabs") && core.includes("buildLabs") &&
   core.includes("renderDictionary") && core.includes("renderProgress"));
 check("core.js registers service worker", core.includes("serviceWorker"));
 const indexHtml = fs.readFileSync(path.join(siteDir, "index.html"), "utf8");

@@ -1,0 +1,400 @@
+{
+ "provisional": true,
+ "note": "Course register extracted from the legacy Integrated Curriculum Map and per-course headings. Counts reconcile against declared numbers; conflicts are recorded, not silently resolved.",
+ "curriculum_map_levels": [
+  {
+   "level_ar": "تأسيسي F",
+   "courses_declared": "F-101 إلى F-108 (8)",
+   "learning_outcomes_ar": "يعرّف ويحسب حدوثًا وانتشارًا ووفيات وهجومًا و CFR، ويصف شخص/مكان/زمان، ويبني قائمة خط ومنحنى.",
+   "prerequisites_ar": "لا شيء",
+   "assessment_ar": "حساب + وصف + قائمة خط + منحنى"
+  },
+  {
+   "level_ar": "متوسط I",
+   "courses_declared": "I-201 إلى I-209 (8، منها I-208 زيادة)",
+   "learning_outcomes_ar": "يقارن معرضًا/غير معرض، يحسب RR/OR/RD/AF/PAF، يميز تحيزًا وإرباكًا، يقيّم ترصدًا، ويقيس أثرًا.",
+   "prerequisites_ar": "F-101 إلى F-108",
+   "assessment_ar": "جدول 2×2 + طبقية + تقييم ترصد"
+  },
+  {
+   "level_ar": "متقدم A",
+   "courses_declared": "A-301 إلى A-307 (7)",
+   "learning_outcomes_ar": "يرسم DAG، يفسّر CI وقوة، يبني نموذجًا، يحلل حساسية، يقيّم تحيزًا كميًا، ويتعامل مع بيانات مفقودة.",
+   "prerequisites_ar": "I-201 إلى I-209",
+   "assessment_ar": "DAG + تحليل + نموذج + حساسية"
+  },
+  {
+   "level_ar": "مهني P",
+   "courses_declared": "P-401 إلى P-404 (4، P-405/P-406 ليست في الملف)",
+   "learning_outcomes_ar": "يقود تحقيق فاشية 13 خطوة، يكتب SitRep، يتواصل بمخاطر، يشرف ويقود استجابة، ويحوّل دليلًا إلى سياسة.",
+   "prerequisites_ar": "A-301 إلى A-307",
+   "assessment_ar": "تحقيق فاشية + SitRep + قرار"
+  },
+  {
+   "level_ar": "خبير E",
+   "courses_declared": "E-501 إلى E-506 (6، E-505 مسودة، E-506 مخطط)",
+   "learning_outcomes_ar": "يُكامل دليلًا واقتصادًا وأخلاقًا وسياقًا في قرار، ينشر ويعلّم، ويقود تدخلات بجودة مهنية.",
+   "prerequisites_ar": "P-401 إلى P-404",
+   "assessment_ar": "مشروع ختامي + دفاع + ملف مهني"
+  }
+ ],
+ "courses": [
+  {
+   "code": "F-102",
+   "title_en": "Descriptive Epidemiology",
+   "title_ar": "علم الوبائيات الوصفي",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3388188
+   }
+  },
+  {
+   "code": "F-106",
+   "title_en": "Outbreak Basics",
+   "title_ar": "أساسيات الفاشيات",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3392041
+   }
+  },
+  {
+   "code": "I-203",
+   "title_en": "Case-Control Studies",
+   "title_ar": "دراسات الحالات والشواهد",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3395616
+   }
+  },
+  {
+   "code": "A-302",
+   "title_en": "Causal Inference",
+   "title_ar": "الاستدلال السببي",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3399105
+   }
+  },
+  {
+   "code": "A-303",
+   "title_en": "Infectious Disease Dynamics",
+   "title_ar": "ديناميكيات الأمراض المعدية",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3402724
+   }
+  },
+  {
+   "code": "A-304",
+   "title_en": "Field Epidemiology &amp; Response",
+   "title_ar": "الوبائيات الميدانية والاستجابة",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3406144
+   }
+  },
+  {
+   "code": "A-305",
+   "title_en": "Data Quality &amp; Advanced Surveillance",
+   "title_ar": "جودة البيانات والترصد المتقدم",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3409812
+   }
+  },
+  {
+   "code": "A-306",
+   "title_en": "Systematic Review &amp; Evidence Synthesis",
+   "title_ar": "المراجعة المنهجية وتجميع الأدلة",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3413413
+   }
+  },
+  {
+   "code": "P-403",
+   "title_en": "Applied Epidemiology in Practice",
+   "title_ar": "الوبائيات التطبيقية عمليًا",
+   "level": "Professional",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3416980
+   }
+  },
+  {
+   "code": "F-103",
+   "title_en": "Basic Measures",
+   "title_ar": "المقاييس الأساسية",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3425635
+   }
+  },
+  {
+   "code": "F-104",
+   "title_en": "Descriptive Epidemiology in Practice",
+   "title_ar": "الوبائيات الوصفية عمليًا",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3429488
+   }
+  },
+  {
+   "code": "F-105",
+   "title_en": "Data Quality &amp; Surveillance Basics",
+   "title_ar": "جودة البيانات وأساسيات الترصد",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3433097
+   }
+  },
+  {
+   "code": "F-107",
+   "title_en": "Communication &amp; SitRep Basics",
+   "title_ar": "أساسيات التواصل وتقرير الوضع",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3436402
+   }
+  },
+  {
+   "code": "I-204",
+   "title_en": "Surveillance Systems",
+   "title_ar": "نظم الترصد",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3439983
+   }
+  },
+  {
+   "code": "I-206",
+   "title_en": "Biostatistics for Epidemiology",
+   "title_ar": "الإحصاء الحيوي للوبائيات",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3443419
+   }
+  },
+  {
+   "code": "I-207",
+   "title_en": "Data Management &amp; R Basics",
+   "title_ar": "إدارة البيانات وأساسيات R",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3447085
+   }
+  },
+  {
+   "code": "A-301",
+   "title_en": "Advanced Analytic Methods",
+   "title_ar": "طرق تحليلية متقدمة",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3450363
+   }
+  },
+  {
+   "code": "P-404",
+   "title_en": "Evidence to Action",
+   "title_ar": "من الدليل إلى الفعل",
+   "level": "Professional",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3453857
+   }
+  },
+  {
+   "code": "F-101",
+   "title_en": "Introduction to Epidemiology",
+   "title_ar": "مقدمة في علم الوبائيات",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3460152
+   }
+  },
+  {
+   "code": "F-108",
+   "title_en": "Ethics &amp; Field Safety Basics",
+   "title_ar": "أخلاقيات وسلامة ميدانية أساسية",
+   "level": "Foundation",
+   "hours": 30,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3463548
+   }
+  },
+  {
+   "code": "I-201",
+   "title_en": "Analytic Epidemiology: Cohort",
+   "title_ar": "الوبائيات التحليلية: الأتراب",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3466760
+   }
+  },
+  {
+   "code": "I-202",
+   "title_en": "Bias, Confounding &amp; Standardisation",
+   "title_ar": "التحيز والإرباك والتوحيد",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3470211
+   }
+  },
+  {
+   "code": "I-205",
+   "title_en": "Outbreak Investigation",
+   "title_ar": "التحقق من الفاشيات",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3473614
+   }
+  },
+  {
+   "code": "I-208",
+   "title_en": "Domain Epidemiologies",
+   "title_ar": "وبائيات المجالات",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3476944
+   }
+  },
+  {
+   "code": "I-209",
+   "title_en": "Association &amp; Impact",
+   "title_ar": "الارتباط والأثر",
+   "level": "Intermediate",
+   "hours": 35,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3480509
+   }
+  },
+  {
+   "code": "A-307",
+   "title_en": "Health Systems &amp; Program Evaluation",
+   "title_ar": "النظم الصحية وتقييم البرامج",
+   "level": "Advanced",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3484149
+   }
+  },
+  {
+   "code": "P-401",
+   "title_en": "Professional Practice &amp; Leadership",
+   "title_ar": "الممارسة المهنية والقيادة",
+   "level": "Professional",
+   "hours": 40,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3487686
+   }
+  },
+  {
+   "code": "E-501",
+   "title_en": "Expert: Advanced Causal Methods",
+   "title_ar": "خبير: طرق سببية متقدمة",
+   "level": "Expert",
+   "hours": 45,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3491154
+   }
+  },
+  {
+   "code": "E-502",
+   "title_en": "Expert: Research Design &amp; Protocol",
+   "title_ar": "خبير: تصميم البحث والبروتوكول",
+   "level": "Expert",
+   "hours": 45,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3494735
+   }
+  },
+  {
+   "code": "E-503",
+   "title_en": "Expert: Outbreak Leadership &amp; Modelling Concepts",
+   "title_ar": "خبير: قيادة الفاشيات ومفاهيم النمذجة",
+   "level": "Expert",
+   "hours": 45,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3498178
+   }
+  },
+  {
+   "code": "E-504",
+   "title_en": "Expert: Evidence Synthesis &amp; Guideline Methods",
+   "title_ar": "خبير: تجميع الأدلة وطرق الإرشادات",
+   "level": "Expert",
+   "hours": 45,
+   "source": {
+    "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+    "byte_offset": 3501728
+   }
+  }
+ ],
+ "reconciliation": {
+  "declared_in_map": "5 levels, 33 courses, 99 units",
+  "full_headings_found": 31,
+  "not_found_as_full_heading": [
+   "P-402 (declared closed in map: 'P-402 مقفل')",
+   "E-505 (declared draft; appears only as a stub mention, no full heading)",
+   "E-506 (declared outline; absent from file)"
+  ],
+  "unit_total_check": 99
+ },
+ "open_conflicts": [
+  "MIYAR_ASSIGN lists I-205 as 'Applied Biostatistics: Tests and Intervals' while Pack 13 defines I-205 as 'Association & Impact' — different courses sharing one code; conflict remains open for user decision."
+ ],
+ "source": {
+  "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html"
+ }
+}
