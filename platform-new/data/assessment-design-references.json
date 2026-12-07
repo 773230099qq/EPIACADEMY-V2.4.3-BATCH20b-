@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "id": "REF-P7-001",
+    "phase": "P7",
+    "title_ar": "مراجع نظام التقييم الأكاديمي والمهني — مصادر تم التحقق منها",
+    "created": "2026-01-01",
+    "status": "verified_references_pending_user_approval",
+    "verification_method": "web_search verification of bibliographic details and availability of primary sources, 2026-01-01. لا توثيق نسخ مباشرة من النصوص — فقط التحقق من وجود المصدر وصحة بياناته الببليوغرافية.",
+    "classification_levels": [
+      "binding_international_framework",
+      "professional_recommendation",
+      "measurement_literature",
+      "academy_design_decision"
+    ]
+  },
+  "references": [
+    {
+      "id": "REF-01",
+      "short_name": "CDC/CSTE AECs",
+      "title": "Competencies for Applied Epidemiologists in Governmental Public Health Agencies (Applied Epidemiology Competencies, AECs)",
+      "authors": "Centers for Disease Control and Prevention / Council of State and Territorial Epidemiologists (Birkhead GS et al., development paper)",
+      "year": 2008,
+      "details": "Public Health Reports 123(Suppl 1):67-118; four tiers (Tier 1 entry-level, Tier 2 mid-level, Tier 3a senior management, Tier 3b scientific leadership); eight skill domains",
+      "url": "https://cdn.ymaws.com/www.cste.org/resource/resmgr/Workforce/CompleteAECDocument.pdf",
+      "classification": "professional_recommendation",
+      "role_in_system_ar": "مصدر كفاءات الوبائيات التطبيقية المهنية المقسمة إلى مستويات خبرة — أساس مقارنة التدرج عبر مستويات EPIACADEMY الخمسة وتحديد ما يستهدفه كل مستوى.",
+      "verified": true
+    },
+    {
+      "id": "REF-02",
+      "short_name": "WHO/FAO/WOAH COHFE",
+      "title": "Competencies for One Health Field Epidemiology (COHFE) Framework — including COHFE 04: Guidance for learning evaluation and certification",
+      "authors": "WHO / FAO / WOAH (World Organisation for Animal Health)",
+      "year": 2024,
+      "details": "Frontline / Intermediate / Advanced FETP levels; KSC (Knowledge, Skills, Competencies) statements classified core / optional / sector-specific; COHFE 04 covers learning evaluation and certification guidance",
+      "url": "https://www.who.int/initiatives/cohfe-framework",
+      "url_evaluation_guide": "https://iris.who.int/server/api/core/bitstreams/4b95bc63-9210-4536-bca7-95053f571133/content",
+      "classification": "professional_recommendation",
+      "role_in_system_ar": "المرجع الأقرب لتقييم الكفاءة في الفاشيات الميدانية: تصنيف بيانات الكفاءة وآلية التقييم والاعتماد عند نهاية التدريب الميداني — أساس نظام أدلة الأداء في EPIACADEMY.",
+      "verified": true
+    },
+    {
+      "id": "REF-03",
+      "short_name": "CDC FETP Development Handbook",
+      "title": "Field Epidemiology Training Program Development Handbook",
+      "authors": "CDC / TEPHINET",
+      "year": null,
+      "details": "FETP as competency-based training + service program; companion document: FETP Standard Core Curriculum (CDC stacks 29401) containing a Sample Checklist of Products Which Demonstrate Competency",
+      "url": "https://stacks.cdc.gov/view/cdc/29400",
+      "url_core_curriculum": "https://stacks.cdc.gov/view/cdc/29401",
+      "classification": "professional_recommendation",
+      "role_in_system_ar": "نموذج قائمة المنتجات الميدانية التي تثبت الكفاءة (تقارير، تحقيقات فاشية، عروض) — أساس نظام الأدلة ومخرجات الأداء في المستويات العليا.",
+      "verified": true
+    },
+    {
+      "id": "REF-04",
+      "short_name": "Miller's pyramid",
+      "title": "The assessment of clinical skills/competence/performance",
+      "authors": "Miller GE",
+      "year": 1990,
+      "details": "Academic Medicine 65(9):S63-S67. Levels: knows / knows how / shows how / does. Critique exists (IJMR re-examination): the pyramid is an assessment-framework, not a developmental staircase",
+      "url": null,
+      "classification": "measurement_literature",
+      "role_in_system_ar": "الهيكل الإدراكي لتمييز: من يعرف / من يعرف كيف / من يُظهر أداءه / من يمارس — العمود الفقري لطبقات نظام التقييم. مستخدم بوعي نقدًا: ليست سلمًا تطورًا زمنيًا.",
+      "verified": true
+    },
+    {
+      "id": "REF-05",
+      "short_name": "ten Cate EPAs",
+      "title": "Entrustable Professional Activities — original proposal and AMEE Guides",
+      "authors": "ten Cate O (2005, Med Educ 39:1176-1177); ten Cate O et al. AMEE Guide No. 99 (2015); ten Cate O & Taylor DC. AMEE Guide No. 140 (2020) — recommended description of an EPA (8 components); five-level entrustment/supervision scale; A RICH entrustment decision (Agency, Reliability, Integrity, Capability, Humility)",
+      "year": 2020,
+      "details": "Also: ten Cate et al. 'Entrustment Decision Making: Extending Miller's Pyramid', Acad Med 2021;96(2):199-204",
+      "url": null,
+      "classification": "measurement_literature",
+      "role_in_system_ar": "الآلية الربطية بين الكفاءات المجردة والأعمال الفعلية الموكلة (EPAs) ومقياس الثقة خمس المستويات — الأساس لمعيار التأهيل المهني: الثقة بالأداء المستقل وليس مجموع الدرجات.",
+      "verified": true
+    },
+    {
+      "id": "REF-06",
+      "short_name": "van der Vleuten utility index",
+      "title": "The assessment of professional competence: developments, research and practical implications",
+      "authors": "van der Vleuten CPM",
+      "year": 1996,
+      "details": "Advances in Health Sciences Education 1(1):41-67. Utility = multiplicative interaction of Validity, Reliability, Educational impact, Cost-effectiveness, Acceptability — a conceptual model for context-specific compromises, not an actuarial index. Related: van der Vleuten & Schuwirth, 'Assessing professional competence: from methods to programmes', Med Educ 2005;39:309-317 (programmatic assessment)",
+      "url": "https://scispace.com/pdf/assessing-professional-competence-from-methods-to-programmes-sy9hhzj3t6.pdf",
+      "classification": "measurement_literature",
+      "role_in_system_ar": "معيار اختيار أدوات التقييم وتوزيعها: لا أداة واحدة تجمع الخمس خصائص — يتطلب نظامًا برمجيًا للتقييم (programmatic assessment) لا امتحانًا واحدًا.",
+      "verified": true
+    },
+    {
+      "id": "REF-07",
+      "short_name": "Kane validity argument",
+      "title": "Validating the Interpretations and Uses of Test Scores (argument-based validation / interpretation-use argument, IUA)",
+      "authors": "Kane MT",
+      "year": 2013,
+      "details": "Journal of Educational Measurement 50(1):1-73. Earlier foundation: Kane MT, 'An argument-based approach to validation', Psychological Bulletin 1992;112:527-535. Validation evaluates the coherence and plausibility of claims/inferences from scores to interpretations and uses",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/jedm.12000",
+      "classification": "measurement_literature",
+      "role_in_system_ar": "المنهجية الرسمية لإثبات صلاحية قرارات الاجتياز: كل استنتاج من درجات التقييم (يعرف كفاية / جدير بالثقة) يحتاج سلسلة استدلال وأدلة موثقة — أساس خطة التحقق والتجريب.",
+      "verified": true
+    },
+    {
+      "id": "REF-08",
+      "short_name": "Norcini work-based assessment",
+      "title": "Work based assessment",
+      "authors": "Norcini JJ",
+      "year": 2003,
+      "details": "BMJ 326(7392):753-755 (PMC1125657). Distinguishes 'shows how' from true 'does'; classification of WBA methods. Related instruments: mini-CEX (Norcini et al., Ann Intern Med 2003;138:476-481; preliminary 1995), DOPS, MSF. AMEE Guide No. 31: Workplace-based assessment as an educational tool",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1125657/",
+      "classification": "measurement_literature",
+      "role_in_system_ar": "تصنيف أدوات تقييم العمل الفعلي بالملاحظة — أساس صياغة أدوات الملاحظة العملية المعدلة لسياق الوبائيات (ملاحظة تحليل بيانات، إدارة فاشية) بدل نقلها بصيغتها الإكلينيكية حرفيًا.",
+      "verified": true
+    },
+    {
+      "id": "REF-09",
+      "short_name": "Standard setting (Angoff family, borderline regression)",
+      "title": "Standard setting methods: modified Angoff, Borderline Group, Borderline Regression",
+      "authors": "Angoff WH (1971, original method); literature verified via: BMC Med Educ 2015 (modified Angoff vs Borderline Group vs Borderline Regression in CBME, PMC4700734); AOMRC 'Guidance for standard setting' (2015); 2025 systematic review of Angoff methods (PMC12751688)",
+      "year": 2015,
+      "details": "Angoff = criterion-referenced judge panel method (probability a minimally competent candidate answers each item); Borderline Regression = examinee-centred regression of checklist scores on global ratings, cut read at 'borderline'; modified-Angoff-with-reality-check showed high reliability (r=0.917) in the 2025 meta-analysis; different methods produce materially different cut scores (65.9%-86.1% in one comparison) — method choice is a documented design decision, not an arbitrary threshold",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4700734/",
+      "classification": "measurement_literature",
+      "role_in_system_ar": "أساس عتبات الاجتياز: عتبات 80%/70% الحالية مؤقتة (provisional) ولا تُثبت إلا بطريقة إعداد معيار معلنة بعد تجريب أول حملة تقييم.",
+      "verified": true
+    },
+    {
+      "id": "REF-10",
+      "short_name": "Landis & Koch kappa benchmarks",
+      "title": "The measurement of observer agreement for categorical data",
+      "authors": "Landis JR, Koch GG",
+      "year": 1977,
+      "details": "Biometrics 33(1):159-174. Kappa interpretation bands: <0 poor, 0-0.20 slight, 0.21-0.40 fair, 0.41-0.60 moderate, 0.61-0.80 substantial, 0.81-1.00 almost perfect. Stricter alternative: McHugh (2012) treats <0.60 as inadequate for health sciences",
+      "url": "https://en.wikipedia.org/wiki/Cohen%27s_kappa",
+      "classification": "measurement_literature",
+      "role_in_system_ar": "مرجع اتفاق المقيمين في المعايرة: هدف مبدئي κ≥0.61 للاجتماعات الداخلية (Landis-Koch) مع الإقرار بأن اللجنة قد تعتمد عتبة 0.75 الأشد (McHugh) للقرارات عالية الأثر.",
+      "verified": true
+    }
+  ],
+  "explicit_non_claims": [
+    "لا يوجد في هذه القائمة ادعاء بأن WHO أو CDC أصدرا 'معايير ملزمة' لتقييم أكاديميات الوبائيات: AECs وCOHFE وFETP frameworks أطر مهنية توصية يتبنّاها النظام اختياريًا مع التكييف المعلن.",
+    "لم يُنسب لأي مرجع ما لم يُتحقق منه عبر مصدر أولي أو ثانوي موثوق (منشور، موقع رسمي).",
+    "روابط الويب صحيحة عند التحقق (2026-01-01) لكنها قد تتغير؛ البيانات الببليوغرافية هي الأساس الثابت."
+  ]
+}

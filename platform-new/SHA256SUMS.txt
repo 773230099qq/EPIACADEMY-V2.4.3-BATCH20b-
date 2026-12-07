@@ -1,4 +1,5 @@
 4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9  ./data/assessment-answer-keys.json
+94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a  ./data/assessment-design-references.json
 418686b023b143a3f87b88eac810745a9903fb6fc83ae267dc04d69ffb9d46f0  ./data/assessment-framework.json
 f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b  ./data/assessment-tasks.json
 f017c8401501240ff6881438282b84e306a26a5620db4a0639962291e0c58a2c  ./data/calculators.json
@@ -82,6 +83,7 @@ ef82cea53ef4191296dbce403efa0680ca4a1a2a0a38ea8c5831acfc646f085c  ./data/linkage
 1861a6a5bd494c108bf6801e3dabf71ec0dd4ac553476bbf6f50c897412d44d3  ./data/units.json
 79861f7da9de03a65d8d931583a53d6d98afbe96b708f0e3ac55807379aa949a  ./docs/approval-status.md
 618f50a1ffe2d760b85d86755ad0ddafbc233db1e94b5f8c25f6842f0db6ba30  ./docs/assessment-answer-keys.md
+38c41978b3f25527fea5ecd9d0e91cb5d993a9158ea403f1e46e6d88a540b2e3  ./docs/assessment-system-design.md
 39a907c4ab9f0b41d7e0bcc8ae45cf78ec43f78a47cd3a0e571b5ad6ac4efab5  ./docs/assessment-tasks.md
 70a34b606d5b4e4437f35a8ef13757d64bfea06365cf7609a7562c3b54682c80  ./docs/competency-assessment-framework.md
 2c8131ffb39a2ad840da4ab1648a936bf03e1692beca13b7f7ebe33a01289ebe  ./docs/evidence-system-draft.md
@@ -101,7 +103,7 @@ f0235d7cae6370297a12d02b491d550101c134e76060839954e50597951713b3  ./site/core.cs
 80e29d861ff4370137db845887efe1faf2ed8da21ff61b62ab51aaf387500d7b  ./site/index.html
 c61d07502036f89fbffc6ae668641c3a71031ada680e6ffd89d9d9acb58e0dfe  ./site/sw.js
 a95cab253ce0d538f98d8836882fcd7f934319a36d82ff1180b9712c6d0f5fcf  ./tests/calc_equivalence.js
-1398a6386af5f9277a4500cb6f584608aa745c28c6f7d7bbfaae056fa7d18b23  ./tests/verify.js
+5d65651b0a2570811d2248ec2d4aa31be6b73a4e0522dec55f86f9ff6a1ff4e8  ./tests/verify.js
 d5f3cf534b7814aac70e735d6c784100e7332f9937415d09ded6e96baeb65f3b  ./tools/build_answer_keys.py
 aa05debe4324b65ce5c43bf6473c9bc97550e9ded2a9df5c89a3f5444a8c8f70  ./tools/build_assessment_framework.py
 a847308be870a7de90b657117d8c59720e6ead76ad014d01963ea02cfa85a645  ./tools/build_assessment_tasks.py

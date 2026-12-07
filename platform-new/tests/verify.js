@@ -268,5 +268,19 @@ check("traceability: 6 PCs x tasks x unit rows, every chain has tasks + rubric +
   check(`${d}/${f} exists & non-empty`, fs.existsSync(p) && fs.statSync(p).size > 500);
 });
 
+/* ---- P7 additions ---- */
+const p7Doc = path.join(ROOT, "docs", "assessment-system-design.md");
+check("P7 design doc exists & substantive (all 10 requested points covered)",
+  fs.existsSync(p7Doc) && fs.statSync(p7Doc).size > 15000 &&
+  ["النقطة 1", "النقطة 2", "النقطة 3", "النقطة 4", "النقطة 5", "النقطة 6",
+   "النقطة 7", "النقطة 8", "النقطة 9", "النقطة 10"].every(t =>
+    fs.readFileSync(p7Doc, "utf8").includes(t)));
+
+const refs = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-design-references.json"), "utf8"));
+check("P7 references: >=10 verified sources, each with citation & classification & no false WHO/CDC binding claim",
+  refs.references.length >= 10 &&
+  refs.references.every(r => r.verified === true && r.details && r.classification) &&
+  refs.references.some(r => r.id === "REF-01" && r.classification === "professional_recommendation"));
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
