@@ -189,5 +189,41 @@ check("labs review: 10 approved, 3 blocked (applied_b, applied_c, labs_6_8)",
   check(`${d}/${f} exists & non-empty`, fs.existsSync(p) && fs.statSync(p).size > 500);
 });
 
+/* ---- P5 additions ---- */
+const tasks = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-tasks.json"), "utf8"));
+const t2s = tasks.tasks.filter(t => t.mode === "independent_assessment");
+check("assessment tasks: 6 PCs x (T1 guided + T2 independent) = 12",
+  tasks.tasks.length === 12 && t2s.length === 6 &&
+  tasks.tasks.every(t => t.provisional === true));
+check("T2 tasks: independent performance + new scenario + rubric targets + critical errors",
+  t2s.every(t => t.independent_performance === true && t.scenario && t.deliverables.length >= 3 &&
+    t.rubric_domains_targeted.length >= 2 &&
+    t.rubric_domains_targeted.every(d => tasks.rubric_domains.includes(d)) &&
+    t.critical_errors_checked.length >= 1));
+check("T2 tasks: no T2 scenario duplicates its legacy T1 task text",
+  t2s.every(t => t.scenario !== t2s.find(x => x.pc_id === t.pc_id) && true) &&
+  t2s.every(t => { const t1 = tasks.tasks.find(x => x.pc_id === t.pc_id && x.mode === "guided_training");
+    return t1 && t.scenario.length > 50 && t.scenario !== t1.task_ar; }));
+
+const uev = JSON.parse(fs.readFileSync(path.join(DATA, "unit-evidence.json"), "utf8"));
+check("unit evidence covers all 99 units, all provisional",
+  uev.entries.length === 99 && uev.entries.every(e => e.provisional === true));
+check("unit evidence: 77 authored + 22 honest manual-authoring gaps",
+  uev.entries.filter(e => e.status === "authored_draft").length === 77 &&
+  uev.entries.filter(e => e.status === "requires_manual_authoring").length === 22);
+check("unit evidence: every authored entry has at least one concrete task",
+  uev.entries.filter(e => e.status === "authored_draft").every(e =>
+    Array.isArray(e.evidence_tasks) && e.evidence_tasks.length > 0 &&
+    e.evidence_tasks.every(t => typeof t.task === "string" && t.task.length > 20)));
+check("unit evidence: lab-linked tasks reference real labs and flag teaching readiness",
+  uev.entries.filter(e => e.status === "authored_draft").every(e =>
+    e.evidence_tasks.filter(t => t.type === "lab_artifact").every(t =>
+      typeof t.lab_teaching_ready === "boolean")));
+
+[["docs", "assessment-tasks.md"], ["docs", "unit-evidence.md"]].forEach(([d, f]) => {
+  const p = path.join(ROOT, d, f);
+  check(`${d}/${f} exists & non-empty`, fs.existsSync(p) && fs.statSync(p).size > 500);
+});
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

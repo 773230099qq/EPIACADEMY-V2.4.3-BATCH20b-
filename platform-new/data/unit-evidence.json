@@ -1,0 +1,2075 @@
+{
+  "provisional": true,
+  "sources": [
+    "data/linkage_review.json",
+    "data/labs.json",
+    "data/assessment-framework.json"
+  ],
+  "note": "authored evidence drafts pending user approval; units with no detected competency domain are honestly marked for manual authoring",
+  "evidence_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج.",
+  "entries": [
+    {
+      "unit_id": 1,
+      "title": "Evolution of Public Health / تطور الصحة العامة",
+      "provisional_level": "L1",
+      "bloom_max": "Understand",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 2,
+      "title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 3,
+      "title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_5",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_5 (Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 4,
+      "title": "Measurement - DALY QALY / القياس - DALY QALY",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Measurement - DALY QALY / القياس - DALY QALY» — حساب مستقل باستخدام cfr مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 5,
+      "title": "Health Systems WHO 6 / النظم الصحية WHO 6",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 6,
+      "title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 7,
+      "title": "Health Policy - Triangle & Stages / السياسات الصحية",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Health Policy - Triangle & Stages / السياسات الصحية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 8,
+      "title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+      "provisional_level": "L1",
+      "bloom_max": "Create",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 9,
+      "title": "Environmental & Occupational Health / صحة البيئة والمهنية",
+      "provisional_level": "L2",
+      "bloom_max": "Evaluate",
+      "competency_domains": [
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_c",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_c (Lab C — 2x2 Table) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 10,
+      "title": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+      "provisional_level": "L2",
+      "bloom_max": "Understand",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Global Health, IHR 2005, SDGs / الصحة العالمية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Global Health, IHR 2005, SDGs / الصحة العالمية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 11,
+      "title": "Emergencies & Disaster / الطوارئ والكوارث",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-2",
+          "pc_name_ar": "التحقيق في الفاشيات"
+        },
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Emergencies & Disaster / الطوارئ والكوارث» — ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Emergencies & Disaster / الطوارئ والكوارث» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 12,
+      "title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+      "provisional_level": "L2",
+      "bloom_max": "Understand",
+      "competency_domains": [
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «MNCH - Maternal Newborn Child / صحة الأم والطفل» — حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 13,
+      "title": "Nutrition - Malnutrition / التغذية",
+      "provisional_level": "L2",
+      "bloom_max": "Evaluate",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 14,
+      "title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+      "provisional_level": "L2",
+      "bloom_max": "Understand",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 15,
+      "title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Mental Health - Community, Stepped Care, PFA / الصحة النفسية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 16,
+      "title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 17,
+      "title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 18,
+      "title": "Health Equity & Social Justice / العدالة الصحية",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 19,
+      "title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Epidemiology for Public Health / الوبائيات للصحة العامة» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Epidemiology for Public Health / الوبائيات للصحة العامة» — حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 20,
+      "title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research & Evidence-Based PH / البحث والصحة المبنية على دليل» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 21,
+      "title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Leadership & Future of PH / القيادة ومستقبل الصحة العامة» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 22,
+      "title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_d",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_d (Applied D — Intervention Evaluation: Coverage + Effectiveness — التطبيق د — تقييم تدخل: التغطية + الفعالية) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 23,
+      "title": "Quality & Patient Safety / الجودة وسلامة المريض",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_1",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 24,
+      "title": "Health Information System HIS / نظام المعلومات الصحية",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 25,
+      "title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Community Health & CHWs / صحة المجتمع والعاملون المجتمعون» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 26,
+      "title": "Climate Change & Health / تغير المناخ والصحة",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Climate Change & Health / تغير المناخ والصحة» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 27,
+      "title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «One Health & AMR / صحة واحدة ومقاومة مضادات» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 28,
+      "title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+      "provisional_level": "L1",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research Question - PICO FINER / سؤال البحث - PICO FINER» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research Question - PICO FINER / سؤال البحث - PICO FINER» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 29,
+      "title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 30,
+      "title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+      "provisional_level": "L1",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 31,
+      "title": "Sampling - Random Stratified Cluster Systematic / العينات",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_c",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sampling - Random Stratified Cluster Systematic / العينات» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 32,
+      "title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sample Size - n=Z²pq/d² - 384 / حجم العينة» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 33,
+      "title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Variables - Validity Reliability / المتغيرات - الصدق والثبات» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 34,
+      "title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_1",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 35,
+      "title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 36,
+      "title": "Mixed Methods - Triangulation / المناهج المختلطة",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 37,
+      "title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Ethics - IRB Informed Consent / أخلاقيات البحث» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 38,
+      "title": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Proposal Writing - 8 Sections / كتابة مقترح بحثي» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 39,
+      "title": "Data Management & Quality / إدارة البيانات والجودة",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_1",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 40,
+      "title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 41,
+      "title": "RCTs - CONSORT / التجارب العشوائية",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 42,
+      "title": "Observational Studies - STROBE / دراسات رصدية",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        },
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_4",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 43,
+      "title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        },
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_4",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 44,
+      "title": "Publication & Dissemination / النشر والنشر العلمي",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Publication & Dissemination / النشر والنشر العلمي» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 45,
+      "title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 46,
+      "title": "Mean Median Mode / المتوسط الوسيط المنوال",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 47,
+      "title": "Variance SD Range IQR / التباين والانحراف المعياري",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Variance SD Range IQR / التباين والانحراف المعياري» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 48,
+      "title": "Probability - Bayes / الاحتمالات - بايز",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 49,
+      "title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 50,
+      "title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام proportion_ci مع تفسير وحدود"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام standardized_rate مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 51,
+      "title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «P-value & Hypothesis Testing / قيمة P واختبار الفرضية» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 52,
+      "title": "T-test - Paired Independent / اختبار T",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «T-test - Paired Independent / اختبار T» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 53,
+      "title": "Chi-Square & Fisher / اختبار مربع كاي",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Chi-Square & Fisher / اختبار مربع كاي» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 54,
+      "title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 55,
+      "title": "Correlation - Pearson Spearman / الارتباط",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Correlation - Pearson Spearman / الارتباط» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 56,
+      "title": "Regression - Linear Logistic / الانحدار",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_3",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 57,
+      "title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «RR OR RD AF - Effect Measures / RR OR RD AF» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 58,
+      "title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sensitivity Specificity PPV NPV / الحساسية والنوعية» — حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 59,
+      "title": "Sample Size - Power / حجم العينة - القوة",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sample Size - Power / حجم العينة - القوة» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 60,
+      "title": "Non-parametric Tests / اختبارات لا معلمية",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Non-parametric Tests / اختبارات لا معلمية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 61,
+      "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 62,
+      "title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_3",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 63,
+      "title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 64,
+      "title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Association Measures - RR OR RD AF / قياسات الارتباط» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 65,
+      "title": "Bias - Selection Information / التحيز - اختيار معلومات",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Bias - Selection Information / التحيز - اختيار معلومات» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 66,
+      "title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_c",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 67,
+      "title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 68,
+      "title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 69,
+      "title": "Study Designs Overview / نظرة عامة على التصاميم",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Study Designs Overview / نظرة عامة على التصاميم» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 70,
+      "title": "Cohort Studies / الدراسات الأترابية",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_b",
+          "lab_teaching_ready": false,
+          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_c",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 71,
+      "title": "Case-Control Studies / دراسات حالات شواهد",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Case-Control Studies / دراسات حالات شواهد» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 72,
+      "title": "Cross-Sectional Studies / دراسات مقطعية",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Cross-Sectional Studies / دراسات مقطعية» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 73,
+      "title": "Incidence Prevalence / الحدوث والانتشار",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Incidence Prevalence / الحدوث والانتشار» — حساب مستقل باستخدام incidence_density مع تفسير وحدود"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Incidence Prevalence / الحدوث والانتشار» — حساب مستقل باستخدام prevalence مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 74,
+      "title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Screening - Sensitivity Specificity / الفرز - حساسية نوعية» — حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 75,
+      "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-2",
+          "pc_name_ar": "التحقيق في الفاشيات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_b",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_b",
+          "lab_teaching_ready": false,
+          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_4",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 76,
+      "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 77,
+      "title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Advanced Bias - Lead Time Length Time / تحيز متقدم» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 78,
+      "title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-5",
+          "pc_name_ar": "تقييم البرامج"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_c",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 79,
+      "title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 80,
+      "title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 81,
+      "title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 82,
+      "title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+      "provisional_level": "L1",
+      "bloom_max": "Remember",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 83,
+      "title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 84,
+      "title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 85,
+      "title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        },
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_b",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل» — حساب مستقل باستخدام rate_per_1000 مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 86,
+      "title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-2",
+          "pc_name_ar": "التحقيق في الفاشيات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد» — ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 87,
+      "title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-2",
+          "pc_name_ar": "التحقيق في الفاشيات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_b",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_5",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_5 (Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 88,
+      "title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_3",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 89,
+      "title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_2",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 90,
+      "title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Lab - RDT Culture PCR / المختبر - RDT Culture PCR» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 91,
+      "title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-2",
+          "pc_name_ar": "التحقيق في الفاشيات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_b",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_b",
+          "lab_teaching_ready": false,
+          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_4",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 92,
+      "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-2",
+          "pc_name_ar": "التحقيق في الفاشيات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_b",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_b",
+          "lab_teaching_ready": false,
+          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_4",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 93,
+      "title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "competency_domains": [
+        {
+          "pc": "PC-4",
+          "pc_name_ar": "كتابة التقارير"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Control Measures - WASH RRT ORS / إجراءات المكافحة» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 94,
+      "title": "SitRep & RCCE / تقرير الوضع والتواصل",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "competency_domains": [
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_4",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 95,
+      "title": "AAR - After Action Review / مراجعة بعد العمل",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «AAR - After Action Review / مراجعة بعد العمل» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 96,
+      "title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "status": "requires_manual_authoring",
+      "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
+      "provisional": true
+    },
+    {
+      "unit_id": 97,
+      "title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        },
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "lab_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        },
+        {
+          "type": "lab_artifact",
+          "lab_id": "skills_lab_1",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 98,
+      "title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-1",
+          "pc_name_ar": "الترصد الوبائي"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "lab_artifact",
+          "lab_id": "applied_a",
+          "lab_teaching_ready": true,
+          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    },
+    {
+      "unit_id": 99,
+      "title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "competency_domains": [
+        {
+          "pc": "PC-3",
+          "pc_name_ar": "تحليل البيانات"
+        },
+        {
+          "pc": "PC-6",
+          "pc_name_ar": "الاستجابة واتخاذ القرار"
+        }
+      ],
+      "status": "authored_draft",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sustainability & IHR / الاستدامة واللوائح الصحية الدولية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+        },
+        {
+          "type": "authored_performance_task",
+          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sustainability & IHR / الاستدامة واللوائح الصحية الدولية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+        }
+      ],
+      "independent_performance_required": true,
+      "provisional": true
+    }
+  ]
+}

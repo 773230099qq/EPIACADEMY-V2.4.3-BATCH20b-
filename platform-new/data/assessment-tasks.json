@@ -1,0 +1,407 @@
+{
+  "provisional": true,
+  "note": "authored assessment tasks pending user approval; T1 texts are legacy verbatim; T2 scenarios are new authoring",
+  "pass_rule": {
+    "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+    "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+    "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+  },
+  "rubric_domains": [
+    "Raw + change log",
+    "Case definition / duplicates",
+    "Denominator + calculation",
+    "Presentation / uncertainty",
+    "Reproducibility / privacy"
+  ],
+  "tasks": [
+    {
+      "pc_id": "PC-1",
+      "pc_name_ar": "الترصد الوبائي",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "مقام خاطئ (مثلاً توقيت على كل التقارير المتوقعة بدل المستلمة) دون تصريح",
+        "ادعاء فاشية من بيانات غير مكتملة"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-1-T1",
+      "mode": "guided_training",
+      "independent_performance": false,
+      "title_ar": "المهمة التدريبية الموجهة (نص تاريخي محفوظ)",
+      "task_ar": "مهمة: من 80 تقريرًا متوقعًا، 64 واردًا، 60 في وقته. مخرج: اكتمال 80%، حسن توقيت 75%، توصية واحدة. معيار: مقام وزمان ومصدر مذكور، توصية قابلة في أسبوع.",
+      "source": {
+        "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+        "locator": {
+          "start_heading": "<h3[^>]*>2) \\u0627\\u0644\\u0643\\u0641\\u0627\\u0621\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0633\\u062a",
+          "end_heading": "<h3[^>]*>3) \\u062a\\u0637\\u0648\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a"
+        }
+      }
+    },
+    {
+      "pc_id": "PC-1",
+      "pc_name_ar": "الترصد الوبائي",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "مقام خاطئ (مثلاً توقيت على كل التقارير المتوقعة بدل المستلمة) دون تصريح",
+        "ادعاء فاشية من بيانات غير مكتملة"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-1-T2",
+      "mode": "independent_assessment",
+      "independent_performance": true,
+      "title_ar": "تقييم ترصد أسبوعي: 3 مناطق × 4 أسابيع (أداء مستقل)",
+      "scenario": "منطقة صحية فيها 3 مقاطعات؛ جدول التقارير الوبائية المتوقعة والواردة وفي وقتها لكل مقاطعة وأسبوع، مع تكرار إجمالي أسبوعي في مقاطعة واحدة.",
+      "dataset_spec": "بيانات اصطناعية: 12 خلية لكل مقاطعة (متوقع/وارد/في الوقت)، تكرار موثق في مقاطعة واحدة يتطلب تدقيقًا قبل الحساب.",
+      "deliverables": [
+        "اكتمال وحسن توقيت لكل مقاطعة وللمنطقة كلها بمقام صحيح (التقارير المتوقعة).",
+        "كشف وتوثيق التكرار الأسبوعي مع إبقاء الخام وسجل تغييرات.",
+        "توصية واحدة قابلة للتنفيذ في أسبوع، مرتبطة بالفجوة المكتشفة."
+      ],
+      "rubric_domains_targeted": [
+        "Raw + change log",
+        "Denominator + calculation",
+        "Presentation / uncertainty"
+      ],
+      "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    },
+    {
+      "pc_id": "PC-2",
+      "pc_name_ar": "التحقيق في الفاشيات",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "استخدام جدول متضارب مع المقدمة دون كشف التضارب (حالة Applied B)",
+        "تعريف حالة متغير أثناء التحقيق"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-2-T1",
+      "mode": "guided_training",
+      "independent_performance": false,
+      "title_ar": "المهمة التدريبية الموجهة (نص تاريخي محفوظ)",
+      "task_ar": "مهمة: 30 حالة، تعريف، قائمة خط، منحنى، فرضية بئر X. مخرج: تحقيق 13 خطوة + SitRep صفحة. معيار: تعريف موحد، بدء لا بلاغ، فرضية مختبرة بـ RR.",
+      "source": {
+        "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+        "locator": {
+          "start_heading": "<h3[^>]*>2) \\u0627\\u0644\\u0643\\u0641\\u0627\\u0621\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0633\\u062a",
+          "end_heading": "<h3[^>]*>3) \\u062a\\u0637\\u0648\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a"
+        }
+      }
+    },
+    {
+      "pc_id": "PC-2",
+      "pc_name_ar": "التحقيق في الفاشيات",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "استخدام جدول متضارب مع المقدمة دون كشف التضارب (حالة Applied B)",
+        "تعريف حالة متغير أثناء التحقيق"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-2-T2",
+      "mode": "independent_assessment",
+      "independent_performance": true,
+      "title_ar": "تحقيق فاشية مدرسية: 30 حالة من 350 تلميذ (أداء مستقل)",
+      "scenario": "فاشية إسهالية في مدرسة بعد حفل: 30 حالة من 350 تلميذ، قائمة خط فيها تكرار وتاريخ بدء مستحيل، طعام مشتبه واحد تُختبر به الفرضية.",
+      "dataset_spec": "بيانات اصطناعية: قائمة خط 30 صفًا (بدء، تعرض طعام محدد، مدرسة/فصل)، تكرار واحد + تاريخ مستحيل واحد كأخطاء مزروعة.",
+      "deliverables": [
+        "تعريف حالة موحد + قائمة خط مضبوطة (تكرار ومستحيل موثقان بلا إسقاط صامت).",
+        "منحنى وبائي + جدول 2×2 للطعام المشتبه + RR مع تفسير.",
+        "فرضية واحدة معلنة + صفحة SitRep واحدة (ماذا/أين/متى/ما التالي)."
+      ],
+      "rubric_domains_targeted": [
+        "Case definition / duplicates",
+        "Denominator + calculation",
+        "Presentation / uncertainty"
+      ],
+      "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    },
+    {
+      "pc_id": "PC-3",
+      "pc_name_ar": "تحليل البيانات",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "تعديل البيانات الخام مباشرة",
+        "حذف سجلات لفقدان بيانات دون توثيق"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-3-T1",
+      "mode": "guided_training",
+      "independent_performance": false,
+      "title_ar": "المهمة التدريبية الموجهة (نص تاريخي محفوظ)",
+      "task_ar": "مهمة: تنظيف 100 صف، وصف، جدول 2×2، RR + CI. مخرج: جدول + رسم + تفسير. معيار: خام بلا تغيير، سجل تغييرات، CI لا p فقط.",
+      "source": {
+        "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+        "locator": {
+          "start_heading": "<h3[^>]*>2) \\u0627\\u0644\\u0643\\u0641\\u0627\\u0621\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0633\\u062a",
+          "end_heading": "<h3[^>]*>3) \\u062a\\u0637\\u0648\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a"
+        }
+      }
+    },
+    {
+      "pc_id": "PC-3",
+      "pc_name_ar": "تحليل البيانات",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "تعديل البيانات الخام مباشرة",
+        "حذف سجلات لفقدان بيانات دون توثيق"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-3-T2",
+      "mode": "independent_assessment",
+      "independent_performance": true,
+      "title_ar": "تنظيف وتحليل cohort مصغر: 100 صف (أداء مستقل)",
+      "scenario": "ملف 100 صف فيه قيم ناقصة ومكررات وقيم مستحيلة؛ سؤال الارتباط بين تعرض E ومرض D.",
+      "dataset_spec": "بيانات اصطناعية: 100 صف، ~8 مشكلات جودة مزروعة (مكرر، ناقص، مستحيل)، و2×2 متسقة بعد التنظيف.",
+      "deliverables": [
+        "خام محفوظ بلا تعديل + سجل تغييرات لكل تعديل (لماذا وكيف).",
+        "جدول 2×2 بمقامات صحيحة + RR مع CI (لا p فقط).",
+        "تفسير يذكر عدم اليقين وما لا يجيب عنه التحليل."
+      ],
+      "rubric_domains_targeted": [
+        "Raw + change log",
+        "Case definition / duplicates",
+        "Denominator + calculation",
+        "Reproducibility / privacy"
+      ],
+      "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    },
+    {
+      "pc_id": "PC-4",
+      "pc_name_ar": "كتابة التقارير",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "مقام صفر أو خاطئ دون معالجة",
+        "تفسير OR كـ RR مع ناتج شائع"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-4-T1",
+      "mode": "guided_training",
+      "independent_performance": false,
+      "title_ar": "المهمة التدريبية الموجهة (نص تاريخي محفوظ)",
+      "task_ar": "مهمة: SitRep من بيانات لحج التدريبية. مخرج: صفحة: ماذا، أين، متى، من، ما فُعل، ما نحتاج. معيار: أرقام بمقام وتاريخ ومصدر، قرار واحد مطلوب.",
+      "source": {
+        "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+        "locator": {
+          "start_heading": "<h3[^>]*>2) \\u0627\\u0644\\u0643\\u0641\\u0627\\u0621\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0633\\u062a",
+          "end_heading": "<h3[^>]*>3) \\u062a\\u0637\\u0648\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a"
+        }
+      }
+    },
+    {
+      "pc_id": "PC-4",
+      "pc_name_ar": "كتابة التقارير",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "مقام صفر أو خاطئ دون معالجة",
+        "تفسير OR كـ RR مع ناتج شائع"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-4-T2",
+      "mode": "independent_assessment",
+      "independent_performance": true,
+      "title_ar": "SitRep حملة تطعيم: حصمة من بيانات تغطية (أداء مستقل)",
+      "scenario": "بيانات حملة تطعيم أسبوعية (جرعات متوقعة/منفذة لكل فئة عمرية) — كتابة SitRep صفحة واحدة لصانع القرار.",
+      "dataset_spec": "بيانات اصطناعية: تغطية أسبوعية بفئتين عمريتين، أسبوع واحد ناقص البيانات يجب ذكره كحدود.",
+      "deliverables": [
+        "صفحة واحدة: ماذا، أين، متى، من، ما فُعل، ما نحتاج.",
+        "كل رقم بمقامه وتاريخه ومصدره — بلا إجمالي بلا مقام.",
+        "قرار واحد مطلوب صريح في نهاية الصفحة."
+      ],
+      "rubric_domains_targeted": [
+        "Denominator + calculation",
+        "Presentation / uncertainty",
+        "Reproducibility / privacy"
+      ],
+      "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    },
+    {
+      "pc_id": "PC-5",
+      "pc_name_ar": "تقييم البرامج",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "تصميم لا يجيب السؤال السببي المطروح",
+        "تجاهل الإرباك في تفسير الارتباط"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-5-T1",
+      "mode": "guided_training",
+      "independent_performance": false,
+      "title_ar": "المهمة التدريبية الموجهة (نص تاريخي محفوظ)",
+      "task_ar": "مهمة: تغطية 80% حضري، 50% ريفي. مخرج: منطقي + فجوة 30 نقطة + توصية. معيار: تفكيك حسب فئة، لا إجمالي فقط.",
+      "source": {
+        "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+        "locator": {
+          "start_heading": "<h3[^>]*>2) \\u0627\\u0644\\u0643\\u0641\\u0627\\u0621\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0633\\u062a",
+          "end_heading": "<h3[^>]*>3) \\u062a\\u0637\\u0648\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a"
+        }
+      }
+    },
+    {
+      "pc_id": "PC-5",
+      "pc_name_ar": "تقييم البرامج",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "تصميم لا يجيب السؤال السببي المطروح",
+        "تجاهل الإرباك في تفسير الارتباط"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-5-T2",
+      "mode": "independent_assessment",
+      "independent_performance": true,
+      "title_ar": "تقييم تغطية برنامج: حضري 80% مقابل ريفي 50% (أداء مستقل)",
+      "scenario": "برنامج صحي بتغطية إجمالية مضللة؛ المطلوب تفقيعها حسب الفئة وكشف الفجوة.",
+      "dataset_spec": "بيانات اصطناعية: سكان ومراكز فعلية لمنطقتين (حضرية/ريفية) تجمع إجماليًا يقارب 80% بينما الريفي 50%.",
+      "deliverables": [
+        "تفكيك التغطية حسب الفئة (لا إجمالي فقط).",
+        "فجوة 30 نقطة موثقة بحسابها من المقامات الصحيحة.",
+        "توصية واحدة تستهدف الفئة الأدنى مع معيار نجاح قابل للقياس."
+      ],
+      "rubric_domains_targeted": [
+        "Denominator + calculation",
+        "Presentation / uncertainty"
+      ],
+      "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    },
+    {
+      "pc_id": "PC-6",
+      "pc_name_ar": "الاستجابة واتخاذ القرار",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "تعميم سببي من ارتباط واحد",
+        "إخفاء عدم اليقين في ملخص السياسات"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-6-T1",
+      "mode": "guided_training",
+      "independent_performance": false,
+      "title_ar": "المهمة التدريبية الموجهة (نص تاريخي محفوظ)",
+      "task_ar": "مهمة: RR 4.0، RD 15 نقطة، تكلفة 100 لكل حالة. مخرج: EtD صفحة + قرار. معيار: فوائد، أضرار، يقين، قيم، موارد، عدالة، إمكانية.",
+      "source": {
+        "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+        "locator": {
+          "start_heading": "<h3[^>]*>2) \\u0627\\u0644\\u0643\\u0641\\u0627\\u0621\\u0627\\u062a \\u0627\\u0644\\u0639\\u0645\\u0644\\u064a\\u0629 \\u0627\\u0644\\u0633\\u062a",
+          "end_heading": "<h3[^>]*>3) \\u062a\\u0637\\u0648\\u064a\\u0631 \\u0627\\u0644\\u0645\\u062e\\u062a\\u0628\\u0631\\u0627\\u062a"
+        }
+      }
+    },
+    {
+      "pc_id": "PC-6",
+      "pc_name_ar": "الاستجابة واتخاذ القرار",
+      "provisional": true,
+      "status": "authored_draft_pending_user_approval",
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "critical_errors_checked": [
+        "تعميم سببي من ارتباط واحد",
+        "إخفاء عدم اليقين في ملخص السياسات"
+      ],
+      "capstone_linked": true,
+      "capstone_steps": [
+        "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
+        "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
+        "تقرير: ماذا/أين/متى/ماذا يعني/ما التالي — بعدم يقين",
+        "مناقشة: عرض والرد على نقد وتعديل"
+      ],
+      "task_id": "PC-6-T2",
+      "mode": "independent_assessment",
+      "independent_performance": true,
+      "title_ar": "من الدليل إلى القرار: EtD من RR 4.0 وRD 15 (أداء مستقل)",
+      "scenario": "ارتباط RR 4.0 وRD 15 نقطة وتكلفة 100 لكل حالة — صفحة EtD وقرار واحد.",
+      "dataset_spec": "بيانات اصطناعية: 2×2 مرجعي + تكلفة وحدة + سيناريو ميزانية محدود.",
+      "deliverables": [
+        "صفحة EtD: فوائد، أضرار، يقين، قيم، موارد، عدالة، إمكانية.",
+        "حساب الأثر المترجم (عدد الحالات الممكن منعها) من RD.",
+        "قرار واحد معلن مع حدود الدليل."
+      ],
+      "rubric_domains_targeted": [
+        "Denominator + calculation",
+        "Presentation / uncertainty"
+      ],
+      "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    }
+  ]
+}
