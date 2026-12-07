@@ -1,0 +1,13 @@
+d7d5ea244a4d7226330c2ed54c09f9584cef5a7860a5a467ef07b9e558a393b4  ./01-asset-inventory.md
+b8efd83b38279060fce3a055e0749872e3a272af3b8c168ae7a8dfa35d98cee3  ./02-academic-map/00-overview.md
+672cb347ea56d76dd030c4b90504a41f2adc9ef6b5106da6585717f02e86391e  ./02-academic-map/L1-foundation.md
+99f46674992d1e7e8c6c8fd77b4bf11bc44bf59de006d4fb6a0a58691b0b7d97  ./02-academic-map/L2-intermediate.md
+90723166468594b7769c6f559e404a433706b288594060d62f88ba216c5279b2  ./02-academic-map/L3-advanced.md
+e8d7948ed00ad72ec119e8292994ca51e426964df68be1bfd56661e874852440  ./02-academic-map/L4-professional.md
+a7da4ab0f9b874461b5850015bfea9a9649bdcf209428500cb4e8f311da59f5a  ./02-academic-map/L5-expert.md
+0a9124dbc253ccbaa5d91dfe2f6b13d4b2170a9307454ae4dd269ebb59a8c81f  ./03-gap-register.md
+b7a960ad560ea54ab71c5e76b50053c957ee36b6741da1b1f37e76ec04339cd4  ./04-conflict-register.md
+bda67ecba9cbc41c9066caf1585e98e6163f0f721b932aea0fbb34abde5ee145  ./05-decision-register.md
+75d26440c9ab1dd5414e32d2ecf66756e90d417825003c31c93b2c7afe885d72  ./06-measurement-and-verification.md
+8cf01c7b08faed60194cf653207ce47c72f19288bf9ad96670395e5b806fa898  ./README.md
+11da2c80d68840764a08245e4a0e160cd82723e5abffdcf6fea016a6615640ba  ./tools/measure_current_platform.py
