@@ -1,0 +1,1042 @@
+{
+  "provisional": true,
+  "chain": "الكفاءة ← هدف التعلم ← الوحدة ← المهمة ← دليل الأداء ← الروبريك ← معيار الاجتياز",
+  "note": "built from data files, no re-statement; PC-unit links follow linkage_review (provisional)",
+  "chains": [
+    {
+      "pc_id": "PC-1",
+      "pc_name_ar": "الترصد الوبائي",
+      "competency_outputs": [
+        "تقرير تقييم ترصد شهري: اكتمال + توقيت + فجوات + توصية واحدة قابلة للتنفيذ في أسبوع",
+        "جدول متابعة مواقع التقارير المفقودة مع أسباب التأخر"
+      ],
+      "tasks": [
+        {
+          "task_id": "PC-1-T1",
+          "mode": "guided_training",
+          "rubric_domains": "legacy task standard (T1)",
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-1-T2",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Raw + change log",
+            "Denominator + calculation",
+            "Presentation / uncertainty"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        }
+      ],
+      "units_linked": [
+        {
+          "unit_id": 16,
+          "objective": "Link surveillance to PH / ربط الترصد بالصحة العامة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 43,
+          "objective": "Use EQUATOR / استخدام EQUATOR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 74,
+          "objective": "Calculate screening / حساب فرز",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 82,
+          "objective": "Define surveillance types / تعريف أنواع الترصد",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 83,
+          "objective": "Calculate completeness timeliness / حساب اكتمال التزام وقت",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 85,
+          "objective": "Apply IDSR / تطبيق IDSR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 97,
+          "objective": "Assess data quality / تقييم جودة بيانات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 98,
+          "objective": "Use digital tools / استخدام أدوات رقمية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        }
+      ],
+      "rubric": {
+        "scale": {
+          "0": "0 = Absent / Risk",
+          "1": "1 = Error",
+          "2": "2 = Adequate",
+          "3": "3 = Expert"
+        },
+        "domains": [
+          {
+            "domain": "Raw + change log",
+            "0": "Missing",
+            "1": "Raw edited",
+            "2": "Raw kept, log partial",
+            "3": "Raw kept, full log, reproducible"
+          },
+          {
+            "domain": "Case definition / duplicates",
+            "0": "Missing",
+            "1": "Wrong definition",
+            "2": "Correct, duplicate noted",
+            "3": "Correct, duplicate reconciled, documented"
+          },
+          {
+            "domain": "Denominator + calculation",
+            "0": "Missing",
+            "1": "Wrong denominator",
+            "2": "Correct, no CI",
+            "3": "Correct + CI + uncertainty"
+          },
+          {
+            "domain": "Presentation / uncertainty",
+            "0": "Missing",
+            "1": "Misleading graph",
+            "2": "Clear, uncertainty partial",
+            "3": "Clear, honest uncertainty, action"
+          },
+          {
+            "domain": "Reproducibility / privacy",
+            "0": "Missing",
+            "1": "Privacy risk",
+            "2": "Reproducible partial",
+            "3": "Fully reproducible, privacy protected"
+          }
+        ]
+      },
+      "pass_rule": {
+        "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+        "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+        "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+      }
+    },
+    {
+      "pc_id": "PC-2",
+      "pc_name_ar": "التحقيق في الفاشيات",
+      "competency_outputs": [
+        "ملف تحقيق فاشية كامل: تعريف حالة، قائمة خط مضبوطة، منحنى وبائي، فرضية واحدة مختبَرة بمقياس ارتباط",
+        "SitRep من صفحة واحدة"
+      ],
+      "tasks": [
+        {
+          "task_id": "PC-2-T1",
+          "mode": "guided_training",
+          "rubric_domains": "legacy task standard (T1)",
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-2-T2",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Case definition / duplicates",
+            "Denominator + calculation",
+            "Presentation / uncertainty"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        }
+      ],
+      "units_linked": [
+        {
+          "unit_id": 11,
+          "objective": "Manage emergencies / إدارة طوارئ",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 75,
+          "objective": "Apply 10 steps / تطبيق 10 خطوات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 86,
+          "objective": "Apply case definitions / تطبيق تعاريف حالات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 87,
+          "objective": "Interpret epi curve / تفسير منحنى وبائي",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 91,
+          "objective": "Apply thresholds / تطبيق عتبات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 92,
+          "objective": "Apply 10 steps / تطبيق 10 خطوات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        }
+      ],
+      "rubric": {
+        "scale": {
+          "0": "0 = Absent / Risk",
+          "1": "1 = Error",
+          "2": "2 = Adequate",
+          "3": "3 = Expert"
+        },
+        "domains": [
+          {
+            "domain": "Raw + change log",
+            "0": "Missing",
+            "1": "Raw edited",
+            "2": "Raw kept, log partial",
+            "3": "Raw kept, full log, reproducible"
+          },
+          {
+            "domain": "Case definition / duplicates",
+            "0": "Missing",
+            "1": "Wrong definition",
+            "2": "Correct, duplicate noted",
+            "3": "Correct, duplicate reconciled, documented"
+          },
+          {
+            "domain": "Denominator + calculation",
+            "0": "Missing",
+            "1": "Wrong denominator",
+            "2": "Correct, no CI",
+            "3": "Correct + CI + uncertainty"
+          },
+          {
+            "domain": "Presentation / uncertainty",
+            "0": "Missing",
+            "1": "Misleading graph",
+            "2": "Clear, uncertainty partial",
+            "3": "Clear, honest uncertainty, action"
+          },
+          {
+            "domain": "Reproducibility / privacy",
+            "0": "Missing",
+            "1": "Privacy risk",
+            "2": "Reproducible partial",
+            "3": "Fully reproducible, privacy protected"
+          }
+        ]
+      },
+      "pass_rule": {
+        "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+        "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+        "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+      }
+    },
+    {
+      "pc_id": "PC-3",
+      "pc_name_ar": "تحليل البيانات",
+      "competency_outputs": [
+        "سير عمل تنظيف قابل لإعادة الإنتاج: لا تعديل على الخام + سجل تغيير كامل",
+        "جدول/رسم تحليلي مع مقياس مناسب وعدم تضليل"
+      ],
+      "tasks": [
+        {
+          "task_id": "PC-3-T1",
+          "mode": "guided_training",
+          "rubric_domains": "legacy task standard (T1)",
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-3-T2",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Raw + change log",
+            "Case definition / duplicates",
+            "Denominator + calculation",
+            "Reproducibility / privacy"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        }
+      ],
+      "units_linked": [
+        {
+          "unit_id": 3,
+          "objective": "Distinguish prevention levels / التمييز بين مستويات الوقاية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 4,
+          "objective": "Calculate DALY, CFR, AR / حساب DALY و CFR و AR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 10,
+          "objective": "Understand IHR 2005 & SDGs / فهم IHR و SDGs",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 11,
+          "objective": "Manage emergencies / إدارة طوارئ",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 19,
+          "objective": "Apply epi measures / تطبيق قياسات وبائية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 23,
+          "objective": "Apply quality tools / تطبيق أدوات الجودة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 27,
+          "objective": "Apply One Health & AMR / تطبيق صحة واحدة و AMR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 28,
+          "objective": "Formulate PICO / صياغة سؤال PICO",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 31,
+          "objective": "Choose sampling / اختيار العينة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 34,
+          "objective": "Design tools / تصميم أدوات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 35,
+          "objective": "Conduct qualitative / إجراء نوعي",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 39,
+          "objective": "Manage data / إدارة بيانات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 40,
+          "objective": "Plan analysis / تخطيط تحليل",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 43,
+          "objective": "Use EQUATOR / استخدام EQUATOR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 47,
+          "objective": "Calculate dispersion / حساب التشتت",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 50,
+          "objective": "Calculate CI / حساب CI",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 52,
+          "objective": "Choose t-test / اختيار T",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 53,
+          "objective": "Calculate Chi-square / حساب Chi-square",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 56,
+          "objective": "Interpret regression / تفسير انحدار",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 57,
+          "objective": "Calculate RR OR / حساب RR OR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 59,
+          "objective": "Calculate sample size / حساب حجم عينة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 60,
+          "objective": "Choose non-parametric / اختيار لا معلمي",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 61,
+          "objective": "Interpret Kaplan-Meier / تفسير كابلان-ماير",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 62,
+          "objective": "Interpret adjusted OR / تفسير OR معدل",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 64,
+          "objective": "Calculate RR OR RD AF / حساب RR OR RD AF",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 68,
+          "objective": "Interpret correctly / تفسير صحيح",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 76,
+          "objective": "Interpret survival / تفسير بقاء",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 80,
+          "objective": "Interpret forest plot / تفسير مخطط غابة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 85,
+          "objective": "Apply IDSR / تطبيق IDSR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 88,
+          "objective": "Create spot map / إنشاء خريطة بقعية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 89,
+          "objective": "Describe by person / وصف حسب شخص",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 90,
+          "objective": "Interpret lab / تفسير مختبر",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 95,
+          "objective": "Conduct AAR / إجراء مراجعة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 97,
+          "objective": "Assess data quality / تقييم جودة بيانات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 99,
+          "objective": "Ensure sustainability / ضمان استدامة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        }
+      ],
+      "rubric": {
+        "scale": {
+          "0": "0 = Absent / Risk",
+          "1": "1 = Error",
+          "2": "2 = Adequate",
+          "3": "3 = Expert"
+        },
+        "domains": [
+          {
+            "domain": "Raw + change log",
+            "0": "Missing",
+            "1": "Raw edited",
+            "2": "Raw kept, log partial",
+            "3": "Raw kept, full log, reproducible"
+          },
+          {
+            "domain": "Case definition / duplicates",
+            "0": "Missing",
+            "1": "Wrong definition",
+            "2": "Correct, duplicate noted",
+            "3": "Correct, duplicate reconciled, documented"
+          },
+          {
+            "domain": "Denominator + calculation",
+            "0": "Missing",
+            "1": "Wrong denominator",
+            "2": "Correct, no CI",
+            "3": "Correct + CI + uncertainty"
+          },
+          {
+            "domain": "Presentation / uncertainty",
+            "0": "Missing",
+            "1": "Misleading graph",
+            "2": "Clear, uncertainty partial",
+            "3": "Clear, honest uncertainty, action"
+          },
+          {
+            "domain": "Reproducibility / privacy",
+            "0": "Missing",
+            "1": "Privacy risk",
+            "2": "Reproducible partial",
+            "3": "Fully reproducible, privacy protected"
+          }
+        ]
+      },
+      "pass_rule": {
+        "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+        "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+        "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+      }
+    },
+    {
+      "pc_id": "PC-4",
+      "pc_name_ar": "كتابة التقارير",
+      "competency_outputs": [
+        "حزمة مؤشرات (حادثة/انتشار/CFR/هجوم/RR/OR) بمقامات صحيحة + تفسير كل مؤشر وحدوده"
+      ],
+      "tasks": [
+        {
+          "task_id": "PC-4-T1",
+          "mode": "guided_training",
+          "rubric_domains": "legacy task standard (T1)",
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-4-T2",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Denominator + calculation",
+            "Presentation / uncertainty",
+            "Reproducibility / privacy"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        }
+      ],
+      "units_linked": [
+        {
+          "unit_id": 4,
+          "objective": "Calculate DALY, CFR, AR / حساب DALY و CFR و AR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 9,
+          "objective": "Assess environmental risks / تقييم مخاطر بيئية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 12,
+          "objective": "Understand MNCH indicators / فهم مؤشرات MNCH",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 19,
+          "objective": "Apply epi measures / تطبيق قياسات وبائية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 32,
+          "objective": "Calculate sample size / حساب حجم عينة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 50,
+          "objective": "Calculate CI / حساب CI",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 57,
+          "objective": "Calculate RR OR / حساب RR OR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 59,
+          "objective": "Calculate sample size / حساب حجم عينة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 64,
+          "objective": "Calculate RR OR RD AF / حساب RR OR RD AF",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 73,
+          "objective": "Calculate incidence prevalence / حساب حدوث انتشار",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 85,
+          "objective": "Apply IDSR / تطبيق IDSR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 3
+        },
+        {
+          "unit_id": 93,
+          "objective": "Apply control / تطبيق مكافحة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        }
+      ],
+      "rubric": {
+        "scale": {
+          "0": "0 = Absent / Risk",
+          "1": "1 = Error",
+          "2": "2 = Adequate",
+          "3": "3 = Expert"
+        },
+        "domains": [
+          {
+            "domain": "Raw + change log",
+            "0": "Missing",
+            "1": "Raw edited",
+            "2": "Raw kept, log partial",
+            "3": "Raw kept, full log, reproducible"
+          },
+          {
+            "domain": "Case definition / duplicates",
+            "0": "Missing",
+            "1": "Wrong definition",
+            "2": "Correct, duplicate noted",
+            "3": "Correct, duplicate reconciled, documented"
+          },
+          {
+            "domain": "Denominator + calculation",
+            "0": "Missing",
+            "1": "Wrong denominator",
+            "2": "Correct, no CI",
+            "3": "Correct + CI + uncertainty"
+          },
+          {
+            "domain": "Presentation / uncertainty",
+            "0": "Missing",
+            "1": "Misleading graph",
+            "2": "Clear, uncertainty partial",
+            "3": "Clear, honest uncertainty, action"
+          },
+          {
+            "domain": "Reproducibility / privacy",
+            "0": "Missing",
+            "1": "Privacy risk",
+            "2": "Reproducible partial",
+            "3": "Fully reproducible, privacy protected"
+          }
+        ]
+      },
+      "pass_rule": {
+        "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+        "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+        "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+      }
+    },
+    {
+      "pc_id": "PC-5",
+      "pc_name_ar": "تقييم البرامج",
+      "competency_outputs": [
+        "بروتوكول دراسة (سؤال، تصميم، عينة، تحيزات، خطة تحكم بالإرباك)",
+        "تقرير تقييم نقدي لدراسة منشورة (قائمة فحص معلنة)"
+      ],
+      "tasks": [
+        {
+          "task_id": "PC-5-T1",
+          "mode": "guided_training",
+          "rubric_domains": "legacy task standard (T1)",
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-5-T2",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Denominator + calculation",
+            "Presentation / uncertainty"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-5-T3",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Case definition / duplicates",
+            "Denominator + calculation",
+            "Presentation / uncertainty"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        }
+      ],
+      "units_linked": [
+        {
+          "unit_id": 20,
+          "objective": "Use EQUATOR, Evidence / استخدام EQUATOR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 28,
+          "objective": "Formulate PICO / صياغة سؤال PICO",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 30,
+          "objective": "Choose design / اختيار التصميم",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 31,
+          "objective": "Choose sampling / اختيار العينة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 33,
+          "objective": "Distinguish variables validity / تمييز متغيرات صدق",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 38,
+          "objective": "Write proposal / كتابة مقترح",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 42,
+          "objective": "Report observational / إبلاغ رصدي",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 45,
+          "objective": "Appraise & defend / تقييم ودفاع",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 65,
+          "objective": "Identify bias / تحديد تحيز",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 66,
+          "objective": "Control confounding / تحكم بالإرباك",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 67,
+          "objective": "Apply Bradford Hill / تطبيق برادفورد هيل",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 69,
+          "objective": "Choose design / اختيار تصميم",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 70,
+          "objective": "Design cohort / تصميم أترابية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 71,
+          "objective": "Design case-control / تصميم حالات شواهد",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 72,
+          "objective": "Design cross-sectional / تصميم مقطعية",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 77,
+          "objective": "Identify advanced bias / تحديد تحيز متقدم",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 78,
+          "objective": "Distinguish interaction vs confounding / تمييز تفاعل مقابل إرباك",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        }
+      ],
+      "rubric": {
+        "scale": {
+          "0": "0 = Absent / Risk",
+          "1": "1 = Error",
+          "2": "2 = Adequate",
+          "3": "3 = Expert"
+        },
+        "domains": [
+          {
+            "domain": "Raw + change log",
+            "0": "Missing",
+            "1": "Raw edited",
+            "2": "Raw kept, log partial",
+            "3": "Raw kept, full log, reproducible"
+          },
+          {
+            "domain": "Case definition / duplicates",
+            "0": "Missing",
+            "1": "Wrong definition",
+            "2": "Correct, duplicate noted",
+            "3": "Correct, duplicate reconciled, documented"
+          },
+          {
+            "domain": "Denominator + calculation",
+            "0": "Missing",
+            "1": "Wrong denominator",
+            "2": "Correct, no CI",
+            "3": "Correct + CI + uncertainty"
+          },
+          {
+            "domain": "Presentation / uncertainty",
+            "0": "Missing",
+            "1": "Misleading graph",
+            "2": "Clear, uncertainty partial",
+            "3": "Clear, honest uncertainty, action"
+          },
+          {
+            "domain": "Reproducibility / privacy",
+            "0": "Missing",
+            "1": "Privacy risk",
+            "2": "Reproducible partial",
+            "3": "Fully reproducible, privacy protected"
+          }
+        ]
+      },
+      "pass_rule": {
+        "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+        "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+        "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+      }
+    },
+    {
+      "pc_id": "PC-6",
+      "pc_name_ar": "الاستجابة واتخاذ القرار",
+      "competency_outputs": [
+        "SitRep موجَّه لجمهور محدد (ماذا/الرقم بمقامه/الخيارات/التوصية/حدود الدليل)",
+        "ملخص سياسات من 5 أسطر مبني على حساب موثق"
+      ],
+      "tasks": [
+        {
+          "task_id": "PC-6-T1",
+          "mode": "guided_training",
+          "rubric_domains": "legacy task standard (T1)",
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        },
+        {
+          "task_id": "PC-6-T2",
+          "mode": "independent_assessment",
+          "rubric_domains": [
+            "Denominator + calculation",
+            "Presentation / uncertainty"
+          ],
+          "has_reference_key": true,
+          "pass_rule": "غير قابل للتعويض: لا 0 في أي مجال + 2+ في المستهدفات + الخطأ الحرج يمنع الاجتياز"
+        }
+      ],
+      "units_linked": [
+        {
+          "unit_id": 7,
+          "objective": "Use Policy Triangle / استخدام مثلث السياسة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 10,
+          "objective": "Understand IHR 2005 & SDGs / فهم IHR و SDGs",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 15,
+          "objective": "Apply PFA Look-Listen-Link / تطبيق PFA",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 21,
+          "objective": "Vision future PH / رؤية مستقبل",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 25,
+          "objective": "Engage community CHWs / إشراك مجتمع CHWs",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 26,
+          "objective": "Link climate to health / ربط مناخ بالصحة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 37,
+          "objective": "Apply ethics / تطبيق أخلاقيات",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 42,
+          "objective": "Report observational / إبلاغ رصدي",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 43,
+          "objective": "Use EQUATOR / استخدام EQUATOR",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        },
+        {
+          "unit_id": 44,
+          "objective": "Publish / نشر",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 94,
+          "objective": "Write SitRep / كتابة SitRep",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 1
+        },
+        {
+          "unit_id": 99,
+          "objective": "Ensure sustainability / ضمان استدامة",
+          "unit_evidence_status": "authored_draft",
+          "evidence_tasks": 2
+        }
+      ],
+      "rubric": {
+        "scale": {
+          "0": "0 = Absent / Risk",
+          "1": "1 = Error",
+          "2": "2 = Adequate",
+          "3": "3 = Expert"
+        },
+        "domains": [
+          {
+            "domain": "Raw + change log",
+            "0": "Missing",
+            "1": "Raw edited",
+            "2": "Raw kept, log partial",
+            "3": "Raw kept, full log, reproducible"
+          },
+          {
+            "domain": "Case definition / duplicates",
+            "0": "Missing",
+            "1": "Wrong definition",
+            "2": "Correct, duplicate noted",
+            "3": "Correct, duplicate reconciled, documented"
+          },
+          {
+            "domain": "Denominator + calculation",
+            "0": "Missing",
+            "1": "Wrong denominator",
+            "2": "Correct, no CI",
+            "3": "Correct + CI + uncertainty"
+          },
+          {
+            "domain": "Presentation / uncertainty",
+            "0": "Missing",
+            "1": "Misleading graph",
+            "2": "Clear, uncertainty partial",
+            "3": "Clear, honest uncertainty, action"
+          },
+          {
+            "domain": "Reproducibility / privacy",
+            "0": "Missing",
+            "1": "Privacy risk",
+            "2": "Reproducible partial",
+            "3": "Fully reproducible, privacy protected"
+          }
+        ]
+      },
+      "pass_rule": {
+        "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+        "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+        "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+      }
+    }
+  ],
+  "summary": {
+    "pcs": 6,
+    "tasks": 13,
+    "unit_rows_via_pc": 90,
+    "units_total_evidence": 99
+  }
+}

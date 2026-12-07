@@ -192,8 +192,8 @@ check("labs review: 10 approved, 3 blocked (applied_b, applied_c, labs_6_8)",
 /* ---- P5 additions ---- */
 const tasks = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-tasks.json"), "utf8"));
 const t2s = tasks.tasks.filter(t => t.mode === "independent_assessment");
-check("assessment tasks: 6 PCs x (T1 guided + T2 independent) = 12",
-  tasks.tasks.length === 12 && t2s.length === 6 &&
+check("assessment tasks: 6 PCs x (T1 guided + T2 independent) + PC-5 T3 = 13 (P6 review)",
+  tasks.tasks.length === 13 && t2s.length === 7 &&
   tasks.tasks.every(t => t.provisional === true));
 check("T2 tasks: independent performance + new scenario + rubric targets + critical errors",
   t2s.every(t => t.independent_performance === true && t.scenario && t.deliverables.length >= 3 &&
@@ -208,9 +208,10 @@ check("T2 tasks: no T2 scenario duplicates its legacy T1 task text",
 const uev = JSON.parse(fs.readFileSync(path.join(DATA, "unit-evidence.json"), "utf8"));
 check("unit evidence covers all 99 units, all provisional",
   uev.entries.length === 99 && uev.entries.every(e => e.provisional === true));
-check("unit evidence: 77 authored + 22 honest manual-authoring gaps",
+check("unit evidence: 77 anchored + 22 authored in P6 from unit objectives (was manual gap)",
   uev.entries.filter(e => e.status === "authored_draft").length === 77 &&
-  uev.entries.filter(e => e.status === "requires_manual_authoring").length === 22);
+  uev.entries.filter(e => e.status === "authored_p6").length === 22 &&
+  uev.entries.filter(e => e.status === "requires_manual_authoring").length === 0);
 check("unit evidence: every authored entry has at least one concrete task",
   uev.entries.filter(e => e.status === "authored_draft").every(e =>
     Array.isArray(e.evidence_tasks) && e.evidence_tasks.length > 0 &&
@@ -221,6 +222,48 @@ check("unit evidence: lab-linked tasks reference real labs and flag teaching rea
       typeof t.lab_teaching_ready === "boolean")));
 
 [["docs", "assessment-tasks.md"], ["docs", "unit-evidence.md"]].forEach(([d, f]) => {
+  const p = path.join(ROOT, d, f);
+  check(`${d}/${f} exists & non-empty`, fs.existsSync(p) && fs.statSync(p).size > 500);
+});
+
+/* ---- P6 additions ---- */
+check("P5 checks updated: tasks now 13 (PC-5 T3 added in P6 review)",
+  tasks.tasks.length === 13 &&
+  tasks.tasks.filter(t => t.task_id === "PC-5-T3").length === 1);
+
+const keysDoc = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-answer-keys.json"), "utf8"));
+check("answer keys: 13, one per task, all non-compensatory",
+  keysDoc.keys.length === 13 &&
+  keysDoc.keys.every(k => k.non_compensatory === true && k.pass_rule.critical_errors_block === true));
+check("answer keys: every key has marking criteria (0/2/3) and T2/T3 keys have datasets",
+  keysDoc.keys.every(k => Object.keys(k.marking_criteria).length >= 2 &&
+    Object.values(k.marking_criteria).every(m => m["0"] && m["2"] && m["3"])) &&
+  keysDoc.keys.filter(k => k.mode === "independent_assessment").every(k => k.dataset_definition));
+
+const sciReview = JSON.parse(fs.readFileSync(path.join(DATA, "t2-scientific-review.json"), "utf8"));
+check("scientific review: 13 tasks all sound, critical-error + uncertainty testing curated",
+  sciReview.tasks_reviewed.length === 13 &&
+  sciReview.summary.tasks_sound === 13 &&
+  sciReview.tasks_reviewed.every(t => t.critical_errors_testing.length > 0 && t.uncertainty_testing));
+check("scientific review: partial output coverage documented (3), never hidden",
+  sciReview.summary.outputs_total === 12 && sciReview.summary.outputs_full === 9 &&
+  sciReview.summary.outputs_partial.length === 3);
+
+check("unit evidence v2: 77 objective-anchored + 22 authored from objectives",
+  uev.entries.filter(e => e.status === "authored_draft" && e.measures_objective).length === 77 &&
+  uev.entries.filter(e => e.status === "authored_p6").length === 22);
+check("unit evidence v2: PC links only where defensible (4 units), rest null with reason",
+  uev.entries.filter(e => e.competency_link).map(e => e.unit_id).join(",") === "46,49,54,84" &&
+  uev.entries.filter(e => e.status === "authored_p6" && e.competency_link === null)
+    .every(e => e.competency_link_note));
+
+const trace = JSON.parse(fs.readFileSync(path.join(DATA, "traceability.json"), "utf8"));
+check("traceability: 6 PCs x tasks x unit rows, every chain has tasks + rubric + pass rule",
+  trace.chains.length === 6 && trace.summary.tasks === 13 &&
+  trace.chains.every(c => c.tasks.length > 0 && c.rubric.domains.length === 5 && c.pass_rule));
+
+[["docs", "assessment-answer-keys.md"], ["docs", "t2-scientific-review.md"],
+ ["docs", "traceability-matrix.md"], ["docs", "approval-status.md"]].forEach(([d, f]) => {
   const p = path.join(ROOT, d, f);
   check(`${d}/${f} exists & non-empty`, fs.existsSync(p) && fs.statSync(p).size > 500);
 });

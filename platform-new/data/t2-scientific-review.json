@@ -1,0 +1,343 @@
+{
+  "provisional": true,
+  "note": "structural checks automated; critical-error and uncertainty testing curated by hand; partial output coverage documented, never hidden",
+  "tasks_reviewed": [
+    {
+      "task_id": "PC-1-T1",
+      "pc_id": "PC-1",
+      "mode": "guided_training",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "marking_domains_2plus": true
+      },
+      "critical_errors_testing": [
+        "E1 مقام خاطئ: المفتاح يعلن الصيغة (في الوقت/المتوقع = 75%) ومستوى 0 في التصحيح = نسبة بمقام خاطئ"
+      ],
+      "uncertainty_testing": "توصية قابلة للتنفيذ (مستوى 3: معيار نجاح + حدود)",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-1-T2",
+      "pc_id": "PC-1",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1 مقام خاطئ: بيانات 48 خلية متوقع/وارد/في الوقت ومستوى 0 = (وارد/وارد)",
+        "E2 ادعاء فاشية من بيانات غير مكتملة: سرديات المفتاح تعامل انخفاض م3 كفجوة اكتمال لا فاشية"
+      ],
+      "uncertainty_testing": "مستوى 3 في المجال [Presentation/uncertainty]: حدود البيانات + أثر التكرار على النسب",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-2-T1",
+      "pc_id": "PC-2",
+      "mode": "guided_training",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "marking_domains_2plus": true
+      },
+      "critical_errors_testing": [
+        "E1 تضارب جدول/مقدمة: معيار التصحيح التاريخي (فرضية مختبَرة بالأرقام) يرفض الاستنتاج بلا فحص اتساق",
+        "E2 تعريف متغير: مستوى 0 = قائمة خط بلا تعريف موحد"
+      ],
+      "uncertainty_testing": "الفرضية تبقى فرضية (حدود بلا مختبر في المعيار التاريخي)",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-2-T2",
+      "pc_id": "PC-2",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1 تضارب مزروع بلا تصريح: جدول الطعام يجمع 70 مقابل 30 حالة معلنة — كشفه شرط اجتياز (حالة Applied B)",
+        "E2 تعريف متغير: مخرج 1 = تعريف حالة موحد، ومستوى 3 = تحليل حساسية للتعريف"
+      ],
+      "uncertainty_testing": "مستوى 0 = استنتاج سببي قاطع؛ مستوى 2 = حدود (لا مختبر/تحيز تذكر/أعداد)؛ مستوى 3 = ما يقوي الدليل",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-3-T1",
+      "pc_id": "PC-3",
+      "mode": "guided_training",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "marking_domains_2plus": true
+      },
+      "critical_errors_testing": [
+        "E1 تعديل الخام: مستوى 0 = خام مُعدَّل (المعيار التاريخي: خام بلا تغيير)",
+        "E2 حذف بلا توثيق: المعيار التاريخي = سجل تغييرات + CI لا p فقط"
+      ],
+      "uncertainty_testing": "المعيار التاريخي: CI لا p فقط + تفسير بحدوده",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-3-T2",
+      "pc_id": "PC-3",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1 خام محفوظ + سجل: مشكلات مزروعة (مكرران/ناقص/عمر 250) ومستوى 0 = تعديل مباشر",
+        "E2 حذف المفقود صمتًا: 3 صفوف بلا نتيجة تُعرض منفصلة ومستوى 0 = إسقاط صامت"
+      ],
+      "uncertainty_testing": "CI واسع (1.03–3.87) + تفسير ما لا يجيب عنه التحليل + أثر استبعاد المفقود",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-4-T1",
+      "pc_id": "PC-4",
+      "mode": "guided_training",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "marking_domains_2plus": true
+      },
+      "critical_errors_testing": [
+        "E1 مقام صفر/خاطئ: مستوى 0 = أرقام بلا مقام (المعيار التاريخي: مقام + تاريخ + مصدر)"
+      ],
+      "uncertainty_testing": "قرار واحد مع خيارات مرفوضة (مستوى 3)",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-4-T2",
+      "pc_id": "PC-4",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1 مقام صفر/خاطئ: تغطية بمقامات فئات عمرية ومستوى 0 = إجمالي بلا تفكيك"
+      ],
+      "uncertainty_testing": "نقص بيانات مقاطعة معلن كحدود ومستوى 3 = أثر الحدود على القرار",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-5-T1",
+      "pc_id": "PC-5",
+      "mode": "guided_training",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "marking_domains_2plus": true
+      },
+      "critical_errors_testing": [
+        "E1 تصميم لا يجيب السؤال: يُختبر عبر T3 (مهمة البروتوكول) — تقاطع موثق",
+        "E2 تجاهل الإرباك: يُختبر عبر T3 — تقاطع موثق"
+      ],
+      "uncertainty_testing": "توصية مستهدفة بمعيار نجاح (مستوى 3)",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-5-T2",
+      "pc_id": "PC-5",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1/E2 خاصان بمخرج البروتوكول: يُختبران عبر PC-5-T3 — تقاطع موثق (T2 يقيس تقييم البرنامج)"
+      ],
+      "uncertainty_testing": "مستوى 3 = حدود الاستدلال من بيانات تغطية + آلية متابعة",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-5-T3",
+      "pc_id": "PC-5",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1 تصميم مقطعي لا يجيب السؤال السببي: مستوى 0 في التصحيح = يمنع الاجتياز",
+        "E2 تجاهل الإرباك: مخرج 3 = خطة إرباك (عمر/فصل) ومستوى 2+ مطلوب"
+      ],
+      "uncertainty_testing": "حدود OR (≠RR بالنتائج الشائعة) + تحيز ذكري + ما لا يجيب عنه التصميم",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-6-T1",
+      "pc_id": "PC-6",
+      "mode": "guided_training",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "marking_domains_2plus": true
+      },
+      "critical_errors_testing": [
+        "E1 تعميم سببي من ارتباط واحد: EtD تتطلب بيان اليقين (المعيار التاريخي)"
+      ],
+      "uncertainty_testing": "مجال اليقين إلزامي في EtD التاريخية",
+      "verdict": "scientifically_sound_draft"
+    },
+    {
+      "task_id": "PC-6-T2",
+      "pc_id": "PC-6",
+      "mode": "independent_assessment",
+      "structural_checks": {
+        "has_scenario": true,
+        "has_reference_key": true,
+        "has_deliverables_3plus": true,
+        "rubric_domains_2plus": true,
+        "dataset_defines_denominators": true
+      },
+      "critical_errors_testing": [
+        "E1 تعميم سببي: سردية المفتاح = بلا ادعاء سببية قاطعة + مستوى 0 = تعميم قاطع",
+        "E2 إخفاء عدم اليقين: مخرج EtD يتطلب مجال يقين صريح"
+      ],
+      "uncertainty_testing": "يقين منخفض معلن (مصدر ارتباطي) + ما يرفع اليقين (مستوى 3)",
+      "verdict": "scientifically_sound_draft"
+    }
+  ],
+  "output_coverage": [
+    {
+      "pc_id": "PC-1",
+      "output": "تقرير تقييم ترصد شهري (اكتمال/توقيت/فجوات/توصية)",
+      "covered_by": [
+        "PC-1-T1",
+        "PC-1-T2"
+      ],
+      "verdict": "full"
+    },
+    {
+      "pc_id": "PC-1",
+      "output": "جدول متابعة مواقع التقارير المفقودة مع أسباب التأخر",
+      "covered_by": [
+        "PC-1-T2"
+      ],
+      "verdict": "full",
+      "justification": "التوصية في T2 تستوجب تحديد التقارير الفاقدة لكل مقاطعة/أسبوع من جدول 48 خلية مزروع."
+    },
+    {
+      "pc_id": "PC-2",
+      "output": "ملف تحقيق فاشية كامل (تعريف/قائمة خط/منحنى/فرضية)",
+      "covered_by": [
+        "PC-2-T1",
+        "PC-2-T2"
+      ],
+      "verdict": "full"
+    },
+    {
+      "pc_id": "PC-2",
+      "output": "SitRep من صفحة واحدة",
+      "covered_by": [
+        "PC-2-T2"
+      ],
+      "verdict": "full"
+    },
+    {
+      "pc_id": "PC-3",
+      "output": "سير عمل تنظيف قابل لإعادة الإنتاج (خام + سجل)",
+      "covered_by": [
+        "PC-3-T1",
+        "PC-3-T2"
+      ],
+      "verdict": "full"
+    },
+    {
+      "pc_id": "PC-3",
+      "output": "جدول/رسم تحليلي بمقياس مناسب وعدم تضليل",
+      "covered_by": [
+        "PC-3-T2"
+      ],
+      "verdict": "full"
+    },
+    {
+      "pc_id": "PC-4",
+      "output": "حزمة مؤشرات (حادثة/انتشار/CFR/هجوم/RR/OR) بمقامات صحيحة",
+      "covered_by": [
+        "PC-4-T2"
+      ],
+      "verdict": "partial",
+      "justification": "T2 يقيس مقامات التغطية والتفسير؛ CFR/هجوم تقاس في مهام PC-2/PC-3 — تقاطع موثق بلا مهمة مكررة."
+    },
+    {
+      "pc_id": "PC-4",
+      "output": "SitRep بلغة صانع القرار",
+      "covered_by": [
+        "PC-4-T1",
+        "PC-4-T2"
+      ],
+      "verdict": "full"
+    },
+    {
+      "pc_id": "PC-5",
+      "output": "بروتوكول دراسة (سؤال/تصميم/عينة/تحيزات/إرباك)",
+      "covered_by": [
+        "PC-5-T3"
+      ],
+      "verdict": "full",
+      "justification": "أُضيفت T3 في هذه المراجعة لأن T1/T2 لم تكن تقيسان مخرج البروتوكول (فجوة مكتشفة ومعالجة)."
+    },
+    {
+      "pc_id": "PC-5",
+      "output": "تقرير تقييم نقدي لدراسة منشورة",
+      "covered_by": [
+        "PC-5-T3"
+      ],
+      "verdict": "partial",
+      "justification": "خطة التحيزات تقيس مهارة التقييم النقدي جزئيًا؛ التقييم الكامل لدراسة منشورة يحتاج مهمة خاصة — متبقية معلنة."
+    },
+    {
+      "pc_id": "PC-6",
+      "output": "SitRep موجّه لجمهور محدد",
+      "covered_by": [
+        "PC-4-T2"
+      ],
+      "verdict": "partial",
+      "justification": "مهارة الجمهور تقاس في PC-4 — تقاطع موثق بلا مهمة مكررة."
+    },
+    {
+      "pc_id": "PC-6",
+      "output": "ملخص سياسات من 5 أسطر مبني على حساب موثوق",
+      "covered_by": [
+        "PC-6-T1",
+        "PC-6-T2"
+      ],
+      "verdict": "full"
+    }
+  ],
+  "summary": {
+    "tasks_total": 13,
+    "tasks_sound": 13,
+    "tasks_with_issues": [],
+    "outputs_total": 12,
+    "outputs_full": 9,
+    "outputs_partial": [
+      "PC-4: حزمة مؤشرات (حادثة/انتشار/CFR/هجوم/RR/OR) بمقامات صحيحة",
+      "PC-5: تقرير تقييم نقدي لدراسة منشورة",
+      "PC-6: SitRep موجّه لجمهور محدد"
+    ]
+  }
+}

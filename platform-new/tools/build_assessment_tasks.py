@@ -89,6 +89,24 @@ T2 = {
     },
 }
 
+# Supplementary independent task (P6 review finding): PC-5 output 1 (study
+# protocol) was not measured by T1/T2; T3 measures it and its critical errors
+# (design not answering the causal question; ignored confounding).
+T3 = {
+    "PC-5": {
+        "title_ar": "بروتوكول دراسة حالة-شاهد للتسمم الغذائي بعد فاشية مدرسية (أداء مستقل)",
+        "scenario": "بعد فاشية مدرسية (30 حالة من 350)، يُطلب بروتوكول دراسة حالة-شاهد لاختبار ارتباط الطعام المشتبه بالمرض — يجب أن يجيب السؤال السببي ويخطط للإرباك.",
+        "dataset_spec": "بيانات اصطناعية للتخطيط: 30 حالة و60 شاهدًا من غير المصابين من نفس المدرسة؛ توزيع فئات عمرية غير متوازن مزروع كسبب إرباك محتمل.",
+        "deliverables": [
+            "سؤال سببي بصيغة PICO + اختيار التصميم مع تبرير (لماذا حالة-شاهد وليس مقطعيًا).",
+            "خطة عينة (حالات 30، شواهد 60) ومصدر الاختيار ومنع الانحياز.",
+            "خطة إرباك: عامل واحد على الأقل (الفئة العمرية) مع طريقة معالجته (طبقة/توفيق).",
+            "خطة تحليل (OR مع CI + تفسير بحدوده) + أخلاقيات (موافقة ولي الأمر للقاصرين) + حدود.",
+        ],
+        "rubric_domains_targeted": ["Case definition / duplicates", "Denominator + calculation", "Presentation / uncertainty"],
+    },
+}
+
 CAPSTONE_STEPS = [
     "بروتوكول: سؤال + تعريف حالة + مقام + خطة تحليل + أخلاقيات",
     "تحليل: بيانات اصطناعية مع خام محفوظ + سجل تغييرات",
@@ -144,6 +162,21 @@ def main():
             "rubric_domains_targeted": t2["rubric_domains_targeted"],
             "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا.",
         })
+        if pid in T3:
+            t3 = T3[pid]
+            tasks.append({
+                **base,
+                "task_id": f"{pid}-T3",
+                "mode": "independent_assessment",
+                "independent_performance": True,
+                "title_ar": t3["title_ar"],
+                "scenario": t3["scenario"],
+                "dataset_spec": t3["dataset_spec"],
+                "deliverables": t3["deliverables"],
+                "rubric_domains_targeted": t3["rubric_domains_targeted"],
+                "added_in": "P6 academic review — measures PC-5 output 1 (study protocol) not covered by T1/T2",
+                "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا.",
+            })
 
     out = {
         "provisional": True,
@@ -183,8 +216,8 @@ def main():
     ]
     (ROOT / "docs" / "assessment-tasks.md").write_text("\n".join(lines), encoding="utf-8")
 
-    print(f"assessment-tasks.json : {len(tasks)} tasks (6 PCs x T1+T2)")
-    assert len(tasks) == 12
+    print(f"assessment-tasks.json : {len(tasks)} tasks (6 PCs x T1+T2 + PC-5 T3)")
+    assert len(tasks) == 13
     assert all(t["critical_errors_checked"] for t in tasks if t["mode"] == "independent_assessment")
     print("P5 ASSESSMENT TASKS OK")
 

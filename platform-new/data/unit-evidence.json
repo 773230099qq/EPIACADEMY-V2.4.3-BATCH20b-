@@ -12,19 +12,43 @@
       "unit_id": 1,
       "title": "Evolution of Public Health / تطور الصحة العامة",
       "provisional_level": "L1",
-      "bloom_max": "Understand",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Understand historical evolution / فهم التطور التاريخي",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Understand historical evolution / فهم التطور التاريخي) — خط زمني لخمس محطات في تطور الصحة العامة، ولكل محطة سطر يوضح أثرها على ممارسة الصحة العامة (مثال: جون سنو وخرائط الكوليرا → أساس التحقيق الميداني).",
+          "measures_objective": "Understand historical evolution / فهم التطور التاريخي"
+        }
+      ],
+      "acceptance_criterion": "خمس محطات مرتبة زمنيًا، ولكل واحدة أثر ممارسي مذكور لا وصف تاريخي فقط.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 2,
       "title": "Determinants - Dahlgren Whitehead / محددات الصحة",
       "provisional_level": "L1",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply Dahlgren-Whitehead / تطبيق دالجرين",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Apply Dahlgren-Whitehead / تطبيق دالجرين) — تصنيف 8 محددات صحية من حالة مصطنعة (مجتمع محدد) إلى طبقات نموذج Dahlgren-Whitehead مع تبرير كل تصنيف.",
+          "measures_objective": "Apply Dahlgren-Whitehead / تطبيق دالجرين"
+        }
+      ],
+      "acceptance_criterion": "8 محددات موزعة على الطبقات الصحيحة مع تبرير واحد على الأقل يوضح لماذا ليست في طبقة أخرى.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 3,
@@ -43,11 +67,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_5",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_5 (Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Distinguish prevention levels / التمييز بين مستويات الوقاية) — تنفيذ مخرج المختبر skills_lab_5 (Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Distinguish prevention levels / التمييز بين مستويات الوقاية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Distinguish prevention levels / التمييز بين مستويات الوقاية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 4,
@@ -68,29 +95,56 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Measurement - DALY QALY / القياس - DALY QALY» — حساب مستقل باستخدام cfr مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate DALY, CFR, AR / حساب DALY و CFR و AR) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Measurement - DALY QALY / القياس - DALY QALY» — حساب مستقل باستخدام cfr مع تفسير وحدود",
+          "measures_objective": "Calculate DALY, CFR, AR / حساب DALY و CFR و AR"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate DALY, CFR, AR / حساب DALY و CFR و AR",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 5,
       "title": "Health Systems WHO 6 / النظم الصحية WHO 6",
       "provisional_level": "L2",
-      "bloom_max": "Analyze",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Analyze WHO 6 blocks / تحليل WHO 6",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Analyze WHO 6 blocks / تحليل WHO 6) — تقييم نظام صحي مصطنعة باستخدام كتل WHO الست: جدول تقييم لكل كتلة (قوة/فجوة واحدة) + الفجوة الأعلى أولوية مع سبب.",
+          "measures_objective": "Analyze WHO 6 blocks / تحليل WHO 6"
+        }
+      ],
+      "acceptance_criterion": "ست كتل مغطاة، لكل كتلة فجوة محددة، وترتيب أولوية معلل.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 6,
       "title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
       "provisional_level": "L1",
-      "bloom_max": "Analyze",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Distinguish PHC UHC / التمييز بين PHC و UHC",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Distinguish PHC UHC / التمييز بين PHC و UHC) — جدول مقارنة PHC/UHC (3 فروق جوهرية) + تصنيف 6 تدخلات مصطنعة: هل هو PHC أم UHC أم كلاهما، مع السبب.",
+          "measures_objective": "Distinguish PHC UHC / التمييز بين PHC و UHC"
+        }
+      ],
+      "acceptance_criterion": "الفروق الثلاثة دقيقة (نطاق/تمويل/مستوى) وتصنيف الستة تدخلات صحيح مع تسامح خطأ واحد.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 7,
@@ -107,20 +161,35 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Health Policy - Triangle & Stages / السياسات الصحية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Use Policy Triangle / استخدام مثلث السياسة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Health Policy - Triangle & Stages / السياسات الصحية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Use Policy Triangle / استخدام مثلث السياسة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use Policy Triangle / استخدام مثلث السياسة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 8,
       "title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
       "provisional_level": "L1",
-      "bloom_max": "Create",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply planning cycle / تطبيق دورة التخطيط",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Apply planning cycle / تطبيق دورة التخطيط) — تطبيق دورة التخطيط على حملة تطعيم مصطنعة: خمس مراحل، لكل مرحلة مخرج واحد محدد ومؤشر نجاح واحد.",
+          "measures_objective": "Apply planning cycle / تطبيق دورة التخطيط"
+        }
+      ],
+      "acceptance_criterion": "المراحل الخمس بالترتيب الصحيح، ولكل مرحلة مخرج + مؤشر قابل للقياس.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 9,
@@ -139,11 +208,14 @@
           "type": "lab_artifact",
           "lab_id": "lab_c",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_c (Lab C — 2x2 Table) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Assess environmental risks / تقييم مخاطر بيئية) — تنفيذ مخرج المختبر lab_c (Lab C — 2x2 Table) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Assess environmental risks / تقييم مخاطر بيئية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Assess environmental risks / تقييم مخاطر بيئية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 10,
@@ -164,15 +236,19 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Global Health, IHR 2005, SDGs / الصحة العالمية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Understand IHR 2005 & SDGs / فهم IHR و SDGs) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Global Health, IHR 2005, SDGs / الصحة العالمية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Understand IHR 2005 & SDGs / فهم IHR و SDGs"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Global Health, IHR 2005, SDGs / الصحة العالمية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Understand IHR 2005 & SDGs / فهم IHR و SDGs) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Global Health, IHR 2005, SDGs / الصحة العالمية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Understand IHR 2005 & SDGs / فهم IHR و SDGs"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Understand IHR 2005 & SDGs / فهم IHR و SDGs",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 11,
@@ -193,15 +269,19 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Emergencies & Disaster / الطوارئ والكوارث» — ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Manage emergencies / إدارة طوارئ) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Emergencies & Disaster / الطوارئ والكوارث» — ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)",
+          "measures_objective": "Manage emergencies / إدارة طوارئ"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Emergencies & Disaster / الطوارئ والكوارث» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Manage emergencies / إدارة طوارئ) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Emergencies & Disaster / الطوارئ والكوارث» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Manage emergencies / إدارة طوارئ"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Manage emergencies / إدارة طوارئ",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 12,
@@ -218,29 +298,56 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «MNCH - Maternal Newborn Child / صحة الأم والطفل» — حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Understand MNCH indicators / فهم مؤشرات MNCH) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «MNCH - Maternal Newborn Child / صحة الأم والطفل» — حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)",
+          "measures_objective": "Understand MNCH indicators / فهم مؤشرات MNCH"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Understand MNCH indicators / فهم مؤشرات MNCH",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 13,
       "title": "Nutrition - Malnutrition / التغذية",
       "provisional_level": "L2",
-      "bloom_max": "Evaluate",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Assess malnutrition / تقييم سوء تغذية",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Assess malnutrition / تقييم سوء تغذية) — من بيانات قياسات مصطنعة لعشرة أطفال (MUAC ووزن/طول): تصنيف حالة التغذية لكل طفل وفق عتبات WHO واحتساب عدد حالات الهزال.",
+          "measures_objective": "Assess malnutrition / تقييم سوء تغذية"
+        }
+      ],
+      "acceptance_criterion": "عشرة تصنيفات صحيحة وفق العتبات + عدد الهزال صحيح + ذكر أن التصنيف screening لا تشخيص.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 14,
       "title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
       "provisional_level": "L2",
-      "bloom_max": "Understand",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Understand NCDs burden / فهم عبء NCDs",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Understand NCDs burden / فهم عبء NCDs) — من جدول أعباء مصطنعة (وفيات/DALYs لفئات): حساب نسبة عبء الأمراض غير السارية من الإجمالي ورسم عمودي بسيط مع تفسير الاتجاه.",
+          "measures_objective": "Understand NCDs burden / فهم عبء NCDs"
+        }
+      ],
+      "acceptance_criterion": "النسبة محسوبة بمقام صحيح + تفسير اتجاه واحد مذكور بلا تعميم سببي.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 15,
@@ -257,11 +364,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Mental Health - Community, Stepped Care, PFA / الصحة النفسية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply PFA Look-Listen-Link / تطبيق PFA) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Mental Health - Community, Stepped Care, PFA / الصحة النفسية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply PFA Look-Listen-Link / تطبيق PFA"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply PFA Look-Listen-Link / تطبيق PFA",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 16,
@@ -280,29 +390,56 @@
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Link surveillance to PH / ربط الترصد بالصحة العامة) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Link surveillance to PH / ربط الترصد بالصحة العامة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Link surveillance to PH / ربط الترصد بالصحة العامة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 17,
       "title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
       "provisional_level": "L3",
-      "bloom_max": "Create",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design health promotion / تصميم تعزيز صحة",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Design health promotion / تصميم تعزيز صحة) — تصميم نشاط تعزيز صحة للإقلاع عن التدخين في مدرسة: الجمهور، الهدف السلوكي، الرسالة، القناة، ومؤشر تقييم واحد.",
+          "measures_objective": "Design health promotion / تصميم تعزيز صحة"
+        }
+      ],
+      "acceptance_criterion": "عناصر الخمسة مكتملة والمؤشر قابل للقياس (مثال: % تلاميذ يفهمون ضرر التدخين بعد شهر).",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 18,
       "title": "Health Equity & Social Justice / العدالة الصحية",
       "provisional_level": "L3",
-      "bloom_max": "Analyze",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Analyze equity / تحليل عدالة",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Analyze equity / تحليل عدالة) — من جدول تغطية تطعيم حسب خمس فئات ثراء مصطنعة: حساب الفجوة بين الأغنى والأفقر وكتابة تفسير للتفاوت بعاملين محتملين.",
+          "measures_objective": "Analyze equity / تحليل عدالة"
+        }
+      ],
+      "acceptance_criterion": "الفجوة محسوبة بمقامات صحيحة + عاملان محتملان معلنان كفرضيات لا كأسباب مثبتة.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 19,
@@ -323,15 +460,19 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Epidemiology for Public Health / الوبائيات للصحة العامة» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply epi measures / تطبيق قياسات وبائية) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Epidemiology for Public Health / الوبائيات للصحة العامة» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply epi measures / تطبيق قياسات وبائية"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Epidemiology for Public Health / الوبائيات للصحة العامة» — حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply epi measures / تطبيق قياسات وبائية) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Epidemiology for Public Health / الوبائيات للصحة العامة» — حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply epi measures / تطبيق قياسات وبائية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply epi measures / تطبيق قياسات وبائية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 20,
@@ -348,11 +489,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research & Evidence-Based PH / البحث والصحة المبنية على دليل» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Use EQUATOR, Evidence / استخدام EQUATOR) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research & Evidence-Based PH / البحث والصحة المبنية على دليل» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Use EQUATOR, Evidence / استخدام EQUATOR"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use EQUATOR, Evidence / استخدام EQUATOR",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 21,
@@ -369,11 +513,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Leadership & Future of PH / القيادة ومستقبل الصحة العامة» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Vision future PH / رؤية مستقبل) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Leadership & Future of PH / القيادة ومستقبل الصحة العامة» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Vision future PH / رؤية مستقبل"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Vision future PH / رؤية مستقبل",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 22,
@@ -387,11 +534,14 @@
           "type": "lab_artifact",
           "lab_id": "applied_d",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_d (Applied D — Intervention Evaluation: Coverage + Effectiveness — التطبيق د — تقييم تدخل: التغطية + الفعالية) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Calculate cost-effectiveness / حساب تكلفة-فعالية) — تنفيذ مخرج المختبر applied_d (Applied D — Intervention Evaluation: Coverage + Effectiveness — التطبيق د — تقييم تدخل: التغطية + الفعالية) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Calculate cost-effectiveness / حساب تكلفة-فعالية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate cost-effectiveness / حساب تكلفة-فعالية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 23,
@@ -410,26 +560,42 @@
           "type": "lab_artifact",
           "lab_id": "lab_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply quality tools / تطبيق أدوات الجودة) — تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply quality tools / تطبيق أدوات الجودة"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_1",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply quality tools / تطبيق أدوات الجودة) — تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply quality tools / تطبيق أدوات الجودة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply quality tools / تطبيق أدوات الجودة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 24,
       "title": "Health Information System HIS / نظام المعلومات الصحية",
       "provisional_level": "L3",
-      "bloom_max": "Create",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design HIS / تصميم HIS",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Design HIS / تصميم HIS) — تصميم تدفق بيانات لنظام معلومات صحية مصغر: مصادر → تدفقات → تخزين → استخراج تقارير، مع 3 متطلبات جودة بيانات.",
+          "measures_objective": "Design HIS / تصميم HIS"
+        }
+      ],
+      "acceptance_criterion": "المكونات الأربعة موجودة والمتطلبات الثلاثة قابلة للتحقق (اكتمال/توقيت/دقة).",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 25,
@@ -446,11 +612,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Community Health & CHWs / صحة المجتمع والعاملون المجتمعون» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Engage community CHWs / إشراك مجتمع CHWs) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Community Health & CHWs / صحة المجتمع والعاملون المجتمعون» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Engage community CHWs / إشراك مجتمع CHWs"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Engage community CHWs / إشراك مجتمع CHWs",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 26,
@@ -467,11 +636,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Climate Change & Health / تغير المناخ والصحة» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Link climate to health / ربط مناخ بالصحة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Climate Change & Health / تغير المناخ والصحة» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Link climate to health / ربط مناخ بالصحة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Link climate to health / ربط مناخ بالصحة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 27,
@@ -488,11 +660,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «One Health & AMR / صحة واحدة ومقاومة مضادات» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply One Health & AMR / تطبيق صحة واحدة و AMR) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «One Health & AMR / صحة واحدة ومقاومة مضادات» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply One Health & AMR / تطبيق صحة واحدة و AMR"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply One Health & AMR / تطبيق صحة واحدة و AMR",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 28,
@@ -513,24 +688,40 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research Question - PICO FINER / سؤال البحث - PICO FINER» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Formulate PICO / صياغة سؤال PICO) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research Question - PICO FINER / سؤال البحث - PICO FINER» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Formulate PICO / صياغة سؤال PICO"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research Question - PICO FINER / سؤال البحث - PICO FINER» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Formulate PICO / صياغة سؤال PICO) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Research Question - PICO FINER / سؤال البحث - PICO FINER» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Formulate PICO / صياغة سؤال PICO"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Formulate PICO / صياغة سؤال PICO",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 29,
       "title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
       "provisional_level": "L3",
-      "bloom_max": "Evaluate",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Conduct systematic review / إجراء مراجعة منهجية",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Conduct systematic review / إجراء مراجعة منهجية) — بروتوكول مراجعة منهجية مصغرة: PICO + معايير إدراج/استبعاد + مخطط PRISMA (أعداد تقديرية مرسومة أو جدول).",
+          "measures_objective": "Conduct systematic review / إجراء مراجعة منهجية"
+        }
+      ],
+      "acceptance_criterion": "PICO مكتمل + معايير إدراج/استبعاد قابلة للتطبيق + مخطط PRISMA بأربع مراحل على الأقل.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 30,
@@ -547,11 +738,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Choose design / اختيار التصميم) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Choose design / اختيار التصميم"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Choose design / اختيار التصميم",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 31,
@@ -574,15 +768,19 @@
           "type": "lab_artifact",
           "lab_id": "applied_c",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Choose sampling / اختيار العينة) — تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Choose sampling / اختيار العينة"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sampling - Random Stratified Cluster Systematic / العينات» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+          "task": "إثبات الهدف (Choose sampling / اختيار العينة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sampling - Random Stratified Cluster Systematic / العينات» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود",
+          "measures_objective": "Choose sampling / اختيار العينة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Choose sampling / اختيار العينة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 32,
@@ -599,11 +797,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sample Size - n=Z²pq/d² - 384 / حجم العينة» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate sample size / حساب حجم عينة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sample Size - n=Z²pq/d² - 384 / حجم العينة» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود",
+          "measures_objective": "Calculate sample size / حساب حجم عينة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate sample size / حساب حجم عينة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 33,
@@ -620,11 +821,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Variables - Validity Reliability / المتغيرات - الصدق والثبات» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Distinguish variables validity / تمييز متغيرات صدق) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Variables - Validity Reliability / المتغيرات - الصدق والثبات» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Distinguish variables validity / تمييز متغيرات صدق"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Distinguish variables validity / تمييز متغيرات صدق",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 34,
@@ -643,17 +847,21 @@
           "type": "lab_artifact",
           "lab_id": "lab_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Design tools / تصميم أدوات) — تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Design tools / تصميم أدوات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_1",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Design tools / تصميم أدوات) — تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Design tools / تصميم أدوات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design tools / تصميم أدوات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 35,
@@ -672,20 +880,35 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Conduct qualitative / إجراء نوعي) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Conduct qualitative / إجراء نوعي"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Conduct qualitative / إجراء نوعي",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 36,
       "title": "Mixed Methods - Triangulation / المناهج المختلطة",
       "provisional_level": "L3",
-      "bloom_max": "Create",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design mixed methods / تصميم مختلط",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Design mixed methods / تصميم مختلط) — تصميم دراسة مناهج مختلطة لتردد التطعيم: مكوّن كمي + مكوّن نوعي + نقطة تقاطع (triangulation) واحدة محددة.",
+          "measures_objective": "Design mixed methods / تصميم مختلط"
+        }
+      ],
+      "acceptance_criterion": "المكونان محددان بأدواتهما + نقطة التقاطع تُجيب سؤالًا واحدًا لا يجيبه أي منهما منفردًا.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 37,
@@ -702,11 +925,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Ethics - IRB Informed Consent / أخلاقيات البحث» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply ethics / تطبيق أخلاقيات) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Ethics - IRB Informed Consent / أخلاقيات البحث» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply ethics / تطبيق أخلاقيات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply ethics / تطبيق أخلاقيات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 38,
@@ -723,11 +949,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Proposal Writing - 8 Sections / كتابة مقترح بحثي» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Write proposal / كتابة مقترح) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Proposal Writing - 8 Sections / كتابة مقترح بحثي» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Write proposal / كتابة مقترح"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Write proposal / كتابة مقترح",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 39,
@@ -746,17 +975,21 @@
           "type": "lab_artifact",
           "lab_id": "lab_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Manage data / إدارة بيانات) — تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Manage data / إدارة بيانات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_1",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Manage data / إدارة بيانات) — تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Manage data / إدارة بيانات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Manage data / إدارة بيانات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 40,
@@ -775,20 +1008,35 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Plan analysis / تخطيط تحليل) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Plan analysis / تخطيط تحليل"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Plan analysis / تخطيط تحليل",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 41,
       "title": "RCTs - CONSORT / التجارب العشوائية",
       "provisional_level": "L3",
-      "bloom_max": "Create",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design RCT / تصميم RCT",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Design RCT / تصميم RCT) — تصميم تجربة عشوائية مصغرة: PICO + طريقة التوزيع العشوائي + التعمية + مخطط CONSORT + الناتج الأولي.",
+          "measures_objective": "Design RCT / تصميم RCT"
+        }
+      ],
+      "acceptance_criterion": "التوزيع العشوائي والتعمية محددان ميكانيكيًا (لا عموميات) + ناتج أولي واحد معلن.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 42,
@@ -811,11 +1059,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_4",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Report observational / إبلاغ رصدي) — تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Report observational / إبلاغ رصدي"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Report observational / إبلاغ رصدي",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 43,
@@ -842,17 +1093,21 @@
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Use EQUATOR / استخدام EQUATOR) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Use EQUATOR / استخدام EQUATOR"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_4",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Use EQUATOR / استخدام EQUATOR) — تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Use EQUATOR / استخدام EQUATOR"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use EQUATOR / استخدام EQUATOR",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 44,
@@ -869,11 +1124,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Publication & Dissemination / النشر والنشر العلمي» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Publish / نشر) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Publication & Dissemination / النشر والنشر العلمي» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Publish / نشر"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Publish / نشر",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 45,
@@ -890,20 +1148,39 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Appraise & defend / تقييم ودفاع) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Appraise & defend / تقييم ودفاع"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Appraise & defend / تقييم ودفاع",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 46,
       "title": "Mean Median Mode / المتوسط الوسيط المنوال",
       "provisional_level": "L1",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate central tendency / حساب النزعة المركزية",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Calculate central tendency / حساب النزعة المركزية) — من مجموعة قيم مصطنعة (10 قيم فيها قيمة شاذة واحدة): حساب المتوسط والوسيط والمنوال واختيار المقياس الأنسب مع التبرير.",
+          "measures_objective": "Calculate central tendency / حساب النزعة المركزية"
+        }
+      ],
+      "acceptance_criterion": "الحسابات الثلاثة صحيحة + اختيار الوسيط مع التبرير الصحيح (أثر القيمة الشاذة على المتوسط).",
+      "competency_link": {
+        "pc": "PC-3",
+        "pc_name_ar": "تحليل البيانات",
+        "basis": "هدف الوحدة ينتمي إلى مجال الكفاءة صراحة"
+      },
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 47,
@@ -920,29 +1197,60 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Variance SD Range IQR / التباين والانحراف المعياري» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Calculate dispersion / حساب التشتت) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Variance SD Range IQR / التباين والانحراف المعياري» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Calculate dispersion / حساب التشتت"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate dispersion / حساب التشتت",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 48,
       "title": "Probability - Bayes / الاحتمالات - بايز",
       "provisional_level": "L1",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate probability / حساب احتمال",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Calculate probability / حساب احتمال) — من اختبار مصطنعة (حساسية 90%، نوعية 95%) وانتشار 1%: حساب القيمة التنبؤية للموجب (PPV) بصيغة Bayes وتفسير معناه عند انتشار منخفض.",
+          "measures_objective": "Calculate probability / حساب احتمال"
+        }
+      ],
+      "acceptance_criterion": "PPV ≈ 15.4% محسوب بالصيغة الصحيحة + التفسير: معظم النتائج الموجبة إيجابيات كاذبة عند انتشار منخفض.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 49,
       "title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
       "provisional_level": "L1",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use Z score / استخدام Z",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Use Z score / استخدام Z) — حساب Z-score لوزن طفل من متوسط وانحراف معياري معطيين + تحويله إلى تفسير منحنى نمو (أي مئين تقريبًا).",
+          "measures_objective": "Use Z score / استخدام Z"
+        }
+      ],
+      "acceptance_criterion": "Z محسوب صحيحًا + التفسير المئيني صحيح + ذكر حدود التفسير بناءً على جدول قياسي.",
+      "competency_link": {
+        "pc": "PC-3",
+        "pc_name_ar": "تحليل البيانات",
+        "basis": "هدف الوحدة ينتمي إلى مجال الكفاءة صراحة"
+      },
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 50,
@@ -963,19 +1271,24 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate CI / حساب CI) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Calculate CI / حساب CI"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام proportion_ci مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate CI / حساب CI) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام proportion_ci مع تفسير وحدود",
+          "measures_objective": "Calculate CI / حساب CI"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام standardized_rate مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate CI / حساب CI) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري» — حساب مستقل باستخدام standardized_rate مع تفسير وحدود",
+          "measures_objective": "Calculate CI / حساب CI"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate CI / حساب CI",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 51,
@@ -987,11 +1300,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «P-value & Hypothesis Testing / قيمة P واختبار الفرضية» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Interpret p-value correctly / تفسير P صحيح) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «P-value & Hypothesis Testing / قيمة P واختبار الفرضية» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Interpret p-value correctly / تفسير P صحيح"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret p-value correctly / تفسير P صحيح",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 52,
@@ -1008,11 +1324,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «T-test - Paired Independent / اختبار T» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Choose t-test / اختيار T) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «T-test - Paired Independent / اختبار T» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Choose t-test / اختيار T"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Choose t-test / اختيار T",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 53,
@@ -1029,20 +1348,39 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Chi-Square & Fisher / اختبار مربع كاي» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Calculate Chi-square / حساب Chi-square) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Chi-Square & Fisher / اختبار مربع كاي» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Calculate Chi-square / حساب Chi-square"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate Chi-square / حساب Chi-square",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 54,
       "title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
       "provisional_level": "L3",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use ANOVA / استخدام ANOVA",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Use ANOVA / استخدام ANOVA) — من جدول 3 مجموعات (وسائل/انحرافات/أعداد) مصطنعة: حساب F تقريبي أو تفسير F معطى + قرار رفض/عدم رفض بحدوده.",
+          "measures_objective": "Use ANOVA / استخدام ANOVA"
+        }
+      ],
+      "acceptance_criterion": "القرار متسق مع F ودرجات الحرية + ذكر أن الدلالة لا تعني حجم الأثر.",
+      "competency_link": {
+        "pc": "PC-3",
+        "pc_name_ar": "تحليل البيانات",
+        "basis": "هدف الوحدة ينتمي إلى مجال الكفاءة صراحة"
+      },
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 55,
@@ -1054,11 +1392,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Correlation - Pearson Spearman / الارتباط» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Interpret correlation / تفسير ارتباط) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Correlation - Pearson Spearman / الارتباط» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Interpret correlation / تفسير ارتباط"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret correlation / تفسير ارتباط",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 56,
@@ -1077,11 +1418,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_3",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret regression / تفسير انحدار) — تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret regression / تفسير انحدار"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret regression / تفسير انحدار",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 57,
@@ -1102,11 +1446,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «RR OR RD AF - Effect Measures / RR OR RD AF» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate RR OR / حساب RR OR) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «RR OR RD AF - Effect Measures / RR OR RD AF» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Calculate RR OR / حساب RR OR"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate RR OR / حساب RR OR",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 58,
@@ -1118,11 +1465,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sensitivity Specificity PPV NPV / الحساسية والنوعية» — حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate diagnostic accuracy / حساب دقة تشخيص) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sensitivity Specificity PPV NPV / الحساسية والنوعية» — حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود",
+          "measures_objective": "Calculate diagnostic accuracy / حساب دقة تشخيص"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate diagnostic accuracy / حساب دقة تشخيص",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 59,
@@ -1143,11 +1493,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sample Size - Power / حجم العينة - القوة» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate sample size / حساب حجم عينة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sample Size - Power / حجم العينة - القوة» — حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود",
+          "measures_objective": "Calculate sample size / حساب حجم عينة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate sample size / حساب حجم عينة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 60,
@@ -1164,11 +1517,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Non-parametric Tests / اختبارات لا معلمية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Choose non-parametric / اختيار لا معلمي) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Non-parametric Tests / اختبارات لا معلمية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Choose non-parametric / اختيار لا معلمي"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Choose non-parametric / اختيار لا معلمي",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 61,
@@ -1187,11 +1543,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret Kaplan-Meier / تفسير كابلان-ماير) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret Kaplan-Meier / تفسير كابلان-ماير"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret Kaplan-Meier / تفسير كابلان-ماير",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 62,
@@ -1210,20 +1569,35 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_3",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret adjusted OR / تفسير OR معدل) — تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret adjusted OR / تفسير OR معدل"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret adjusted OR / تفسير OR معدل",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 63,
       "title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
       "provisional_level": "L3",
-      "bloom_max": "Evaluate",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Avoid pitfalls / تجنب أخطاء",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Avoid pitfalls / تجنب أخطاء) — نقد فقرة استنتاج مصطنعة معيبة: تحديد 3 أخطاء شائعة منها (خلط الارتباط بالسببية، تعميم من عينة، تجاهل عدم اليقين) مع التصحيح.",
+          "measures_objective": "Avoid pitfalls / تجنب أخطاء"
+        }
+      ],
+      "acceptance_criterion": "الأخطاء الثلاثة محددة بأسمائها + تصحيح واحد مكتوب لكل خطأ.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 64,
@@ -1244,11 +1618,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Association Measures - RR OR RD AF / قياسات الارتباط» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate RR OR RD AF / حساب RR OR RD AF) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Association Measures - RR OR RD AF / قياسات الارتباط» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Calculate RR OR RD AF / حساب RR OR RD AF"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate RR OR RD AF / حساب RR OR RD AF",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 65,
@@ -1265,11 +1642,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Bias - Selection Information / التحيز - اختيار معلومات» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Identify bias / تحديد تحيز) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Bias - Selection Information / التحيز - اختيار معلومات» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Identify bias / تحديد تحيز"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Identify bias / تحديد تحيز",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 66,
@@ -1288,11 +1668,14 @@
           "type": "lab_artifact",
           "lab_id": "applied_c",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Control confounding / تحكم بالإرباك) — تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Control confounding / تحكم بالإرباك"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Control confounding / تحكم بالإرباك",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 67,
@@ -1309,11 +1692,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply Bradford Hill / تطبيق برادفورد هيل) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply Bradford Hill / تطبيق برادفورد هيل"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply Bradford Hill / تطبيق برادفورد هيل",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 68,
@@ -1330,11 +1716,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Interpret correctly / تفسير صحيح) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Interpret correctly / تفسير صحيح"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret correctly / تفسير صحيح",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 69,
@@ -1351,11 +1740,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Study Designs Overview / نظرة عامة على التصاميم» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Choose design / اختيار تصميم) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Study Designs Overview / نظرة عامة على التصاميم» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Choose design / اختيار تصميم"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Choose design / اختيار تصميم",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 70,
@@ -1374,17 +1766,21 @@
           "type": "lab_artifact",
           "lab_id": "applied_b",
           "lab_teaching_ready": false,
-          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Design cohort / تصميم أترابية) — تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Design cohort / تصميم أترابية"
         },
         {
           "type": "lab_artifact",
           "lab_id": "applied_c",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Design cohort / تصميم أترابية) — تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Design cohort / تصميم أترابية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design cohort / تصميم أترابية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 71,
@@ -1401,11 +1797,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Case-Control Studies / دراسات حالات شواهد» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Design case-control / تصميم حالات شواهد) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Case-Control Studies / دراسات حالات شواهد» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Design case-control / تصميم حالات شواهد"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design case-control / تصميم حالات شواهد",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 72,
@@ -1422,11 +1821,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Cross-Sectional Studies / دراسات مقطعية» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Design cross-sectional / تصميم مقطعية) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Cross-Sectional Studies / دراسات مقطعية» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Design cross-sectional / تصميم مقطعية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Design cross-sectional / تصميم مقطعية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 73,
@@ -1443,15 +1845,19 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Incidence Prevalence / الحدوث والانتشار» — حساب مستقل باستخدام incidence_density مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate incidence prevalence / حساب حدوث انتشار) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Incidence Prevalence / الحدوث والانتشار» — حساب مستقل باستخدام incidence_density مع تفسير وحدود",
+          "measures_objective": "Calculate incidence prevalence / حساب حدوث انتشار"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Incidence Prevalence / الحدوث والانتشار» — حساب مستقل باستخدام prevalence مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate incidence prevalence / حساب حدوث انتشار) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Incidence Prevalence / الحدوث والانتشار» — حساب مستقل باستخدام prevalence مع تفسير وحدود",
+          "measures_objective": "Calculate incidence prevalence / حساب حدوث انتشار"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate incidence prevalence / حساب حدوث انتشار",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 74,
@@ -1468,11 +1874,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Screening - Sensitivity Specificity / الفرز - حساسية نوعية» — حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود"
+          "task": "إثبات الهدف (Calculate screening / حساب فرز) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Screening - Sensitivity Specificity / الفرز - حساسية نوعية» — حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود",
+          "measures_objective": "Calculate screening / حساب فرز"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate screening / حساب فرز",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 75,
@@ -1491,23 +1900,28 @@
           "type": "lab_artifact",
           "lab_id": "lab_b",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply 10 steps / تطبيق 10 خطوات) — تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply 10 steps / تطبيق 10 خطوات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "applied_b",
           "lab_teaching_ready": false,
-          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply 10 steps / تطبيق 10 خطوات) — تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply 10 steps / تطبيق 10 خطوات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_4",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply 10 steps / تطبيق 10 خطوات) — تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply 10 steps / تطبيق 10 خطوات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply 10 steps / تطبيق 10 خطوات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 76,
@@ -1526,11 +1940,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret survival / تفسير بقاء) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret survival / تفسير بقاء"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret survival / تفسير بقاء",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 77,
@@ -1547,11 +1964,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Advanced Bias - Lead Time Length Time / تحيز متقدم» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Identify advanced bias / تحديد تحيز متقدم) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Advanced Bias - Lead Time Length Time / تحيز متقدم» — بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)",
+          "measures_objective": "Identify advanced bias / تحديد تحيز متقدم"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Identify advanced bias / تحديد تحيز متقدم",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 78,
@@ -1570,20 +1990,35 @@
           "type": "lab_artifact",
           "lab_id": "applied_c",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Distinguish interaction vs confounding / تمييز تفاعل مقابل إرباك) — تنفيذ مخرج المختبر applied_c (Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Distinguish interaction vs confounding / تمييز تفاعل مقابل إرباك"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Distinguish interaction vs confounding / تمييز تفاعل مقابل إرباك",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 79,
       "title": "Evidence Pyramid & Hierarchy / هرم الدليل",
       "provisional_level": "L3",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use evidence pyramid / استخدام هرم دليل",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Use evidence pyramid / استخدام هرم دليل) — ترتيب 5 تصاميم دراسية على هرم الدليل لسؤال علاجي معطى + تبرير الترتيب وحدود الهرم (حجم/جودة لا النوع وحده).",
+          "measures_objective": "Use evidence pyramid / استخدام هرم دليل"
+        }
+      ],
+      "acceptance_criterion": "الترتيب صحيح للسؤال العلاجي + تبرير يذكر أن جودة الدراسة لا نوعها وحده يحدد القوة.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 80,
@@ -1602,20 +2037,35 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret forest plot / تفسير مخطط غابة) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret forest plot / تفسير مخطط غابة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret forest plot / تفسير مخطط غابة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 81,
       "title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
       "provisional_level": "L3",
-      "bloom_max": "Evaluate",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Appraise studies / تقييم دراسات",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Appraise studies / تقييم دراسات) — تقييم CASP لدراسة cohort مصطنعة (ملخص 300 كلمة): الإجابة عن 5 أسئلة CASP معلنة مع دليل من النص.",
+          "measures_objective": "Appraise studies / تقييم دراسات"
+        }
+      ],
+      "acceptance_criterion": "خمسة أسئلة مُجابة بـ نعم/لا/لا أعرف + دليل نصي لكل إجابة + قرار نهائي بمصداقية النتائج.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 82,
@@ -1634,11 +2084,14 @@
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Define surveillance types / تعريف أنواع الترصد) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Define surveillance types / تعريف أنواع الترصد"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Define surveillance types / تعريف أنواع الترصد",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 83,
@@ -1657,20 +2110,38 @@
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Calculate completeness timeliness / حساب اكتمال التزام وقت) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Calculate completeness timeliness / حساب اكتمال التزام وقت"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Calculate completeness timeliness / حساب اكتمال التزام وقت",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 84,
       "title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
       "provisional_level": "L2",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use EWARS / استخدام EWARS",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Use EWARS / استخدام EWARS) — من جدول تنبيهات EWARS مصطنعة (أسبوع × تنبيهات مؤكدة/غير مؤكدة/زمن التحقيق): حساب قيم الإشارة واقتراح عتبة تنبيه واحدة بتبرير.",
+          "measures_objective": "Use EWARS / استخدام EWARS"
+        }
+      ],
+      "acceptance_criterion": "الحسابات بمقامات صحيحة + العتبة مقترحة بتبرير يوازن الحساسية والإنذارات الكاذبة.",
+      "competency_link": {
+        "pc": "PC-1",
+        "pc_name_ar": "الترصد الوبائي",
+        "basis": "هدف الوحدة ينتمي إلى مجال الكفاءة صراحة"
+      },
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 85,
@@ -1697,21 +2168,26 @@
           "type": "lab_artifact",
           "lab_id": "lab_b",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply IDSR / تطبيق IDSR) — تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply IDSR / تطبيق IDSR"
         },
         {
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply IDSR / تطبيق IDSR) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply IDSR / تطبيق IDSR"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل» — حساب مستقل باستخدام rate_per_1000 مع تفسير وحدود"
+          "task": "إثبات الهدف (Apply IDSR / تطبيق IDSR) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل» — حساب مستقل باستخدام rate_per_1000 مع تفسير وحدود",
+          "measures_objective": "Apply IDSR / تطبيق IDSR"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply IDSR / تطبيق IDSR",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 86,
@@ -1728,11 +2204,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد» — ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Apply case definitions / تطبيق تعاريف حالات) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد» — ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)",
+          "measures_objective": "Apply case definitions / تطبيق تعاريف حالات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply case definitions / تطبيق تعاريف حالات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 87,
@@ -1751,17 +2230,21 @@
           "type": "lab_artifact",
           "lab_id": "lab_b",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret epi curve / تفسير منحنى وبائي) — تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret epi curve / تفسير منحنى وبائي"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_5",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_5 (Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Interpret epi curve / تفسير منحنى وبائي) — تنفيذ مخرج المختبر skills_lab_5 (Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Interpret epi curve / تفسير منحنى وبائي"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret epi curve / تفسير منحنى وبائي",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 88,
@@ -1780,17 +2263,21 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Create spot map / إنشاء خريطة بقعية) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Create spot map / إنشاء خريطة بقعية"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_3",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Create spot map / إنشاء خريطة بقعية) — تنفيذ مخرج المختبر skills_lab_3 (Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Create spot map / إنشاء خريطة بقعية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Create spot map / إنشاء خريطة بقعية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 89,
@@ -1809,11 +2296,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_2",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Describe by person / وصف حسب شخص) — تنفيذ مخرج المختبر skills_lab_2 (Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Describe by person / وصف حسب شخص"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Describe by person / وصف حسب شخص",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 90,
@@ -1830,11 +2320,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Lab - RDT Culture PCR / المختبر - RDT Culture PCR» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Interpret lab / تفسير مختبر) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Lab - RDT Culture PCR / المختبر - RDT Culture PCR» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Interpret lab / تفسير مختبر"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Interpret lab / تفسير مختبر",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 91,
@@ -1853,23 +2346,28 @@
           "type": "lab_artifact",
           "lab_id": "lab_b",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply thresholds / تطبيق عتبات) — تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply thresholds / تطبيق عتبات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "applied_b",
           "lab_teaching_ready": false,
-          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply thresholds / تطبيق عتبات) — تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply thresholds / تطبيق عتبات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_4",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply thresholds / تطبيق عتبات) — تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply thresholds / تطبيق عتبات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply thresholds / تطبيق عتبات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 92,
@@ -1888,23 +2386,28 @@
           "type": "lab_artifact",
           "lab_id": "lab_b",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply 10 steps / تطبيق 10 خطوات) — تنفيذ مخرج المختبر lab_b (Lab B — Epi Curve + Rates) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply 10 steps / تطبيق 10 خطوات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "applied_b",
           "lab_teaching_ready": false,
-          "task": "تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply 10 steps / تطبيق 10 خطوات) — تنفيذ مخرج المختبر applied_b (Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply 10 steps / تطبيق 10 خطوات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_4",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Apply 10 steps / تطبيق 10 خطوات) — تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Apply 10 steps / تطبيق 10 خطوات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply 10 steps / تطبيق 10 خطوات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 93,
@@ -1921,11 +2424,14 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Control Measures - WASH RRT ORS / إجراءات المكافحة» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+          "task": "إثبات الهدف (Apply control / تطبيق مكافحة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Control Measures - WASH RRT ORS / إجراءات المكافحة» — حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+          "measures_objective": "Apply control / تطبيق مكافحة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply control / تطبيق مكافحة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 94,
@@ -1944,11 +2450,14 @@
           "type": "lab_artifact",
           "lab_id": "skills_lab_4",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Write SitRep / كتابة SitRep) — تنفيذ مخرج المختبر skills_lab_4 (Applied Skills Lab 4 — Outbreak SitRep) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Write SitRep / كتابة SitRep"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Write SitRep / كتابة SitRep",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 95,
@@ -1965,20 +2474,35 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «AAR - After Action Review / مراجعة بعد العمل» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Conduct AAR / إجراء مراجعة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «AAR - After Action Review / مراجعة بعد العمل» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Conduct AAR / إجراء مراجعة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Conduct AAR / إجراء مراجعة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 96,
       "title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
       "provisional_level": "L3",
-      "bloom_max": "Apply",
-      "status": "requires_manual_authoring",
+      "status": "authored_p6",
       "reason": "لا مجال كفاءة مكتشف من عنوان/أهداف الوحدة — التأليف اليدوي مطلوب لتجنب نسب غير مثبتة.",
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Apply One Health / تطبيق صحة واحدة",
+      "bloom_max_prior": "undetected",
+      "evidence_tasks": [
+        {
+          "type": "authored_performance_task",
+          "task": "إثبات الهدف (Apply One Health / تطبيق صحة واحدة) — خريطة سيناريو داء حيواني المصدر عبر المحاور الثلاثة (إنسان/حيوان/بيئة) + نقطتا تدخل: واحدة بين الحيوان والإنسان وواحدة بيئية.",
+          "measures_objective": "Apply One Health / تطبيق صحة واحدة"
+        }
+      ],
+      "acceptance_criterion": "المحاور الثلاثة مغطاة + نقطتا التدخل محددتان بموضع التدخل والتدخل المقترح.",
+      "competency_link": null,
+      "competency_link_note": "لا يُنسب للوحدة كفاءة عملية دون مراجعة — لا ربط مصطنع لإكمال العدد",
+      "assessment_mode": "روبريك 0-3 مرتكز على هدف الوحدة؛ مجالات الروبريك PC تُطبق فقط حيث ينطبق المجال"
     },
     {
       "unit_id": 97,
@@ -2001,23 +2525,28 @@
           "type": "lab_artifact",
           "lab_id": "lab_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Assess data quality / تقييم جودة بيانات) — تنفيذ مخرج المختبر lab_a (Lab A — Line List QC) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Assess data quality / تقييم جودة بيانات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Assess data quality / تقييم جودة بيانات) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Assess data quality / تقييم جودة بيانات"
         },
         {
           "type": "lab_artifact",
           "lab_id": "skills_lab_1",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Assess data quality / تقييم جودة بيانات) — تنفيذ مخرج المختبر skills_lab_1 (Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Assess data quality / تقييم جودة بيانات"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Assess data quality / تقييم جودة بيانات",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 98,
@@ -2036,11 +2565,14 @@
           "type": "lab_artifact",
           "lab_id": "applied_a",
           "lab_teaching_ready": true,
-          "task": "تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3."
+          "task": "إثبات الهدف (Use digital tools / استخدام أدوات رقمية) — تنفيذ مخرج المختبر applied_a (Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت) على بيانات اصطناعية جديدة غير التدريبية، وتقييمه وفق روبريك 0-3.",
+          "measures_objective": "Use digital tools / استخدام أدوات رقمية"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Use digital tools / استخدام أدوات رقمية",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     },
     {
       "unit_id": 99,
@@ -2061,15 +2593,20 @@
       "evidence_tasks": [
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sustainability & IHR / الاستدامة واللوائح الصحية الدولية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Ensure sustainability / ضمان استدامة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sustainability & IHR / الاستدامة واللوائح الصحية الدولية» — مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+          "measures_objective": "Ensure sustainability / ضمان استدامة"
         },
         {
           "type": "authored_performance_task",
-          "task": "مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sustainability & IHR / الاستدامة واللوائح الصحية الدولية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+          "task": "إثبات الهدف (Ensure sustainability / ضمان استدامة) — مهمة أداء مستقل على سيناريو اصطناعي مرتبط بوحدة «Sustainability & IHR / الاستدامة واللوائح الصحية الدولية» — SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)",
+          "measures_objective": "Ensure sustainability / ضمان استدامة"
         }
       ],
       "independent_performance_required": true,
-      "provisional": true
+      "provisional": true,
+      "measures_objective": "Ensure sustainability / ضمان استدامة",
+      "acceptance_rule": "الدليل المعتد به: أداء مستقل في مهمة/بيانات جديدة غير تدريبية + مخرج موثق، مُقيَّم وفق روبريك 0-3 مع منع الاجتياز للخطأ المنهجي الحرج."
     }
-  ]
+  ],
+  "p6_note": "P6: 77 أدلة مُثبتة بهدف وحدتها + 22 مؤلفة من الأهداف بلا ربط مصطنع (5 فقط لها ربط PC مبرر)"
 }
