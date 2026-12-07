@@ -1,0 +1,51 @@
+{
+ "id": "rubric-legacy-0-3",
+ "provisional": true,
+ "scale": {
+  "0": "0 = Absent / Risk",
+  "1": "1 = Error",
+  "2": "2 = Adequate",
+  "3": "3 = Expert"
+ },
+ "domains": [
+  {
+   "domain": "Raw + change log",
+   "0": "Missing",
+   "1": "Raw edited",
+   "2": "Raw kept, log partial",
+   "3": "Raw kept, full log, reproducible"
+  },
+  {
+   "domain": "Case definition / duplicates",
+   "0": "Missing",
+   "1": "Wrong definition",
+   "2": "Correct, duplicate noted",
+   "3": "Correct, duplicate reconciled, documented"
+  },
+  {
+   "domain": "Denominator + calculation",
+   "0": "Missing",
+   "1": "Wrong denominator",
+   "2": "Correct, no CI",
+   "3": "Correct + CI + uncertainty"
+  },
+  {
+   "domain": "Presentation / uncertainty",
+   "0": "Missing",
+   "1": "Misleading graph",
+   "2": "Clear, uncertainty partial",
+   "3": "Clear, honest uncertainty, action"
+  },
+  {
+   "domain": "Reproducibility / privacy",
+   "0": "Missing",
+   "1": "Privacy risk",
+   "2": "Reproducible partial",
+   "3": "Fully reproducible, privacy protected"
+  }
+ ],
+ "source": {
+  "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+  "byte_offset": 326096
+ }
+}

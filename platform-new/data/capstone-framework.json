@@ -1,0 +1,10 @@
+{
+ "id": "capstone-framework-legacy",
+ "provisional": true,
+ "text": "Capstone Framework / إطار الكابستون Protocol: Question, DAG, population, case definition, denominator, analysis plan, ethics, limitations. Analysis: Clean synthetic data, keep raw, log changes, calculate rates with denominators, show missing data. Report: What, where, when, so what, what next — with uncertainty. Defence: Present, answer critique, revise. Portfolio = protocol + code/log + report + reflection. 1) البروتوكول: سؤال ومخطط DAG وسكان وتعريف حالة ومقام وخطة تحليل وأخلاقيات وقيود. 2) التحليل: تنظيف بيانات تدريبية مع إبقاء الخام وسجل التغييرات وحساب المعدلات بمقامات وإظهار المفقود. 3) التقرير: ماذا وأين ومتى وماذا يعني والتالي — بعدم يقين. 4) المناقشة: عرض والرد على النقد والمراجعة. والملف = بروتوكول + كود/سجل + تقرير + تأمل.",
+ "html": "<h3>Capstone Framework / إطار الكابستون</h3> <ol> <li class=\"en\"><b>Protocol:</b> Question, DAG, population, case definition, denominator, analysis plan, ethics, limitations.</li> <li class=\"en\"><b>Analysis:</b> Clean synthetic data, keep raw, log changes, calculate rates with denominators, show missing data.</li> <li class=\"en\"><b>Report:</b> What, where, when, so what, what next — with uncertainty.</li> <li class=\"en\"><b>Defence:</b> Present, answer critique, revise. Portfolio = protocol + code/log + report + reflection.</li> </ol> <p class=\"ar\" dir=\"rtl\" lang=\"ar\">1) <b>البروتوكول:</b> سؤال ومخطط DAG وسكان وتعريف حالة ومقام وخطة تحليل وأخلاقيات وقيود. 2) <b>التحليل:</b> تنظيف بيانات تدريبية مع إبقاء الخام وسجل التغييرات وحساب المعدلات بمقامات وإظهار المفقود. 3) <b>التقرير:</b> ماذا وأين ومتى وماذا يعني والتالي — بعدم يقين. 4) <b>المناقشة:</b> عرض والرد على النقد والمراجعة. والملف = بروتوكول + كود/سجل + تقرير + تأمل.</p> ",
+ "source": {
+  "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+  "byte_offset": 325159
+ }
+}

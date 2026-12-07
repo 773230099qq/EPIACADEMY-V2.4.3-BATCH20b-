@@ -1,0 +1,218 @@
+{
+  "provisional": true,
+  "source_lab_data": "data/labs.json",
+  "source_courses": "data/courses.json",
+  "note": "all course mappings provisional pending per-unit linkage approval; no blocked lab is approved for teaching",
+  "quality_rule": "كل مختبر جاهز للتدريس يجب أن ينتج مخرجًا واحدًا على الأقل يُقيَّم وفق روبريك 0-3 (rubric-legacy)، وببيانات اصطناعية دائمًا.",
+  "reviews": [
+    {
+      "completeness": "مكتمل — بيانات اصطناعية + خطوات مرقمة + مخرج قابل للتقييم (قائمة حالات مضبوطة + معدلات بمقام موحد).",
+      "assessable_output": "قائمة حالات منقّحة مع سجل تعديلات (مكرر B001، تاريخ مستحيل) وحساب معدل إصابة لكل منطقة بمقام موحد.",
+      "maps_to_courses": [
+        "F-105",
+        "F-104",
+        "I-204"
+      ],
+      "id": "lab_a",
+      "status": "ready",
+      "title_en": "Lab A — Line List QC",
+      "family": "lab",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل — بيانات اصطناعية + خطوات + منحنى وبائي ومعدلات قابلة للتقييم.",
+      "assessable_output": "منحنى وبائي مبني من بيانات التدريب + حساب معدلات مع تفسير مكتوب.",
+      "maps_to_courses": [
+        "F-102",
+        "F-106",
+        "I-205"
+      ],
+      "id": "lab_b",
+      "status": "ready",
+      "title_en": "Lab B — Epi Curve + Rates",
+      "family": "lab",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل — جدول 2×2 كامل + حساب RR/OR مع تفسير.",
+      "assessable_output": "جدول 2×2 معبأ + حساب مقياس الارتباط (RR/OR) وتفسير مكتوب للنتيجة.",
+      "maps_to_courses": [
+        "F-103",
+        "I-209"
+      ],
+      "id": "lab_c",
+      "status": "ready",
+      "title_en": "Lab C — 2x2 Table",
+      "family": "lab",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل — مؤشرات اكتمال وتوقيت لحالة ترصد تدريبية مع تفسير.",
+      "assessable_output": "حساب Completeness وTimeliness لحالة ترصد + توصية قابلة للتنفيذ.",
+      "maps_to_courses": [
+        "I-204",
+        "F-105",
+        "A-305"
+      ],
+      "id": "applied_a",
+      "status": "ready",
+      "title_en": "Applied A — Surveillance: Completeness &amp; Timeliness — التطبيق أ — الترصد: الاكتمال وحسن التوقيت",
+      "family": "applied",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "غير مكتمل علميًا — تعارض أعداد موثق داخل المختبر (تحذير Under correction محفوظ كما هو).",
+      "assessable_output": "تحقيق فاشية نزهة: جدول 2×2 لكل غذاء + RR + قرار تدخل مكتوب — حتى معالجة تعارض أعداد الغذاء X.",
+      "maps_to_courses": [
+        "I-205",
+        "F-106",
+        "A-304"
+      ],
+      "required_action": "تعارض مفتوح: المقدمة تقول 20 مصابًا وجدول الغذاء X يجمع 34 (30+4) بينما جدول الغذاء Y متسق (20). المطلوب: تأكيد الأعداد المقصودة من المؤلف أو إعادة بناء الجدول X. حتى الحسم: يُستخدم الجدول Y فقط، والتدريس بالحالة كما هي ممنوع.",
+      "teaching_blocked": true,
+      "id": "applied_b",
+      "status": "under_correction",
+      "title_en": "Applied B — Outbreak: Picnic — التطبيق ب — فاشية: نزهة",
+      "family": "applied",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": false
+    },
+    {
+      "completeness": "مكتمل بتحفظ معلن — جداول الطبقة 2×2 غير معروضة (قيم توضيحية) وCI غير محسوبة في المتن.",
+      "assessable_output": "تحليل طبقي كامل: جدولا الطبقة 2×2 + RR لكل طبقة + RR معدّل + CI محسوبة.",
+      "maps_to_courses": [
+        "I-201",
+        "I-202"
+      ],
+      "required_action": "مطلوب تكملة: إدراج جدولي الطبقة 2×2 للحساب الكامل للـ CI قبل اعتماده كتقييم ختامي. حتى ذلك: يصلح كتدريب على مفهوم الإرباك، لا كتقييم ختامي.",
+      "teaching_blocked": true,
+      "id": "applied_c",
+      "status": "ready",
+      "title_en": "Applied C — Data Analysis: Cohort + Confounding — التطبيق ج — تحليل بيانات: أتراب + إرباك",
+      "family": "applied",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": false
+    },
+    {
+      "completeness": "مكتمل — تقييم تدخل (تغطية + فاعلية) ببيانات تدريبية وتفسير.",
+      "assessable_output": "حساب التغطية والفاعلية + تفسير النتيجة وتوصية برنامجية مكتوبة.",
+      "maps_to_courses": [
+        "A-307",
+        "P-404"
+      ],
+      "id": "applied_d",
+      "status": "ready",
+      "title_en": "Applied D — Intervention Evaluation: Coverage + Effectiveness — التطبيق د — تقييم تدخل: التغطية + الفعالية",
+      "family": "applied",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل كتدريب صناعي — تنظيف صفوف بيانات على مستوى السجل مع قواعد QC (status: synthetic_training).",
+      "assessable_output": "ملف بيانات منقّح + سجل أخطاء مصنفة (مكرر/ناقص/مستحيل) + قرار لكل خطأ.",
+      "maps_to_courses": [
+        "F-105",
+        "I-207",
+        "A-305"
+      ],
+      "id": "skills_lab_1",
+      "status": "synthetic_training",
+      "title_en": "Applied Skills Lab 1 — Row-Level Data Cleaning &amp; Quality Assurance",
+      "family": "skills",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل كتدريب صناعي — تحليل وبائي إحصائي خطوة بخطوة (status: synthetic_training).",
+      "assessable_output": "مخرج تحليل منظم (جداول + مقاييس + تفسير) من بيانات التدريب.",
+      "maps_to_courses": [
+        "I-206",
+        "A-301"
+      ],
+      "id": "skills_lab_2",
+      "status": "synthetic_training",
+      "title_en": "Applied Skills Lab 2 — Epidemiological Analysis with Statistical Software",
+      "family": "skills",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل كتدريب صناعي — خرائط GIS وتحليل مكاني بخطوات معلنة (status: synthetic_training).",
+      "assessable_output": "خريطة انتشار مع طبقات بيانات + تفسير مكاني مكتوب.",
+      "maps_to_courses": [
+        "A-304",
+        "I-207"
+      ],
+      "id": "skills_lab_3",
+      "status": "synthetic_training",
+      "title_en": "Applied Skills Lab 3 — GIS Mapping &amp;amp; Spatial Analysis (G-64-11, SYNTHETIC TRAINING)",
+      "family": "skills",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل كتدريب صناعي — كتابة SitRep فاشية وفق قالب (status: synthetic_training).",
+      "assessable_output": "SitRep مكتمل الأقسام (الموقف/الأرقام/التدخلات/التوصيات) قابل للتقييم بروبريك.",
+      "maps_to_courses": [
+        "F-107",
+        "A-304",
+        "P-401"
+      ],
+      "id": "skills_lab_4",
+      "status": "synthetic_training",
+      "title_en": "Applied Skills Lab 4 — Outbreak SitRep",
+      "family": "skills",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مكتمل كتدريب صناعي — اختيار الرسم البياني الصحيح وبناؤه وتفسيره (status: synthetic_training).",
+      "assessable_output": "مجموعة رسوم بيانية صحيحة الاختيار لكل نوع بيانة + تبرير الاختيار.",
+      "maps_to_courses": [
+        "F-102",
+        "F-107",
+        "I-204"
+      ],
+      "id": "skills_lab_5",
+      "status": "synthetic_training",
+      "title_en": "Applied Skills Lab 5 — Epidemiological Charts: Choose, Build, Interpret (G-64-11, SYNTHETIC TRAINING)",
+      "family": "skills",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": true
+    },
+    {
+      "completeness": "مخططات فقط — أوصاف قصيرة بلا بيانات ولا معايير تقييم ولا مخرجات نموذجية (status: stub محفوظ كما هو).",
+      "assessable_output": "غير قابل للتقييم حاليًا: Lab 6 (تقييم ترصد: حساسية/PPV/توقيت) وLab 7 (تحقيق فاشية: تعريف حالة/خط/منحنى/فرضية) وLab 8 (من الدليل إلى الفعل: RR/RD/AF/NNT + ملخص سياسات) كلها بلا بيانات تدريبية.",
+      "maps_to_courses": [
+        "I-204",
+        "I-205",
+        "P-404"
+      ],
+      "required_action": "مطلوب تأليف كامل لكل مختبر (بيانات اصطناعية + خطوات + مخرج قابل للتقييم + معايير) قبل أي استخدام — لا يُعلن مكتملًا.",
+      "teaching_blocked": true,
+      "id": "labs_6_8",
+      "status": "stub",
+      "title_en": "د) مختبرات جديدة — Labs 6-8 — إضافية، لا تحل محل Labs 1-5",
+      "family": "stub",
+      "provisional": true,
+      "maps_to_courses_provisional": true,
+      "approved_for_teaching": false
+    }
+  ]
+}

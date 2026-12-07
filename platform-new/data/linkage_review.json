@@ -1,0 +1,3876 @@
+[
+ {
+  "unit_id": 1,
+  "title": "Evolution of Public Health / تطور الصحة العامة",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Understand",
+   "verbs_detected": [
+    "understand"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 2,
+  "title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 3,
+  "title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "distinguish"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "chart",
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_5",
+     "keywords": [
+      "chart"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_5 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 4,
+  "title": "Measurement - DALY QALY / القياس - DALY QALY",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "measure"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "cfr",
+     "keywords": [
+      "cfr"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام cfr مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 5,
+  "title": "Health Systems WHO 6 / النظم الصحية WHO 6",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "analy"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-204",
+    "overlap": [
+     "systems"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 6,
+  "title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "distinguish"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 7,
+  "title": "Health Policy - Triangle & Stages / السياسات الصحية",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "policy"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 8,
+  "title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "apply",
+    "manage",
+    "plan"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 9,
+  "title": "Environmental & Occupational Health / صحة البيئة والمهنية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "assess"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "risk"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_c",
+     "keywords": [
+      "risk"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر lab_c (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 10,
+  "title": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Understand",
+   "verbs_detected": [
+    "understand"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "global health",
+     "ihr"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 11,
+  "title": "Emergencies & Disaster / الطوارئ والكوارث",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "manage"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-2",
+    "domain": "outbreak",
+    "keywords": [
+     "disaster"
+    ]
+   },
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)",
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 12,
+  "title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Understand",
+   "verbs_detected": [
+    "understand"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "indicator"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 13,
+  "title": "Nutrition - Malnutrition / التغذية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "assess"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 14,
+  "title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Understand",
+   "verbs_detected": [
+    "understand"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 15,
+  "title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "apply",
+    "link",
+    "list"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "community"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 16,
+  "title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "link"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "surveillance"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "surveillance"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-305",
+    "overlap": [
+     "surveillance"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 17,
+  "title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 18,
+  "title": "Health Equity & Social Justice / العدالة الصحية",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "analy"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 19,
+  "title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "measure"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-304",
+    "overlap": [
+     "epidemiology"
+    ]
+   },
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+   "حسابات مؤشرات بمقامات صحيحة + تفسير وحدود كل مؤشر (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 20,
+  "title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "research"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-306",
+    "overlap": [
+     "evidence"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 21,
+  "title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "lead"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "leadership"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 22,
+  "title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_d",
+     "keywords": [
+      "effectiveness"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر applied_d (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 23,
+  "title": "Quality & Patient Safety / الجودة وسلامة المريض",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "quality"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_a",
+     "keywords": [
+      "quality"
+     ]
+    },
+    {
+     "ref": "skills_lab_1",
+     "keywords": [
+      "quality"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-305",
+    "overlap": [
+     "quality"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر lab_a (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_1 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 24,
+  "title": "Health Information System HIS / نظام المعلومات الصحية",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 25,
+  "title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "engage"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "community"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 26,
+  "title": "Climate Change & Health / تغير المناخ والصحة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "link"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "climate"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 27,
+  "title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 28,
+  "title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "formulate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "research"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 29,
+  "title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "review"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-306",
+    "overlap": [
+     "review"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 30,
+  "title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "analy",
+    "choose",
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "study design"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "F-102",
+    "overlap": [
+     "descriptive"
+    ]
+   },
+   {
+    "code": "F-104",
+    "overlap": [
+     "descriptive"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 31,
+  "title": "Sampling - Random Stratified Cluster Systematic / العينات",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "choose"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r ",
+     "sampling"
+    ]
+   },
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "random"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_c",
+     "keywords": [
+      "stratif"
+     ]
+    }
+   ],
+   "calculators": [
+    {
+     "ref": "sample_size_proportion",
+     "keywords": [
+      "sampling"
+     ]
+    }
+   ],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر applied_c (artifact مُقيَّم وفق الروبرك)",
+   "حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 32,
+  "title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "sample size"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "sample_size_proportion",
+     "keywords": [
+      "sample size"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 33,
+  "title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "distinguish"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "validity"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 34,
+  "title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "data"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_a",
+     "keywords": [
+      "data"
+     ]
+    },
+    {
+     "ref": "skills_lab_1",
+     "keywords": [
+      "data"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-207",
+    "overlap": [
+     "data"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر lab_a (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_1 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 35,
+  "title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "analy"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 36,
+  "title": "Mixed Methods - Triangulation / المناهج المختلطة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-301",
+    "overlap": [
+     "methods"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 37,
+  "title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "ethic"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 38,
+  "title": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "write"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "proposal"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 39,
+  "title": "Data Management & Quality / إدارة البيانات والجودة",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "manage"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "data",
+     "quality"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_a",
+     "keywords": [
+      "data",
+      "quality"
+     ]
+    },
+    {
+     "ref": "skills_lab_1",
+     "keywords": [
+      "data",
+      "quality"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-207",
+    "overlap": [
+     "data",
+     "management"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر lab_a (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_1 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 40,
+  "title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "analy",
+    "plan"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 41,
+  "title": "RCTs - CONSORT / التجارب العشوائية",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 42,
+  "title": "Observational Studies - STROBE / دراسات رصدية",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "report"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "observational",
+     "strobe"
+    ]
+   },
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "report"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_4",
+     "keywords": [
+      "report"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_4 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 43,
+  "title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "list",
+    "report",
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "reporting"
+    ]
+   },
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "report"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "reporting"
+     ]
+    },
+    {
+     "ref": "skills_lab_4",
+     "keywords": [
+      "report"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_4 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 44,
+  "title": "Publication & Dissemination / النشر والنشر العلمي",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "publish"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "publication"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 45,
+  "title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "appraise",
+    "critic",
+    "defend"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "proposal"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 46,
+  "title": "Mean Median Mode / المتوسط الوسيط المنوال",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 47,
+  "title": "Variance SD Range IQR / التباين والانحراف المعياري",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 48,
+  "title": "Probability - Bayes / الاحتمالات - بايز",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 49,
+  "title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 50,
+  "title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "confidence"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    },
+    {
+     "ref": "proportion_ci",
+     "keywords": [
+      " ci ",
+      "confidence interval"
+     ]
+    },
+    {
+     "ref": "standardized_rate",
+     "keywords": [
+      "standard"
+     ]
+    }
+   ],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود",
+   "حساب مستقل باستخدام proportion_ci مع تفسير وحدود",
+   "حساب مستقل باستخدام standardized_rate مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 51,
+  "title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    }
+   ],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 52,
+  "title": "T-test - Paired Independent / اختبار T",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "choose"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "t-test"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 53,
+  "title": "Chi-Square & Fisher / اختبار مربع كاي",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 54,
+  "title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 55,
+  "title": "Correlation - Pearson Spearman / الارتباط",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 56,
+  "title": "Regression - Linear Logistic / الانحدار",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_3",
+     "keywords": [
+      "gis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_3 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 57,
+  "title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "measure"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 58,
+  "title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "diagnostic_accuracy",
+     "keywords": [
+      "diagnostic",
+      "npv",
+      "ppv",
+      "sensitivity",
+      "specificity"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 59,
+  "title": "Sample Size - Power / حجم العينة - القوة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "sample size"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "sample_size_proportion",
+     "keywords": [
+      "sample size"
+     ]
+    }
+   ],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام sample_size_proportion مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 60,
+  "title": "Non-parametric Tests / اختبارات لا معلمية",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "choose"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "non-parametric"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 61,
+  "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "analy",
+    "interpret",
+    "plan"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis",
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 62,
+  "title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_3",
+     "keywords": [
+      "gis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-305",
+    "overlap": [
+     "advanced"
+    ]
+   },
+   {
+    "code": "A-301",
+    "overlap": [
+     "advanced"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_3 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 63,
+  "title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "critic",
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 64,
+  "title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "measure"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-209",
+    "overlap": [
+     "association"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 65,
+  "title": "Bias - Selection Information / التحيز - اختيار معلومات",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "identify",
+    "select"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "bias"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-202",
+    "overlap": [
+     "bias"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 66,
+  "title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "control"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "confounding"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_c",
+     "keywords": [
+      "confounding"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-203",
+    "overlap": [
+     "control"
+    ]
+   },
+   {
+    "code": "I-202",
+    "overlap": [
+     "confounding"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر applied_c (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 67,
+  "title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "causal"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-302",
+    "overlap": [
+     "causal",
+     "inference"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 68,
+  "title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "statistic"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 69,
+  "title": "Study Designs Overview / نظرة عامة على التصاميم",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "choose",
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "study design"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 70,
+  "title": "Cohort Studies / الدراسات الأترابية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "cohort"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_b",
+     "keywords": [
+      "cohort"
+     ]
+    },
+    {
+     "ref": "applied_c",
+     "keywords": [
+      "cohort"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-203",
+    "overlap": [
+     "studies"
+    ]
+   },
+   {
+    "code": "I-201",
+    "overlap": [
+     "cohort"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر applied_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر applied_c (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 71,
+  "title": "Case-Control Studies / دراسات حالات شواهد",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "control",
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "case-control"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-203",
+    "overlap": [
+     "case",
+     "control",
+     "studies"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 72,
+  "title": "Cross-Sectional Studies / دراسات مقطعية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "design"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "cross-sectional"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-203",
+    "overlap": [
+     "studies"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 73,
+  "title": "Incidence Prevalence / الحدوث والانتشار",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "incidence",
+     "prevalence"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "incidence_density",
+     "keywords": [
+      "incidence"
+     ]
+    },
+    {
+     "ref": "prevalence",
+     "keywords": [
+      "prevalence"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام incidence_density مع تفسير وحدود",
+   "حساب مستقل باستخدام prevalence مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 74,
+  "title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "screening"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "diagnostic_accuracy",
+     "keywords": [
+      "screening",
+      "sensitivity",
+      "specificity"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام diagnostic_accuracy مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 75,
+  "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-2",
+    "domain": "outbreak",
+    "keywords": [
+     "investigation",
+     "outbreak"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_b",
+     "keywords": [
+      "outbreak"
+     ]
+    },
+    {
+     "ref": "applied_b",
+     "keywords": [
+      "outbreak"
+     ]
+    },
+    {
+     "ref": "skills_lab_4",
+     "keywords": [
+      "outbreak"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر lab_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر applied_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_4 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 76,
+  "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "analy",
+    "interpret",
+    "plan"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis",
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 77,
+  "title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "identify",
+    "lead"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "bias"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-305",
+    "overlap": [
+     "advanced"
+    ]
+   },
+   {
+    "code": "A-301",
+    "overlap": [
+     "advanced"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "بروتوكول/تصميم دراسة مع خطة تحيز وإرباك (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 78,
+  "title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "distinguish"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-5",
+    "domain": "study_design",
+    "keywords": [
+     "confounding"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_c",
+     "keywords": [
+      "confounding"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر applied_c (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 79,
+  "title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-306",
+    "overlap": [
+     "evidence"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 80,
+  "title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "analy",
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 81,
+  "title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "appraise",
+    "critic"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 82,
+  "title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Remember",
+   "verbs_detected": [
+    "define"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "surveillance"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "surveillance"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "F-105",
+    "overlap": [
+     "surveillance"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 83,
+  "title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "calculate"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "completeness",
+     "timeliness"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "completeness",
+      "timeliness"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 84,
+  "title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 85,
+  "title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+  "provisional_level": "L2",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "surveillance"
+    ]
+   },
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "rate"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_b",
+     "keywords": [
+      "rate"
+     ]
+    },
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "surveillance"
+     ]
+    }
+   ],
+   "calculators": [
+    {
+     "ref": "rate_per_1000",
+     "keywords": [
+      "rate"
+     ]
+    }
+   ],
+   "quiz_bank": "I",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "I-204",
+    "overlap": [
+     "surveillance"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر lab_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)",
+   "حساب مستقل باستخدام rate_per_1000 مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 86,
+  "title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-2",
+    "domain": "outbreak",
+    "keywords": [
+     "case definition"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "ملف تحقيق فاشية: تعريف حالة + قائمة خط + منحنى + فرضية مع RR (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 87,
+  "title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-2",
+    "domain": "outbreak",
+    "keywords": [
+     "epi curve",
+     "epidemic"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_b",
+     "keywords": [
+      "epi curve",
+      "epidemic curve"
+     ]
+    },
+    {
+     "ref": "skills_lab_5",
+     "keywords": [
+      "curve"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر lab_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_5 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 88,
+  "title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "analy"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    },
+    {
+     "ref": "skills_lab_3",
+     "keywords": [
+      "map"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_3 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 89,
+  "title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+  "provisional_level": "L1",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "analy",
+    "describe"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "analysis"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_2",
+     "keywords": [
+      "analysis"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "F",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_2 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 90,
+  "title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "interpret"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 91,
+  "title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-2",
+    "domain": "outbreak",
+    "keywords": [
+     "outbreak"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_b",
+     "keywords": [
+      "outbreak"
+     ]
+    },
+    {
+     "ref": "applied_b",
+     "keywords": [
+      "outbreak"
+     ]
+    },
+    {
+     "ref": "skills_lab_4",
+     "keywords": [
+      "outbreak"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر lab_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر applied_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_4 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 92,
+  "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-2",
+    "domain": "outbreak",
+    "keywords": [
+     "investigation",
+     "outbreak"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_b",
+     "keywords": [
+      "outbreak"
+     ]
+    },
+    {
+     "ref": "applied_b",
+     "keywords": [
+      "outbreak"
+     ]
+    },
+    {
+     "ref": "skills_lab_4",
+     "keywords": [
+      "outbreak"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر lab_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر applied_b (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_4 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 93,
+  "title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Analyze",
+   "verbs_detected": [
+    "apply",
+    "control"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-4",
+    "domain": "measures",
+    "keywords": [
+     "measure"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [
+    {
+     "ref": "risk_ratio",
+     "keywords": [
+      "rr"
+     ]
+    }
+   ],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "حساب مستقل باستخدام risk_ratio مع تفسير وحدود"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 94,
+  "title": "SitRep & RCCE / تقرير الوضع والتواصل",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Create",
+   "verbs_detected": [
+    "write"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "sitrep"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "skills_lab_4",
+     "keywords": [
+      "sitrep"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج مختبر skills_lab_4 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 95,
+  "title": "AAR - After Action Review / مراجعة بعد العمل",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "review"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-306",
+    "overlap": [
+     "review"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 96,
+  "title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "apply"
+   ]
+  },
+  "axis2_competency_domains": [],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-307",
+    "overlap": [
+     "health"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "لا دليل محدد بعد — فجوة أدلة مفتوحة"
+  ],
+  "independent_performance_required": false
+ },
+ {
+  "unit_id": 97,
+  "title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Evaluate",
+   "verbs_detected": [
+    "assess"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "completeness",
+     "timeliness"
+    ]
+   },
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "data",
+     "quality"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "lab_a",
+     "keywords": [
+      "data",
+      "quality"
+     ]
+    },
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "completeness",
+      "timeliness"
+     ]
+    },
+    {
+     "ref": "skills_lab_1",
+     "keywords": [
+      "data",
+      "quality"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-305",
+    "overlap": [
+     "data",
+     "quality"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر lab_a (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)",
+   "مخرج مختبر skills_lab_1 (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 98,
+  "title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "use"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-1",
+    "domain": "surveillance",
+    "keywords": [
+     "dews",
+     "surveillance"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [
+    {
+     "ref": "applied_a",
+     "keywords": [
+      "surveillance"
+     ]
+    }
+   ],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [
+   {
+    "code": "A-305",
+    "overlap": [
+     "surveillance"
+    ]
+   }
+  ],
+  "evidence_plan": [
+   "مخرج مختبر applied_a (artifact مُقيَّم وفق الروبرك)"
+  ],
+  "independent_performance_required": true
+ },
+ {
+  "unit_id": 99,
+  "title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+  "provisional_level": "L3",
+  "provisional": true,
+  "axis1_thinking": {
+   "bloom_max": "Apply",
+   "verbs_detected": [
+    "ensure"
+   ]
+  },
+  "axis2_competency_domains": [
+   {
+    "competency": "PC-3",
+    "domain": "data_analysis",
+    "keywords": [
+     "r "
+    ]
+   },
+   {
+    "competency": "PC-6",
+    "domain": "communication",
+    "keywords": [
+     "ihr",
+     "sustainability"
+    ]
+   }
+  ],
+  "axis3_evidence": {
+   "labs": [],
+   "calculators": [],
+   "quiz_bank": "E",
+   "quiz_role": "knowledge training only — not competence evidence"
+  },
+  "course_candidates": [],
+  "evidence_plan": [
+   "مخرج تحليل بيانات منظم (جدول/كود/رسم) قابل لإعادة الإنتاج (مقترح — بحاجة تأليف)",
+   "SitRep/عرض تواصل موجَّه لجمهور محدد مع توصية (مقترح — بحاجة تأليف)"
+  ],
+  "independent_performance_required": true
+ }
+]

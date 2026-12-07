@@ -136,5 +136,58 @@ check("index.html has calculators/quiz nav + loads calculators.js before core.js
   indexHtml.includes("data-view=\"calculators\"") && indexHtml.includes("data-view=\"quiz\"") &&
   indexHtml.indexOf("calculators.js") < indexHtml.indexOf("core.js"));
 
+/* ---- P4 additions ---- */
+const rubric = JSON.parse(fs.readFileSync(path.join(DATA, "rubric-legacy.json"), "utf8"));
+check("legacy rubric is 5 domains x 4 levels (0..3), provisional",
+  Array.isArray(rubric.domains) && rubric.domains.length === 5 &&
+  rubric.domains.every(d => ["0", "1", "2", "3"].every(k => d[k])) &&
+  rubric.provisional === true,
+  `domains=${rubric.domains?.length}`);
+
+const i205 = JSON.parse(fs.readFileSync(path.join(DATA, "i205-conflict.json"), "utf8"));
+check("i205 conflict: two definitions, status OPEN",
+  i205.definition_A && i205.definition_B &&
+  i205.definition_A.title !== i205.definition_B.title &&
+  /OPEN/i.test(i205.status));
+
+const capstone = JSON.parse(fs.readFileSync(path.join(DATA, "capstone-framework.json"), "utf8"));
+check("capstone framework extracted verbatim (742 chars)",
+  capstone.text && capstone.text.length >= 700, String(capstone.text?.length));
+
+const linkageReview = JSON.parse(fs.readFileSync(path.join(DATA, "linkage_review.json"), "utf8"));
+check("linkage_review covers all 99 units, all provisional",
+  linkageReview.length === 99 && linkageReview.every(l => l.provisional === true));
+check("linkage_review: every unit has evidence_plan + bloom axis + quiz role",
+  linkageReview.every(l => l.axis1_thinking?.bloom_max &&
+    Array.isArray(l.evidence_plan) && l.evidence_plan.length > 0 &&
+    typeof l.axis3_evidence.quiz_role === "string"));
+check("linkage_review: quiz marked knowledge-training-only for every unit",
+  linkageReview.every(l => l.axis3_evidence.quiz_role.includes("not competence evidence")));
+
+const framework = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-framework.json"), "utf8"));
+check("assessment framework: 6 PCs each with 5x4 rubric + critical_errors",
+  framework.competencies.length === 6 &&
+  framework.competencies.every(c => Array.isArray(c.rubric) && c.rubric.length === 5 &&
+    c.rubric.every(r => ["0", "1", "2", "3"].every(k => r[k])) &&
+    Array.isArray(c.critical_errors) && c.critical_errors.length > 0));
+check("assessment framework: critical methodological errors block passing (non-compensatory)",
+  framework.pass_rule && typeof framework.pass_rule.critical_methodological_errors === "string" &&
+  framework.pass_rule.critical_methodological_errors.length > 10);
+
+const labsReview = JSON.parse(fs.readFileSync(path.join(DATA, "labs-review.json"), "utf8"));
+check("labs review covers 13 labs, all provisional",
+  labsReview.reviews.length === 13 && labsReview.reviews.every(r => r.provisional === true));
+check("labs review: 10 approved, 3 blocked (applied_b, applied_c, labs_6_8)",
+  labsReview.reviews.filter(r => r.approved_for_teaching).length === 10 &&
+  labsReview.reviews.filter(r => !r.approved_for_teaching).map(r => r.id)
+    .join(",") === "applied_b,applied_c,labs_6_8");
+
+[["docs", "linkage-review-p4.md"], ["docs", "competency-assessment-framework.md"],
+ ["docs", "labs-review.md"], ["docs", "i205-conflict-brief.md"],
+ ["docs", "gap-c67-closure-requirements.md"]].forEach(([d, f]) => {
+  const p = path.join(ROOT, d, f);
+  check(`${d}/${f} exists & non-empty`, fs.existsSync(p) && fs.statSync(p).size > 500);
+});
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

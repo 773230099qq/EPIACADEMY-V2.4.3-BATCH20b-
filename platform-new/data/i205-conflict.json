@@ -1,0 +1,35 @@
+{
+ "code": "I-205",
+ "status": "OPEN — decision reserved to the repository owner; no silent merge, no renaming",
+ "definition_A": {
+  "source": "MIYAR_ASSIGN (as reported in the legacy verification log)",
+  "title": "Applied Biostatistics: Tests and Intervals",
+  "content_summary": "t-test, chi-square, CI, power",
+  "evidence": "Open conflict - NOT resolved by renaming: MIYAR_ASSIGN lists code I-205 as \"Applied Biostatistics: Tests and Intervals\" (t-test, chi-square, CI, power). Pack 13 itself defines I-205 as \"Association &amp; Impact\" (RR, RD, OR, AF, PAF, NNT). These are different courses sharing one code. Pack 13 is built on its own L1-L3 + F-103 + F-101 training table. The MIYAR_ASSIGN entry is NOT used as a source for Pack 13 content. The code conflict remains open for a user decision - no silent merge, no renaming."
+ },
+ "definition_B": {
+  "source": "Pack 13 (v0.23–v0.34 identical, 2,289 chars per legacy audit)",
+  "title": "Association & Impact",
+  "content_summary": "RR, RD, OR, AF, PAF, NNT/NNH",
+  "evidence": "LO1: From one 2x2, calculate risks, RR, RD, OR with correct denominators, and state what each answers. LO2: Distinguish RR from OR: OR approximates RR only when the outcome is rare in both groups; when the outcome is common, OR is further from 1 than RR. LO3: Calculate AFe = (RR-1)/RR and PAF = Pe(RR-1)/[1+Pe(RR-1)], always with the \"if causal\" condition, and explain why PAF is smaller than AFe when not everyone is exposed. LO4: Calculate NNT/NNH = 1/RD, report it with its RD, period, and causal caveat; use it to communicate, never to prove. LO5: Audit a 2x2 before interpreting: facility completeness + field completeness (exposure/outcome), denominator match, small cells, fair-comparison checklist, stratification before trusting the crude. LO6: Interpret an association as a description generating a hypothesis, not causal proof; name chance, bias, confounding, temporality checks. LO7: Choose RR vs RD vs PAF vs NNT for the decision at hand (researcher vs programme manager vs planner), and state what each does NOT answer."
+ },
+ "occurrences_of_code_in_file": 36,
+ "relation_to_units": {
+  "definition_A_topics": [
+   "U52 t-test",
+   "U60 non-parametric tests",
+   "U59 chi-square (adjacent)"
+  ],
+  "definition_B_topics": [
+   "U46/U47 RR-OR family",
+   "U48 AF/PAF family (adjacent units by title)"
+  ]
+ },
+ "source": {
+  "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+  "byte_offsets": {
+   "conflict_paragraph": 3003512,
+   "pack13_objectives": 3004091
+  }
+ }
+}

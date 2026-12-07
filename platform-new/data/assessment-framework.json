@@ -1,0 +1,442 @@
+{
+ "id": "pc-assessment-framework",
+ "provisional": true,
+ "note": "إطار تقييم عملي للكفاءات الست. المهام والمعايير مشتقة من مخرجات المستخرَعة (competencies.json) والروبرك التاريخي (rubric-legacy.json 0–3). الأدلة المطلوبة: أداء مستقل موثق — بنك الأسئلة لا يكفي أبدًا. الأخطاء المنهجية الحرجة مانعة للنجاح.",
+ "rubric_scale": {
+  "0": "0 = Absent / Risk",
+  "1": "1 = Error",
+  "2": "2 = Adequate",
+  "3": "3 = Expert"
+ },
+ "rubric_domains": [
+  {
+   "domain": "Raw + change log",
+   "0": "Missing",
+   "1": "Raw edited",
+   "2": "Raw kept, log partial",
+   "3": "Raw kept, full log, reproducible"
+  },
+  {
+   "domain": "Case definition / duplicates",
+   "0": "Missing",
+   "1": "Wrong definition",
+   "2": "Correct, duplicate noted",
+   "3": "Correct, duplicate reconciled, documented"
+  },
+  {
+   "domain": "Denominator + calculation",
+   "0": "Missing",
+   "1": "Wrong denominator",
+   "2": "Correct, no CI",
+   "3": "Correct + CI + uncertainty"
+  },
+  {
+   "domain": "Presentation / uncertainty",
+   "0": "Missing",
+   "1": "Misleading graph",
+   "2": "Clear, uncertainty partial",
+   "3": "Clear, honest uncertainty, action"
+  },
+  {
+   "domain": "Reproducibility / privacy",
+   "0": "Missing",
+   "1": "Privacy risk",
+   "2": "Reproducible partial",
+   "3": "Fully reproducible, privacy protected"
+  }
+ ],
+ "rubric_source": {
+  "file": "EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html",
+  "byte_offset": 326096
+ },
+ "pass_rule": {
+  "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
+  "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
+  "evidence": "أداء مستقل في مهمة جديدة (غير تدريبية) + مخرج موثق قابل للمراجعة"
+ },
+ "competencies": [
+  {
+   "id": "PC-1",
+   "name_ar": "الترصد الوبائي",
+   "name_en": "Epidemiological surveillance",
+   "legacy_task": "مهمة: من 80 تقريرًا متوقعًا، 64 واردًا، 60 في وقته. مخرج: اكتمال 80%، حسن توقيت 75%، توصية واحدة. معيار: مقام وزمان ومصدر مذكور، توصية قابلة في أسبوع.",
+   "performance_outputs": [
+    "تقرير تقييم ترصد شهري: اكتمال + توقيت + فجوات + توصية واحدة قابلة للتنفيذ في أسبوع",
+    "جدول متابعة مواقع التقارير المفقودة مع أسباب التأخر"
+   ],
+   "criteria": [
+    "حساب الاكتمال والتوقيت بمقامات صحيحة ومعلنة",
+    "تمييز الاكتمال من بين المستلمين مقابل الاكتمال الكلي",
+    "توصية محددة (من/ماذا/متى) لا عامة"
+   ],
+   "critical_errors": [
+    "مقام خاطئ (مثلاً توقيت على كل التقارير المتوقعة بدل المستلمة) دون تصريح",
+    "ادعاء فاشية من بيانات غير مكتملة"
+   ],
+   "applied_labs": [
+    "applied_a",
+    "labs_6_8"
+   ],
+   "calculators": [],
+   "rubric": [
+    {
+     "domain": "Raw + change log",
+     "0": "Missing",
+     "1": "Raw edited",
+     "2": "Raw kept, log partial",
+     "3": "Raw kept, full log, reproducible"
+    },
+    {
+     "domain": "Case definition / duplicates",
+     "0": "Missing",
+     "1": "Wrong definition",
+     "2": "Correct, duplicate noted",
+     "3": "Correct, duplicate reconciled, documented"
+    },
+    {
+     "domain": "Denominator + calculation",
+     "0": "Missing",
+     "1": "Wrong denominator",
+     "2": "Correct, no CI",
+     "3": "Correct + CI + uncertainty"
+    },
+    {
+     "domain": "Presentation / uncertainty",
+     "0": "Missing",
+     "1": "Misleading graph",
+     "2": "Clear, uncertainty partial",
+     "3": "Clear, honest uncertainty, action"
+    },
+    {
+     "domain": "Reproducibility / privacy",
+     "0": "Missing",
+     "1": "Privacy risk",
+     "2": "Reproducible partial",
+     "3": "Fully reproducible, privacy protected"
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "PC-2",
+   "name_ar": "التحقيق في الفاشيات",
+   "name_en": "Outbreak investigation",
+   "legacy_task": "مهمة: 30 حالة، تعريف، قائمة خط، منحنى، فرضية بئر X. مخرج: تحقيق 13 خطوة + SitRep صفحة. معيار: تعريف موحد، بدء لا بلاغ، فرضية مختبرة بـ RR.",
+   "performance_outputs": [
+    "ملف تحقيق فاشية كامل: تعريف حالة، قائمة خط مضبوطة، منحنى وبائي، فرضية واحدة مختبَرة بمقياس ارتباط",
+    "SitRep من صفحة واحدة"
+   ],
+   "criteria": [
+    "تعريف حالة موحد ومعلن قبل الجرد",
+    "عدم إسقاط حالات ناقصة البيانات من العد دون توثيق",
+    "فرضية مدعومة بـ RR/OR من جدول صحيح"
+   ],
+   "critical_errors": [
+    "استخدام جدول متضارب مع المقدمة دون كشف التضارب (حالة Applied B)",
+    "تعريف حالة متغير أثناء التحقيق"
+   ],
+   "applied_labs": [
+    "lab_a",
+    "lab_b",
+    "applied_b",
+    "skills_lab_4"
+   ],
+   "calculators": [],
+   "rubric": [
+    {
+     "domain": "Raw + change log",
+     "0": "Missing",
+     "1": "Raw edited",
+     "2": "Raw kept, log partial",
+     "3": "Raw kept, full log, reproducible"
+    },
+    {
+     "domain": "Case definition / duplicates",
+     "0": "Missing",
+     "1": "Wrong definition",
+     "2": "Correct, duplicate noted",
+     "3": "Correct, duplicate reconciled, documented"
+    },
+    {
+     "domain": "Denominator + calculation",
+     "0": "Missing",
+     "1": "Wrong denominator",
+     "2": "Correct, no CI",
+     "3": "Correct + CI + uncertainty"
+    },
+    {
+     "domain": "Presentation / uncertainty",
+     "0": "Missing",
+     "1": "Misleading graph",
+     "2": "Clear, uncertainty partial",
+     "3": "Clear, honest uncertainty, action"
+    },
+    {
+     "domain": "Reproducibility / privacy",
+     "0": "Missing",
+     "1": "Privacy risk",
+     "2": "Reproducible partial",
+     "3": "Fully reproducible, privacy protected"
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "PC-3",
+   "name_ar": "تحليل البيانات",
+   "name_en": "Data analysis & management",
+   "legacy_task": "مهمة: تنظيف 100 صف، وصف، جدول 2×2، RR + CI. مخرج: جدول + رسم + تفسير. معيار: خام بلا تغيير، سجل تغييرات، CI لا p فقط.",
+   "performance_outputs": [
+    "سير عمل تنظيف قابل لإعادة الإنتاج: لا تعديل على الخام + سجل تغيير كامل",
+    "جدول/رسم تحليلي مع مقياس مناسب وعدم تضليل"
+   ],
+   "criteria": [
+    "الخام يبقى كما هو؛ كل التعديلات مسجلة",
+    "فحص التكرارات والتواريخ المستحيلة قبل أي تحليل",
+    "الرسم يعكس عدم اليقين حيث يلزم"
+   ],
+   "critical_errors": [
+    "تعديل البيانات الخام مباشرة",
+    "حذف سجلات لفقدان بيانات دون توثيق"
+   ],
+   "applied_labs": [
+    "lab_a",
+    "skills_lab_1",
+    "skills_lab_2",
+    "skills_lab_5"
+   ],
+   "calculators": [],
+   "rubric": [
+    {
+     "domain": "Raw + change log",
+     "0": "Missing",
+     "1": "Raw edited",
+     "2": "Raw kept, log partial",
+     "3": "Raw kept, full log, reproducible"
+    },
+    {
+     "domain": "Case definition / duplicates",
+     "0": "Missing",
+     "1": "Wrong definition",
+     "2": "Correct, duplicate noted",
+     "3": "Correct, duplicate reconciled, documented"
+    },
+    {
+     "domain": "Denominator + calculation",
+     "0": "Missing",
+     "1": "Wrong denominator",
+     "2": "Correct, no CI",
+     "3": "Correct + CI + uncertainty"
+    },
+    {
+     "domain": "Presentation / uncertainty",
+     "0": "Missing",
+     "1": "Misleading graph",
+     "2": "Clear, uncertainty partial",
+     "3": "Clear, honest uncertainty, action"
+    },
+    {
+     "domain": "Reproducibility / privacy",
+     "0": "Missing",
+     "1": "Privacy risk",
+     "2": "Reproducible partial",
+     "3": "Fully reproducible, privacy protected"
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "PC-4",
+   "name_ar": "كتابة التقارير",
+   "name_en": "Epidemiological measures",
+   "legacy_task": "مهمة: SitRep من بيانات لحج التدريبية. مخرج: صفحة: ماذا، أين، متى، من، ما فُعل، ما نحتاج. معيار: أرقام بمقام وتاريخ ومصدر، قرار واحد مطلوب.",
+   "performance_outputs": [
+    "حزمة مؤشرات (حادثة/انتشار/CFR/هجوم/RR/OR) بمقامات صحيحة + تفسير كل مؤشر وحدوده"
+   ],
+   "criteria": [
+    "اختيار المؤشر المناسب للسؤال (معدل مقابل نسبة مقابل احتمال)",
+    "ذكر وحدة زمن الأشخاص أو الفترة عند اللزوم",
+    "تمييز RR من OR (تقارب فقط مع ندرة النواتج)"
+   ],
+   "critical_errors": [
+    "مقام صفر أو خاطئ دون معالجة",
+    "تفسير OR كـ RR مع ناتج شائع"
+   ],
+   "applied_labs": [
+    "lab_c",
+    "applied_c",
+    "applied_d"
+   ],
+   "calculators": [
+    "incidence_density",
+    "prevalence",
+    "cfr",
+    "attack_rate",
+    "risk_ratio",
+    "odds_ratio"
+   ],
+   "rubric": [
+    {
+     "domain": "Raw + change log",
+     "0": "Missing",
+     "1": "Raw edited",
+     "2": "Raw kept, log partial",
+     "3": "Raw kept, full log, reproducible"
+    },
+    {
+     "domain": "Case definition / duplicates",
+     "0": "Missing",
+     "1": "Wrong definition",
+     "2": "Correct, duplicate noted",
+     "3": "Correct, duplicate reconciled, documented"
+    },
+    {
+     "domain": "Denominator + calculation",
+     "0": "Missing",
+     "1": "Wrong denominator",
+     "2": "Correct, no CI",
+     "3": "Correct + CI + uncertainty"
+    },
+    {
+     "domain": "Presentation / uncertainty",
+     "0": "Missing",
+     "1": "Misleading graph",
+     "2": "Clear, uncertainty partial",
+     "3": "Clear, honest uncertainty, action"
+    },
+    {
+     "domain": "Reproducibility / privacy",
+     "0": "Missing",
+     "1": "Privacy risk",
+     "2": "Reproducible partial",
+     "3": "Fully reproducible, privacy protected"
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "PC-5",
+   "name_ar": "تقييم البرامج",
+   "name_en": "Study design & appraisal",
+   "legacy_task": "مهمة: تغطية 80% حضري، 50% ريفي. مخرج: منطقي + فجوة 30 نقطة + توصية. معيار: تفكيك حسب فئة، لا إجمالي فقط.",
+   "performance_outputs": [
+    "بروتوكول دراسة (سؤال، تصميم، عينة، تحيزات، خطة تحكم بالإرباك)",
+    "تقرير تقييم نقدي لدراسة منشورة (قائمة فحص معلنة)"
+   ],
+   "criteria": [
+    "مطابقة التصميم للسؤال (وصفي/أترابي/حالات-شواهد)",
+    "خطة صريحة للتحيزات والإرباك قبل جمع البيانات",
+    "تقييم نقدي بقائمة فحص موثقة لا انطباع"
+   ],
+   "critical_errors": [
+    "تصميم لا يجيب السؤال السببي المطروح",
+    "تجاهل الإرباك في تفسير الارتباط"
+   ],
+   "applied_labs": [
+    "applied_c"
+   ],
+   "calculators": [],
+   "rubric": [
+    {
+     "domain": "Raw + change log",
+     "0": "Missing",
+     "1": "Raw edited",
+     "2": "Raw kept, log partial",
+     "3": "Raw kept, full log, reproducible"
+    },
+    {
+     "domain": "Case definition / duplicates",
+     "0": "Missing",
+     "1": "Wrong definition",
+     "2": "Correct, duplicate noted",
+     "3": "Correct, duplicate reconciled, documented"
+    },
+    {
+     "domain": "Denominator + calculation",
+     "0": "Missing",
+     "1": "Wrong denominator",
+     "2": "Correct, no CI",
+     "3": "Correct + CI + uncertainty"
+    },
+    {
+     "domain": "Presentation / uncertainty",
+     "0": "Missing",
+     "1": "Misleading graph",
+     "2": "Clear, uncertainty partial",
+     "3": "Clear, honest uncertainty, action"
+    },
+    {
+     "domain": "Reproducibility / privacy",
+     "0": "Missing",
+     "1": "Privacy risk",
+     "2": "Reproducible partial",
+     "3": "Fully reproducible, privacy protected"
+    }
+   ],
+   "provisional": true
+  },
+  {
+   "id": "PC-6",
+   "name_ar": "الاستجابة واتخاذ القرار",
+   "name_en": "Communication & evidence to action",
+   "legacy_task": "مهمة: RR 4.0، RD 15 نقطة، تكلفة 100 لكل حالة. مخرج: EtD صفحة + قرار. معيار: فوائد، أضرار، يقين، قيم، موارد، عدالة، إمكانية.",
+   "performance_outputs": [
+    "SitRep موجَّه لجمهور محدد (ماذا/الرقم بمقامه/الخيارات/التوصية/حدود الدليل)",
+    "ملخص سياسات من 5 أسطر مبني على حساب موثق"
+   ],
+   "criteria": [
+    "الرقم بمقامه الصحيح والفترة والحدود",
+    "خيارات معلنة لا توصية واحدة مفروضة",
+    "حدود الدليل معلنة صراحة"
+   ],
+   "critical_errors": [
+    "تعميم سببي من ارتباط واحد",
+    "إخفاء عدم اليقين في ملخص السياسات"
+   ],
+   "applied_labs": [
+    "skills_lab_4",
+    "applied_d",
+    "labs_6_8"
+   ],
+   "calculators": [],
+   "rubric": [
+    {
+     "domain": "Raw + change log",
+     "0": "Missing",
+     "1": "Raw edited",
+     "2": "Raw kept, log partial",
+     "3": "Raw kept, full log, reproducible"
+    },
+    {
+     "domain": "Case definition / duplicates",
+     "0": "Missing",
+     "1": "Wrong definition",
+     "2": "Correct, duplicate noted",
+     "3": "Correct, duplicate reconciled, documented"
+    },
+    {
+     "domain": "Denominator + calculation",
+     "0": "Missing",
+     "1": "Wrong denominator",
+     "2": "Correct, no CI",
+     "3": "Correct + CI + uncertainty"
+    },
+    {
+     "domain": "Presentation / uncertainty",
+     "0": "Missing",
+     "1": "Misleading graph",
+     "2": "Clear, uncertainty partial",
+     "3": "Clear, honest uncertainty, action"
+    },
+    {
+     "domain": "Reproducibility / privacy",
+     "0": "Missing",
+     "1": "Privacy risk",
+     "2": "Reproducible partial",
+     "3": "Fully reproducible, privacy protected"
+    }
+   ],
+   "provisional": true
+  }
+ ]
+}
