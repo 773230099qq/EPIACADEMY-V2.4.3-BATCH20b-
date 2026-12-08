@@ -1,0 +1,98 @@
+{
+ "schema": "epiacademy.new-units-development/1",
+ "batch": "BATCH27",
+ "status": "development_advanced_draft_still_prepared_not_executed",
+ "governance": {
+  "not_merged_into_units_json": true,
+  "not_in_learner_ui": true,
+  "requires_owner_ratification_one_by_one": true,
+  "d_b23_1_not_reversed": true,
+  "extends": "data/new-units-proposal-p26.json (byte-untouched; this file adds development layers only)"
+ },
+ "development_note": "per owner BATCH27 directive: continue developing PU-26-1..6 while keeping them unpublished drafts; each unit below gains prerequisites (from live units.json), target courses (from data/course-unit-map-p27.json), an assessment blueprint, and an expanded content outline - none of this is merged or learner-visible",
+ "units": [
+  {
+   "proposal_id": "PU-26-1",
+   "title_en": "Reproduction Number R0 and Effective Re - From Concept to Outbreak Decision",
+   "prerequisites_unit_ids": [73, 75, 92],
+   "prerequisites_rationale": "cumulative incidence (U73) supplies the growth-rate foundation; both outbreak-investigation units supply the field context into which R0/Re readings are inserted",
+   "target_courses": ["A-303", "E-503"],
+   "assessment_blueprint": [
+    {"type": "calculation", "item_en": "Given 3 generations with observed growth ratio 1.8 per generation and infectious period 5 days, estimate R and state what Re < 1 would require.", "item_ar": "بمعدل نمو 1.8 لكل جيل وفترة عدوى 5 أيام، قدّر R ووضح ماذا يتطلب Re أقل من 1."},
+    {"type": "decision", "item_en": "An outbreak shows Re estimated at 0.9 with wide uncertainty (0.5-1.4). Justify whether control can be relaxed and what surveillance signal you would demand first.", "item_ar": "فاشية تقدير Re فيها 0.9 بمدى واسع (0.5-1.4). برر هل يُرخى ضبط السيطرة وما إشارة الترصد التي تطلبها أولًا."}
+   ],
+   "expanded_outline_en": "Definition and difference of R0 vs Re vs Rt; the renewal-equation intuition without formal derivation; how generation/serial interval uncertainty propagates into R estimates; estimation from growth rate, from epidemic doubling time, and from removal/serological data, with the bias direction each method carries; thresholds and decision use: Re > 1 as escalation trigger, Re < 1 as de-escalation evidence requiring stability across at least one incubation-plus-serial-interval window; common misuse: reading R as intensity rather than as a threshold quantity, and quoting point estimates without their uncertainty window.",
+   "expanded_outline_ar": "تعريف R0 وRe وRt والفرق بينها؛ حدس معادلة التجديد دون اشتقاق رسمي؛ كيف تنتقل حالة عدم اليقين في فترة الجيل/التسلسل إلى تقديرات R؛ التقدير من معدل النمو ومن زمن تضاعف الفاشية ومن بيانات الافتراق/المصليات مع اتجاه التحيز لكل طريقة؛ الاستخدام القراري: Re أكبر من 1 مثير تصعيد، وRe أصغر من 1 دليل تراجع يتطلب ثباتًا عبر نافذة حضانة زائد فترة تسلسل كاملة على الأقل؛ سوء الاستخدام الشائع: قراءة R كمقيس شدة لا ككمية عتبة، وذكر تقديرات نقطية بلا نوافذ عدم يقين."
+  },
+  {
+   "proposal_id": "PU-26-2",
+   "title_en": "Generation Interval and Serial Interval - The Clock of Transmission",
+   "prerequisites_unit_ids": [73, 70],
+   "prerequisites_rationale": "incidence measures (U73) and cohort time-axis reasoning (U70) are needed to understand interval distributions and their estimation from pairs",
+   "target_courses": ["A-303", "E-503"],
+   "assessment_blueprint": [
+    {"type": "calculation", "item_en": "Serial interval mean 3 days, SD 1.5 days; outbreak doubling time 4 days. Explain why the two numbers are not interchangeable and what each is used for.", "item_ar": "متوسط فترة التسلسل 3 أيام بانحراف معياري 1.5؛ زمن تضاعف الفاشية 4 أيام. اشرح لماذا لا يُتبادل الرقمان ولماذا يستخدم كل منهما."},
+    {"type": "interpretation", "item_en": "Observed serial interval shrinks over the outbreak course. Give two competing explanations and the data that would separate them.", "item_ar": "لوحظ تقصّر فترة التسلسل مع تقدم الفاشية. اذكر تفسيرين متبادلين والبيانات الفارقة بينهما."}
+   ],
+   "expanded_outline_en": "Generation interval (infection-to-infection) versus serial interval (onset-to-onset) and why they differ; right truncation and interval censoring in outbreak data; estimation from transmission pairs and its susceptibility to control-intervention distortion (intervals shorten when cases are isolated fast); use in R estimation and in the epidemic curve; shortening serial interval as an implicit adaptation of surveillance, not necessarily of the pathogen.",
+   "expanded_outline_ar": "فترة الجيل (عدوى-إلى-عدوى) مقابل فترة التسلسل (بداية-إلى-بداية) وسبب اختلافهما؛ القطع الأيمن والفاصل الزمني المُسمّر في بيانات الفاشيات؛ التقدير من أزواج الانتقال وقابليته للتشويه بتدخلات الضبط (تقصر الفترات حين تُعزل الحالات بسرعة)؛ الاستخدام في تقدير R وفي المنحنى الوبائي؛ وتقصّر فترة التسلسل قد يكون تكيّفًا ضمنيًا للترصد لا للعامل الممرض."
+  },
+  {
+   "proposal_id": "PU-26-3",
+   "title_en": "Herd Immunity and Vaccination Thresholds - Population-Level Protection",
+   "prerequisites_unit_ids": [64, 74, 92],
+   "prerequisites_rationale": "effect measures (U64) for vaccine effectiveness framing, screening predictive values (U74) for test-informed coverage decisions, outbreak context (U92)",
+   "target_courses": ["A-303", "A-304"],
+   "assessment_blueprint": [
+    {"type": "calculation", "item_en": "R0 = 4 and vaccine effectiveness 0.85. Compute the herd-immunity threshold and the required coverage; then explain what heterogeneous contact structure does to the single-number answer.", "item_ar": "R0 = 4 وفاعلية لقاح 0.85. احسب عتبة مناعة القطيع والتغطية المطلوبة؛ ثم اشرح ماذا يفعل تباين بنية المخالطة في الإجابة أحادية الرقم."},
+    {"type": "decision", "item_en": "Coverage is 70% but clustered in cities. Does the aggregate figure justify reopening? Design the district-level evidence you would request.", "item_ar": "التغطية 70% لكنها متجمعة في المدن. هل يبرر الرقم الإجمالي إعادة الفتح؟ صمم الدليل على مستوى الأقضية الذي ستطلبه."}
+   ],
+   "expanded_outline_en": "Herd threshold h = 1 - 1/R0 and its assumptions (homogeneous mixing, random vaccination, leaky vs all-or-nothing protection); why clusters break the aggregate answer: heterogeneity creates pockets of susceptibility above the threshold even at high nominal coverage; vaccine effectiveness versus coverage as multiplicative inputs; correlation of coverage with susceptibility (deprivation, access); operational translation: district-level coverage maps, susceptibility audits, and outbreak risk stratification.",
+   "expanded_outline_ar": "عتبة القطيع h = 1 − 1/R0 وافتراضاتها (خلط متجانس، تلقيح عشوائي، حماية تسربية مقابل كل-أو-لا شيء)؛ لماذا تكسر التجمعات الإجابة: عدم التجانس يخلق جيوبًا قابلة للإصابة فوق العتبة حتى مع تغطية اسمية عالية؛ الفاعلية والتغطية مُدخلان مضروبان؛ وتزامن التغطية المنخفضة مع القابلية (حرمان، وصول)؛ الترجمة التشغيلية: خرائط تغطية على مستوى الأقضية، وتدقيقات قابلية، وترتيب خطورة فاشيات."
+  },
+  {
+   "proposal_id": "PU-26-4",
+   "title_en": "Vaccine Efficacy versus Vaccine Effectiveness - From Trial to Field",
+   "prerequisites_unit_ids": [71, 74, 64],
+   "prerequisites_rationale": "case-control methodology (U71) is the backbone of test-negative field designs; screening validity (U74) explains why test performance shapes estimates; effect measures (U64) supply the risk-ratio backbone",
+   "target_courses": ["A-303", "A-302"],
+   "assessment_blueprint": [
+    {"type": "calculation", "item_en": "Trial VE = 0.90; field test-negative VE = 0.62 against a drifted strain. List three candidate explanations and the comparison that separates real waning from strain drift.", "item_ar": "فاعلية تجريبية 0.90 وفاعلية ميدانية 0.62 ضد سلالة متحورة. اذكر ثلاث تفسيرات مرشحة والمقارنة الفاصلة بين التراجع الحقيقي وتحور السلالة."},
+    {"type": "interpretation", "item_en": "Explain why the test-negative design reduces health-seeking bias and what residual bias remains.", "item_ar": "اشرح لماذا يقلّص تصميم الاختبار-السلبي تحيز السعي للرعاية وما التحيز المتبقي."}
+   ],
+   "expanded_outline_en": "Efficacy (ideal conditions, randomized allocation) versus effectiveness (real programmes, biased allocation); the test-negative design and why it cancels care-seeking behaviour; VE = 1 - RR within the design; waning versus strain drift versus exposure intensity as competing explanations for the efficacy-effectiveness gap; decision use: VE numbers feed the herd-threshold arithmetic of PU-26-3 and the coverage decisions of field teams.",
+   "expanded_outline_ar": "الفاعلية (شروط مثالية وتوزيع عشوائي) مقابل الفعالية (برامج حقيقية وتوزيع متحيز)؛ تصميم الاختبار-السلبي ولماذا يُلغي أثر سلوك طلب الرعاية؛ VE = 1 − RR داخل التصميم؛ التراجع الزمني مقابل تحور السلالة مقابل شدة التعرض تفسيرات متبادلة للفجوة؛ الاستخدام القراري: أرقام VE تدخل حساب عتبة القطيع في PU-26-3 وقرارات التغطية الميدانية."
+  },
+  {
+   "proposal_id": "PU-26-5",
+   "title_en": "SIR and SEIR Compartmental Models - Outbreak Modelling Concepts",
+   "prerequisites_unit_ids": [91, 96, 73],
+   "prerequisites_rationale": "detection thresholds (U91) anchor model output to surveillance signals; One Health framing (U96) situates transmission; incidence measures (U73) supply the observable quantities models must reproduce",
+   "target_courses": ["A-303", "E-503"],
+   "assessment_blueprint": [
+    {"type": "calculation", "item_en": "In an SIR model with beta 0.5/day and gamma 0.1/day, compute R0 and the initial growth behaviour; then state which parameter a hand-washing campaign changes and how.", "item_ar": "في نموذج SIR بمعدل انتقال 0.5/يوم وتعافٍ 0.1/يوم، احسب R0 وسلوك النمو المبدئي؛ ثم حدد أي معامل يغيره غسل اليدين وكيف."},
+    {"type": "interpretation", "item_en": "A model predicts a peak 3 weeks earlier than observed. Give two structural explanations and state what data would arbitrate.", "item_ar": "نموذج يتنبأ بذروة قبلها بثلاثة أسابيع عمّا لوحظ. اذكر تفسيرين بنيويين والبيانات التي تحكم بينهما."}
+   ],
+   "expanded_outline_en": "Compartments S-I-R and the E extension for latent periods; the meaning of beta, gamma and their ratio R0; why exponential early growth flattens (susceptible depletion); what models are for in outbreak response - scenario comparison and resource sizing, not point prediction; the model-data interface: which surveillance quantities (incidence, hospitalisations, deaths) calibrate which parameters; structural uncertainty and why two defensible models can disagree; adjacency note: E-505/E-506 remain owner-reserved.",
+   "expanded_outline_ar": "الحجرات S-I-R وامتداد E لفترات الكمون؛ معنى بيتا وغاما ونسبتهما R0؛ لماذا يهبط النمو الأسي المبكر (استنزاف القابلين)؛ وظيفة النماذج في الاستجابة - مقارنة سيناريوهات وحجم موارد لا تنبؤ نقطي؛ واجهة النموذج-البيانات: أي كميات ترصد (حدوث، إدخالات مستشفيات، وفيات) تعاير أي معاملات؛ حالة عدم اليقين البنيوية ولماذا قد يختلف نموذجان محكمان؛ ملاحظة تجاور: E-505/E-506 محجوزة لقرار المالك."
+  },
+  {
+   "proposal_id": "PU-26-6",
+   "title_en": "Scenario and Sensitivity Analysis - Decision Under Uncertainty",
+   "prerequisites_unit_ids": [68, 91, 59],
+   "prerequisites_rationale": "interpretation discipline (U68) and power/sample-size reasoning (U59) feed formal sensitivity thinking; thresholds (U91) supply the decision context - must disarm the U58/U74 sensitivity homonym flagged in BATCH26",
+   "target_courses": ["E-503", "E-504", "A-307"],
+   "assessment_blueprint": [
+    {"type": "calculation", "item_en": "A containment plan depends on case-detection fraction (0.4-0.8) and isolation delay (1-4 days). Build the 2-factor scenario grid and identify the region where containment fails regardless of the other factor.", "item_ar": "خطة احتواء تعتمد على نسبة اكتشاف الحالات (0.4-0.8) وتأخير العزل (1-4 أيام). ابنِ شبكة السيناريوهات ثنائية العوامل وحدد منطقة فشل الاحتواء بمعزل عن العامل الآخر."},
+    {"type": "decision", "item_en": "The decision flips sign inside one plausible parameter range. Write the monitoring trigger that converts the model into a safe adaptive plan.", "item_ar": "ينقلب اتجاه القرار داخل مدى معقول واحد من المعامل. اكتب إشارة المراقبة التي تحوّل النموذج إلى خطة تكيفية آمنة."}
+   ],
+   "expanded_outline_en": "One-way and two-way sensitivity analysis; tornado reasoning for parameter importance; best/base/worst scenario discipline and why only decisions stable across the plausible range deserve firm action; the distinction from epidemiological sensitivity (U58/U74) - same word, different science, explicit disambiguation taught in-unit; turning sensitivity results into monitoring triggers and adaptive thresholds; documentation standard for model-based advice: report the ranges, not just the headline number.",
+   "expanded_outline_ar": "تحليل الحساسية أحادي وثنائي الاتجاه؛ تفكير المروحة لترتيب أهمية المعاملات؛ نظام سيناريو متفائل/أساس/متحفظ ولماذا لا يستحق إلا القرار الثابت عبر المدى المعقول إجراءً حازمًا؛ التمييز عن الحساسية الوبائية (الوحدتان 58/74) - الكلمة نفسها وعلمان مختلف مع حل الالتباس صراحة داخل الوحدة؛ تحويل نتائج الحساسية إلى إشارات مراقبة وعتبات تكيفية؛ ومعيار توثيق المشورة النموذجية: أبلغ المديات لا الرقم الرئيسي وحده."
+  }
+ ],
+ "cross_unit_consistency": {
+  "prerequisite_graph_acyclic": true,
+  "all_prerequisite_ids_exist_in_units_json": true,
+  "note": "PU-26-x units reference only live units.json ids as prerequisites; no PU references another PU as prerequisite, keeping ratification order-independent"
+ }
+}

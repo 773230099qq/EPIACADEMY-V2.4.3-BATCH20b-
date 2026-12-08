@@ -1,0 +1,3033 @@
+{
+ "schema": "epiacademy.course-unit-map/1",
+ "batch": "BATCH27",
+ "generated_by": "tools/gen_course_unit_map_p27.js",
+ "deterministic": true,
+ "date_constant": "2026-12-08",
+ "status": "curated_data_layer_only_awaiting_specialist_review",
+ "governance": {
+  "learner_ui_untouched": true,
+  "data_layer_only_this_batch": true,
+  "competencies_file_read_only": true,
+  "no_unit_or_course_identity_change": true,
+  "duplicate_pairs_retained_unmerged": true,
+  "no_retroactive_edit": true,
+  "justification_rule": "every edge carries a >=40-char bilingual scientific/educational justification (FATAL-guarded)"
+ },
+ "summary": {
+  "courses_total": 31,
+  "courses_mapped": 31,
+  "edges_total": 186,
+  "core_edges": 73,
+  "supporting_edges": 113,
+  "units_total": 99,
+  "units_mapped": 89,
+  "units_unmapped": 10,
+  "pcs_covered": 6,
+  "m4_confirmed_by_keyword_evidence": 23,
+  "m4_not_adopted": 6,
+  "duplication_co_occurrence_flags": 4
+ },
+ "policy": {
+  "roles": {
+   "core": "unit topic is the course's primary content (FATAL guard: >=1 core per course)",
+   "supporting": "unit strengthens a required skill of the course"
+  },
+  "level_compatibility": {
+   "Foundation": {
+    "core": [
+     "Basic",
+     "Intermediate"
+    ],
+    "supporting": [
+     "Basic",
+     "Intermediate"
+    ]
+   },
+   "Intermediate": {
+    "core": [
+     "Intermediate"
+    ],
+    "supporting": [
+     "Basic"
+    ]
+   },
+   "Advanced": {
+    "core": [
+     "Advanced"
+    ],
+    "supporting": [
+     "Intermediate"
+    ]
+   },
+   "Professional": {
+    "core": [
+     "Advanced"
+    ],
+    "supporting": [
+     "Advanced"
+    ]
+   },
+   "Expert": {
+    "core": [
+     "Advanced"
+    ],
+    "supporting": [
+     "Advanced"
+    ]
+   }
+  },
+  "level_compatibility_note_en": "Foundation accepts Basic+Intermediate; Intermediate core=Intermediate (Basic supporting); Advanced core=Advanced (Intermediate supporting); Professional/Expert accept Advanced units with a recorded tier-gap note (no Professional/Expert-tagged units exist). Adjacent-tier supporting edges are recorded as documented deviations, not errors.",
+  "level_compatibility_note_ar": "التأسيسي يقبل الأساسية والمتوسطة؛ والمتوسط جوهره المتوسطة (دعم أساسية)؛ والمتقدم جوهره المتقدمة (دعم متوسطة)؛ والمهني والخبير يقبلان وحدات متقدمة مع تسجيل ملاحظة فجوة الطبقة لعدم وجود وحدات موسومة بهاتين الطبقتين؛ وحواف الدعم من الطبقات المجاورة تُسجَّل انحرافات موثقة لا أخطاء."
+ },
+ "prev_links": {
+  "data/course-unit-linkage-m4-v2.json": {
+   "sha256": "1fcbe44a72fd577841cd599da6727373db9425fa0896cdcd49ad05f097c112f4",
+   "note": "BATCH22 keyword-overlap provisional links; cross-validated (confirmed/curated-only/not-adopted-with-reason)."
+  },
+  "data/academic-review-p26.json": {
+   "sha256": "c190ff33246d5f08ed12072517f93a8dbc47635d1b67bbac95996ced2b1bd3c5",
+   "note": "BATCH26 academic review chain (duplication discoveries F7/F8, PU-26-1..6)."
+  },
+  "data/units.json": {
+   "sha256": "c2e8718eb3e62cdd93a3c5129a9b30a0046e0c12dd7e9b1836cf7b6f2939f5e4",
+   "note": "units prestate at map generation (p26 poststate)."
+  }
+ },
+ "sha_records": {
+  "units_pre": "c2e8718eb3e62cdd93a3c5129a9b30a0046e0c12dd7e9b1836cf7b6f2939f5e4",
+  "units_depth_content_p27": "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5",
+  "new_units_development_p27": "ad09958dd0e6b6bf0028ed5905e46fb926bce94dffcd90a5b33429bb89601e3d"
+ },
+ "courses": [
+  {
+   "code": "F-102",
+   "title_en": "Descriptive Epidemiology",
+   "title_ar": "علم الوبائيات الوصفي",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 73,
+     "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Frequency measures (incidence/prevalence) are the quantitative core of descriptive epidemiology.",
+     "why_ar": "مقاييس التكرار من حدوث وانتشار هي النواة الكمية لعلم الوبائيات الوصفي."
+    },
+    {
+     "unit_id": 87,
+     "unit_title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "The epidemic curve is the canonical time-dimension tool of descriptive analysis.",
+     "why_ar": "المنحنى الوبائي هو الأداة المعيارية للبعد الزمني في التحليل الوصفي."
+    },
+    {
+     "unit_id": 88,
+     "unit_title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Spot maps operationalise the place dimension required by this course.",
+     "why_ar": "الخريطة البقعية تُشغّل بُعد المكان المطلوب في هذا المقرر."
+    },
+    {
+     "unit_id": 89,
+     "unit_title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Person-place-time analysis is the course's named outcome; this unit covers the person axis directly.",
+     "why_ar": "تحليل الشخص والمكان والزمن هو مخرج المقرر المعلن؛ وتغطي هذه الوحدة محور الشخص مباشرة."
+    },
+    {
+     "unit_id": 82,
+     "unit_title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Surveillance definitions show where descriptive data flow in routine systems.",
+     "why_ar": "تعريفات الترصد تُظهر أين تتدفق البيانات الوصفية داخل الأنظمة الروتينية."
+    },
+    {
+     "unit_id": 30,
+     "unit_title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Design taxonomy gives context for what descriptive data can and cannot answer.",
+     "why_ar": "تصنيف التصاميم يمنح سياقًا لما تجيب عنه البيانات الوصفية وما لا تجيب عنه."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-1",
+     "pc_name_ar": "الترصد الوبائي",
+     "how_en": "Descriptive person-place-time outputs are the raw analytic feed of surveillance.",
+     "how_ar": "مخرجات تحليل الشخص والمكان والزمن الوصفية هي الغذاء التحليلي الخام للترصد الوبائي."
+    }
+   ]
+  },
+  {
+   "code": "F-106",
+   "title_en": "Outbreak Basics",
+   "title_ar": "أساسيات الفاشيات",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 75,
+     "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The 10-step outbreak investigation is the course's defining procedure.",
+     "why_ar": "خطوات التحقيق في الفاشية العشر هي الإجراء المُعرِّف للمقرر."
+    },
+    {
+     "unit_id": 92,
+     "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The fuller 10-step walkthrough (detection to control) is the course's second core spine; kept unmerged per owner decision.",
+     "why_ar": "السرد الأشمل للخطوات العشر من الكشف إلى المكافحة هو العمود الفقري الثاني؛ وأبقيت الوحدتان دون دمج بقرار المالك."
+    },
+    {
+     "unit_id": 87,
+     "unit_title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Epi-curve reading for outbreak pattern (point/propagated) is core here.",
+     "why_ar": "قراءة المنحنى الوبائي لنمط الفاشية نقطيًا أو متسلسلًا جوهرية هنا."
+    },
+    {
+     "unit_id": 91,
+     "unit_title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Threshold-based outbreak detection is the entry skill this course teaches.",
+     "why_ar": "الكشف عن الفاشية عبر العتبات هو مهارة الدخول التي يعلّمها المقرر."
+    },
+    {
+     "unit_id": 86,
+     "unit_title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Case definitions are needed to count outbreak cases consistently.",
+     "why_ar": "تعريفات الحالات ضرورية لعدّ حالات الفاشية بانسجام واتساق."
+    },
+    {
+     "unit_id": 88,
+     "unit_title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Spot maps locate the outbreak source during basic investigation.",
+     "why_ar": "الخريطة البقعية تحدّد مصدر الفاشية أثناء التحقيق الأساسي."
+    },
+    {
+     "unit_id": 90,
+     "unit_title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Lab confirmation (RDT/culture/PCR) completes basic outbreak etiology.",
+     "why_ar": "التأكيد المخبري بالاختبار السريع أو الزرع أو PCR يكمل علم الأسباب الأساسي للفاشية."
+    },
+    {
+     "unit_id": 93,
+     "unit_title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Control measures close the basic outbreak cycle taught here.",
+     "why_ar": "إجراءات المكافحة تُغلق دورة الفاشية الأساسية المُدرَّبة هنا."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-2",
+     "pc_name_ar": "التحقيق في الفاشيات",
+     "how_en": "Introduces the 10-step investigation and epi-curve reading — the entry layer of PC-2.",
+     "how_ar": "يقدّم التحقيق بالخطوات العشر وقراءة المنحنى الوبائي؛ وهي طبقة الدخول لكفاءة التحقيق في الفاشيات."
+    }
+   ]
+  },
+  {
+   "code": "I-203",
+   "title_en": "Case-Control Studies",
+   "title_ar": "دراسات الحالات والشواهد",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 71,
+     "unit_title": "Case-Control Studies / دراسات حالات شواهد",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Case-control design and OR estimation are the course's defining content.",
+     "why_ar": "تصميم دراسات الحالات والشواهد وتقدير الأودز هما المحتوى المُعرِّف للمقرر."
+    },
+    {
+     "unit_id": 57,
+     "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "OR-to-RR reasoning and effect measures contextualise case-control output.",
+     "why_ar": "الاستدلال من الأودز إلى الخطر النسبي ومقاييس الأثر تؤطّر مخرجات الحالات والشواهد.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Association-measure formulae anchor the 2x2 arithmetic of case-control analysis.",
+     "why_ar": "صيغ مقاييس الارتباط ترسّخ حسابات 2×2 في تحليل الحالات والشواهد."
+    },
+    {
+     "unit_id": 65,
+     "unit_title": "Bias - Selection Information / التحيز - اختيار معلومات",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Recall and selection bias are intrinsic to case-control methodology.",
+     "why_ar": "تحيزا الاستذكار والاختيار جوهريان في منهجية الحالات والشواهد."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "OR estimation from case-control data is a core PC-3 analysis.",
+     "how_ar": "تقدير الأودز من بيانات الحالات والشواهد تحليل جوهري في كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "A-302",
+   "title_en": "Causal Inference",
+   "title_ar": "الاستدلال السببي",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 67,
+     "unit_title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Bradford-Hill criteria are the course's foundational causal framework.",
+     "why_ar": "معايير برادفورد هيل هي الإطار السببي التأسيسي للمقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 78,
+     "unit_title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Interaction/effect-modification is essential to modern causal analysis.",
+     "why_ar": "التفاعل وتعديل الأثر جوهريان في التحليل السببي الحديث."
+    },
+    {
+     "unit_id": 66,
+     "unit_title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Confounding control is the operational half of any causal claim.",
+     "why_ar": "التحكم في الإرباك هو النصف التشغيلي من أي دعوى سببية.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 65,
+     "unit_title": "Bias - Selection Information / التحيز - اختيار معلومات",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Bias taxonomy identifies threats that confounding control cannot fix.",
+     "why_ar": "تصنيف التحيز يحدد التهديدات التي لا يعالجها التحكم في الإرباك.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 63,
+     "unit_title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Common pitfalls protect causal interpretation from classic errors.",
+     "why_ar": "الأخطاء الشائعة تحمي التفسير السببي من الزلل الكلاسيكية.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 19,
+     "unit_title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Population-level epidemiology frames the scope of causal questions (confirmed by keyword evidence).",
+     "why_ar": "الوبائيات على مستوى المجتمع تؤطّر نطاق الأسئلة السببية (مؤكدة بدليل الكلمات المفتاحية).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 62,
+     "unit_title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Regression adjustment is the technical instrument of confounding control (confirmed by keyword evidence).",
+     "why_ar": "الضبط الانحداري هو الأداة التقنية للتحكم في الإرباك (مؤكدة بدليل الكلمات المفتاحية).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Regression-based confounding control completes PC-3 validity.",
+     "how_ar": "الضبط الانحداري للإرباك يكمل صحة مخرجات كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "A-303",
+   "title_en": "Infectious Disease Dynamics",
+   "title_ar": "ديناميكيات الأمراض المعدية",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 96,
+     "unit_title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "One Health human-animal-environment framing is core to transmission dynamics.",
+     "why_ar": "إطار صحة واحدة الإنسان والحيوان والبيئة جوهري في ديناميكا الانتقال."
+    },
+    {
+     "unit_id": 27,
+     "unit_title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "AMR dynamics are a named core topic of this course.",
+     "why_ar": "ديناميكا مقاومة المضادات موضوع مُسمّى جوهري في هذا المقرر."
+    },
+    {
+     "unit_id": 93,
+     "unit_title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Control measures operationalise dynamics conclusions from R0 to interventions.",
+     "why_ar": "إجراءات المكافحة تُشغّل استنتاجات الديناميكا من العدد التناسلي إلى التدخلات."
+    },
+    {
+     "unit_id": 91,
+     "unit_title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Threshold concepts parallel the endemic/epidemic transition thresholds.",
+     "why_ar": "مفاهيم العتبة تناظر عتبات الانتقال بين الحالة البؤرية والوبائية."
+    },
+    {
+     "unit_id": 90,
+     "unit_title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Diagnostics feed the case ascertainment behind dynamic models.",
+     "why_ar": "التشخيصات تُغذّي تحديد الحالات الذي تقوم عليه النماذج الديناميكية."
+    }
+   ],
+   "competency_assignments": [],
+   "gap_notes": [
+    "Transmission-model units (R0, SIR, branching processes) do not exist in the 99-unit catalog; draft units PU-26-5 and PU-26-2 target this gap pending owner ratification.",
+    "وحدات النمذجة الانتقالية كالعدد التناسلي ونموذج SIR غير موجودة في فهرس الوحدات؛ وتستهدف الوحدتان المسودتان PU-26-5 وPU-26-2 هذه الفجوة ريثما يُعتمد المالك."
+   ]
+  },
+  {
+   "code": "A-304",
+   "title_en": "Field Epidemiology &amp; Response",
+   "title_ar": "الوبائيات الميدانية والاستجابة",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 92,
+     "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The full outbreak-investigation walkthrough matches the course's field-response depth.",
+     "why_ar": "السرد الكامل للتحقيق في الفاشية يطابق عمق الاستجابة الميدانية في المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 93,
+     "unit_title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Control measures are the course's response-phase deliverable.",
+     "why_ar": "إجراءات المكافحة هي مخرج طور الاستجابة في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 94,
+     "unit_title": "SitRep & RCCE / تقرير الوضع والتواصل",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "SitRep/RCCE are the course's communication deliverables.",
+     "why_ar": "تقرير الوضع والتواصل المجتمعي هما مخرجا التواصل في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 95,
+     "unit_title": "AAR - After Action Review / مراجعة بعد العمل",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "AAR is the course's post-response learning mechanism.",
+     "why_ar": "المراجعة بعد العمل هي آلية التعلم بعد الاستجابة في هذا المقرر."
+    },
+    {
+     "unit_id": 99,
+     "unit_title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IHR/sustainability frames the legal-institutional layer of response.",
+     "why_ar": "اللائحة الصحية الدولية والاستدامة تؤطران الطبقة القانونية المؤسسية للاستجابة."
+    },
+    {
+     "unit_id": 75,
+     "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "10-step procedure retained as supporting; flagged duplicate-function with U92 in this course (owner decision pending).",
+     "why_ar": "إجراء الخطوات العشر مُبقي كوحدة دعم؛ وموسوم كتكرار وظيفي مع الوحدة 92 في هذا المقرر (قرار المالك معلق)."
+    },
+    {
+     "unit_id": 11,
+     "unit_title": "Emergencies & Disaster / الطوارئ والكوارث",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Emergency/disaster settings are the response context of field epidemiology.",
+     "why_ar": "بيئات الطوارئ والكوارث هي سياق الاستجابة في الوبائيات الميدانية."
+    },
+    {
+     "unit_id": 90,
+     "unit_title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Lab confirmation underpins field etiologic conclusions.",
+     "why_ar": "التأكيد المخبري يقوم عليه الاستنتاج السببي الميداني."
+    },
+    {
+     "unit_id": 10,
+     "unit_title": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IHR 2005 global-health context anchors international response obligations.",
+     "why_ar": "سياق الصحة العالمية واللائحة الدولية 2005 يرسّخ واجبات الاستجابة الدولية."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-2",
+     "pc_name_ar": "التحقيق في الفاشيات",
+     "how_en": "Field response integration of investigation, control and reporting at advanced depth.",
+     "how_ar": "دمج الاستجابة الميدانية للتحقيق والمكافحة والإبلاغ بعمق متقدم في كفاءة التحقيق."
+    },
+    {
+     "pc": "PC-6",
+     "pc_name_ar": "الاستجابة واتخاذ القرار",
+     "how_en": "Integrated response decision-making at advanced depth.",
+     "how_ar": "اتخاذ قرار الاستجابة المتكاملة بعمق متقدم في كفاءة الاستجابة واتخاذ القرار."
+    }
+   ]
+  },
+  {
+   "code": "A-305",
+   "title_en": "Data Quality &amp; Advanced Surveillance",
+   "title_ar": "جودة البيانات والترصد المتقدم",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 97,
+     "unit_title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Data-quality dimensions are the course's titular content.",
+     "why_ar": "أبعاد جودة البيانات هي محتوى عنوان هذا المقرر."
+    },
+    {
+     "unit_id": 98,
+     "unit_title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Digital surveillance platforms are the course's modern-system core.",
+     "why_ar": "منصات الترصد الرقمي هي نواة الأنظمة الحديثة في هذا المقرر."
+    },
+    {
+     "unit_id": 83,
+     "unit_title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Completeness/timeliness are the two quality attributes evaluated here (Basic-tier supporting, flagged).",
+     "why_ar": "الاكتمال والالتزام بالوقت هما صفتا الجودة المُقيَّمتان هنا (دعم من طبقة أدنى، موسوم).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 24,
+     "unit_title": "Health Information System HIS / نظام المعلومات الصحية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "HIS is the architectural substrate of advanced surveillance.",
+     "why_ar": "نظام معلومات الصحة هو الأساس البنيوي للترصد المتقدم.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 39,
+     "unit_title": "Data Management & Quality / إدارة البيانات والجودة",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Data-management practice supplies the cleaning discipline surveillance requires.",
+     "why_ar": "ممارسة إدارة البيانات تمدّ انضباط التنظيف الذي يتطلبه الترصد."
+    },
+    {
+     "unit_id": 85,
+     "unit_title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IDSR is the reference integrated system for advanced comparison.",
+     "why_ar": "نظام الترصد المتكامل هو النظام المرجعي للمقارنة المتقدمة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 84,
+     "unit_title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "EWARS alert logic is revisited at advanced evaluation depth (Basic-tier supporting, flagged).",
+     "why_ar": "منطق إنذار EWARS يُعاد بعمق تقييمي متقدم (دعم من طبقة أدنى، موسوم).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-1",
+     "pc_name_ar": "الترصد الوبائي",
+     "how_en": "Evaluates and advances surveillance data quality at expert depth.",
+     "how_ar": "يُقيّم جودة بيانات الترصد ويطوّرها بعمق متقدم في كفاءة الترصد الوبائي."
+    }
+   ]
+  },
+  {
+   "code": "A-306",
+   "title_en": "Systematic Review &amp; Evidence Synthesis",
+   "title_ar": "المراجعة المنهجية وتجميع الأدلة",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 29,
+     "unit_title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "PRISMA literature-review method is the course's procedural core.",
+     "why_ar": "منهجية PRISMA لمراجعة الأدبيات هي النواة الإجرائية للمقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 80,
+     "unit_title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Meta-analysis and forest plots are the course's statistical-synthesis core.",
+     "why_ar": "التحليل التلوّي ومخطط الغابة هما نواة التجميع الإحصائي في المقرر."
+    },
+    {
+     "unit_id": 79,
+     "unit_title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The evidence hierarchy is the conceptual entry of evidence synthesis.",
+     "why_ar": "هرم الأدلة هو المدخل المفاهيمي لتجميع الأدلة."
+    },
+    {
+     "unit_id": 81,
+     "unit_title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "CASP appraisal is the course's quality-assessment instrument.",
+     "why_ar": "أداة CASP للتقييم النقدي هي أداة تقييم الجودة في هذا المقرر."
+    },
+    {
+     "unit_id": 43,
+     "unit_title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "EQUATOR checklists govern transparent reporting of reviews.",
+     "why_ar": "قوائم EQUATOR تحكم الشفافية الإبلاغية للمراجعات المنهجية."
+    },
+    {
+     "unit_id": 45,
+     "unit_title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Critical-appraisal skills are exercised on every included study (confirmed by keyword evidence).",
+     "why_ar": "مهارات التقييم النقدي تُمارَس على كل دراسة مشمولة (مؤكدة بدليل الكلمات المفتاحية).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 20,
+     "unit_title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Evidence-based practice frames the purpose of synthesis.",
+     "why_ar": "الممارسة المبنية على الدليل تؤطّر غرض تجميع الأدلة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-4",
+     "pc_name_ar": "كتابة التقارير",
+     "how_en": "Transparent reporting standards (PRISMA/EQUATOR) at advanced writing depth.",
+     "how_ar": "معايير الإبلاغ الشفاف PRISMA وEQUATOR بعمق كتابي متقدم في كفاءة كتابة التقارير."
+    }
+   ]
+  },
+  {
+   "code": "P-403",
+   "title_en": "Applied Epidemiology in Practice",
+   "title_ar": "الوبائيات التطبيقية عمليًا",
+   "level": "Professional",
+   "hours": 40,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 19,
+     "unit_title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Population-level epidemiology synthesis is the course's applied core.",
+     "why_ar": "التجميع الوبائي على مستوى المجتمع هو النواة التطبيقية للمقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 63,
+     "unit_title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Critical appraisal and interpretation of real evidence is the practice core.",
+     "why_ar": "التقييم النقدي وتفسير الأدلة الحقيقية هو نواة الممارسة في المقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 94,
+     "unit_title": "SitRep & RCCE / تقرير الوضع والتواصل",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "SitRep writing is a daily applied-epidemiology deliverable (flagged adjacent-tier).",
+     "why_ar": "كتابة تقرير الوضع مخرج يومي في الوبائيات التطبيقية (موسومة كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Intermediate tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 45,
+     "unit_title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Appraisal-and-defend practice matches the professional assessment format.",
+     "why_ar": "ممارسة التقييم والدفاع تطابق شكل التقييم المهني في المقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 93,
+     "unit_title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Control-measure decisions are applied daily in practice settings (flagged adjacent-tier).",
+     "why_ar": "قرارات المكافحة تُطبَّق يوميًا في بيئات الممارسة (موسومة كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Intermediate tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-6",
+     "pc_name_ar": "الاستجابة واتخاذ القرار",
+     "how_en": "Applied decision practice on real evidence.",
+     "how_ar": "ممارسة اتخاذ القرار التطبيقية على أدلة حقيقية في كفاءة الاستجابة."
+    }
+   ]
+  },
+  {
+   "code": "F-103",
+   "title_en": "Basic Measures",
+   "title_ar": "المقاييس الأساسية",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 73,
+     "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Incidence/prevalence computation with correct denominators is the course's central skill.",
+     "why_ar": "حساب الحدوث والانتشار بمقامات صحيحة هو المهارة المركزية للمقرر."
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "RR/OR/RD/AF are the course-title measures; formulae and 2x2 practice are core content.",
+     "why_ar": "الخطر النسبي والأودز وفارق المخاطر والكسر المنسوب هي مقاييس عنوان المقرر؛ والصيغ والتدريب على 2×2 جوهرية."
+    },
+    {
+     "unit_id": 4,
+     "unit_title": "Measurement - DALY QALY / القياس - DALY QALY",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "DALY/QALY extend basic measures into burden-of-disease summary metrics.",
+     "why_ar": "مقياسا DALY وQALY يوسّعان المقاييس الأساسية إلى مقاييس موجزة لعبء المرض."
+    },
+    {
+     "unit_id": 68,
+     "unit_title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Interpreting the computed measures correctly is the applied half of the course.",
+     "why_ar": "التفسير الصحيح للمقاييس المحسوبة هو النصف التطبيقي من المقرر."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "2x2 computation of RR/OR/RD is the arithmetic entry point of PC-3.",
+     "how_ar": "حساب الخطر النسبي والأودز وفارق المخاطر من جدول 2×2 هو مدخل حسابي لكفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "F-104",
+   "title_en": "Descriptive Epidemiology in Practice",
+   "title_ar": "الوبائيات الوصفية عمليًا",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 87,
+     "unit_title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The practice course requires constructing and reading epi curves from line lists.",
+     "why_ar": "المقرر العملي يتطلب بناء المنحنى الوبائي وقراءته انطلاقًا من قوائم الحالات."
+    },
+    {
+     "unit_id": 88,
+     "unit_title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Place analysis via spot maps is a hands-on deliverable of this course.",
+     "why_ar": "تحليل المكان عبر الخريطة البقعية هو مخرج تطبيقي مباشر لهذا المقرر."
+    },
+    {
+     "unit_id": 89,
+     "unit_title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Person analysis completes the time-place-person triad practised here.",
+     "why_ar": "تحليل الشخص يكمل ثلاثية الزمن والمكان والشخص المُدرَّبة في هذا المقرر."
+    },
+    {
+     "unit_id": 82,
+     "unit_title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Case definitions and surveillance context anchor the line-list data used in practice.",
+     "why_ar": "تعريفات الحالات وسياق الترصد يرسّيان بيانات قوائم الحالات المستخدمة عمليًا."
+    },
+    {
+     "unit_id": 83,
+     "unit_title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Completeness/timeliness criteria govern whether the practice datasets are usable.",
+     "why_ar": "معيارا الاكتمال والالتزام بالوقت يحكمان صلاحية مجموعات البيانات التدريبية."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-1",
+     "pc_name_ar": "الترصد الوبائي",
+     "how_en": "Practises producing exactly the descriptive outputs that surveillance consumes.",
+     "how_ar": "يُدرّب إنتاج المخرجات الوصفية نفسها التي يستهلكها الترصد الوبائي."
+    },
+    {
+     "pc": "PC-4",
+     "pc_name_ar": "كتابة التقارير",
+     "how_en": "Practises descriptive reporting that SitRep writing later formalises.",
+     "how_ar": "يُدرّب الإبلاغ الوصفي الذي تُشرّع كتابة تقرير الوضع صياغته لاحقًا."
+    }
+   ]
+  },
+  {
+   "code": "F-105",
+   "title_en": "Data Quality &amp; Surveillance Basics",
+   "title_ar": "جودة البيانات وأساسيات الترصد",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 82,
+     "unit_title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Surveillance definitions and types are the conceptual core of this course.",
+     "why_ar": "تعريف الترصد وأنواعه هو النواة المفاهيمية لهذا المقرر."
+    },
+    {
+     "unit_id": 83,
+     "unit_title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Completeness and timeliness are the course's titular data-quality attributes.",
+     "why_ar": "الاكتمال والالتزام بالوقت هما صفتا جودة البيانات اللتان يحملهما عنوان المقرر."
+    },
+    {
+     "unit_id": 86,
+     "unit_title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Case definitions (suspected/probable/confirmed) are the operational unit of surveillance quality.",
+     "why_ar": "تعريفات الحالات مشتبه ومحتمل ومؤكد هي الوحدة التشغيلية لجودة الترصد."
+    },
+    {
+     "unit_id": 97,
+     "unit_title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The accuracy dimension of data quality deepens the two core attributes.",
+     "why_ar": "بُعد الدقة في جودة البيانات يعمّق الصفتين الأساسيتين في المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 24,
+     "unit_title": "Health Information System HIS / نظام المعلومات الصحية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "HIS shows the systems inside which surveillance data quality is produced.",
+     "why_ar": "نظام معلومات الصحة يُظهر الأنظمة التي تُنتَج داخلها جودة بيانات الترصد.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 33,
+     "unit_title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Validity/reliability vocabulary transfers directly to surveillance data quality.",
+     "why_ar": "مفردات الصدق والثبات تنتقل مباشرة إلى موضوع جودة بيانات الترصد."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-1",
+     "pc_name_ar": "الترصد الوبائي",
+     "how_en": "Teaches surveillance definitions, completeness and timeliness — the foundational layer of PC-1.",
+     "how_ar": "يُدرّب تعريفات الترصد والاكتمال والتوقيت؛ وهي الطبقة التأسيسية لكفاءة الترصد الوبائي."
+    }
+   ]
+  },
+  {
+   "code": "F-107",
+   "title_en": "Communication &amp; SitRep Basics",
+   "title_ar": "أساسيات التواصل وتقرير الوضع",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 94,
+     "unit_title": "SitRep & RCCE / تقرير الوضع والتواصل",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "SitRep structure and RCCE are exactly this course's two titular skills.",
+     "why_ar": "بنية تقرير الوضع والتواصل المجتمعي لتقييم المخاطر هما مهارتا عنوان المقرر بالضبط."
+    },
+    {
+     "unit_id": 15,
+     "unit_title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "PFA communication skills extend SitRep communication to psychosocial response.",
+     "why_ar": "مهارات التواصل في الإسعاف النفسي الأولي توسّع تواصل تقرير الوضع نحو الاستجابة النفسية الاجتماعية."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-4",
+     "pc_name_ar": "كتابة التقارير",
+     "how_en": "SitRep structure and RCCE are the writing fundamentals of PC-4.",
+     "how_ar": "بنية تقرير الوضع والتواصل المجتمعي هما أساسيات كتابة التقارير في هذه الكفاءة."
+    }
+   ]
+  },
+  {
+   "code": "I-204",
+   "title_en": "Surveillance Systems",
+   "title_ar": "نظم الترصد",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 82,
+     "unit_title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Surveillance definition and types are the conceptual entry of this course.",
+     "why_ar": "تعريف الترصد وأنواعه هو المدخل المفاهيمي لهذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 84,
+     "unit_title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "EWARS is a named core system taught in full within this course.",
+     "why_ar": "نظام الإنذار المبكر والاستجابة نظام مُسمّى يُدرَّس بالكامل في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 85,
+     "unit_title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IDSR is a named core system with its own module in this course.",
+     "why_ar": "نظام الترصد المتكامل للأمراض والاستجابة نظام مُسمّى له وحدة مستقلة في المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 97,
+     "unit_title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Data-quality dimensions (completeness/timeliness/accuracy) evaluate any system taught here.",
+     "why_ar": "أبعاد جودة البيانات من اكتمال وتوقيت ودقة تُقيّم أي نظام يُدرَّس هنا.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 98,
+     "unit_title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Digital surveillance tools (eDEWS/Kobo) extend classical systems to current practice.",
+     "why_ar": "أدوات الترصد الرقمي توسّع الأنظمة الكلاسيكية إلى الممارسة الراهنة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 91,
+     "unit_title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Detection thresholds connect system output to alert generation.",
+     "why_ar": "عتبات الكشف تربط مخرجات النظام بتوليد الإنذارات.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 24,
+     "unit_title": "Health Information System HIS / نظام المعلومات الصحية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "HIS architecture is the substrate of every surveillance system discussed.",
+     "why_ar": "بنية نظام معلومات الصحة هي الأساس الذي تقوم عليه كل أنظمة الترصد المناقشة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-1",
+     "pc_name_ar": "الترصد الوبائي",
+     "how_en": "Teaches EWARS/IDSR system operation — the direct instrument of PC-1.",
+     "how_ar": "يُدرّب تشغيل نظامي الإنذار المبكر والترصد المتكامل؛ وهما الأداة المباشرة لكفاءة الترصد الوبائي."
+    }
+   ]
+  },
+  {
+   "code": "I-206",
+   "title_en": "Biostatistics for Epidemiology",
+   "title_ar": "الإحصاء الحيوي للوبائيات",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 50,
+     "unit_title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Confidence intervals and standard errors are the course's inferential entry point.",
+     "why_ar": "فترات الثقة والخطأ المعياري هما مدخل المقرر إلى الاستدلال.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 51,
+     "unit_title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "P-values and hypothesis testing are the course's decision-logic core.",
+     "why_ar": "قيم الاحتمال واختبار الفرضية هما نواة منطق القرار في المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 53,
+     "unit_title": "Chi-Square & Fisher / اختبار مربع كاي",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Chi-square/Fisher for categorical 2x2 data is the workhorse test of epi tables.",
+     "why_ar": "اختبارا مربع كاي وفيشر للبيانات الفئوية 2×2 هما الاختبار الأساسي لجداول الوبائيات."
+    },
+    {
+     "unit_id": 46,
+     "unit_title": "Mean Median Mode / المتوسط الوسيط المنوال",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Descriptive central-tendency statistics are prerequisites for the inferential modules.",
+     "why_ar": "إحصاءات النزعة المركزية الوصفية متطلبات سابقة لوحدات الاستدلال."
+    },
+    {
+     "unit_id": 47,
+     "unit_title": "Variance SD Range IQR / التباين والانحراف المعياري",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Dispersion measures underpin standard errors and confidence-interval width.",
+     "why_ar": "مقاييس التشتت تقوم عليها الأخطاء المعيارية وعرض فترات الثقة."
+    },
+    {
+     "unit_id": 48,
+     "unit_title": "Probability - Bayes / الاحتمالات - بايز",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Probability/Bayes grounds the PPV reasoning used later in screening contexts.",
+     "why_ar": "الاحتمالات وبايز يؤسسان منطق القيمة التنبؤية المستخدم لاحقًا في سياقات الفرز."
+    },
+    {
+     "unit_id": 49,
+     "unit_title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Normal distribution and Z-scores underpin the parametric tests of the course.",
+     "why_ar": "التوزيع الطبيعي ودرجات Z تقومان على الاختبارات المعلمية في المقرر."
+    },
+    {
+     "unit_id": 52,
+     "unit_title": "T-test - Paired Independent / اختبار T",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "T-tests extend mean comparisons for continuous exposure/outcome data.",
+     "why_ar": "اختبارات T توسّع مقارنات المتوسطات لبيانات التعرض والنتائج المتصلة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 54,
+     "unit_title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "ANOVA extends mean comparison to multi-group epidemiological designs.",
+     "why_ar": "تحليل التباين يوسّع مقارنة المتوسطات إلى تصاميم وبائية متعددة المجموعات.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 55,
+     "unit_title": "Correlation - Pearson Spearman / الارتباط",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Correlation quantifies association strength for continuous variable pairs.",
+     "why_ar": "الارتباط يكمّم قوة الارتباط لأزواج المتغيرات المتصلة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 56,
+     "unit_title": "Regression - Linear Logistic / الانحدار",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Linear/logistic regression is the analytic bridge toward advanced modelling.",
+     "why_ar": "الانحدار الخطي واللوجستي هو الجسر التحليلي نحو النمذجة المتقدمة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 59,
+     "unit_title": "Sample Size - Power / حجم العينة - القوة",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Power/sample-size completes the design-phase statistics of the course.",
+     "why_ar": "القوة الإحصائية وحجم العينة يكملان إحصاءات طور التصميم في المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Full inferential toolkit (CI, p-values, chi-square) of PC-3.",
+     "how_ar": "عدّة الاستدلال الكاملة من فترات ثقة وقيم احتمال ومربع كاي لهذه الكفاءة."
+    }
+   ]
+  },
+  {
+   "code": "I-207",
+   "title_en": "Data Management &amp; R Basics",
+   "title_ar": "إدارة البيانات وأساسيات R",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 39,
+     "unit_title": "Data Management & Quality / إدارة البيانات والجودة",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Data management and quality is the course's titular subject.",
+     "why_ar": "إدارة البيانات وجودتها هي موضوع عنوان هذا المقرر."
+    },
+    {
+     "unit_id": 40,
+     "unit_title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Analysis plans translate cleaned data into pre-specified analysis.",
+     "why_ar": "خطط التحليل تترجم البيانات المنظَّفة إلى تحليل محدَّد سلفًا.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 34,
+     "unit_title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Collection tools determine the raw data quality managed in this course.",
+     "why_ar": "أدوات جمع البيانات تحدّد جودة البيانات الخام المُدارة في هذا المقرر."
+    },
+    {
+     "unit_id": 98,
+     "unit_title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Digital data-capture tools (Kobo) are the practical instrument layer (flagged adjacent-tier).",
+     "why_ar": "أدوات الالتقاط الرقمي كالكوبو هي طبقة الأدوات العملية (موسومة كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Data-cleaning and analysis-plan discipline of PC-3.",
+     "how_ar": "انضباط تنظيف البيانات وخطط التحليل في كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "A-301",
+   "title_en": "Advanced Analytic Methods",
+   "title_ar": "طرق تحليلية متقدمة",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": "I-201 إلى I-209",
+   "units": [
+    {
+     "unit_id": 62,
+     "unit_title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Multiple/logistic regression is the course's central modelling content.",
+     "why_ar": "الانحدار المتعدد واللوجستي هو المحتوى النمذجي المركزي للمقرر."
+    },
+    {
+     "unit_id": 61,
+     "unit_title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Kaplan-Meier survival methods are the course's time-to-event core.",
+     "why_ar": "طرق كابلان-مايير لتحليل البقاء هي نواة الأحداث الزمنية في المقرر."
+    },
+    {
+     "unit_id": 76,
+     "unit_title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Second survival unit retained unmerged per owner decision; flagged duplicate-function with U61 in this course.",
+     "why_ar": "وحدة البقاء الثانية مُبقاة دون دمج بقرار المالك؛ وموسومة كتكرار وظيفي مع الوحدة 61 في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 60,
+     "unit_title": "Non-parametric Tests / اختبارات لا معلمية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Non-parametric tests cover assumption-free comparisons preceding modelling.",
+     "why_ar": "الاختبارات اللامعلمية تغطي المقارنات الخالية من الافتراضات قبل النمذجة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 59,
+     "unit_title": "Sample Size - Power / حجم العينة - القوة",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Power/sample-size justifies the dataset requirements of modelling.",
+     "why_ar": "القوة الإحصائية وحجم العينة يبرران متطلبات حجم البيانات للنمذجة."
+    },
+    {
+     "unit_id": 55,
+     "unit_title": "Correlation - Pearson Spearman / الارتباط",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Correlation precedes and motivates regression modelling.",
+     "why_ar": "الارتباط يسبق النمذجة الانحدارية ويحفّزها."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Advanced regression and survival modelling extend PC-3 analytics.",
+     "how_ar": "النمذجة الانحدارية المتقدمة وتحليل البقاء توسّع تحليلات كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "P-404",
+   "title_en": "Evidence to Action",
+   "title_ar": "من الدليل إلى الفعل",
+   "level": "Professional",
+   "hours": 40,
+   "prerequisites_ar": "A-301 إلى A-307",
+   "units": [
+    {
+     "unit_id": 20,
+     "unit_title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Research-to-evidence-based-practice translation is the course's titular core.",
+     "why_ar": "الترجمة من البحث إلى الممارسة المبنية على الدليل هي نواة عنوان المقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 22,
+     "unit_title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Economic evidence (cost-effectiveness) drives action decisions.",
+     "why_ar": "الدليل الاقتصادي بالكلفة والفاعلية يقود قرارات العمل.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 79,
+     "unit_title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The evidence hierarchy grades the inputs to action decisions.",
+     "why_ar": "هرم الأدلة يرتّب مدخلات قرارات العمل في المقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 80,
+     "unit_title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Meta-analysis supplies pooled estimates for guidelines.",
+     "why_ar": "التحليل التلوّي يمدّ التقديرات المجمعة للإرشادات.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 17,
+     "unit_title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Health promotion is a principal action channel for evidence.",
+     "why_ar": "تعزيز الصحة قناة عمل رئيسية للأدلة في هذا المقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-5",
+     "pc_name_ar": "تقييم البرامج",
+     "how_en": "Evidence-to-action evaluation decisions at professional depth.",
+     "how_ar": "قرارات التقييم من الدليل إلى العمل بعمق مهني في كفاءة تقييم البرامج."
+    },
+    {
+     "pc": "PC-6",
+     "pc_name_ar": "الاستجابة واتخاذ القرار",
+     "how_en": "Evidence-to-action decisions — the PC-6 professional instrument.",
+     "how_ar": "قرارات الانتقال من الدليل إلى العمل؛ وهي أداة هذه الكفاءة المهنية."
+    }
+   ]
+  },
+  {
+   "code": "F-101",
+   "title_en": "Introduction to Epidemiology",
+   "title_ar": "مقدمة في علم الوبائيات",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": "لا شيء",
+   "units": [
+    {
+     "unit_id": 69,
+     "unit_title": "Study Designs Overview / نظرة عامة على التصاميم",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Study-designs overview is the course backbone: cohort/case-control/cross-sectional taxonomy taught from zero.",
+     "why_ar": "نظرة عامة على تصاميم الدراسات هي العمود الفقري للمقرر؛ تصنيف الأترابية والحالات الشواهد والمقطعية يُبنى من الصفر."
+    },
+    {
+     "unit_id": 73,
+     "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Incidence and prevalence are the course's primary learning outcome; definitions and 2x2 counting start here.",
+     "why_ar": "الحدوث والانتشار هما المخرج التعليمي الأساسي للمقرر؛ تُدرَّس التعريفات والعدّ في جدول 2×2 من هنا."
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Association measures extend frequency counting into a first RR/OR reading for beginners.",
+     "why_ar": "مقاييس الارتباط توسّع العدّ التكراري إلى قراءة أولى للخطر النسبي والأودز لدى المبتدئين."
+    },
+    {
+     "unit_id": 67,
+     "unit_title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Bradford-Hill is introduced early to seed causal thinking before intermediate analysis.",
+     "why_ar": "يُقدَّم برادفورد هيل مبكرًا لبذر التفكير السببي قبل مرحلة التحليل المتوسط."
+    },
+    {
+     "unit_id": 68,
+     "unit_title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Statistical-versus-clinical interpretation frames how beginners read their first results.",
+     "why_ar": "التفسير الإحصائي مقابل السريري يؤطّر كيفية قراءة المبتدئين للنتائج الأولى."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Builds the design and measure vocabulary that PC-3 analyses rely on.",
+     "how_ar": "يبني مفردات التصاميم والمقاييس التي تستند إليها تحليلات كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "F-108",
+   "title_en": "Ethics &amp; Field Safety Basics",
+   "title_ar": "أخلاقيات وسلامة ميدانية أساسية",
+   "level": "Foundation",
+   "hours": 30,
+   "prerequisites_ar": "لا شيء",
+   "units": [
+    {
+     "unit_id": 37,
+     "unit_title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IRB/informed-consent research ethics is the course's primary subject matter.",
+     "why_ar": "أخلاقيات البحث بلجنة المراجعة والموافقة المستنيرة هي الموضوع الأساسي للمقرر."
+    },
+    {
+     "unit_id": 11,
+     "unit_title": "Emergencies & Disaster / الطوارئ والكوارث",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Emergency/disaster context frames the field-safety scenarios of the course.",
+     "why_ar": "سياق الطوارئ والكوارث يؤطّر سيناريوهات سلامة الميدان في هذا المقرر."
+    }
+   ],
+   "competency_assignments": []
+  },
+  {
+   "code": "I-201",
+   "title_en": "Analytic Epidemiology: Cohort",
+   "title_ar": "الوبائيات التحليلية: الأتراب",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": "F-101 إلى F-108",
+   "units": [
+    {
+     "unit_id": 70,
+     "unit_title": "Cohort Studies / الدراسات الأترابية",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Cohort design, exposure ascertainment and RR computation are the course itself.",
+     "why_ar": "تصميم الدراسة الأترابية وتحديد التعرض وحساب الخطر النسبي هي جوهر المقرر ذاته."
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Association measures supply the effect-size vocabulary used on cohort data.",
+     "why_ar": "مقاييس الارتباط تمدّ مفردات حجم الأثر المستخدمة على بيانات الدراسات الأترابية."
+    },
+    {
+     "unit_id": 57,
+     "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "RR/RD/AF interpretation turns cohort 2x2 results into impact statements.",
+     "why_ar": "تفسير الخطر النسبي وفارق المخاطر والكسر المنسوب يحوّل نتائج 2×2 الأترابية إلى عبارات أثر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 42,
+     "unit_title": "Observational Studies - STROBE / دراسات رصدية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "STROBE standards govern how cohort analyses are written up (adjacent-tier extension, flagged).",
+     "why_ar": "معايير STROBE تحكم كتابة تحاليل الدراسات الأترابية (امتداد من طبقة مجاورة، موسوم).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Cohort RR computation with confidence intervals is a core PC-3 analysis.",
+     "how_ar": "حساب الخطر النسبي الأترابي مع فترات الثقة هو تحليل جوهري في كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "I-202",
+   "title_en": "Bias, Confounding &amp; Standardisation",
+   "title_ar": "التحيز والإرباك والتوحيد",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 65,
+     "unit_title": "Bias - Selection Information / التحيز - اختيار معلومات",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Selection and information bias taxonomy is the course's first titular pillar.",
+     "why_ar": "تصنيف تحيز الاختيار وتحيز المعلومات هو الركن الأول من أعمدة عنوان المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 66,
+     "unit_title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Confounding control methods (restriction/matching/stratification/adjustment) are the second pillar.",
+     "why_ar": "طرق التحكم في الإرباك من تقييد ومضاهاة وطبقة وضبط هي الركن الثاني للمقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 77,
+     "unit_title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Lead-time/length-time bias deepens screening-specific bias for advanced readers (flagged adjacent-tier).",
+     "why_ar": "تحيزا زمن القيادة وزمن الفترة يعمّقان تحيزات الفرز للقارئ المتقدم (موسوم كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 78,
+     "unit_title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Effect modification is the boundary concept separating bias from real heterogeneity.",
+     "why_ar": "تعديل الأثر هو المفهوم الحدّي الفاصل بين التحيز والتباين الحقيقي.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 68,
+     "unit_title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Interpretation guards against over-reading adjusted versus crude estimates.",
+     "why_ar": "وحدة التفسير تحمي من المبالغة في قراءة المقدّرات المضبوطة مقابل الخام."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Bias/confounding literacy is required for valid PC-3 output.",
+     "how_ar": "وعي التحيز والإرباك شرط لصحة مخرجات كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "I-205",
+   "title_en": "Outbreak Investigation",
+   "title_ar": "التحقق من الفاشيات",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 75,
+     "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "The 10-step investigation procedure is the course's central framework.",
+     "why_ar": "إجراء التحقيق بالخطوات العشر هو الإطار المركزي للمقرر."
+    },
+    {
+     "unit_id": 92,
+     "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "The fuller investigation walkthrough (hypothesis testing, RR) matches this course's depth; kept unmerged per owner decision.",
+     "why_ar": "السرد الأشمل للتحقيق باختبار الفرضية والخطر النسبي يطابق عمق هذا المقرر؛ وأبقيت الوحدتان دون دمج بقرار المالك."
+    },
+    {
+     "unit_id": 91,
+     "unit_title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Threshold-based detection is the trigger phase of investigation taught here.",
+     "why_ar": "الكشف عبر العتبات هو مرحلة إطلاق التحقيق المُدرَّبة هنا."
+    },
+    {
+     "unit_id": 93,
+     "unit_title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Control measures (WASH/RRT/ORS) are the response deliverable of this course.",
+     "why_ar": "إجراءات المكافحة من مياه وصرف وفرق استجابة ومحاليل إماهة هي مخرج الاستجابة للمقرر."
+    },
+    {
+     "unit_id": 87,
+     "unit_title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Epi curves are constructed during the descriptive phase of investigations.",
+     "why_ar": "يُبنى المنحنى الوبائي أثناء الطور الوصفي من التحقيقات."
+    },
+    {
+     "unit_id": 90,
+     "unit_title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Lab confirmation drives hypothesis testing in field investigations.",
+     "why_ar": "التأكيد المخبري يقود اختبار الفرضية في التحقيقات الميدانية.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 94,
+     "unit_title": "SitRep & RCCE / تقرير الوضع والتواصل",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "SitRep/RCCE communicate investigation findings to decision-makers.",
+     "why_ar": "تقرير الوضع والتواصل المجتمعي يوصلان نتائج التحقيق إلى صنّاع القرار.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 95,
+     "unit_title": "AAR - After Action Review / مراجعة بعد العمل",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "AAR institutionalises the lessons after an investigation closes.",
+     "why_ar": "المراجعة بعد العمل تُؤسِّس الدروس المستفادة بعد إغلاق التحقيق.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 99,
+     "unit_title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IHR compliance frames the international reporting obligations of outbreaks.",
+     "why_ar": "الالتزام باللائحة الصحية الدولية يؤطّر واجبات الإبلاغ الدولية عن الفاشيات.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-2",
+     "pc_name_ar": "التحقيق في الفاشيات",
+     "how_en": "Full 13-step investigation with hypothesis testing and RR — the direct PC-2 task.",
+     "how_ar": "تحقيق كامل باختبار الفرضية وحساب الخطر النسبي؛ وهي المهمة المباشرة لكفاءة التحقيق في الفاشيات."
+    },
+    {
+     "pc": "PC-6",
+     "pc_name_ar": "الاستجابة واتخاذ القرار",
+     "how_en": "Investigation-to-control decision cycle is the operational core of PC-6.",
+     "how_ar": "دورة القرار من التحقيق إلى المكافحة هي النواة التشغيلية لكفاءة الاستجابة واتخاذ القرار."
+    }
+   ]
+  },
+  {
+   "code": "I-208",
+   "title_en": "Domain Epidemiologies",
+   "title_ar": "وبائيات المجالات",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": "F-101 إلى F-108",
+   "units": [
+    {
+     "unit_id": 14,
+     "unit_title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "NCD epidemiology is one of the two titular domains of the course.",
+     "why_ar": "وبائيات الأمراض غير السارية أحد مجالي عنوان هذا المقرر."
+    },
+    {
+     "unit_id": 16,
+     "unit_title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Communicable-disease epidemiology and surveillance is the second titular domain.",
+     "why_ar": "وبائيات الأمراض السارية وترصدها هو المجال الثاني من عنوان المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 9,
+     "unit_title": "Environmental & Occupational Health / صحة البيئة والمهنية",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Environmental/occupational health is a taught domain epidemiology.",
+     "why_ar": "صحة البيئة والمهنيّات مجال وبائي مُدرَّس في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 12,
+     "unit_title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Maternal/newborn/child health is a taught domain epidemiology.",
+     "why_ar": "صحة الأم والوليد والطفل مجال وبائي مُدرَّس في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 13,
+     "unit_title": "Nutrition - Malnutrition / التغذية",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Nutrition and malnutrition is a taught domain epidemiology.",
+     "why_ar": "التغذية وسوء التغذية مجال وبائي مُدرَّس في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 15,
+     "unit_title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Mental health is a taught domain epidemiology.",
+     "why_ar": "الصحة النفسية مجال وبائي مُدرَّس في هذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 26,
+     "unit_title": "Climate Change & Health / تغير المناخ والصحة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Climate and health is a contemporary domain extension (flagged adjacent-tier).",
+     "why_ar": "تغير المناخ والصحة امتداد مجالي معاصر (موسوم كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 27,
+     "unit_title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "One Health/AMR extends the communicable domain to intersectoral scope (flagged adjacent-tier).",
+     "why_ar": "صحة واحدة ومقاومة المضادات توسّعان المجال الساري إلى نطاق قطاعي (موسوم كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": []
+  },
+  {
+   "code": "I-209",
+   "title_en": "Association &amp; Impact",
+   "title_ar": "الارتباط والأثر",
+   "level": "Intermediate",
+   "hours": 35,
+   "prerequisites_ar": "F-101 إلى F-108",
+   "units": [
+    {
+     "unit_id": 57,
+     "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "RR/OR/RD/AF effect measures are the course's titular content.",
+     "why_ar": "مقاييس الأثر خطر نسبي وأودز وفارق مخاطر وكسر منسوب هي محتوى عنوان المقرر."
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Association-measure computation from 2x2 tables is the course's core skill.",
+     "why_ar": "حساب مقاييس الارتباط من جداول 2×2 هو المهارة الجوهرية للمقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 68,
+     "unit_title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Statistical-versus-clinical significance governs impact interpretation.",
+     "why_ar": "الدلالة الإحصائية مقابل السريرية تحكم تفسير الأثر في المقرر."
+    },
+    {
+     "unit_id": 78,
+     "unit_title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Effect modification qualifies when a single summary measure misleads (flagged adjacent-tier).",
+     "why_ar": "تعديل الأثر يقيّد الحالات التي يضلّل فيها المقياس الموجز الواحد (موسوم كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 67,
+     "unit_title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Causal inference guards against attributing mere association to impact.",
+     "why_ar": "الاستدلال السببي يحمي من نسبة الارتباط المجرد إلى الأثر."
+    },
+    {
+     "unit_id": 74,
+     "unit_title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Screening validity metrics apply association measures diagnostically.",
+     "why_ar": "مقاييس صلاحية الفرز تطبّق مقاييس الارتباط تطبيقًا تشخيصيًا.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Effect-measure computation and interpretation — the PC-3 core output.",
+     "how_ar": "حساب مقاييس الأثر وتفسيرها؛ وهو المخرج الجوهري لكفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "A-307",
+   "title_en": "Health Systems &amp; Program Evaluation",
+   "title_ar": "النظم الصحية وتقييم البرامج",
+   "level": "Advanced",
+   "hours": 40,
+   "prerequisites_ar": "I-201 إلى I-209",
+   "units": [
+    {
+     "unit_id": 5,
+     "unit_title": "Health Systems WHO 6 / النظم الصحية WHO 6",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The WHO 6 building blocks are the course's health-systems core.",
+     "why_ar": "اللبنات الست لمنظمة الصحة العالمية هي نواة الأنظمة الصحية في المقرر.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 22,
+     "unit_title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": true,
+     "why_en": "Cost-effectiveness analysis is the course's economic-evaluation core.",
+     "why_ar": "تحليل الكلفة والفاعلية هو نواة التقييم الاقتصادي في المقرر."
+    },
+    {
+     "unit_id": 23,
+     "unit_title": "Quality & Patient Safety / الجودة وسلامة المريض",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Quality and patient safety are the course's service-delivery evaluation core.",
+     "why_ar": "الجودة وسلامة المريض هما نواة تقييم تقديم الخدمة في المقرر."
+    },
+    {
+     "unit_id": 4,
+     "unit_title": "Measurement - DALY QALY / القياس - DALY QALY",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "DALY/QALY are the outcome metrics feeding economic evaluation (Basic-tier supporting, flagged).",
+     "why_ar": "مقياسا DALY وQALY هما مقياسا النتائج المغذيان للتقييم الاقتصادي (دعم من طبقة أدنى، موسوم).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 7,
+     "unit_title": "Health Policy - Triangle & Stages / السياسات الصحية",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Health-policy processes sit upstream of programme evaluation.",
+     "why_ar": "عمليات السياسات الصحية تقع مسبقًا لتقييم البرامج.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 8,
+     "unit_title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The planning/management cycle structures the programme lifecycle evaluated here (Basic-tier, flagged).",
+     "why_ar": "دورة التخطيط والإدارة تُهيكل دورة حياة البرنامج المُقيَّم هنا (موسومة كطبقة أدنى).",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    },
+    {
+     "unit_id": 25,
+     "unit_title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Community-health/CHW programmes are frequent evaluation objects.",
+     "why_ar": "برامج صحة المجتمع والعاملين المجتمعيين أشياء تقييم متكررة.",
+     "level_deviation": {
+      "reason_en": "Supporting unit from an adjacent tier recorded as a documented bridging extension, not an error.",
+      "reason_ar": "وحدة دعم من طبقة مجاورة موثّقة كامتداد جسري مقصود لا كخطأ."
+     }
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-5",
+     "pc_name_ar": "تقييم البرامج",
+     "how_en": "Programme-evaluation frameworks and cost-effectiveness — the PC-5 core.",
+     "how_ar": "أطر تقييم البرامج وتحليل الكلفة والفاعلية؛ وهما نواة كفاءة تقييم البرامج."
+    }
+   ]
+  },
+  {
+   "code": "P-401",
+   "title_en": "Professional Practice &amp; Leadership",
+   "title_ar": "الممارسة المهنية والقيادة",
+   "level": "Professional",
+   "hours": 40,
+   "prerequisites_ar": "A-301 إلى A-307",
+   "units": [
+    {
+     "unit_id": 21,
+     "unit_title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Leadership and the future of public health is the course's titular core.",
+     "why_ar": "القيادة ومستقبل الصحة العامة هما نواة عنوان هذا المقرر.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 95,
+     "unit_title": "AAR - After Action Review / مراجعة بعد العمل",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "AAR facilitation is a leadership practice in response settings.",
+     "why_ar": "تيسير المراجعة بعد العمل ممارسة قيادية في بيئات الاستجابة.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 7,
+     "unit_title": "Health Policy - Triangle & Stages / السياسات الصحية",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Health-policy craft is a core leadership competency (Basic-tier supporting, flagged).",
+     "why_ar": "صناعة السياسات الصحية كفاءة قيادية جوهرية (دعم من طبقة أدنى، موسوم).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 99,
+     "unit_title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IHR/sustainability is the institutional horizon of public-health leadership.",
+     "why_ar": "اللائحة الصحية الدولية والاستدامة هما الأفق المؤسسي لقيادة الصحة العامة.",
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 8,
+     "unit_title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Management cycles are the operational toolkit of public-health leaders (Basic-tier, flagged).",
+     "why_ar": "دورات الإدارة هي صندوق الأدوات التشغيلي لقادة الصحة العامة (موسومة كطبقة أدنى).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Professional-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-6",
+     "pc_name_ar": "الاستجابة واتخاذ القرار",
+     "how_en": "Leadership decision frameworks for response and programmes.",
+     "how_ar": "أطر القرار القيادي للاستجابة والبرامج في كفاءة الاستجابة واتخاذ القرار."
+    }
+   ]
+  },
+  {
+   "code": "E-501",
+   "title_en": "Expert: Advanced Causal Methods",
+   "title_ar": "خبير: طرق سببية متقدمة",
+   "level": "Expert",
+   "hours": 45,
+   "prerequisites_ar": "P-401 إلى P-404",
+   "units": [
+    {
+     "unit_id": 62,
+     "unit_title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Advanced regression (multiple/logistic) is the course's modelling core.",
+     "why_ar": "الانحدار المتقدم متعدد ولوجستي هو نواة النمذجة في هذا المقرر.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 78,
+     "unit_title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Interaction/effect-modification is the course's advanced causal core.",
+     "why_ar": "التفاعل وتعديل الأثر هما نواة السببية المتقدمة في هذا المقرر.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 67,
+     "unit_title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Bradford-Hill criteria are revisited at expert depth (Basic-tier supporting, flagged).",
+     "why_ar": "معايير برادفورد هيل تُعالج بعمق خبير (دعم من طبقة أدنى، موسوم).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 63,
+     "unit_title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Pitfall literacy protects expert-level causal claims.",
+     "why_ar": "الوعي بالأخطاء الشائعة يحمي الدعاوى السببية عند مستوى الخبير.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 56,
+     "unit_title": "Regression - Linear Logistic / الانحدار",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Linear/logistic regression fundamentals precede the advanced extensions (flagged adjacent-tier).",
+     "why_ar": "أساسيات الانحدار الخطي واللوجستي تسبق الامتدادات المتقدمة (موسومة كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Intermediate tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-3",
+     "pc_name_ar": "تحليل البيانات",
+     "how_en": "Expert-level modelling and interaction analysis tops PC-3.",
+     "how_ar": "النمذجة وتحليل التفاعل عند مستوى الخبير يعلوان كفاءة تحليل البيانات."
+    }
+   ]
+  },
+  {
+   "code": "E-502",
+   "title_en": "Expert: Research Design &amp; Protocol",
+   "title_ar": "خبير: تصميم البحث والبروتوكول",
+   "level": "Expert",
+   "hours": 45,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 28,
+     "unit_title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "PICO/FINER question formulation is the protocol's entry skill.",
+     "why_ar": "صياغة سؤال البحث بمنطق PICO وFINER هي مهارة مدخل البروتوكول.",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 38,
+     "unit_title": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+     "unit_level": "Intermediate",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Eight-section proposal writing is the course's central deliverable.",
+     "why_ar": "كتابة المقترح البحثي بأقسامه الثمانية هو المخرج المركزي للمقرر.",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Intermediate tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 41,
+     "unit_title": "RCTs - CONSORT / التجارب العشوائية",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "RCT/CONSORT design is the course's gold-standard design module.",
+     "why_ar": "تصميم التجارب العشوائية بمعيار CONSORT هو وحدة التصميم المعياري في المقرر.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 30,
+     "unit_title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Design taxonomy frames protocol design choices; noted: U30/U69 are the cross-course duplicate-function pair (owner decision pending).",
+     "why_ar": "تصنيف التصاميم يؤطّر خيارات تصميم البروتوكول؛ وملاحظة أن الوحدتين 30 و69 ثنائية تكرار وظيفي عبر المقررات (قرار المالك معلق).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 32,
+     "unit_title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Sample-size formulae are protocol-mandatory calculations.",
+     "why_ar": "صيغ حجم العينة حسابات إلزامية في أي بروتوكول بحثي.",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 31,
+     "unit_title": "Sampling - Random Stratified Cluster Systematic / العينات",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The sampling strategy is a protocol design section.",
+     "why_ar": "استراتيجية المعاينة قسم من أقسام تصميم البروتوكول.",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 33,
+     "unit_title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+     "unit_level": "Basic",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Validity/reliability planning is required in study protocols.",
+     "why_ar": "تخطيط الصدق والثبات مطلوب في البروتوكولات البحثية.",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 37,
+     "unit_title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Ethics sections (IRB/consent) are protocol-mandatory (flagged adjacent-tier).",
+     "why_ar": "أقسام الأخلاقيات باللجنة والموافقة إلزامية في البروتوكول (موسومة كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Intermediate tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 42,
+     "unit_title": "Observational Studies - STROBE / دراسات رصدية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "STROBE governs observational protocol reporting.",
+     "why_ar": "معيار STROBE يحكم الإبلاغ في البروتوكولات الرصدية.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 45,
+     "unit_title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Proposal defense is the course's capstone assessment.",
+     "why_ar": "الدفاع عن المقترح هو التقييم الختامي لهذا المقرر.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": []
+  },
+  {
+   "code": "E-503",
+   "title_en": "Expert: Outbreak Leadership &amp; Modelling Concepts",
+   "title_ar": "خبير: قيادة الفاشيات ومفاهيم النمذجة",
+   "level": "Expert",
+   "hours": 45,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 95,
+     "unit_title": "AAR - After Action Review / مراجعة بعد العمل",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "AAR leadership is the course's titular reflective-practice core.",
+     "why_ar": "قيادة المراجعة بعد العمل هي نواة الممارسة التأملية في عنوان المقرر.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 21,
+     "unit_title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Leadership frameworks frame expert outbreak direction.",
+     "why_ar": "أطر القيادة تؤطّر توجيه الفاشيات عند مستوى الخبير.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 99,
+     "unit_title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "IHR/sustainability frames expert-level institutional obligations.",
+     "why_ar": "اللائحة الدولية والاستدامة تؤطران الالتزامات المؤسسية عند مستوى الخبير.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 96,
+     "unit_title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "One Health scope frames multisectoral outbreak leadership.",
+     "why_ar": "نطاق صحة واحدة يؤطّر القيادة القطاعية متعددة الأطراف للفاشيات.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 11,
+     "unit_title": "Emergencies & Disaster / الطوارئ والكوارث",
+     "unit_level": "Intermediate",
+     "role": "supporting",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Emergency settings are the operating environment of outbreak leadership (flagged adjacent-tier).",
+     "why_ar": "بيئات الطوارئ هي بيئة عمل قيادة الفاشيات (موسومة كطبقة مجاورة).",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Intermediate tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-6",
+     "pc_name_ar": "الاستجابة واتخاذ القرار",
+     "how_en": "Outbreak leadership decisions at expert depth.",
+     "how_ar": "قرارات قيادة الفاشيات بعمق خبير في كفاءة الاستجابة واتخاذ القرار."
+    }
+   ],
+   "gap_notes": [
+    "Mathematical modelling units (SIR/R0/force-of-infection) are absent from the catalog; draft units PU-26-5 and PU-26-6 target this gap pending ratification.",
+    "وحدات النمذجة الرياضية كنموذج SIR والعدد التناسلي غير موجودة في الفهرس؛ وتستهدف الوحدتان المسودتان PU-26-5 وPU-26-6 هذه الفجوة ريثما يُعتمد."
+   ]
+  },
+  {
+   "code": "E-504",
+   "title_en": "Expert: Evidence Synthesis &amp; Guideline Methods",
+   "title_ar": "خبير: تجميع الأدلة وطرق الإرشادات",
+   "level": "Expert",
+   "hours": 45,
+   "prerequisites_ar": null,
+   "units": [
+    {
+     "unit_id": 80,
+     "unit_title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+     "unit_level": "Advanced",
+     "role": "core",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Meta-analysis and forest plots are the course's synthesis engine.",
+     "why_ar": "التحليل التلوّي ومخطط الغابة هما محرك تجميع الأدلة في هذا المقرر.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 29,
+     "unit_title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+     "unit_level": "Basic",
+     "role": "core",
+     "level_compat": "deviation",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "PRISMA systematic-review method is the course's procedural core.",
+     "why_ar": "منهجية المراجعة المنهجية PRISMA هي النواة الإجرائية لهذا المقرر.",
+     "level_deviation": {
+      "reason_en": "Professional/Expert courses build on Advanced-tier material; this supporting unit sits at Basic tier and is recorded as a documented adjacent-tier extension, not an error.",
+      "reason_ar": "مقررات الخبير والمهني تُبنى على مادة الطبقة المتقدمة؛ وهذه وحدة دعم من طبقة أدنى موثّقة كامتداد مجاور لا كخطأ."
+     },
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 43,
+     "unit_title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "EQUATOR checklists govern guideline-evidence reporting.",
+     "why_ar": "قوائم EQUATOR تحكم الإبلاغ عن أدلة الإرشادات.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 81,
+     "unit_title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "CASP appraisal grades the evidence entering guidelines.",
+     "why_ar": "تقييم CASP يرتّب الأدلة الداخلة في الإرشادات.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 22,
+     "unit_title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "Cost-effectiveness evidence is graded for guideline recommendations.",
+     "why_ar": "دليل الكلفة والفاعلية يُرتَّب لتوصيات الإرشادات.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    },
+    {
+     "unit_id": 79,
+     "unit_title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+     "unit_level": "Advanced",
+     "role": "supporting",
+     "level_compat": "ok",
+     "confirmed_by_keyword_evidence": false,
+     "why_en": "The evidence hierarchy is the grading backbone of guideline methods.",
+     "why_ar": "هرم الأدلة هو العمود الفقري للترتيب في منهجيات الإرشادات.",
+     "tier_gap_note": "tier_gap_note: no Expert-tagged units exist in the 99-unit catalog; Advanced units carry this course (documented policy)."
+    }
+   ],
+   "competency_assignments": [
+    {
+     "pc": "PC-5",
+     "pc_name_ar": "تقييم البرامج",
+     "how_en": "Guideline and evaluation methods at expert depth.",
+     "how_ar": "منهجيات الإرشادات والتقييم بعمق خبير في كفاءة تقييم البرامج."
+    }
+   ]
+  }
+ ],
+ "m4_cross_validation": {
+  "source": {
+   "file": "data/course-unit-linkage-m4-v2.json",
+   "status": "provisional_pending_specialist_review",
+   "total_links": 29
+  },
+  "confirmed_by_keyword_evidence": 23,
+  "curated_only": 163,
+  "not_adopted": [
+   {
+    "course": "A-304",
+    "unit_id": 77,
+    "reason_en": "Out of scope: advanced screening biases (lead/length time) are not field-response content; overlap arises from the word 'bias'.",
+    "reason_ar": "خارج النطاق: تحيزات الفرز المتقدمة ليست محتوى استجابة ميدانية؛ والتداخل ناشئ من كلمة التحيز."
+   },
+   {
+    "course": "A-306",
+    "unit_id": 77,
+    "reason_en": "Topical rather than methodological: screening lead/length-time bias is not review methodology; overlap via 'bias'.",
+    "reason_ar": "موضوعي لا منهجي: تحيزا زمن القيادة والفترة ليسا منهجية مراجعة؛ والتداخل عبر كلمة التحيز."
+   },
+   {
+    "course": "A-306",
+    "unit_id": 97,
+    "reason_en": "Surveillance data quality belongs to the A-305/I-204 chain; overlap via the word 'quality'.",
+    "reason_ar": "جودة بيانات الترصد تعود إلى سلسلة المقررين A-305 وI-204؛ والتداخل عبر كلمة الجودة."
+   },
+   {
+    "course": "F-101",
+    "unit_id": 2,
+    "reason_en": "Keyword false positive: the 'determinants' token matches, but F-101's curated spine is designs/measures (U69/U73); no course outcome carries the determinants framework.",
+    "reason_ar": "إيجابية كاذبة للكلمات المفتاحية: تطابق لفظ محددات الصحة، لكن جوهر المقرر المنسّق هو التصاميم والمقاييس؛ ولا مخرج يتبنى إطار المحددات."
+   },
+   {
+    "course": "F-101",
+    "unit_id": 49,
+    "reason_en": "Keyword false positive: generic distribution vocabulary; I-206 is the canonical biostatistics course carrying this content.",
+    "reason_ar": "إيجابية كاذبة للكلمات المفتاحية: مفردات توزيع عامة؛ والمقرر I-206 هو المقرر الإحصائي المعياري الحامل لهذا المحتوى."
+   },
+   {
+    "course": "I-205",
+    "unit_id": 52,
+    "reason_en": "Keyword false positive: the T-test unit shares generic statistical vocabulary with the course outcomes; outbreak analytics requires no t-test unit.",
+    "reason_ar": "إيجابية كاذبة للكلمات المفتاحية: وحدة اختبار T تتشارك مفردات إحصائية عامة مع مخرجات المقرر؛ ولا يحتاج تحليل الفاشيات وحدة اختبار T."
+   }
+  ]
+ },
+ "unmapped_units": [
+  {
+   "unit_id": 1,
+   "unit_title": "Evolution of Public Health / تطور الصحة العامة",
+   "reason_en": "Historical/contextual unit; no current course carries public-health history as a learning outcome.",
+   "reason_ar": "وحدة تاريخية سياقية؛ لا مقرر حالي يتبنى تاريخ الصحة العامة كمخرج تعليمي."
+  },
+  {
+   "unit_id": 2,
+   "unit_title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+   "reason_en": "Determinants framework has no dedicated course outcome in the current catalog; candidate scope for a future public-health track.",
+   "reason_ar": "إطار محددات الصحة بلا مخرج مقرر مخصص في الفهرس الحالي؛ ومرشحة لنطاق مسار صحة عامة مستقبلي."
+  },
+  {
+   "unit_id": 3,
+   "unit_title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+   "reason_en": "Prevention/Ottawa Charter content has no owning course outcome in the current catalog; future public-health track candidate.",
+   "reason_ar": "محتوى الوقاية وميثاق أوتاوا بلا مخرج مقرر مالك في الفهرس الحالي؛ ومرشحة لمسار صحة عامة مستقبلي."
+  },
+  {
+   "unit_id": 6,
+   "unit_title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+   "reason_en": "PHC/UHC content has no owning course outcome in the current catalog; future public-health track candidate.",
+   "reason_ar": "محتوى الرعاية الأولية والتغطية الشاملة بلا مخرج مقرر مالك في الفهرس الحالي؛ ومرشحة لمسار صحة عامة مستقبلي."
+  },
+  {
+   "unit_id": 18,
+   "unit_title": "Health Equity & Social Justice / العدالة الصحية",
+   "reason_en": "Health equity content has no owning course outcome in the current catalog; future public-health track candidate.",
+   "reason_ar": "محتوى العدالة الصحية بلا مخرج مقرر مالك في الفهرس الحالي؛ ومرشحة لمسار صحة عامة مستقبلي."
+  },
+  {
+   "unit_id": 35,
+   "unit_title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+   "reason_en": "No qualitative-methods course exists in the catalog; candidate for a future research-methods track.",
+   "reason_ar": "لا مقرر للمناهج النوعية في الفهرس؛ ومرشحة لمسار منهجيات بحثية مستقبلي."
+  },
+  {
+   "unit_id": 36,
+   "unit_title": "Mixed Methods - Triangulation / المناهج المختلطة",
+   "reason_en": "No mixed-methods course exists in the catalog; candidate for a future research-methods track.",
+   "reason_ar": "لا مقرر للمناهج المختلطة في الفهرس؛ ومرشحة لمسار منهجيات بحثية مستقبلي."
+  },
+  {
+   "unit_id": 44,
+   "unit_title": "Publication & Dissemination / النشر والنشر العلمي",
+   "reason_en": "Publication/dissemination workflow has no owning course outcome; candidate for a future research track.",
+   "reason_ar": "سير عمل النشر العلمي بلا مخرج مقرر مالك؛ ومرشحة لمسار بحثي مستقبلي."
+  },
+  {
+   "unit_id": 58,
+   "unit_title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+   "reason_en": "Diagnostic-accuracy topic is carried by U74 in the screening chain; U58 remains the biostatistics-category treatment and no course requires it separately today.",
+   "reason_ar": "موضوع دقة التشخيص تحمله الوحدة 74 في سلسلة الفرز؛ وتبقى الوحدة 58 معالجة ضمن تصنيف الإحصاء الحيوي ولا مقرر يطلبها منفصلة اليوم."
+  },
+  {
+   "unit_id": 72,
+   "unit_title": "Cross-Sectional Studies / دراسات مقطعية",
+   "reason_en": "Cross-sectional design content is carried descriptively by the U69/U30 chains; no analytic cross-sectional course outcome exists (future methods-track candidate).",
+   "reason_ar": "محتوى التصميم المقطعي تحمله سلسلتا الوحدتين 69 و30 وصفياً؛ ولا مخرج مقرر تحليلي مقطعي حالياً (مرشحة لمسار منهجي مستقبلي)."
+  }
+ ],
+ "unmapped_units_note_en": "All unmapped units are recorded with honest reasons; no artificial links were invented to inflate coverage. Candidate scope for a future Public Health / research-methods track is flagged for owner decision.",
+ "unmapped_units_note_ar": "كل الوحدات غير المرتبطة مسجلة بأسباب صادقة؛ ولم تُبتكر ارتباطات مصطنعة لتضخيم التغطية. ونطاق مرشح لمسار صحة عامة أو منهجيات بحثية مستقبلي معلَّق على قرار المالك.",
+ "duplication_flags": [
+  {
+   "pair": [
+    75,
+    92
+   ],
+   "course": "F-106",
+   "note_en": "Duplicate-flagged pair U75/U92 co-occur in F-106 with provisional distinct roles; academic/functional comparison pending owner decision, both units retained unmerged.",
+   "note_ar": "الثنائي الموسوم U75/U92 يتكرر ضمن المقرر F-106 بأدوار مؤقتة مختلفة؛ والمقارنة الأكاديمية والوظيفية معلقة على قرار المالك والوحدتان مُبقيتان دون دمج."
+  },
+  {
+   "pair": [
+    75,
+    92
+   ],
+   "course": "A-304",
+   "note_en": "Duplicate-flagged pair U75/U92 co-occur in A-304 with provisional distinct roles; academic/functional comparison pending owner decision, both units retained unmerged.",
+   "note_ar": "الثنائي الموسوم U75/U92 يتكرر ضمن المقرر A-304 بأدوار مؤقتة مختلفة؛ والمقارنة الأكاديمية والوظيفية معلقة على قرار المالك والوحدتان مُبقيتان دون دمج."
+  },
+  {
+   "pair": [
+    61,
+    76
+   ],
+   "course": "A-301",
+   "note_en": "Duplicate-flagged pair U61/U76 co-occur in A-301 with provisional distinct roles; academic/functional comparison pending owner decision, both units retained unmerged.",
+   "note_ar": "الثنائي الموسوم U61/U76 يتكرر ضمن المقرر A-301 بأدوار مؤقتة مختلفة؛ والمقارنة الأكاديمية والوظيفية معلقة على قرار المالك والوحدتان مُبقيتان دون دمج."
+  },
+  {
+   "pair": [
+    75,
+    92
+   ],
+   "course": "I-205",
+   "note_en": "Duplicate-flagged pair U75/U92 co-occur in I-205 with provisional distinct roles; academic/functional comparison pending owner decision, both units retained unmerged.",
+   "note_ar": "الثنائي الموسوم U75/U92 يتكرر ضمن المقرر I-205 بأدوار مؤقتة مختلفة؛ والمقارنة الأكاديمية والوظيفية معلقة على قرار المالك والوحدتان مُبقيتان دون دمج."
+  },
+  {
+   "pair": [
+    30,
+    69
+   ],
+   "course": null,
+   "note_en": "Cross-course duplicate-function pair: U30 (Study Designs) supports F-102 and E-502 while U69 (Study Designs Overview) cores F-101; never co-occurring in one course. Comparison pending owner decision.",
+   "note_ar": "ثنائية تكرار وظيفي عبر المقررات: الوحدة 30 تدعم المقررين F-102 وE-502 بينما الوحدة 69 نواة المقرر F-101؛ ولا يتكرران في مقرر واحد. والمقارنة معلقة على قرار المالك."
+  }
+ ]
+}

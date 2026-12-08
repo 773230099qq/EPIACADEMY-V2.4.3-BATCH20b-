@@ -1109,5 +1109,47 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
       rel.indexOf("\u0625\u0628\u064a\u062f\u064a\u0645\u064a\u0648\u0644\u0648\u062c\u064a") !== -1;
   })());
 
+  // ---- BATCH27: academic integration (course-unit map + depth + PU development) ----
+  check("p27: course-unit map integrity (31 courses, 186 edges, PC coverage, 89/99 mapped, m4 23/6)", (() => {
+    const m = JSON.parse(fs.readFileSync(path.join(DATA, "course-unit-map-p27.json"), "utf8"));
+    const s = m.summary;
+    return m.schema === "epiacademy.course-unit-map/1" && s.courses_total === 31 && s.courses_mapped === 31 &&
+      s.edges_total === 186 && s.core_edges === 73 && s.supporting_edges === 113 &&
+      s.units_mapped === 89 && s.units_unmapped === 10 && s.pcs_covered === 6 &&
+      m.m4_cross_validation.confirmed_by_keyword_evidence === 23 && m.m4_cross_validation.not_adopted.length === 6 &&
+      m.courses.every(c => c.units.length >= 1 && c.units.some(e => e.role === "core"));
+  })());
+  check("p27: units.json depth merge append-only (12 Topic Depth blocks, pure append, no backslash defects)", (() => {
+    const dc = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p27.json"), "utf8"));
+    const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    const marked = us.filter(u => u.content.indexOf("Topic Depth") >= 0);
+    if (marked.length !== 12 || us.length !== 99) return false;
+    const rawUnits = fs.readFileSync(path.join(DATA, "units.json"), "utf8");
+    return dc.units.every(t => {
+      const u = us.find(v => v.id === t.id);
+      const at = u.content.lastIndexOf(t.block_html);
+      return u.content.endsWith(t.block_html) && at === u.content.length - t.block_html.length && u.content[at - 1] === " ";
+    }) && rawUnits.indexOf("\\\\") === -1;
+  })());
+  check("p27: depth audit counts reproduced (35/64, 2 skeletons, sizes 8/8/7/6/6, tranche 12 = 7+5, remaining 57)", (() => {
+    const a = JSON.parse(fs.readFileSync(path.join(DATA, "depth-audit-p27.json"), "utf8"));
+    const s = a.summary;
+    return a.schema === "epiacademy.depth-audit/1" && s.substantive_units === 35 && s.generic_units === 64 &&
+      s.generic_skeletons === 2 && JSON.stringify(s.substantive_group_sizes) === JSON.stringify([8,8,7,6,6]) &&
+      s.developed_tranche_batch27 === 12 && s.developed_tranche_generic_units === 7 &&
+      s.developed_tranche_substantive_enhanced_units === 5 && s.remaining_generic_pending_authoring === 57;
+  })());
+  check("p27: PU development drafts not leaked into units.json + proposal p26 untouched + release V2.6.3 embeds depth", (() => {
+    const pu = JSON.parse(fs.readFileSync(path.join(DATA, "new-units-development-p27.json"), "utf8"));
+    const pr = JSON.parse(fs.readFileSync(path.join(DATA, "new-units-proposal-p26.json"), "utf8"));
+    const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    const titles = us.map(u => u.title);
+    const leaked = pu.units.some(p2 => titles.includes(p2.title_en) || titles.includes(p2.title_ar));
+    const relPath = path.join(siteDir, "releases", "EPIACADEMY-V2.6.3-BATCH27.html");
+    const rel = fs.existsSync(relPath) ? fs.readFileSync(relPath, "utf8") : "";
+    return !leaked && pu.units.length === 6 && pr.proposed_units.length === 6 &&
+      rel.indexOf("V2.6.3-BATCH27") !== -1 && rel.indexOf("Topic Depth") !== -1;
+  })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
