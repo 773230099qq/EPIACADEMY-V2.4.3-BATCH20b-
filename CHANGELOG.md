@@ -1,5 +1,8 @@
 # EPIACADEMY — Cumulative Changelog
 
+## BATCH21a — Final reconciliation audit (2026-01-05)
+Read-only academic/technical audit on top of the BATCH21a integration; the cumulative release content is unchanged (SHA-256 788facf38f2931bd6723bd91529d67a153680d84d19d8652caf6e772e5acd5e3, 2,464,557 bytes). Resolved by evidence: 31 full courses vs 33 declared (absent: P-402 closed, E-505 draft, E-506 outline; I-205 conflict open, owner-reserved); 12 legacy interactive calculators vs 14 P9 cards (5 authored P7b calculators deliberately unmerged pending academic ratification); 6 practical competencies vs the historical 67 kept as open GAP-C67 with no replacement claim; honest coverage map (99 units, 63 with full lessons, unit→course linkage not established — M4 open); historical-fidelity proof recomputed live: 99/99 units, 63/63 lessons, 31/31 course titles matched against the committed BATCH20a/b/c recovery corpus. New: tools/audit_final_reconciliation.js, data/final-audit-batch21a.json, tests/test_final_audit.js (12/12 PASS), docs/final-audit-report-batch21a.md; verify.js extended to 159/159. No accreditation statuses changed; learner UI untouched; P10 not started.
+
 ## BATCH21a (P9c-integration) — Main platform update + single-file cumulative release (2026-01-05)
 Platform: `platform-new/` (new rebuild). Merge of PR #3 (P9c specialist-review package + CI hardening) into `main` via local merge `c148413` (CLI PR-merge blocked in environment); no accreditation registry, review-status, or learner-interface file touched by that merge.
 
