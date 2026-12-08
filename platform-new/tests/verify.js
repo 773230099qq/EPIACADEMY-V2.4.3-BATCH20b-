@@ -494,5 +494,81 @@ check("P7c report doc exists & covers all 8 requested axes",
     return ["PC-7", "EPA-08", "portfolio-engine", "agreement-engine", "\u0627\u0644\u0645\u0639\u0627\u064a\u0631\u0629", "T2-PC7-01", "\u0627\u0644\u062d\u0627\u0633\u0628\u0627\u062a", "\u0627\u0644\u062a\u0623\u0647\u064a\u0644"]
       .every(s => t.includes(s)); })());
 
+/* ---- P7d additions ---- */
+const stats = require(path.join(__dirname, "..", "lib", "stats-ci.js"));
+const ciUp = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7d-ci-upgrades.json"), "utf8"));
+const pc7r = JSON.parse(fs.readFileSync(path.join(DATA, "p7d-pc7-review.json"), "utf8"));
+const calProto = JSON.parse(fs.readFileSync(path.join(DATA, "field-calibration-protocol-p7d.json"), "utf8"));
+const mergePlan = fs.readFileSync(path.join(ROOT, "docs", "merge-plan-p7d.md"), "utf8");
+
+check("P7d stats-ci: RR log-Wald CI hand-derived [1.148866, 3.481694] for RR=2.0",
+  (() => { const r = stats.rrCI(30, 70, 15, 85);
+    return Math.abs(r.rr - 2.0) < 1e-9 &&
+      Math.abs(r.ci[0] - 1.148866) < 1e-5 && Math.abs(r.ci[1] - 3.481694) < 1e-5; })());
+
+check("P7d stats-ci: OR Woolf CI + zero-cell Haldane-Anscombe on all 4 cells, flagged",
+  (() => { const o = stats.orCI(10, 90, 20, 80);
+    const oz = stats.orCI(0, 90, 20, 80);
+    return Math.abs(o.ci[0] - 0.196401) < 1e-5 && Math.abs(o.ci[1] - 1.005753) < 1e-5 &&
+      oz.zero_cell_corrected === true &&
+      Math.abs(oz.or - (0.5 * 80.5) / (90.5 * 20.5)) < 1e-9; })());
+
+check("P7d stats-ci: VE CI derived from RR CI = [0.129577, 0.712783] for VE=0.5",
+  (() => { const v = stats.veCI(15, 85, 30, 70);
+    return Math.abs(v.ve - 0.5) < 1e-9 &&
+      Math.abs(v.ci[0] - 0.129577) < 1e-5 && Math.abs(v.ci[1] - 0.712783) < 1e-5; })());
+
+check("P7d stats-ci: Wilson 15/100 = [0.093059, 0.232837] distinct from Wald; x=0 gives lower bound exactly 0",
+  (() => { const w = stats.wilsonCI(15, 100), w0 = stats.wilsonCI(0, 20);
+    return Math.abs(w.ci[0] - 0.093059) < 1e-5 && Math.abs(w.ci[1] - 0.232837) < 1e-5 &&
+      w0.ci[0] === 0; })());
+
+check("P7d stats-ci: sample size DEFF+FPC pipeline 385 → 577 → 448 with warnings + limitations",
+  (() => { const s = stats.sampleSizeProportion({ p: 0.5, d: 0.05, deff: 1.5, population: 2000 });
+    return s.n_simple === 385 && s.n_with_deff === 577 && s.n_final === 448 &&
+      s.fpc_applied === true && s.warnings.length >= 2; })());
+
+check("P7d stats-ci: LR+/LR- (4.5 / 0.125) and limitations dictionary attached to every upgrade",
+  (() => { const lr = stats.likelihoodRatios(45, 5, 10, 40);
+    return Math.abs(lr.lr_plus - 4.5) < 1e-9 && Math.abs(lr.lr_minus - 0.125) < 1e-9 &&
+      Object.keys(stats.LIMITATIONS).length >= 5; })());
+
+check("P7d CI upgrades data file: 6 upgrades each addressing an audit finding with worked example matching hand values",
+  ciUp.upgrades.length === 6 &&
+  ciUp.upgrades.every(u => u.addresses_audit_finding && u.worked_example && u.formula_ar && u.classification) &&
+  (() => { const rr = ciUp.upgrades.find(u => u.id === "rr_ci").worked_example.expected;
+    const ss = ciUp.upgrades.find(u => u.id === "sample_size_design").worked_example.expected;
+    return rr.ci[0] === 1.148866 && ss.n_final === 448; })() &&
+  ciUp.meta.relationship_to_legacy.includes("calculators.json"));
+
+check("P7d PC-7 re-review: owner decision recorded (no ratification), no-merge statement, 4 boundary rules revisited, 6 units re-justified",
+  pc7r.meta.status === "proposed_awaiting_independent_academic_review_no_merge" &&
+  pc7r.meta.owner_decision_recorded_ar.length > 50 &&
+  pc7r.no_merge_statement_ar.length > 50 &&
+  pc7r.independence_recheck.boundary_rules_revisited.length === 4 &&
+  pc7r.independence_recheck.boundary_rules_revisited.every(b => b.rule_testable && b.open_for_reviewers_ar) &&
+  pc7r.unit_links_review.units_primary.length === 2 &&
+  pc7r.unit_links_review.units_secondary.length === 4 &&
+  pc7r.required_independent_review.checklist.length >= 6);
+
+check("P7d field calibration protocol: 7-step flow, scoring matrix spec, [P]/[D] acceptance criteria, explicit not_executed",
+  calProto.meta.status === "protocol_only_not_executed" &&
+  calProto.session_flow.length === 7 &&
+  calProto.scoring_matrix_spec.fields_per_case_per_rater.length >= 4 &&
+  calProto.acceptance_criteria.length >= 3 &&
+  calProto.acceptance_criteria.some(c => c.type === "P") &&
+  calProto.acceptance_criteria.some(c => c.type === "D") &&
+  calProto.what_this_would_and_would_not_prove_ar.length > 50);
+
+check("P7d merge plan: stages M1-M5 with preconditions, EPA-08 count check update noted, historical files untouched",
+  ["M1", "M2", "M3", "M4", "M5"].every(s => mergePlan.includes(s)) &&
+  mergePlan.includes("7 EPAs") && mergePlan.includes("competencies.json") &&
+  mergePlan.includes("protocol_only_not_executed"));
+
+check("P7d engine scenario tests exist and cover critical/stale/S1-only/bias cases",
+  (() => { const t = fs.readFileSync(path.join(__dirname, "test_engines_p7d.js"), "utf8");
+    return ["critical error", "stale", "S1-only", "severity bias", "prevalence paradox"]
+      .every(s => t.includes(s)); })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

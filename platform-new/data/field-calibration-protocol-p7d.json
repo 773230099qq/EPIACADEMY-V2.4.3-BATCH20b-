@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "phase": "P7d",
+    "created": "2026-01-04",
+    "purpose_ar": "بروتوكول تنفيذ جلسات معايرة المقيمين ميدانياً باستخدام حزمة المعايرة (calibration-kit-p7c.json) ومحرك الاتفاق (lib/agreement-engine.js). البروتوكول جاهز للتنفيذ — لم يُنفَّذ، ولا يجوز ادعاء أي معايرة قبل جلسة فعلية موثقة.",
+    "status": "protocol_only_not_executed",
+    "depends_on": ["data/calibration-kit-p7c.json", "lib/agreement-engine.js", "data/rubrics-behavioral-p7b.json"]
+  },
+  "prerequisites": [
+    "مقيّمان مستقلان على الأقل (ثالث اختياري لبروتوكول الخلاف) لم يشاركا في تأليف الحالات",
+    "حزمة المعايرة محمّلة: 6 حالات مرجعية RC1-RC6 بدرجاتها المستهدفة مخفاية عن المقيمين",
+    "روبريك BARS (D1-D7) متاحة لكل مقيم بمراسياتها السلوكية",
+    "غرف منفصلة أو توقيتات منفصلة تمنع التشاور أثناء التصحيح",
+    "lib/agreement-engine.js متاح لحساب κ الموزون وICC فور انتهاء التصحيح"
+  ],
+  "session_flow": [
+    { "step": 1, "action_ar": "تصحيح مستقل للحالات الست بترتيب عشوائي، لكل حالة: درجة 0-3 + اقتباس إلزامي من الدليل + هل رُصد الخطأ الحرج المزروع" },
+    { "step": 2, "action_ar": "تسجيل النتائج في مصفوفة تصحيح: صف = حالة، عمود = مقيم، خلايا إضافية للاقتباس وكشف الخطأ الحرج" },
+    { "step": 3, "action_ar": "مطابقة كل درجة مع المستهدف: انحراف ≤ +1 مقبول؛ تفويت الخطأ الحرج المزروع (RC3 مستهدف 0، RC6 مستهدف 1-حرج) = فشل معايرة للمقيم مهما كانت الدرجة" },
+    { "step": 4, "action_ar": "حساب κ الموزون التربيعي لكل مجال عبر eng.weightedKappa على درجات المقيمين (وICC إذا استُخدم مقياس مستمر)، مع bootstrap CI ببذرة موثقة" },
+    { "step": 5, "action_ar": "المقارنة مع العتبات: κ ≥ 0.61 داخلي (اصطلاح تفسيري McHugh/Landis-Koch كما في P7b) — تحت العتبة = إعادة تدريب ثم جلسة جديدة" },
+    { "step": 6, "action_ar": "تشغيل بروتوكول معالجة الخلاف من calibration-kit (4 خطوات: مناقشة بالمرساة → إعادة تصحيح مستقلة → محكم ثالث بالأغلبية → مراجعة المرساة نفسها)" },
+    { "step": 7, "action_ar": "إصدار تقرير معايرة موثق بالنتائج والقيود، وحسم حالة المقيمين: معايَر / يحتاج إعادة تدريب" }
+  ],
+  "scoring_matrix_spec": {
+    "fields_per_case_per_rater": ["score_0_to_3", "evidence_quote_mandatory", "critical_error_detected_bool", "time_spent_minutes"],
+    "matrix_example_ar": "مثال الصف RC3 (فخ القامام): rater_A: score=0, critical_detected=true → مطابق للمستهدف؛ rater_B: score=2, critical_detected=false → فشل معايرة فوري"
+  },
+  "acceptance_criteria": [
+    { "criterion_ar": "κ موزون لكل مجال ≥ 0.61", "type": "P", "source": "اصطلاح تفسيري (McHugh 2012 / Landis & Koch 1977) كما اعتُمد في P7b — ليس معياراً ملزماً دولياً" },
+    { "criterion_ar": "لا تفويت لأي خطأ حرج مزروع", "type": "D", "source": "قرار تصميمي من calibration-kit-p7c.json" },
+    { "criterion_ar": "خطآن من 6 حالات = إعادة تدريب كاملة قبل جلسة جديدة", "type": "D", "source": "قرار تصميمي من calibration-kit-p7c.json" }
+  ],
+  "outputs_template": {
+    "report_fields": ["date", "raters_count", "kappa_per_domain_with_CI", "icc_if_continuous", "trap_results_per_rater", "discrepancy_protocol_invocations", "final_status_per_rater", "limitations_ar"],
+    "mandatory_limitations_ar": "نتائج الجلسة تقيس اتفاق المقيمين على الحالات المصطنعة فقط؛ لا تثبت موثوقية التصحيح على أداءات متعلمين حقيقية ولا صلاحية الروبريك — تلك خطوات تجريب لاحقة موثقة."
+  },
+  "what_this_would_and_would_not_prove_ar": "الجلسة الناجحة تثبت: قابلية الروبريك للتطبيق، اتفاق أولي مقبول، كشف الأخطاء الحرجة. لا تثبت: صلاحية التنبؤ المهني، ثبات عبر دفعات، ولا معايرة العتبات النهائية (Angoff/borderline regression بعد أول دفعة حقيقية).",
+  "change_log": [
+    { "date": "2026-01-04", "change_ar": "إعداد البروتوكول التفصيلي (7 خطوات، مصفوفة تصحيح، معايير قبول مصنفة [P]/[D]) — حالة صريحة: protocol_only_not_executed.", "classification": "D" }
+  ]
+}
