@@ -1,6 +1,6 @@
 /* EPIACADEMY offline shell — cache core + core datasets; cache everything
    else same-origin on demand (lessons, calculator/quiz data). */
-var CACHE = "epiacademy-v3";
+var CACHE = "epiacademy-v4";
 var CORE = [
   "./",
   "index.html",
@@ -9,6 +9,7 @@ var CORE = [
   "calculators.js",
   "../data/units.json",
   "../data/dictionary.json",
+  "../data/courses.json",
   "../data/calculators.json",
   "../data/quizzes.json",
   "../data/labs.json",

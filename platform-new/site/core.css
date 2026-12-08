@@ -98,6 +98,9 @@ main { max-width: 1000px; margin: 0 auto; padding: 1.4rem; min-height: 55vh; }
 .lab-status-stub { background: #eef1f4; color: var(--muted); }
 .lab-family-title { margin: 1.2rem 0 .6rem; color: var(--brand-deep); }
 
+.course-title-ar { color: var(--brand-deep); font-weight: 600; }
+.course-hours { color: var(--muted); font-size: .85rem; }
+
 .quiz-tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
 .quiz-tab { border: 1px solid var(--line); background: var(--card); color: var(--brand-deep); padding: .4rem 1rem; border-radius: 999px; cursor: pointer; font-size: .88rem; }
 .quiz-tab.active { background: var(--brand); color: #fff; border-color: var(--brand); }

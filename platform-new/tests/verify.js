@@ -777,5 +777,39 @@ check("p9c reviewer guide with protocol and constraints",
   fs.readFileSync(path.join(ROOT, "docs", "specialist-review-package-p9c.md"), "utf8")
     .includes("بروتوكول المراجعة"));
 
+/* ---------- BATCH21a platform integration: single-file cumulative release ---------- */
+const relPath = path.join(siteDir, "releases", "EPIACADEMY-V2.5.0-BATCH21a.html");
+const relExists = fs.existsSync(relPath);
+const rel = relExists ? fs.readFileSync(relPath, "utf8") : "";
+check("release single-file exists, 1-4 MB, ends with </html>",
+  relExists && rel.length > 1000000 && rel.length < 4 * 1048576 &&
+  rel.replace(/\s+$/, "").endsWith("</html>"));
+check("release has exactly one EMBED bootstrap and no external core refs",
+  (rel.match(/window\.EPIACADEMY_EMBED = /g) || []).length === 1 &&
+  rel.indexOf('href="core.css"') === -1 && rel.indexOf('src="core.js"') === -1);
+(function () {
+  const start = rel.indexOf("window.EPIACADEMY_EMBED = ");
+  const end = rel.indexOf(";\n</script>", start);
+  let emb = null;
+  try {
+    emb = JSON.parse(rel.slice(start + 26, end).replace(/<\\\//g, "</"));
+  } catch (e) {}
+  const d = emb && emb.data ? emb.data : {};
+  check("release embeds 99 units + 1000 terms + 31 courses + 63 lessons",
+    !!emb && Array.isArray(d["data/units.json"]) && d["data/units.json"].length === 99 &&
+    Array.isArray(d["data/dictionary.json"]) && d["data/dictionary.json"].length === 1000 &&
+    !!d["data/courses.json"] && d["data/courses.json"].courses.length === 31 &&
+    Object.keys(d).filter(k => /^data\/lessons\/u\d+\.html$/.test(k)).length === 63);
+  check("release embeds 12 calculators + F/I/E banks + 13 labs + 6 competencies",
+    !!emb && d["data/calculators.json"].length === 12 &&
+    d["data/quizzes.json"].F.length === 7 && d["data/quizzes.json"].I.length === 5 &&
+    d["data/quizzes.json"].E.length === 3 && d["data/labs.json"].length === 13 &&
+    d["data/competencies.json"].length === 6);
+})();
+check("learner site exposes courses catalog without accreditation/dev labels",
+  fs.readFileSync(path.join(siteDir, "index.html"), "utf8").includes('data-view="courses"') &&
+  fs.readFileSync(path.join(siteDir, "core.js"), "utf8").includes("buildCourses") &&
+  !fs.readFileSync(path.join(siteDir, "core.js"), "utf8").match(/ Internally Accredited|Under Review|SHA-256|BATCH/));
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
