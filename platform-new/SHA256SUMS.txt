@@ -144,6 +144,7 @@ d6391de52455d7d55cb67df039fced81f72e7e2cff04b0805b1a0a7b7405952e  ./data/pu26-de
 af1793939c46accb0b533e2098df736c386c720d8b4dd480763b4edceb0ca859  ./data/rubrics-behavioral-p7b.json
 19d2101ae75675146c6e0b42e35b2c46ba1d8e762306cb8b4cd797b9bd8b0bbb  ./data/specialist-review-package-competencies-p22.json
 3a0f12a6bc6d9b2f1c4deae6307550d8a63b91b2d5dbaa6315b3b2779bce34e5  ./data/specialist-review-package-p9c.json
+dcd4de30bc4e6da1d287bd21e4060e4b0c483ec439fac500d93c9ad4f05c9a54  ./data/standards-ratification-p33.json
 0c01551ea265eb6fe5f2de33cfb6d4705d50106937bb8a44aad0f07cd617ecc9  ./data/t2-scientific-review.json
 6f428bada0a7c0098fca38aac2f1bebcd78dce190fab126d367fef2b5c844c89  ./data/task-validation-p32.json
 99c3a9babec0c34b4eeccb699b16ef86986818ee3977b8872170c998c847da4f  ./data/threshold-calibration-p9.json
@@ -166,7 +167,7 @@ c7163b5e75ed94e2334ff6cfac5f778b04a9c4aafb387fec7c4f9dda4638e53e  ./docs/academi
 8f30eb24e3f711c6a44c4a82b8cc26fe0468b3762ad45dcc304dfd0b84a4d1e8  ./docs/accreditation-dashboard-p8.md
 9fb0cefba1100f0210c7e6ab51e1c0a018d021f9fa9685acdf3a256c775112d9  ./docs/accreditation-items-dashboard-p9.md
 5b66543e32d8def5c74bcde993b04b65ae42ff6a5e6ffd16b423d6c6dfcfa43a  ./docs/accreditation-items-dashboard-p9b.md
-6e366b00f3f0ce110931d8c16f15b667d98dde17b0bdd0d9e79fa4ef2ed5e91b  ./docs/approval-status.md
+7608410703f09bb737858bfa44f104b5ec622f877258fa7c98931563b1a8006c  ./docs/approval-status.md
 618f50a1ffe2d760b85d86755ad0ddafbc233db1e94b5f8c25f6842f0db6ba30  ./docs/assessment-answer-keys.md
 38c41978b3f25527fea5ecd9d0e91cb5d993a9158ea403f1e46e6d88a540b2e3  ./docs/assessment-system-design.md
 39a907c4ab9f0b41d7e0bcc8ae45cf78ec43f78a47cd3a0e571b5ad6ac4efab5  ./docs/assessment-tasks.md
@@ -202,6 +203,7 @@ a9ac3fb200ad86f9892c5f6e21de63810a67242e15777a944678594554e90801  ./docs/p7d-rep
 1b5438c8ecdbf42ee791c5d2fd126a956b4396c44d0f5bc19d606e5ff555fdcc  ./docs/p9c-report.md
 f6cd35598ff21c90382608bb4d727a149e0d31af4d317e134665a3ca329591aa  ./docs/platform-integration-report.md
 6b3fe9a9698bca9b447b5578d1b2199e811377327ccffdc601da85e5ae79a5e6  ./docs/specialist-review-package-p9c.md
+2a6cbe80b3e36e1c259d4273643f8f4734c1d0509737a6ed5c54e5c16802d1fe  ./docs/standards-ratification-report-p33.md
 cc78cffe9bd2a0021151827cc44f9fbf6304353d45306423b93c46d9dfc9d7a3  ./docs/t2-scientific-review.md
 3690a793ba6e6d72e3e1e2ba96801b4179ee3e3a4da87402d42e68e3bd5dc537  ./docs/traceability-matrix.md
 a2a58b0394426c442e69d5a6a15c3dc291265b470e5c872cd5eb29b68b458b6c  ./docs/unit-evidence.md
@@ -225,6 +227,7 @@ d3ffc765037e70efa5ace927701d2d3ff52f7bf5bd37b147c4e8b17a95a06823  ./site/release
 2c1d7186b0d7dc248782f06782e444ca1657fb9308e096f56d9015fb10f5e984  ./site/releases/EPIACADEMY-V2.6.6-BATCH30.html
 06a588437465821dced6d0513ab3ec2fbe5e033007e435f30923f4c50f16c7c8  ./site/releases/EPIACADEMY-V2.6.7-BATCH31.html
 e0b17f97d40d083ba8dc0aa3144dd05c502e3d907ef88a0c3c609c3560dff33d  ./site/releases/EPIACADEMY-V2.6.8-BATCH32.html
+7aa0f90259d00b4b449427e47d726a3042836c7ea02599d31236e2297494ec44  ./site/releases/EPIACADEMY-V2.6.9-BATCH33.html
 5b06671e3b21da4071ff9f63297415d6e542eed17a0b4b3b9aaadd920f948247  ./site/sw.js
 a95cab253ce0d538f98d8836882fcd7f934319a36d82ff1180b9712c6d0f5fcf  ./tests/calc_equivalence.js
 c468589964ed777100e5d42e98adea1d147ffc324784a1dda8f99083c7729e56  ./tests/gen_accreditation_items_p9.js
@@ -249,11 +252,12 @@ e6d47411e8c05ab6652658b4f1cd54029ed9207c0ce4fe6d7684bd40bc7bdd2c  ./tests/test_d
 04a67797e484885d51ad77d9413724938325d4bc23d0d16ded340636afb735fe  ./tests/test_gap_closure_p22.js
 4acb7560a695a954d81ee009de943253988c79aea35e7df2440d544c6868c999  ./tests/test_integrated_review_p30.js
 56a0e6a4ad19c569240345d13650fc421c6e54d9764b669024db48664fd3be89  ./tests/test_lesson_pairing_p23.js
-6d726ca267011cd4832c1cb8f3160b034a4e1308f8cce97c42bbef8ac696d851  ./tests/test_platform_integration.js
+b72488cc40324326ee51ca4a519c15d57c5d334553d04e2835222184bf8e50ff  ./tests/test_platform_integration.js
 a3aeff3853e98bd36fc13ce34f078469819e1fc8237b74095b37514c564af791  ./tests/test_specialist_review_package_p9c.js
+2ae6e29435c94dd4e3019e318dc0ea292730b8598fc01ddcf3a9481a604043a4  ./tests/test_standards_ratification_p33.js
 3e5b51de577e8d358511cbed24694cc4ea075fbe538cd3d26e1226e7f629e440  ./tests/test_stats_p7d.js
 e72942a91f8bf44597358e4e25a4b8e3af5514b9496ca399ce187a37975f9ca3  ./tests/test_validation_p32.js
-a54bd3bde1a3049607b78c6f812f78832b1d4dfb85dfc3003242b402ab84c194  ./tests/verify.js
+23a318cce1ec10bd68ab2fb27e2d7e5dde2bbbdf3d26a82782031d4c02959bab  ./tests/verify.js
 45cd2ce7c7a019f32d65bdf5a13079b9020bb22c8dd5a974efa1fe838cda1f7f  ./tools/analyze_draft_labs_p32.js
 bc187bbc6d114c94652030aeb1fe07c00af551480fd6226995b73f2d5de0d3a5  ./tools/audit_final_reconciliation.js
 d5f3cf534b7814aac70e735d6c784100e7332f9937415d09ded6e96baeb65f3b  ./tools/build_answer_keys.py
@@ -262,7 +266,7 @@ a847308be870a7de90b657117d8c59720e6ead76ad014d01963ea02cfa85a645  ./tools/build_
 b3dd994fe62bf77bc830da0c725c75cf5c093f2f09e9031954cbb141a1b9cc82  ./tools/build_labs_review.py
 27ec83060a54e4f0d7bf6d4b3c77fa03d78425e17c9121f93791c779e2af2f46  ./tools/build_linkage.py
 2185a88b64ac87f096e5da6f85785cdf34192fe1542a58a9b9ad567c9446c988  ./tools/build_linkage_p4.py
-0b2f1e119fee0043fa4e5d9a436d508dfa71de7eba2b1ffa4dd9cc4f75bbafc4  ./tools/build_release_html.js
+67c5f475badf18ee9e96cda9c6b5badaab14bb48ffee808affd315d832387e08  ./tools/build_release_html.js
 76b3b2839f2a0a3e5bd470b801cc26e71d86aad7e3a12a87006ffc50a984b18b  ./tools/build_traceability.py
 96aac9a7dfe0eb04b7d807078b459ca035a7070bc0406f281e44615aad4c2850  ./tools/build_unit_evidence.py
 5110b3baaede1cadc459c2701f6936303560cda0196da91d9c8e48a85de9786f  ./tools/build_unit_evidence_p6.py
@@ -293,6 +297,7 @@ d602c6cc194c65af52a677fcae24e3eafa5e4cc3fbd8b366e6c42dc65604a085  ./tools/gen_la
 ae6612a6aa6df2c65ec72a1d48416d81ea5c8ba139ac2de71a1e2ab36d27a58f  ./tools/gen_lesson_pairing_p23.js
 5d4b917c9b58339198521444b0b35557a0e4da107c2c0b94cab2b4a0c682ec96  ./tools/gen_linkage_m4.js
 aa2c2b5f6a1e6e92e3a9f7f3c329167422e2098a8f326160d318f648bc4b4a30  ./tools/gen_linkage_m4_v2.js
+111ecefda3a7aafc2a09642c4b2463716ed9b50c628cb2dfc48ce52f11dc67ed  ./tools/gen_standards_ratification_p33.js
 ded088efe1fcd49d5a1bcf4549b0b1814cdeeac75b8296023f0da2e7c050ecbb  ./tools/gen_task_validation_p32.js
 609b0829ef061aaafa57a27d20ef4498a7240afff0d55a56ca91232b98318c0a  ./tools/gen_units_64_99_plan.js
 88b8494cff7b2e0aab6549bd9fd7eb73bad968f40363dd72c5f9b5697348ffc5  ./tools/gen_units_corrections_p30.js
