@@ -1,0 +1,73 @@
+{
+ "schema": "epiacademy.lab-datasets-manifest/1",
+ "batch": "BATCH32",
+ "date": "2026-12-08",
+ "deterministic": true,
+ "status": "draft_owner_gated_not_merged",
+ "title_en": "Executable row-level datasets for the 3 BATCH31 draft labs (CSV, deterministic)",
+ "title_ar": "بيانات صفية قابلة للتنفيذ للمختبرات المسودة الثلاث (CSV، حتمية)",
+ "governance": {
+  "mode": "draft_only_no_merge_no_retroactive_edit",
+  "labs_json_modified": false,
+  "published": 0,
+  "learner_ui_forbidden": true
+ },
+ "prev_links": {
+  "data/draft-labs-content-p31.json": "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344"
+ },
+ "datasets": [
+  {
+   "file": "data/lab-datasets-p32/draft-lab9-contacts.csv",
+   "sha256": "802a2e7bab7e6ec8352d153511161fe82f7b201f204a3dc22dc11a5d0ec03ede",
+   "rows": 60,
+   "aggregates": {
+    "contacts": 60,
+    "reached": 42,
+    "compliant": 33,
+    "secondary_total": 12,
+    "secondary_reached": 9,
+    "secondary_reached_compliant": 5,
+    "secondary_reached_noncompliant": 4,
+    "secondary_not_reached": 3,
+    "exposure_ge_15min": 48
+   },
+   "target_source": "DRAFT-lab-9 synthetic_dataset.aggregates"
+  },
+  {
+   "file": "data/lab-datasets-p32/draft-lab10-kap.csv",
+   "sha256": "d05f7c11c4dc9b7b75f1817120e6a0619cbc33fb8e5b1191ed6ccdb060b0ba12",
+   "rows": 401,
+   "aggregates": {
+    "respondents": 401,
+    "knowledge_good": 244,
+    "attitude_positive": 297,
+    "practice_adequate": 153,
+    "practice_pos_attitude": 128,
+    "practice_neg_attitude": 25
+   },
+   "target_source": "DRAFT-lab-10 synthetic_dataset.aggregates"
+  },
+  {
+   "file": "data/lab-datasets-p32/draft-lab11-equity.csv",
+   "sha256": "154452857bf178b5917ca4f1a7a33871dc80ac44917d9ca4320b2b27a35e6b3f",
+   "rows": 1500,
+   "aggregates": {
+    "children": 1500,
+    "immunized_per_quintile": [
+     186,
+     204,
+     225,
+     243,
+     267
+    ],
+    "immunized_urban": 869,
+    "immunized_rural": 256,
+    "urban_n": 1100,
+    "rural_n": 400
+   },
+   "target_source": "DRAFT-lab-11 synthetic_dataset.aggregates (BATCH32-corrected margins)"
+  }
+ ],
+ "repair_note_en": "D-P32-1: the BATCH31 DRAFT-lab-11 stated margins (urban 520 x 79%, quintiles at total 1,400) were row-level infeasible; the draft was corrected (unmerged, pre-ratification) to jointly consistent margins (1,500 children; quintiles 300 each; urban 1,100 @ 79% = 869; rural 400 @ 64% = 256; 869+256 = 1125 = quintile sum).",
+ "repair_note_ar": "D-P32-1: هوامش DRAFT-lab-11 المذكورة في BATCH31 (حضري 520×79% وخمسيات عند إجمالي 1,400) كانت غير قابلة للتنفيذ صفّيًا؛ صُححت المسودة (غير المدمجة، قبل الاعتماد) إلى هوامش متسقة رياضيًا (1,500 طفل؛ خمسيات 300 لكل منها؛ حضري 1,100 بنسبة 79% = 869؛ ريفي 400 بنسبة 64% = 256؛ 869+256 = 1125 = مجموع الخمسيات)."
+}

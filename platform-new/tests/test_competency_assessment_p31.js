@@ -23,7 +23,7 @@ const COMP_SHA = "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb
 const AK_SHA = "4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9";
 const LABS_SHA = "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d";
 const CBC_SHA = "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434";
-const DLC_SHA = "53d0aa297a5cfa09d743e0cefe256c882688e16fba560ab6ee89a8c90c577a5f";
+const DLC_SHA = "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344";
 
 const at = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-tasks.json"), "utf8"));
 const comps = JSON.parse(fs.readFileSync(path.join(DATA, "competencies.json"), "utf8"));
@@ -117,10 +117,11 @@ check("p31: DRAFT-lab-10 recomputation - Cochran 384.16 -> 385, KAP 60.8/74.1/38
   r4(25 / 104) === r4(0.2403846153846154) && r4((128 / 297) / (25 / 104)) === 1.7929 &&
   L["DRAFT-lab-10"].worked_solution.rr_pos_vs_neg_attitude === 1.79 &&
   297 + 104 === 401 && 128 + 25 === 153);
-check("p31: DRAFT-lab-11 recomputation - slope 6.75pp, ratio 89/62=1.44, weighted (520*79+880*64)/1400=69.6% != naive 71.5%",
+check("p31: DRAFT-lab-11 recomputation - slope 6.75pp, ratio 89/62=1.44, margins consistent (186+204+225+243+267=1125=869+256), overall (1100*79+400*64)/1500=75.0% != naive 71.5%",
   (89 - 62) / 4 === 6.75 && r4(89 / 62) === 1.4355 && Math.abs(r4(89 / 62) - 1.4355) < 0.0001 &&
-  (520 * 79 + 880 * 64) === 97400 && r4(97400 / 1400) === 69.5714 &&
-  L["DRAFT-lab-11"].worked_solution.urban_rural_weighted_pct === 69.6 &&
+  (186 + 204 + 225 + 243 + 267) === 1125 && (869 + 256) === 1125 &&
+  (1100 * 79 + 400 * 64) === 112500 && r4(112500 / 1500) === 75 &&
+  L["DRAFT-lab-11"].worked_solution.overall_weighted_pct === 75.0 &&
   (79 + 64) / 2 === 71.5);
 check("p31: draft labs byte-identity pinned (53d0aa29...) and prev-linked to labs-completion-p30 (b134862f...)",
   sha256File(path.join(DATA, "draft-labs-content-p31.json")) === DLC_SHA &&

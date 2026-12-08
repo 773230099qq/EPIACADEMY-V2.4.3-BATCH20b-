@@ -1,0 +1,225 @@
+{
+ "schema": "epiacademy.lab-analysis-outputs/1",
+ "batch": "BATCH32",
+ "deterministic": true,
+ "status": "validation_evidence_not_merged",
+ "title_en": "Executable analysis of draft-lab datasets: every worked-solution number recomputed from raw rows",
+ "title_ar": "تحليل تنفيذي لبيانات المختبرات المسودة: إعادة حساب كل رقم من الصفوف الخام",
+ "governance": {
+  "labs_json_modified": false,
+  "published": 0,
+  "learner_ui_forbidden": true,
+  "human_executed": false,
+  "note": "Automated recomputation evidence — NOT a substitute for specialist academic review or human pilot execution."
+ },
+ "audit_log": {
+  "inputs": [
+   {
+    "file": "data/lab-datasets-p32/draft-lab9-contacts.csv",
+    "sha256": "802a2e7bab7e6ec8352d153511161fe82f7b201f204a3dc22dc11a5d0ec03ede"
+   },
+   {
+    "file": "data/lab-datasets-p32/draft-lab10-kap.csv",
+    "sha256": "d05f7c11c4dc9b7b75f1817120e6a0619cbc33fb8e5b1191ed6ccdb060b0ba12"
+   },
+   {
+    "file": "data/lab-datasets-p32/draft-lab11-equity.csv",
+    "sha256": "154452857bf178b5917ca4f1a7a33871dc80ac44917d9ca4320b2b27a35e6b3f"
+   }
+  ],
+  "analyzer": "tools/analyze_draft_labs_p32.js",
+  "analyzer_sha256": "45cd2ce7c7a019f32d65bdf5a13079b9020bb22c8dd5a974efa1fe838cda1f7f",
+  "analysis_of": "data/draft-labs-content-p31.json"
+ },
+ "computed": {
+  "DRAFT-lab-9": {
+   "reached_within_48h_pct": 70,
+   "sar_overall_pct": 20,
+   "sar_reached_pct": 21.429,
+   "compliance_pct": 78.571,
+   "sar_compliant_pct": 15.152,
+   "sar_noncompliant_pct": 44.444,
+   "rr_noncompliant_vs_compliant": 2.9333,
+   "triage_priority_pct": 80
+  },
+  "DRAFT-lab-10": {
+   "cochran_n0": 384.16,
+   "cochran_target_n": 385,
+   "achieved_n": 401,
+   "knowledge_good_pct": 60.848,
+   "attitude_positive_pct": 74.065,
+   "practice_adequate_pct": 38.155,
+   "practice_pos_attitude_pct": 43.098,
+   "practice_neg_attitude_pct": 24.038,
+   "rr_pos_vs_neg_attitude": 1.7929
+  },
+  "DRAFT-lab-11": {
+   "quintile_coverage_pct": [
+    62,
+    68,
+    75,
+    81,
+    89
+   ],
+   "per_quintile_slope_pp": 6.75,
+   "disparity_ratio": 1.4355,
+   "absolute_gap_pp": 27,
+   "overall_coverage_pct": 75,
+   "urban_coverage_pct": 79,
+   "rural_coverage_pct": 64,
+   "naive_simple_mean_pct": 71.5,
+   "margin_consistency": {
+    "immunized_total": 1125,
+    "urban_plus_rural": 1125,
+    "quintile_sum": 1125
+   }
+  }
+ },
+ "comparison_log": [
+  {
+   "draft_id": "DRAFT-lab-9",
+   "results": [
+    {
+     "metric": "reached_within_48h_pct",
+     "computed": 70,
+     "target": 70,
+     "match": true
+    },
+    {
+     "metric": "sar_overall_pct",
+     "computed": 20,
+     "target": 20,
+     "match": true
+    },
+    {
+     "metric": "sar_reached_pct",
+     "computed": 21.429,
+     "target": 21.4,
+     "match": true
+    },
+    {
+     "metric": "compliance_pct",
+     "computed": 78.571,
+     "target": 78.6,
+     "match": true
+    },
+    {
+     "metric": "sar_compliant_pct",
+     "computed": 15.152,
+     "target": 15.2,
+     "match": true
+    },
+    {
+     "metric": "sar_noncompliant_pct",
+     "computed": 44.444,
+     "target": 44.4,
+     "match": true
+    },
+    {
+     "metric": "rr_noncompliant_vs_compliant",
+     "computed": 2.9333,
+     "target": 2.93,
+     "match": true
+    },
+    {
+     "metric": "triage_priority_pct",
+     "computed": 80,
+     "target": 80,
+     "match": true
+    }
+   ]
+  },
+  {
+   "draft_id": "DRAFT-lab-10",
+   "results": [
+    {
+     "metric": "cochran_n0",
+     "computed": 384.16,
+     "target": 384.16,
+     "match": true
+    },
+    {
+     "metric": "knowledge_good_pct",
+     "computed": 60.848,
+     "target": 60.8,
+     "match": true
+    },
+    {
+     "metric": "attitude_positive_pct",
+     "computed": 74.065,
+     "target": 74.1,
+     "match": true
+    },
+    {
+     "metric": "practice_adequate_pct",
+     "computed": 38.155,
+     "target": 38.2,
+     "match": true
+    },
+    {
+     "metric": "practice_pos_attitude_pct",
+     "computed": 43.098,
+     "target": 43.1,
+     "match": true
+    },
+    {
+     "metric": "practice_neg_attitude_pct",
+     "computed": 24.038,
+     "target": 24,
+     "match": true
+    },
+    {
+     "metric": "rr_pos_vs_neg_attitude",
+     "computed": 1.7929,
+     "target": 1.79,
+     "match": true
+    }
+   ]
+  },
+  {
+   "draft_id": "DRAFT-lab-11",
+   "results": [
+    {
+     "metric": "per_quintile_slope_pp",
+     "computed": 6.75,
+     "target": 6.75,
+     "match": true
+    },
+    {
+     "metric": "disparity_ratio",
+     "computed": 1.4355,
+     "target": 1.4355,
+     "match": true
+    },
+    {
+     "metric": "absolute_gap_pp",
+     "computed": 27,
+     "target": 27,
+     "match": true
+    },
+    {
+     "metric": "overall_coverage_pct",
+     "computed": 75,
+     "target": 75,
+     "match": true
+    },
+    {
+     "metric": "urban_coverage_pct",
+     "computed": 79,
+     "target": 79,
+     "match": true
+    },
+    {
+     "metric": "rural_coverage_pct",
+     "computed": 64,
+     "target": 64,
+     "match": true
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "metrics_computed": 21,
+  "mismatches": 0
+ }
+}

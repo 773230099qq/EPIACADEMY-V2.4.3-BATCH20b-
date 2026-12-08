@@ -1329,7 +1329,7 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     dlc.governance.labs_json_modified === false && dlc.governance.live_labs === 13);
   check("p31: blueprint byte-identity pinned (8fb1b2c8...) and draft labs pinned (53d0aa29...) with prev-links",
     shaF(p31a) === "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434" &&
-    shaF(p31b) === "53d0aa297a5cfa09d743e0cefe256c882688e16fba560ab6ee89a8c90c577a5f" &&
+    shaF(p31b) === "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344" &&
     dlc.gap_ref.sha256 === "b134862f7aa92895e9ff42356e5de85d3e0ed6a2f490ade5b8d5e1433d2277ba");
   check("p31: draft content free of technical labels (learner-UI-forbidden payloads)",
     !/BATCH|SHA-256|Internally Accredited|Under Review/.test(JSON.stringify(cbc.draft_tasks)) &&
@@ -1339,6 +1339,45 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     (() => { const rel = fs.readFileSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.7-BATCH31.html"), "utf8");
       return rel.indexOf("V2.6.7-BATCH31") !== -1; })() &&
     ["V2.5.0-BATCH21a","V2.6.0-BATCH23","V2.6.1-BATCH25","V2.6.4-BATCH28","V2.6.5-BATCH29","V2.6.6-BATCH30"]
+      .every(v => fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-" + v + ".html"))));
+})();
+
+// ---- BATCH32: practical validation of assessment + draft labs ----
+(function(){
+  const shaF = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+  const tv = JSON.parse(fs.readFileSync(path.join(DATA, "task-validation-p32.json"), "utf8"));
+  const man = JSON.parse(fs.readFileSync(path.join(DATA, "lab-datasets-manifest-p32.json"), "utf8"));
+  const ana = JSON.parse(fs.readFileSync(path.join(DATA, "lab-analysis-outputs-p32.json"), "utf8"));
+  check("p32: task validation evidence — 6 draft tasks x 3 simulated unseen-learner levels, discriminative, published 0, prev-linked to 8fb1b2c8...",
+    tv.schema === "epiacademy.task-validation/1" && tv.batch === "BATCH32" && tv.status === "validation_evidence_not_merged" &&
+    tv.per_task.length === 6 && tv.per_task.every(t => t.discrimination.discriminative === true) &&
+    tv.governance.published === 0 && tv.governance.prev_link["data/competency-assessment-p31.json"] === "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434");
+  check("p32: simulated reliability — dual-engine agreement 18/18 + kappa recorded, human inter-rater reliability explicitly NOT EXECUTED",
+    tv.validation_summary.consistency.responses_scored === 18 &&
+    tv.validation_summary.consistency.engine_domain_agreement === "18/18" &&
+    typeof tv.validation_summary.consistency.cohen_kappa_simulated === "number" &&
+    /NOT EXECUTED/.test(tv.validation_summary.consistency.human_inter_rater_reliability) &&
+    Array.isArray(tv.automated_vs_human.human_required) && tv.automated_vs_human.human_required.length >= 3);
+  check("p32: executable lab datasets — manifest 0967a90b... + 3 CSVs pinned (802a2e7b.../d05f7c11.../15445285...), labs.json untouched",
+    shaF(path.join(DATA, "lab-datasets-manifest-p32.json")) === "0967a90b23226707fbfeefdc49ccf81e506f95a8f2d275c42954ba8de7a549a6" &&
+    shaF(path.join(DATA, "lab-datasets-p32", "draft-lab9-contacts.csv")) === "802a2e7bab7e6ec8352d153511161fe82f7b201f204a3dc22dc11a5d0ec03ede" &&
+    shaF(path.join(DATA, "lab-datasets-p32", "draft-lab10-kap.csv")) === "d05f7c11c4dc9b7b75f1817120e6a0619cbc33fb8e5b1191ed6ccdb060b0ba12" &&
+    shaF(path.join(DATA, "lab-datasets-p32", "draft-lab11-equity.csv")) === "154452857bf178b5917ca4f1a7a33871dc80ac44917d9ca4320b2b27a35e6b3f" &&
+    man.governance.labs_json_modified === false && man.governance.published === 0);
+  check("p32: analyzer outputs — 21 metrics recomputed from raw rows, 0 mismatches, audit log present, human_executed false",
+    shaF(path.join(DATA, "lab-analysis-outputs-p32.json")) === "f4affdbc930c80773d0669902e975acbb16e6ea425218267a15109971b41115e" &&
+    ana.summary.metrics_computed === 21 && ana.summary.mismatches === 0 &&
+    ana.audit_log.inputs.length === 3 && ana.governance.human_executed === false);
+  check("p32: D-P32-1 correction — draft-labs-content-p31 pinned to corrected d188ccd7... with margin-consistent lab-11 (1125/1500 = 75.0%)",
+    shaF(path.join(DATA, "draft-labs-content-p31.json")) === "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344" &&
+    (() => { const dlc = JSON.parse(fs.readFileSync(path.join(DATA, "draft-labs-content-p31.json"), "utf8"));
+      const l11 = dlc.draft_labs.find(l => l.draft_id === "DRAFT-lab-11");
+      return l11 && l11.worked_solution.overall_weighted_pct === 75.0; })());
+  check("p32: release V2.6.8 exists, self-identifies, prior releases V2.5.0-V2.6.7 preserved",
+    fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.8-BATCH32.html")) &&
+    (() => { const rel = fs.readFileSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.8-BATCH32.html"), "utf8");
+      return rel.indexOf("V2.6.8-BATCH32") !== -1; })() &&
+    ["V2.5.0-BATCH21a","V2.6.0-BATCH23","V2.6.1-BATCH25","V2.6.4-BATCH28","V2.6.5-BATCH29","V2.6.6-BATCH30","V2.6.7-BATCH31"]
       .every(v => fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-" + v + ".html"))));
 })();
 

@@ -25,7 +25,7 @@ if (!Array.isArray(labs) || labs.length !== 13) throw new Error("FATAL: expected
 //        compliant SAR 5/33=15.2%; non-compliant SAR 4/9=44.4%; RR=(4/9)/(5/33)=132/45=2.9333->2.93; triage 48/60=80.0%
 // Lab-10: n0 = 1.96^2*0.25/0.0025 = 384.16 -> 385; achieved 401; knowledge 244/401=60.8%; attitude 297/401=74.1%;
 //         practice 153/401=38.2%; practice|positive 128/297=43.1%; practice|negative 25/104=24.0%; RR=1.7929->1.79
-// Lab-11: slope (89-62)/4=6.75pp; ratio 89/62=1.4355->1.44; gap 27pp; urban 520@79%, rural 880@64% -> weighted 69.57%->69.6%
+// Lab-11: slope (89-62)/4=6.75pp; ratio 89/62=1.4355->1.44; gap 27pp; 1500 children, quintiles 300 each (186/204/225/243/267), urban 1100@79% (869), rural 400@64% (256), overall 1125/1500=75.0%
 
 const draftLabs = [
   {
@@ -136,10 +136,10 @@ const draftLabs = [
     competencies: ["PC-1", "PC-5", "PC-6"],
     mode: "draft_owner_gated_not_merged",
     synthetic_dataset: {
-      description_en: "Immunization coverage by wealth quintile: Q1 62%, Q2 68%, Q3 75%, Q4 81%, Q5 89% (same survey denominators). By residence: urban 79% of 520 sampled children; rural 64% of 880 sampled children.",
-      description_ar: "تغطية التلقيح حسب خمسيات الثروة: Q1 62%، Q2 68%، Q3 75%، Q4 81%، Q5 89% (قوام مسح واحد). حسب السكن: حضري 79% من 520 طفلًا مُعايَنًا؛ ريفي 64% من 880 طفلًا.",
+      description_en: "Immunization coverage by wealth quintile: Q1 62%, Q2 68%, Q3 75%, Q4 81%, Q5 89% (300 children per quintile, 1,500 total). By residence: urban 79% of 1,100 sampled children; rural 64% of 400. Margins are jointly consistent: 186+204+225+243+267 = 1,125 = 869 urban + 256 rural immunized children.",
+      description_ar: "تغطية التلقيح حسب خمسيات الثروة: Q1 62%، Q2 68%، Q3 75%، Q4 81%، Q5 89% (300 طفل لكل خمسية، الإجمالي 1,500). حسب السكن: حضري 79% من 1,100 طفلًا؛ ريفي 64% من 400. الهوامش متسقة رياضيًا: 186+204+225+243+267 = 1,125 = 869 حضري + 256 ريفي.",
       fields: ["quintile", "coverage_pct", "residence", "sampled_children"],
-      aggregates: { quintiles: { Q1: 62, Q2: 68, Q3: 75, Q4: 81, Q5: 89 }, urban_pct: 79, urban_n: 520, rural_pct: 64, rural_n: 880 }
+      aggregates: { quintiles: { Q1: 62, Q2: 68, Q3: 75, Q4: 81, Q5: 89 }, per_quintile_n: 300, urban_pct: 79, urban_n: 1100, rural_pct: 64, rural_n: 400, total_children: 1500, immunized_per_quintile: { Q1: 186, Q2: 204, Q3: 225, Q4: 243, Q5: 267 }, immunized_urban: 869, immunized_rural: 256, residence_rows_per_quintile: { Q1: { urban: 200, rural: 100 }, Q2: { urban: 200, rural: 100 }, Q3: { urban: 220, rural: 80 }, Q4: { urban: 230, rural: 70 }, Q5: { urban: 250, rural: 50 } }, immunized_cells: { "Q1-urban": 156, "Q1-rural": 30, "Q2-urban": 164, "Q2-rural": 40, "Q3-urban": 159, "Q3-rural": 66, "Q4-urban": 173, "Q4-rural": 70, "Q5-urban": 217, "Q5-rural": 50 } }
     },
     steps_ar: [
       "احسب التدرج: الخطوة المتوسطة بين خمسيات متتالية.",
@@ -154,12 +154,13 @@ const draftLabs = [
       disparity_ratio: 1.44,
       ratio_exact: "89/62 = 1.435483... -> 1.44",
       absolute_gap_pp: 27,
-      urban_rural_weighted_pct: 69.6,
-      weighted_exact: "(520*79 + 880*64)/1400 = (41080 + 56320)/1400 = 97400/1400 = 69.571... -> 69.6%",
+      overall_weighted_pct: 75.0,
+      weighted_exact: "(1100*79 + 400*64)/1500 = (86900 + 25600)/1500 = 112500/1500 = 75.0%",
       simple_mean_pct: 71.5,
-      simple_mean_note: "الوسط البسيط (79+64)/2 = 71.5% مضلّل لأن الأحجام غير متساوية"
+      simple_mean_note: "الوسط البسيط (79+64)/2 = 71.5% مضلّل لأن الأحجام غير متساوية (1,100 مقابل 400)",
+      margin_consistency: "186+204+225+243+267 = 1125 = 869 + 256، وخلايا (خمسية×سكن) العشر تحقق الهامشين معًا — قابلة للتنفيذ صفّيًا"
     },
-    interpretation_ar: "التغطية ترتفع بثبات مع الثروة (6.75 نقطة لكل خمسية) والوزن الحضري الأكبر يخفض المعدل الموزون إلى 69.6% دون الوسط البسيط؛ القرار: توجيه الاستثمار نحو Q1/Q2 والريف حيث تتركّز الفجوة.",
+    interpretation_ar: "التغطية ترتفع بثبات مع الثروة (6.75 نقطة لكل خمسية) والوزن الحضري الأكبر يجعل الإجمالي 75.0% دون الوسط البسيط المضلل 71.5%؛ القرار: توجيه الاستثمار نحو Q1/Q2 والريف حيث تتركّز الفجوة.",
     rubric_mapping: {
       "Raw + change log": "جدول خمسيات خام + مذكرة مصدر كل نسبة.",
       "Case definition / duplicates": "تعريف «تغطية» (جرعة كاملة) موحد عبر الفئات.",
