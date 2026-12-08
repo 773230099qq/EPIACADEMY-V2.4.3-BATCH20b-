@@ -135,3 +135,16 @@ main { max-width: 1000px; margin: 0 auto; padding: 1.4rem; min-height: 55vh; }
 .task-card .task-critical { font-size: .88em; color: #7a2d2d; }
 .rubric-card { margin-top: 1em; }
 .lab-dataset-link { display: inline-block; margin: .4em 0; font-weight: 600; }
+
+/* --- Expert Track (p35) --- */
+.expert-unit-card .expert-title-en { color: var(--muted); font-size: 0.9rem; margin: 2px 0 8px; }
+.expert-unit-card .expert-heading { font-weight: 700; margin: 10px 0 4px; color: var(--green); }
+.expert-unit-card .expert-objectives ul { margin: 4px 0 8px; padding-inline-start: 20px; }
+.expert-unit-card .expert-content { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 8px; font-size: 0.95rem; }
+.expert-unit-card .expert-worked { background: rgba(14,116,144,0.06); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 12px; }
+.expert-unit-card .expert-steps { margin: 6px 0; padding-inline-start: 20px; }
+.expert-unit-card .expert-results { font-weight: 700; color: var(--green); }
+.expert-unit-card .expert-interp { font-size: 0.93rem; }
+.expert-unit-card .expert-blueprint { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 8px; }
+.expert-unit-card .expert-blueprint-item { font-size: 0.93rem; margin: 4px 0; }
+.expert-unit-card .expert-standards, .expert-unit-card .expert-prereq { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
