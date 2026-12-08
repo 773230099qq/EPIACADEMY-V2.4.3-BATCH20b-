@@ -1,0 +1,4588 @@
+{
+	"meta": {
+		"package_id": "specialist-review-package-p9c",
+		"version": "p9c-review-package-1.0",
+		"generated_by": "tests/gen_specialist_review_package_p9c.js",
+		"evaluation_date": "2026-01-05",
+		"status": "prepared_not_executed",
+		"purpose_ar": "حزمة مراجعة متخصصة مُجهَّزة (وليست منفَّذة) لبنوك الاختبارات المؤلَّفة Advanced/Professional والوحدات المعلَّمة بأعلام R1/R3. تُستخرج العبارات المتطلبة لحكم بشري متخصص من الأدلة الفعلية في المستودع، وتبقى جميع حقول المراجع فارغة، ولا تتغير أي حالة اعتماد بتوليد هذه الحزمة.",
+		"owner_decision_ar": "قرار المالك المسجل: اختيار النطاق (ب) فقط — تجهيز حزمة المراجعة المتخصصة في ملف مستقل، بدون تعديل أو دمج في main، وبدون واجهة P10 الآن. تبقى P10 معلّقة حتى اعتماد الحزمة، ولا يُدَّعى أي اكتمال أو اعتماد.",
+		"scope": {
+			"flagged_units": 64,
+			"ap_banks": 2,
+			"ap_items": 10,
+			"computational_statements": 329,
+			"measure_with_digits_statements": 9,
+			"causal_statements": 20
+		},
+		"decision_options": [
+			"accurate_as_is",
+			"needs_revision",
+			"escalate_owner"
+		],
+		"constraints_ar": [
+			"هذه الحزمة تحضير للمراجعة وليست مراجعة منفَّذة — status=prepared_not_executed.",
+			"لا تمنح الحزمة أي حالة اعتماد: تبقى جميع العناصر Under Review حتى دورة تقييم جديدة موثقة.",
+			"سجل P9 المجمد لا يُمَس، ومولّد P9 لا يُشغَّل (docs/p9b-report.md §7).",
+			"لا تعديل بأثر رجعي: نتائج المراجعة تُغذّى كأدلة في دورة تقييم جديدة فقط.",
+			"تنزيل الحزمة أو تعبئتها لا يعني معايرة ميدانية ولا فاعلية تعليمية مثبتة."
+		],
+		"evidence_sources": [
+			{
+				"file": "data/units.json",
+				"sha256": "1861a6a5bd494c108bf6801e3dabf71ec0dd4ac553476bbf6f50c897412d44d3"
+			},
+			{
+				"file": "data/quiz-banks-ap-p9b.json",
+				"sha256": "30dab041a59b154af75675896283b9cd792c32fe110f9e170e6022ba33ce7853"
+			},
+			{
+				"file": "data/accreditation-items-p9b.json",
+				"sha256": "fb364defed6ec9c7c441df2e36a6a580b01cbecf73c2ff9006976c2b82568e12"
+			},
+			{
+				"file": "data/accreditation-standards-p9b.json",
+				"sha256": "759d1f53ae53c4096b4f552220b8a0eae69b7db4a06f6a2ac43671b4a679dd44"
+			}
+		]
+	},
+	"reviewer_instructions": {
+		"independence_ar": "المراجع مستقل عن مؤلف المحتوى وعن مولّدات المنصة. الحكم البشري المتخصص مطلوب حصراً في العبارات المحالة؛ لا يُطلب إعادة تقييم بنيوي.",
+		"protocol_ar": [
+			"افتح data/specialist-review-package-p9c.json وراجع meta.scope ثم reviewer_instructions.",
+			"القسم A (بنوك AP): راجع كل بند وفق review_focus_ar؛ عبّئ review_decision لكل بند.",
+			"القسم B (الوحدات المعلَّمة): راجع كل عبارة في statements وفق review_focus_units؛ عبّئ review_decision على مستوى الوحدة مع تصحيح العبارات المطلوبة في corrected_statement_or_content.",
+			"خيارات القرار: accurate_as_is (دقيقة كما هي)، needs_revision (تحتاج تعديلاً — أرفق النص المقترح)، escalate_owner (إحالة للمالك).",
+			"أي عبارة تتضمن تعارضاً أو مخاطرة علمية جوهرية تُحال escalate_owner ولا تُحسم داخلياً.",
+			"بعد اكتمال المراجعة: تُسجَّل القرارات كأدلة موثقة وتُغذّى في دورة تقييم جديدة (إصدار جديد) — بلا أي تعديل رجعي على سجلات P9/P9b."
+		]
+	},
+	"sections": {
+		"A_ap_banks": [
+			{
+				"bank_id": "quiz-bank-AP-Advanced",
+				"level": "Advanced",
+				"title_ar": "بنك اختبارات المستوى المتقدم — تحليل الوبائيات وتفسيرها",
+				"bank_critical_error_rule": {
+					"rule_ar": "قاعدة غير تعويضية على مستوى البنك: الخطأ الحرج المحدد لكل بند (critical_error_ar) يمنع الاجتياز بغض النظر عن الدرجة الكلية.",
+					"level_scope": "bank_level",
+					"basis_ar": "[P] توصية مهنية متسقة مع قاعدة الأخطاء الحرجة غير التعويضية المعتمدة في مهام T1/T2 ومفاتيح assessment-answer-keys.json (خطأ منهجي مانع للنجاح لا يُعوَّض بمجموع الدرجات)."
+				},
+				"source_status": "authored_p9b_pending_specialist_review",
+				"review_focus_ar": [
+					"صحة المفتاح (c) علمياً وبناءً على المراجع الوبائية المعتمدة.",
+					"صحة الشرح (ex) وتبريره للمفتاح ورفضه للبدائل الجوهرية.",
+					"واقعية البدائل المضلِّلة وعدم وجود بديل ثانٍ يمكن الدفاع عنه.",
+					"صحة الخطأ الحرج (critical_error_ar) وأمانة اعتباره عائقاً غير تعويضياً.",
+					"مطابقة البند لمستوى Advanced/Professional ومخرجاته.",
+					"وفق open_questions_ar: مراجعة ذاتية أولاً، ثم مُحكِّمَان مستقلان على الأقل، وبوّابتا المستويين تتطلبان جلسة modified Angoff بستة محكمين فأكثر قبل الاستخدام."
+				],
+				"items": [
+					{
+						"item_index": 1,
+						"q": "A cohort study reports a crude risk ratio of 3.0. When stratified by age, both stratum-specific risk ratios are 1.2. What is the most appropriate interpretation?",
+						"options": [
+							"Effect modification by age — report the stratum-specific estimates separately",
+							"Strong positive confounding by age — report the adjusted estimate (≈1.2)",
+							"No confounding — the crude estimate is unbiased",
+							"Information bias — the crude estimate must be discarded"
+						],
+						"key": 1,
+						"critical_error_ar": "علاج الاختلاط (confounding) كتعديل أثر أو إهمال الفارق الجوهري بين الخام والمصنف",
+						"explanation": "The stratum-specific estimates are homogeneous (both ≈1.2) but far from the crude 3.0, which is the classic pattern of confounding: the crude RR mixes the exposure effect with the age distribution difference. With similar stratum estimates you report the adjusted (pooled) estimate of about 1.2, not separate estimates (that is the effect-modification pathway) and you do not declare the crude estimate unbiased.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 2,
+						"q": "In a case-control study, OR = 2.5 with a 95% CI of 0.9–6.9. The correct interpretation is:",
+						"options": [
+							"The OR is biased because the interval crosses 1",
+							"There is a statistically significant positive association",
+							"The estimate is imprecise; the data are compatible with anywhere from a modest negative to a strong positive association",
+							"The true OR is exactly 1.0"
+						],
+						"key": 2,
+						"critical_error_ar": "قراءة فترة الثقة كصحة/خطأ للنقطة أو ادعاء الدلالة عند احتواء الفارق للعدد 1",
+						"explanation": "A CI containing the null value (1) means the association is not statistically significant at the 0.05 level, but the point estimate 2.5 remains the best single estimate. The wide interval signals low precision (small sample), so the data are compatible with a range of effects. The CI does not make the estimate biased, does not prove significance, and does not fix the true value.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 3,
+						"q": "Population attributable fraction is computed when exposure prevalence (Pe) = 0.30 and RR = 2.0. Using PAF = Pe(RR−1) / [Pe(RR−1)+1], the PAF is closest to:",
+						"options": [
+							"20%",
+							"23%",
+							"30%",
+							"43%"
+						],
+						"key": 1,
+						"critical_error_ar": "استخدام RR بدل Pe(RR−1) في البسط أو الخلط بين PAF وAR% لدى المكشوفين",
+						"explanation": "Pe(RR−1) = 0.30 × 1.0 = 0.30; denominator = 0.30 + 1 = 1.30; PAF = 0.30/1.30 ≈ 0.231, i.e. about 23% of cases in this population are attributable to the exposure. 30% would confuse the exposure prevalence (or risk among exposed) with the attributable fraction, and 43% arises from the erroneous form RR−1 divided without the Pe weighting.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 4,
+						"q": "Which design choice most directly controls confounding at the analysis stage (rather than the design stage)?",
+						"options": [
+							"Restriction of study eligibility criteria",
+							"Stratified analysis or regression adjustment",
+							"Matching in the selection of controls",
+							"Randomization of exposure"
+						],
+						"key": 1,
+						"critical_error_ar": "تصنيف التقنين أو المطابقة أو التوزيع العشوائي كتقنيات مرحلة التحليل",
+						"explanation": "Restriction and matching act at the design stage (who enters or how comparison subjects are selected), and randomization controls both known and unknown confounders in experiments. Stratified analysis and regression models handle confounding after data collection, at the analysis stage — though they adjust only for measured confounders.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 5,
+						"q": "A screening test is applied to a population with prevalence 2%. Sensitivity = 90%, specificity = 95%. The positive predictive value is closest to:",
+						"options": [
+							"27%",
+							"50%",
+							"90%",
+							"95%"
+						],
+						"key": 0,
+						"critical_error_ar": "احتساب PPV دون مراعاة انخفاض الانتشار (مفارقة الانتشار) أو الخلط بين PPV والحساسية",
+						"explanation": "Per 10,000 people: 200 diseased → 180 true positives; 9,800 healthy → 9,895... 0.95 specificity gives 491 false positives. PPV = 180/(180+491) ≈ 26.8% ≈ 27%. With low prevalence most positives are false positives, so PPV collapses far below sensitivity — this is the prevalence paradox, and it is why population-level screening decisions cannot be read off sensitivity alone.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					}
+				]
+			},
+			{
+				"bank_id": "quiz-bank-AP-Professional",
+				"level": "Professional",
+				"title_ar": "بنك اختبارات المستوى المهني — إدارة البرامج والتحقيق والقيادة",
+				"bank_critical_error_rule": {
+					"rule_ar": "قاعدة غير تعويضية على مستوى البنك: الخطأ الحرج المحدد لكل بند (critical_error_ar) يمنع الاجتياز بغض النظر عن الدرجة الكلية.",
+					"level_scope": "bank_level",
+					"basis_ar": "[P] توصية مهنية متسقة مع قاعدة الأخطاء الحرجة غير التعويضية المعتمدة في مهام T1/T2 ومفاتيح assessment-answer-keys.json (خطأ منهجي مانع للنجاح لا يُعوَّض بمجموع الدرجات)."
+				},
+				"source_status": "authored_p9b_pending_specialist_review",
+				"review_focus_ar": [
+					"صحة المفتاح (c) علمياً وبناءً على المراجع الوبائية المعتمدة.",
+					"صحة الشرح (ex) وتبريره للمفتاح ورفضه للبدائل الجوهرية.",
+					"واقعية البدائل المضلِّلة وعدم وجود بديل ثانٍ يمكن الدفاع عنه.",
+					"صحة الخطأ الحرج (critical_error_ar) وأمانة اعتباره عائقاً غير تعويضياً.",
+					"مطابقة البند لمستوى Advanced/Professional ومخرجاته.",
+					"وفق open_questions_ar: مراجعة ذاتية أولاً، ثم مُحكِّمَان مستقلان على الأقل، وبوّابتا المستويين تتطلبان جلسة modified Angoff بستة محكمين فأكثر قبل الاستخدام."
+				],
+				"items": [
+					{
+						"item_index": 1,
+						"q": "An epidemic curve shows a single sharp peak with all cases within one incubation period of exposure. The most appropriate interpretation is:",
+						"options": [
+							"A propagated (person-to-person) epidemic",
+							"A common point-source exposure",
+							"A continuous common-source outbreak",
+							"A data artifact of delayed reporting"
+						],
+						"key": 1,
+						"critical_error_ar": "تفسير منحنى وبائي  دون أساس زمن احتضان أو وصف النمط خطأً كانتشار من شخص لشخص",
+						"explanation": "One sharp peak with cases clustered within a single incubation period after a common exposure is the signature of a point-source outbreak. A propagated curve shows successive waves separated by roughly one incubation period, and a continuous common source produces a plateau rather than a single peak. Before discarding the pattern as a reporting artifact you must check the case ascertainment and dates at source.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 2,
+						"q": "In evaluating a surveillance system, which attribute measures the proportion of reported cases that actually have the condition under surveillance?",
+						"options": [
+							"Timeliness",
+							"Positive predictive value (PPV)",
+							"Representativeness",
+							"Acceptability"
+						],
+						"key": 1,
+						"critical_error_ar": "الخلط بين سمات نظام الترصد (CDC Updated Guidelines) واستخدام حساسية الفرد بدل PPV النظام",
+						"explanation": "Under the CDC Updated Guidelines for Evaluating Public Health Surveillance Systems, PPV is the attribute capturing the proportion of reported cases that truly meet the case definition, and it directly reflects the burden of false reports on the system. Timeliness is speed between steps, representativeness is whether the system portrays the population/event accurately, and acceptability is willingness of participants to use the system.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 3,
+						"q": "A new screening program detects disease earlier, but randomized evidence shows no change in time from onset to death. The mortality rate is unchanged. The most likely explanation is:",
+						"options": [
+							"Lead-time bias — survival looks longer only because diagnosis moved earlier",
+							"Length bias — the program preferentially detects aggressive cases",
+							"Sensitivity bias — the test misses fast-growing disease",
+							"Selection bias — participants are healthier than non-participants"
+						],
+						"key": 0,
+						"critical_error_ar": "احتساب نجاح برنامج الفحص من تحسّن البقاء بعد التشخيص دون قياس الوفيات (تحيّز الوقت المسبق)",
+						"explanation": "If diagnosis happens earlier but death occurs at the same biological time, post-diagnosis survival increases without any mortality benefit — the definition of lead-time bias. This is why the decisive endpoint for screening evaluation is population mortality, not survival after diagnosis. Length bias concerns over-detection of indolent disease, not earlier detection of the same disease course.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 4,
+						"q": "A vaccination program reports 90% of planned doses administered at mid-cycle, while population coverage with the complete schedule is 52% against a 60% target. The strongest professional reading of these indicators is:",
+						"options": [
+							"The program is succeeding because activity output is high",
+							"The program is failing and should be stopped",
+							"Activity output is high but outcome coverage is below target at mid-cycle — the program is late but recoverable and should be adjusted, with coverage monitored against the trajectory",
+							"Coverage and output are interchangeable measures of effectiveness"
+						],
+						"key": 2,
+						"critical_error_ar": "إعلان نجاح البرنامج من مخرجات النشاط (جرعات مقدَّمة) بدل تغطية النتيجة، أو إيقاف البرنامج من مؤشر نصف المدة",
+						"explanation": "Doses administered measure activity, not effect; 90% activity output with 52% outcome coverage at half the duration means the program is behind its outcome target (gap of 8 points) but not past recovery — the correct managerial action is to diagnose the coverage gap (access, schedule completion, demand) and adjust, continuing to monitor coverage against the expected trajectory. Stopping on a mid-cycle outcome indicator and calling activity output 'effectiveness' are the two classic management errors this item encodes.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					},
+					{
+						"item_index": 5,
+						"q": "When weighing causal inference for an observed association, which Bradford Hill viewpoint is generally considered the one that cannot be overridden by the others?",
+						"options": [
+							"Strength of association",
+							"Temporality — exposure precedes outcome",
+							"Biological gradient (dose-response)",
+							"Coherence with existing knowledge"
+						],
+						"key": 1,
+						"critical_error_ar": "معاملة وجهات Bradford Hill كقائمة نقاط متساوية أو ادعاء السببية من قوة الارتباط وحدها",
+						"explanation": "Temporality is the necessary condition: an exposure that does not precede the outcome cannot be its cause, regardless of strength, gradient, or coherence. The other Hill viewpoints are supportive but optional — weak associations can be causal, gradients can be absent, and coherence depends on the state of prior knowledge. The viewpoints are aids to judgment, not a scored checklist; causality is inferred, not computed.",
+						"review_decision": {
+							"reviewer_id": null,
+							"review_date": null,
+							"decision": null,
+							"notes_ar": "",
+							"corrected_statement_or_content": null,
+							"references": []
+						}
+					}
+				]
+			}
+		],
+		"B_flagged_units": [
+			{
+				"unit_id": "U002",
+				"title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U003",
+				"title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "EN: 4 Levels: Primordial (prevent risk factors), Primary (prevent disease - vaccination, WASH), Secondary (early detection - screening, RDT 2681), Tertiary (reduce complications - rehydration for 40.3% severe).",
+							"lang": "EN"
+						},
+						{
+							"statement": "AR: 4 مستويات: تمهيدي (منع ظهور عوامل الخطر)، أولي (منع المرض - لقاح، WASH)، ثانوي (كشف مبكر - RDT 2681)، ثالثي (تقليل مضاعفات - إرواء لـ 40.3% شديد).",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U004",
+				"title": "Measurement - DALY QALY / القياس - DALY QALY",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "CFR = 56/6422×100 = 0.87% - AR Tuban = 3069/146766×10000 = 209.1 - AR Hawta = 576/43077×10000 = 133.7 DALY Example: Cholera death age 30 (YLL 30) + 5 days ill (YLD small) = 30 DALYs lost per death.",
+							"lang": "EN"
+						},
+						{
+							"statement": "Zero Rule: If denominator 0 = Cannot calculate - denominator zero.",
+							"lang": "EN"
+						},
+						{
+							"statement": "CFR 0.87% AR تبن 209.1 حوطة 133.7 DALY وفاة عمر 30 = 30 DALY.",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U007",
+				"title": "Health Policy - Triangle & Stages / السياسات الصحية",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U011",
+				"title": "Emergencies & Disaster / الطوارئ والكوارث",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U012",
+				"title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Link Lahj: Cholera affects pregnant women, children more vulnerable to dehydration 40.3% severe - MNCH high risk.",
+							"lang": "EN"
+						},
+						{
+							"statement": "صلة بلحج: كوليرا تؤثر على حوامل، أطفال أكثر عرضة لجفاف 40.3% شديد - MNCH عالية خطر.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 7,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U013",
+				"title": "Nutrition - Malnutrition / التغذية",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Diarrhea 99.6% worsens malnutrition - vicious cycle.",
+							"lang": "EN"
+						},
+						{
+							"statement": "إسهال 99.6% يفاقم سوء تغذية - حلقة مفرغة.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 7,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U016",
+				"title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj: Cholera 6422: surveillance passive detected late, Culture 879 13.7% only, AR Tuban 209.1 vs Hawta 133.7, CFR 0.87%, RDT 2681 vs Culture, Zero Rule.",
+							"lang": "EN"
+						},
+						{
+							"statement": "في لحج: كوليرا 6422: ترصد سلبي كشف متأخراً، Culture 13.7% فقط، AR تبن 209.1 مقابل حوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 8,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U018",
+				"title": "Health Equity & Social Justice / العدالة الصحية",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Measures: Concentration Index, Slope Index, Disparity: Tuban AR 209.1 vs Hawta 133.7 - inequity ratio 209.1/133.7=1.56.",
+							"lang": "EN"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 7,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U019",
+				"title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Example: Food-specific AR 40% eaters vs 10% non-eaters RR 4.0.",
+							"lang": "EN"
+						},
+						{
+							"statement": "In Lahj: RR Tuban vs Hawta = 209.1/133.7=1.56 - 56% higher risk in Tuban.",
+							"lang": "EN"
+						},
+						{
+							"statement": "مثال: AR طعام 40% آكلين مقابل 10% غير آكلين RR 4.0.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج: RR تبن مقابل حوطة = 209.1/133.7=1.56 - خطر 56% أعلى في تبن.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 10,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U020",
+				"title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Culture 879 13.7% low, RDT 2681 higher but less accurate - Two Honest Simplifications.",
+							"lang": "EN"
+						},
+						{
+							"statement": "Culture 13.7% منخفض، RDT أعلى لكن أقل دقة - Two Honest Simplifications.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 8,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U021",
+				"title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U022",
+				"title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U023",
+				"title": "Quality & Patient Safety / الجودة وسلامة المريض",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U024",
+				"title": "Health Information System HIS / نظام المعلومات الصحية",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj: HIS weak: Culture 879 13.7% only, RDT 2681, Completeness 85%, Timeliness 75% - gaps.",
+							"lang": "EN"
+						},
+						{
+							"statement": "Data Quality: Completeness = Reported/Expected×100 Target 85%, Timeliness = On-time/Expected×100 Target 75%.",
+							"lang": "EN"
+						},
+						{
+							"statement": "في لحج: HIS ضعيف: Culture 13.7% فقط، RDT 2681، Completeness 85%، Timeliness 75% - فجوات.",
+							"lang": "AR"
+						},
+						{
+							"statement": "جودة: Completeness = مبلغ/متوقع×100 هدف 85%، Timeliness = في الوقت/متوقع×100 هدف 75%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 10,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U025",
+				"title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj: CHWs in Tuban could detect diarrhea early, refer 40.3% severe, teach hand washing, chlorination.",
+							"lang": "EN"
+						},
+						{
+							"statement": "في لحج: CHWs في تبن يمكن يكشفون إسهال مبكراً، يحيلون 40.3% شديد، يعلمون غسل يدين، كلورة.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 8,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U026",
+				"title": "Climate Change & Health / تغير المناخ والصحة",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U028",
+				"title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U029",
+				"title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U030",
+				"title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U031",
+				"title": "Sampling - Random Stratified Cluster Systematic / العينات",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Bias: Selection bias if frame incomplete - Culture 879 only 13.7% = selection bias.",
+							"lang": "EN"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 4,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U032",
+				"title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "EN: Sample Size Formula (prevalence): n = Z² × p × q / d² Z = 1.96 for 95% CI, p = expected prevalence, q = 1-p, d = margin of error 0.05.",
+							"lang": "EN"
+						},
+						{
+							"statement": "Classic: If p=0.5 (unknown), n = 1.96²×0.5×0.5 / 0.05² = 384.16 ≈ 384 .",
+							"lang": "EN"
+						},
+						{
+							"statement": "Z=1.96 لـ 95% CI، p=انتشار متوقع، q=1-p، d=هامش خطأ 0.05.",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "🔬 توسيع علمي - Scientific Expansion (مستوى أساسي - Basic) التعريف العلمي: Sample Size - n=Z²pq/d² - 384 / حجم العينة هو مفهوم أساسي في Research Methodology - 18.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 7,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U033",
+				"title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "Reliability: Consistency - Test-retest, Inter-rater, Cronbach's alpha >0.7 good.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 4,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U034",
+				"title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U035",
+				"title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U037",
+				"title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U040",
+				"title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U043",
+				"title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U046",
+				"title": "Mean Median Mode / المتوسط الوسيط المنوال",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U047",
+				"title": "Variance SD Range IQR / التباين والانحراف المعياري",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Empirical Rule: 68% within Mean ± 1 SD, 95% within Mean ± 2 SD, 99.7% within Mean ± 3 SD (normal).",
+							"lang": "EN"
+						},
+						{
+							"statement": "قاعدة تجريبية: 68% ضمن متوسط ±1 انحراف، 95% ضمن ±2، 99.7% ضمن ±3.",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U048",
+				"title": "Probability - Bayes / الاحتمالات - بايز",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U049",
+				"title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Z Table: Z=1.96 → 95% CI, Z=2.58 → 99% CI, Z=1.64 → 90% CI.",
+							"lang": "EN"
+						},
+						{
+							"statement": "جدول Z: Z=1.96 → 95% CI، Z=2.58 → 99% CI، Z=1.64 → 90% CI.",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U050",
+				"title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Interpretation: 95% CI means if we repeat study 100 times, 95 intervals will contain true value.",
+							"lang": "EN"
+						},
+						{
+							"statement": "NOT 95% probability true value in this interval.",
+							"lang": "EN"
+						},
+						{
+							"statement": "تفسير: 95% CI يعني لو كررنا دراسة 100 مرة، 95 فترات ستحتوي قيمة حقيقية.",
+							"lang": "AR"
+						},
+						{
+							"statement": "ليس 95% احتمال قيمة حقيقية في هذه الفترة.",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "🔬 توسيع علمي - Scientific Expansion (مستوى أساسي - Basic) التعريف العلمي: Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري هو مفهوم أساسي في Biostatistics - 18.",
+							"lang": "AR"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 8,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U051",
+				"title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "EN: Hypothesis Testing: H0 = Null (no difference), H1 = Alternative (difference exists).",
+							"lang": "EN"
+						},
+						{
+							"statement": "AR: اختبار فرضية: H0 = صفر (لا فرق)، H1 = بديل (فرق موجود).",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U055",
+				"title": "Correlation - Pearson Spearman / الارتباط",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "Interpretation: 0-0.3 weak, 0.3-0.7 moderate, 0.7-1 strong.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U057",
+				"title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "AF = (RR-1)/RR ×100 = % cases due to exposure.",
+							"lang": "EN"
+						},
+						{
+							"statement": "AF = (RR-1)/RR×100 = % حالات بسبب تعرض.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 7,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U058",
+				"title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U059",
+				"title": "Sample Size - Power / حجم العينة - القوة",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "For comparing 2 means: n = 2×(Zα+Zβ)²×SD² / (difference)² For comparing 2 proportions: n = (Zα+Zβ)²×(p1q1+p2q2) / (p1-p2)² Power: Usually 80% (Zβ=0.84), α=0.05 (Zα=1.96).",
+							"lang": "EN"
+						},
+						{
+							"statement": "قوة: عادة 80% (Zβ=0.84)، α=0.05 (Zα=1.96).",
+							"lang": "AR"
+						},
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "EN: Sample Size: For prevalence: n = Z²pq/d² = 384 if p=0.5 d=0.05.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 8,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U061",
+				"title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Median survival = time when survival 50%.",
+							"lang": "EN"
+						},
+						{
+							"statement": "وسيط بقاء = زمن عندما بقاء 50%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "HR=2 means 2× risk at any time.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 9,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U062",
+				"title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U064",
+				"title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "RR=1 no association, RR>1 risk factor, RR OR = Odds Exposed / Odds Unexposed = ad/bc - For case-control.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 4,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U065",
+				"title": "Bias - Selection Information / التحيز - اختيار معلومات",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Example: Only severe cases tested (Culture 879 13.7% only) → CFR overestimated.",
+							"lang": "EN"
+						},
+						{
+							"statement": "مثال: فقط حالات شديدة اختبرت (Culture 13.7% فقط) → CFR مبالغ.",
+							"lang": "AR"
+						},
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U066",
+				"title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U068",
+				"title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U069",
+				"title": "Study Designs Overview / نظرة عامة على التصاميم",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U070",
+				"title": "Cohort Studies / الدراسات الأترابية",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U071",
+				"title": "Case-Control Studies / دراسات حالات شواهد",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U073",
+				"title": "Incidence Prevalence / الحدوث والانتشار",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "AR = Attack Rate = Cases / Population at risk during outbreak × 10000.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U074",
+				"title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 5,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U076",
+				"title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Kaplan-Meier: Step curve, Median survival = time when survival 50%.",
+							"lang": "EN"
+						},
+						{
+							"statement": "كابلان-ماير: منحنى متدرج، وسيط بقاء = زمن عندما بقاء 50%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "HR=2 means 2× risk at any time.",
+							"lang": "EN"
+						}
+					],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 9,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U077",
+				"title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U078",
+				"title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U079",
+				"title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U082",
+				"title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U083",
+				"title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U084",
+				"title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U085",
+				"title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [
+						{
+							"statement": "🔬 توسيع علمي - Scientific Expansion (مستوى أساسي - Basic) التعريف العلمي: IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل هو مفهوم أساسي في Surveillance & Outbreak - 18.",
+							"lang": "AR"
+						}
+					],
+					"causal_language": []
+				},
+				"statements_count": 4,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U086",
+				"title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U087",
+				"title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+				"level": "Basic",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "In Lahj cholera (6422 cases, CFR 0.87%, Tuban AR 209.1, Hawta 133.7), this chain is visible: contaminated water → ingestion of Vibrio cholerae → diarrhea 99.6% → dehydration.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج (6422 حالة، CFR 0.87%)، السلسلة واضحة: ماء ملوث → ابتلاع ضمة الكوليرا → إسهال 99.6% → جفاف.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في الأساسي، نطبق بمثال: N=6422، AR تبن 209.1، الحوطة 133.7، CFR 0.87%.",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 3,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U090",
+				"title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "EN: Lab Tests for Cholera: RDT = Rapid Diagnostic Test: Quick, Field, Sensitivity ~90%, Specificity ~80%.",
+							"lang": "EN"
+						},
+						{
+							"statement": "Culture = Gold Standard: TCBS agar, Sensitivity high, Specificity 100%, Needs lab, Time 2-3 days.",
+							"lang": "EN"
+						},
+						{
+							"statement": "In Lahj Culture 879 only 13.7% - selection bias.",
+							"lang": "EN"
+						},
+						{
+							"statement": "AR: اختبارات مختبر لكوليرا: RDT = اختبار تشخيص سريع: سريع، ميداني، حساسية ~90%، نوعية ~80%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Culture = معيار ذهبي: آغار TCBS، حساسية عالية، نوعية 100%، يحتاج مختبر، زمن 2-3 أيام.",
+							"lang": "AR"
+						},
+						{
+							"statement": "في لحج Culture 13.7% فقط - تحيز اختيار.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 11,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U093",
+				"title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+				"level": "Intermediate",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Case Management: ORS (Oral Rehydration Salts), IV fluids for severe 40.3%, Antibiotics for severe, Zinc for children.",
+							"lang": "EN"
+						},
+						{
+							"statement": "تدبير حالات: محلول أملاح، سوائل وريدية لشديد 40.3%، مضادات لشديد، زنك لأطفال.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Calculation / Analysis: Example from Lahj: AR Tuban = 3069/146766×10,000 = 209.1, Hawta = 576/43077×10,000 = 133.7, RR = 209.1/133.7 = 1.56, CFR = 56/6422×100 = 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Always report 95% CI + interpretation.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Bias & Quality: Intermediate scientist must check: Selection bias, Information bias, Confounding (age, sex, water source), Missing data, Completeness 85% / Timeliness 75% targets.",
+							"lang": "AR"
+						},
+						{
+							"statement": "مثال لحج: AR تبن 209.1، حوطة 133.7، RR 1.56، CFR 0.87%.",
+							"lang": "AR"
+						},
+						{
+							"statement": "6) قياس: CFR من 0.87% إلى",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": []
+				},
+				"statements_count": 7,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U095",
+				"title": "AAR - After Action Review / مراجعة بعد العمل",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Went well: RDT 2681 rapid, Went poorly: Culture 13.7% low, Completeness low, Improve: More lab capacity, Better WASH.",
+							"lang": "AR"
+						},
+						{
+							"statement": "نجح: RDT 2681 سريع، فشل: Culture 13.7% منخفض، اكتمال منخفض، تحسين: قدرة مختبر أكثر، WASH أفضل.",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 8,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U097",
+				"title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Lahj Assessment: Completeness 90%?",
+							"lang": "EN"
+						},
+						{
+							"statement": "Culture 13.7% low → missing lab data, Timeliness 80%?",
+							"lang": "EN"
+						},
+						{
+							"statement": "Sensitivity 91%, Consistency Tuban 209.1 consistent with water source?",
+							"lang": "EN"
+						},
+						{
+							"statement": "تقييم لحج: اكتمال 90%؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "Culture 13.7% منخفض → بيانات مختبر مفقودة، التزام وقت 80%؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "حساسية 91%، اتساق تبن 209.1 متسق مع مصدر ماء؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 12,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			},
+			{
+				"unit_id": "U098",
+				"title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+				"level": "Advanced",
+				"registry_status": "Under Review",
+				"risk_flags": [
+					"R1_computational_content",
+					"R3_causal_language"
+				],
+				"risk_flag_definitions": [
+					{
+						"flag": "R1_computational_content",
+						"documented_definition": {
+							"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+							"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+							"route": "independent_review"
+						}
+					},
+					{
+						"flag": "R3_causal_language",
+						"documented_definition": {
+							"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+							"screen_regex": "\\b(proves|causes)\\b",
+							"route": "independent_review"
+						}
+					}
+				],
+				"statements": {
+					"computational": [
+						{
+							"statement": "Was loss to follow-up 50% (substantial heterogeneity)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "Advanced Methods: Meta-analysis: Pooled RR 1.63 [1.35-1.97], I² 35% (Forest Plot).",
+							"lang": "AR"
+						},
+						{
+							"statement": "What is feasibility in Lahj (lab Culture 879 only 13.7% - capacity gap)?",
+							"lang": "AR"
+						},
+						{
+							"statement": "الجدوى في لحج (زراعة 879 فقط 13.7%)؟",
+							"lang": "AR"
+						},
+						{
+							"statement": "هل البيانات 92% اكتمال و85% التزام؟",
+							"lang": "AR"
+						}
+					],
+					"measure_with_digits": [],
+					"causal_language": [
+						{
+							"statement": "A single study never proves - synthesis of all evidence proves.",
+							"lang": "AR"
+						}
+					]
+				},
+				"statements_count": 6,
+				"review_focus_ar": [
+					"دقة كل عبارة رقمية: صحة الحساب، ووحدات القياس، ومقام/بسط المؤشر، والقيم المرجعية المذكورة.",
+					"تعريف كل مؤشر وبائي مذكور وتفسيره في سياق الوحدة (attack rate، CFR، RR، نسب، ...).",
+					"اللغة السببية: هل يثبت المصدر المستخدم علاقة سببية تبرّر صيغة proves/causes، أم يجب تخفيفها إلى صيغة ارتباط موثقة؟",
+					"الاتساق بين النسختين EN وAR في الأرقام والاستنتاجات.",
+					"القرار لكل وحدة: accurate_as_is / needs_revision (مع النص المقترح لكل عبارة) / escalate_owner."
+				],
+				"review_decision": {
+					"reviewer_id": null,
+					"review_date": null,
+					"decision": null,
+					"notes_ar": "",
+					"corrected_statement_or_content": null,
+					"references": []
+				}
+			}
+		]
+	},
+	"signoff": {
+		"status": "not_signed",
+		"reviewers": [],
+		"note_ar": "لا يُعتمد أي قسم من الحزمة إلا بعد اكتمال المراجعة وتسجيل القرارات، ويبقى أثر المراجعة إضافة موثقة لا استبدالاً لأي سجل سابق."
+	}
+}
