@@ -17,6 +17,18 @@ const puDev = load("new-units-development-p27.json");
 const proposal26 = load("new-units-proposal-p26.json");
 const master = load("academic-integration-p27.json");
 const units = load("units.json");
+// D-P30-3: BATCH30 appended 3 Review Correction blocks (U53 tranche-2, U64/U71 tranche-1) AFTER the
+// tranche blocks; pure-append checks and poststate reconstruction are correction-aware.
+const corr = load("units-corrections-p30.json");
+if (corr.batch !== "BATCH30" || corr.corrections.length !== 3) throw new Error("p30 corrections file precondition failed");
+// returns content with its Review Correction suffix removed if the unit carries one
+function contentWithoutCorrection(u){
+  const c = corr.corrections.find(v => v.unit_id === u.id);
+  if (!c) return u.content;
+  const suffix = " " + c.block_html;
+  if (!u.content.endsWith(suffix)) throw new Error("correction suffix missing on U" + u.id);
+  return u.content.slice(0, u.content.length - suffix.length);
+}
 
 // ---- course-unit map ----
 check("p27 map: schema/batch/deterministic", map.schema === "epiacademy.course-unit-map/1" && map.batch === "BATCH27" && map.deterministic === true);
@@ -107,13 +119,14 @@ check("p27 units: 99 units, marker set === tranche-1 + tranche-2 + tranche-3 uni
   const marked = units.filter(u => u.content.indexOf("Topic Depth") >= 0).map(u => u.id).sort((a,b)=>a-b);
   return units.length === 99 && JSON.stringify(marked) === JSON.stringify(TRANCHE_IDS.concat(T2).concat(T3).sort((a,b)=>a-b));
 })());
-check("p27 units: pure-append proof - for each tranche unit content ends with ' ' + block and block appears exactly once", (() => {
+check("p27 units: pure-append proof - for each tranche unit content ends with ' ' + block and block appears exactly once (correction-aware for U64/U71 which carry BATCH30 Review Correction suffixes)", (() => {
   return TRANCHE_IDS.every(id => {
     const u = units.find(v => v.id === id);
     const b = depthContent.units.find(t => t.id === id).block_html;
-    const at = u.content.lastIndexOf(b);
-    return u.content.endsWith(b) && at === u.content.length - b.length && u.content[at - 1] === " " &&
-      u.content.indexOf(b) === at;
+    const c = contentWithoutCorrection(u);
+    const at = c.lastIndexOf(b);
+    return c.endsWith(b) && at === c.length - b.length && c[at - 1] === " " &&
+      c.indexOf(b) === at;
   });
 })());
 check("p27 units: pre-merge content tail preserved (U64 original ending intact before appended block)", (() => {
@@ -157,13 +170,23 @@ check("p27 PU: development layer extends proposal p26 (all 6 ids present in prop
 
 // ---- master integration file ----
 check("p27 master: schema/batch/status + summary consistency", master.schema === "epiacademy.academic-integration/1" && master.batch === "BATCH27" && master.status.indexOf("awaiting_specialist_review") !== -1 && master.summary.units_total === 99 && master.summary.edges_total === 186);
-check("p27 master: sha_records match recomputed file digests (units poststate reconstructed by two-level suffix stripping)", (() => {
-  // BATCH28 appended 12 and BATCH29 appended 45 blocks to disjoint units (pure append), so the
-  // BATCH27 poststate is reconstructed byte-exactly by stripping tranche-3 suffixes (proving the
-  // BATCH28 poststate ba50427d...) and then the tranche-2 suffixes; the frozen master record is unchanged.
+check("p27 master: sha_records match recomputed file digests (units poststate reconstructed by three-level suffix stripping)", (() => {
+  // BATCH28 appended 12 and BATCH29 appended 45 blocks to disjoint units (pure append), and BATCH30
+  // appended 3 Review Correction suffixes on top (U53/U64/U71), so the BATCH27 poststate is
+  // reconstructed byte-exactly by stripping correction suffixes first (proving the BATCH29 poststate
+  // 52f00161...), then tranche-3 suffixes (proving the BATCH28 poststate ba50427d...), then tranche-2
+  // suffixes; the frozen master record is unchanged.
   const c29 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p29.json"), "utf8"));
   const c28 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p28.json"), "utf8"));
   const recon = JSON.parse(JSON.stringify(units));
+  for (const c of corr.corrections){
+    const u = recon.find(v => v.id === c.unit_id);
+    const suffix = " " + c.block_html;
+    if (!u.content.endsWith(suffix)) return false;
+    u.content = u.content.slice(0, u.content.length - suffix.length);
+  }
+  const unitsPost29 = crypto.createHash("sha256").update(Buffer.from(JSON.stringify(recon, null, 1), "utf8")).digest("hex");
+  if (unitsPost29 !== "52f001617789805103546733dbef6f9b7e3278d939d5e77aad8e87fbd7f8104c") return false;
   for (const u of recon){
     const t3 = c29.units.find(v => v.id === u.id);
     if (t3){

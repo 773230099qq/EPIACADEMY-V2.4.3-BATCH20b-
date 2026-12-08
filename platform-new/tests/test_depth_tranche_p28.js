@@ -42,6 +42,19 @@ const PINNED_LEVELS = {
  "97": "Advanced"
 };
 
+// D-P30-3: BATCH30 appended 3 Review Correction blocks (U53 = tranche-2 target here, U64/U71 = tranche-1)
+// AFTER the tranche blocks, so pure-append/endsWith checks and poststate reconstruction must strip
+// correction suffixes first (correction-aware, originals preserved as byte-exact prefixes).
+const corr = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
+if (corr.batch !== "BATCH30" || corr.corrections.length !== 3) throw new Error("p30 corrections file precondition failed");
+// returns content with its Review Correction suffix removed if the unit carries one
+function contentWithoutCorrection(u){
+  const c = corr.corrections.find(v => v.unit_id === u.id);
+  if (!c) return u.content;
+  const suffix = " " + c.block_html;
+  if (!u.content.endsWith(suffix)) throw new Error("correction suffix missing on U" + u.id);
+  return u.content.slice(0, u.content.length - suffix.length);
+}
 const content = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p28.json"), "utf8"));
 const rawUnits = fs.readFileSync(path.join(DATA, "units.json"), "utf8");
 const units = JSON.parse(rawUnits);
@@ -69,11 +82,11 @@ check("p28: level distribution unchanged (Basic 35 / Intermediate 32 / Advanced 
   ["Basic","Intermediate","Advanced"].map(l => units.filter(u => u.level === l).length).join("/") === "35/32/32");
 
 // 9-11 pure-append proof for the 12 tranche-2 targets
-check("p28: each tranche-2 unit ends exactly with its appended block (pure append)",
-  content.units.every(t => byId[t.id].content.endsWith(t.block_html)));
-check("p28: block appears exactly once in each target unit, preceded by a single space",
+check("p28: each tranche-2 unit ends exactly with its appended block (pure append; correction-aware for U53 which now carries a BATCH30 Review Correction suffix)",
+  content.units.every(t => contentWithoutCorrection(byId[t.id]).endsWith(t.block_html)));
+check("p28: block appears exactly once in each target unit, preceded by a single space (correction-aware for U53)",
   content.units.every(t => {
-    const c = byId[t.id].content, b = t.block_html;
+    const c = contentWithoutCorrection(byId[t.id]), b = t.block_html;
     const at = c.lastIndexOf(b);
     return at === c.length - b.length && c.charAt(at - 1) === " " && c.indexOf(b) === at;
   }));
@@ -95,10 +108,16 @@ check("p28: depth-progress schema/batch + 24 markers + 45 remaining generic",
 check("p28: depth-progress tranche-2 composition is the live-verified 7 Intermediate + 5 Advanced",
   prog.summary.tranche2_composition.intermediate.length === 7 && prog.summary.tranche2_composition.advanced.length === 5 &&
   JSON.stringify(prog.summary.tranche2_units.slice().sort((a,b)=>a-b)) === JSON.stringify(T2));
-check("p28: depth-progress sha_records match live files (content-p28; units post reconstructed byte-exactly by stripping tranche-3 appends)",
+check("p28: depth-progress sha_records match live files (content-p28; units post reconstructed byte-exactly by stripping the 3 BATCH30 correction suffixes then the tranche-3 appends)",
   (() => {
     const c29 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p29.json"), "utf8"));
     const recon = JSON.parse(JSON.stringify(units));
+    for (const c of corr.corrections){
+      const u = recon.find(v => v.id === c.unit_id);
+      const suffix = " " + c.block_html;
+      if (!u.content.endsWith(suffix)) return false;
+      u.content = u.content.slice(0, u.content.length - suffix.length);
+    }
     for (const u of recon){
       const t = c29.units.find(v => v.id === u.id);
       if (!t) continue;

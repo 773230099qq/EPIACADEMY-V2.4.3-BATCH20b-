@@ -1,0 +1,186 @@
+{
+ "schema": "epiacademy.labs-completion/1",
+ "batch": "BATCH30",
+ "date_constant": "2026-12-08",
+ "deterministic": true,
+ "generated_by": "authored_review_batch30",
+ "status": "gap_analysis_complete_new_lab_drafts_authored_not_merged_owner_gated",
+ "governance": {
+  "owner_directive": "move to labs completion and competency-based assessment while preserving all prior work - executed as: (1) gap analysis of the 13 live labs vs the 6 competencies and 5 rubric domains; (2) THREE new lab DRAFTS authored in this file only. labs.json is NOT modified (builder FATAL gate = 13 labs; merging a 14th lab requires an owner-approved builder-gate change); assessment-tasks.json and assessment-answer-keys.json NOT modified",
+  "live_labs": 13,
+  "new_drafts": 3,
+  "labs_json_modified": false
+ },
+ "summary": {
+  "live_lab_inventory": {
+   "lab": 3,
+   "applied": 4,
+   "skills": 5,
+   "stub": 1
+  },
+  "live_lab_status": {
+   "ready": 11,
+   "under_correction": 1,
+   "stub": 1
+  },
+  "competency_coverage_by_live_labs": {
+   "PC-1": "covered (lab_a, applied_a, skills_lab_1)",
+   "PC-2": "covered (lab_b under_correction, skills_lab_4, skills_lab_2)",
+   "PC-3": "covered (lab_c, applied_c, skills_lab_2, skills_lab_5)",
+   "PC-4": "covered (skills_lab_4 SitRep, skills_lab_5)",
+   "PC-5": "covered (applied_d, applied_a)",
+   "PC-6": "partially covered (applied_d decision component) - no dedicated decision lab"
+  },
+  "rubric_domain_coverage_by_live_labs": {
+   "Raw + change log": "covered",
+   "Case definition / duplicates": "covered (lab_a, applied_a)",
+   "Denominator + calculation": "covered (lab_b, lab_c, applied_c)",
+   "Presentation / uncertainty": "partially covered - only lab_b and skills_lab_5 require explicit uncertainty handling",
+   "Reproducibility / privacy": "partially covered - no live lab requires a privacy-preserving output check"
+  },
+  "gaps_identified": [
+   "No live lab exercises contact-tracing/quarantine logic (PC-2/PC-6 field function)",
+   "No live lab covers survey/KAP-style analysis (the only survey-adjacent unit U72 is unmapped)",
+   "No live lab operationalizes equity-gradient analysis despite U18 tranche-3 method existing in units",
+   "PC-6 decision-making is the weakest-assessed competency across labs",
+   "Presentation/uncertainty and Reproducibility/privacy rubric domains are the least enforced"
+  ],
+  "new_drafts_authored": [
+   "DRAFT-lab-9 contact tracing & quarantine triage",
+   "DRAFT-lab-10 KAP survey analysis",
+   "DRAFT-lab-11 health equity gradient"
+  ]
+ },
+ "competency_based_assessment_gap_analysis_en": [
+  "The assessment engine (13 tasks over PC-1..PC-6, 5 rubric domains, 0-3 mastery scale) is structurally sound but task-count per competency is uneven: PC-1/2/3/4 each have exactly 2 tasks while PC-5 has 3 and PC-6 has 2, and none of the 13 tasks yet references the three new draft labs.",
+  "A competency-based closure path exists WITHOUT touching frozen files: when the owner approves a lab-gate change, each draft lab maps to 2 assessment tasks exactly like the live labs (draft-lab-9 -> PC-2/PC-6 tasks, draft-lab-10 -> PC-3/PC-5, draft-lab-11 -> PC-5/PC-6), raising rubric-domain enforcement in the two weakest domains.",
+  "PU-26 blueprint items (12, in pu26-development-p30.json) are a separate, not-yet-ratified assessment lane for future units - they must not be merged into assessment-tasks.json until their units are ratified."
+ ],
+ "competency_based_assessment_gap_analysis_ar": [
+  "محرك التقييم (13 مهمة على PC-1..PC-6 و5 مجالات سلم ومقياس إتقان 0-3) سليم بنيويًا لكن توزيع المهام غير متكافئ: لكل من PC-1/2/3/4 مهمتان بالضبط بينما لـ PC-5 ثلاث ولـ PC-6 مهمتان، ولا تشير أي من المهام الثلاث عشرة إلى المختبرات المسودة الثلاثة.",
+  "يوجد مسار إغلاق قائم على الكفاءة دون لمس ملفات مجمدة: عند موافقة المالك على تغيير بوابة المختبرات، تقابل كل مسودة مهمتين تمامًا كالمختبرات الحية (مسودة-9 إلى PC-2/PC-6، مسودة-10 إلى PC-3/PC-5، مسودة-11 إلى PC-5/PC-6)، ما يرفع الإنفاذ في أضعف مجالي السلم.",
+  "بنود مخطط PU-26 (12 بندًا في pu26-development-p30.json) مسار تقييم منفصل غير مصدق بعد للوحدات المستقبلية - يجب عدم دمجها في assessment-tasks.json قبل تصديق وحداتها."
+ ],
+ "new_lab_drafts": [
+  {
+   "draft_lab_id": "DRAFT-lab-9",
+   "family": "applied",
+   "status": "DRAFT_not_merged_do_not_touch_labs_json",
+   "title_en": "Contact Tracing & Quarantine Triage Lab",
+   "title_ar": "مختبر تتبع المخالطين وفرز الحجر",
+   "competency_links": [
+    "PC-1",
+    "PC-2",
+    "PC-6"
+   ],
+   "learning_objective_en": "Given a synthetic case list with exposure times, build a contact network table, classify contacts by exposure window against the infectious period, and issue quarantine guidance per tier.",
+   "learning_objective_ar": "من قائمة حالات اصطناعية بأزمنة التعرض: ابنِ جدول شبكة مخالطين، صنف المخالطين حسب نافذة التعرض مقابل فترة العدوى، وأصدر توجيه حجر لكل فئة.",
+   "synthetic_data_plan_en": "30 synthetic index cases across 3 households and 1 school; exposure times relative to symptom onset; contact types (household/classroom/transport) with minutes-of-exposure.",
+   "assessable_outputs_en": [
+    "Classified contact roster with tier justification (household/high/low)",
+    "Quarantine decision table with release dates computed from last exposure + incubation",
+    "Exception memo for the 3 borderline exposures (exactly at window edge)"
+   ],
+   "assessable_outputs_ar": [
+    "كشف مخالطين مصنف بتفسير الفئة (منزلي/عالٍ/منخفض)",
+    "جدول قرارات حجر بتواريخ إنهاء محسوبة من آخر تعرض + فترة الحضانة",
+    "مذكرة استثناءات لثلاثة تعريضات حدّية"
+   ],
+   "rubric_mapping": {
+    "Raw + change log": "contact roster must show per-row classification logic trace",
+    "Case definition / duplicates": "double-counted contacts (listed by two index cases) must be deduplicated with a visible rule",
+    "Denominator + calculation": "quarantine-day totals must reconcile with roster counts",
+    "Presentation / uncertainty": "borderline-window handling must be flagged, not silently resolved",
+    "Reproducibility / privacy": "synthetic identifiers only; no real-name pattern"
+   }
+  },
+  {
+   "draft_lab_id": "DRAFT-lab-10",
+   "family": "applied",
+   "status": "DRAFT_not_merged_do_not_touch_labs_json",
+   "title_en": "KAP Survey Analysis Lab (Knowledge-Attitude-Practice)",
+   "title_ar": "مختبر تحليل مسح المعارف والاتجاهات والممارسات",
+   "competency_links": [
+    "PC-3",
+    "PC-5"
+   ],
+   "learning_objective_en": "Given a synthetic KAP dataset (n=200), compute knowledge/attitude/practice domain scores, test the knowledge-practice gap with a paired comparison, and produce one program recommendation.",
+   "learning_objective_ar": "من بيانات KAP اصطناعية (ن=200): احسب درجات مجالات المعرفة والاتجاه والممارسة، واختبر فجوة المعرفة-الممارسة بمقارنة مقترنة، وأنتج توصية برنامج واحدة.",
+   "synthetic_data_plan_en": "200 synthetic respondents; 3-point Likert items per domain (K/A/P); two districts; vaccination uptake as the practice outcome; deliberate data-quality defects (6 missing, 2 duplicates) for QC practice.",
+   "assessable_outputs_en": [
+    "Domain score table (mean, median, IQR per district)",
+    "Knowledge-practice gap statistic computed from the paired design",
+    "One-page recommendation linking the gap to a programmatic action",
+    "Data-quality appendix documenting the 8 defects found"
+   ],
+   "assessable_outputs_ar": [
+    "جدول درجات المجالات (متوسط ووسيط ومدى ربيعي لكل منطقة)",
+    "إحصاء فجوة المعرفة-الممارسة من التصميم المقترن",
+    "توصية من صفحة واحدة تربط الفجوة بفعل برمجي",
+    "ملحق جودة بيانات يوثق العيوب الثمانية المكتشفة"
+   ],
+   "rubric_mapping": {
+    "Raw + change log": "raw item table plus cleaning log required",
+    "Case definition / duplicates": "2 seeded duplicates must be caught",
+    "Denominator + calculation": "domain scores must use stated denominators after exclusions",
+    "Presentation / uncertainty": "district comparison must carry a spread measure, not means alone",
+    "Reproducibility / privacy": "analysis steps must be re-runnable from the log"
+   }
+  },
+  {
+   "draft_lab_id": "DRAFT-lab-11",
+   "family": "applied",
+   "status": "DRAFT_not_merged_do_not_touch_labs_json",
+   "title_en": "Health Equity Gradient Lab",
+   "title_ar": "مختبر تدرج العدالة الصحية",
+   "competency_links": [
+    "PC-1",
+    "PC-5",
+    "PC-6"
+   ],
+   "learning_objective_en": "Given synthetic district data (coverage and attack rates by wealth quintile), compute the slope index of inequality and disparity ratio, visualize the gradient, and frame one equity-focused intervention decision.",
+   "learning_objective_ar": "من بيانات اصطناعية للمحافظات (التغطية والمعدلات حسب خُمس الثروة): احسب مؤشر التدرج ومعدل التفاوت، تصوّر التدرج، وصُغ قرار تدخل عدائي واحد.",
+   "synthetic_data_plan_en": "5 wealth quintiles x 8 districts; vaccination coverage (declining with poverty) and disease incidence (rising); mirrors the U18 tranche-3 gradient method (SII = per-step loss, disparity ratio).",
+   "assessable_outputs_en": [
+    "SII computed per district with step-loss units",
+    "Disparity ratio table ranked across districts",
+    "Gradient chart with correct axis orientation (richest to poorest)",
+    "Intervention memo naming the district and quintile with the largest absolute burden"
+   ],
+   "assessable_outputs_ar": [
+    "مؤشر التدرج لكل محافظة بوحدات الفقد لكل درجة",
+    "جدول معدل التفاوت مرتبًا عبر المحافظات",
+    "رسم التدرج باتجاه محاور صحيح (من الأغنى إلى الأفقر)",
+    "مذكرة تدخل تسمي المحافظة والخُمس ذا العبء المطلق الأكبر"
+   ],
+   "rubric_mapping": {
+    "Raw + change log": "quintile aggregation must be traceable to raw rows",
+    "Case definition / duplicates": "district rows must be deduplicated against a register",
+    "Denominator + calculation": "SII arithmetic must match the U18 tranche-3 worked method",
+    "Presentation / uncertainty": "ranking must show interval overlap where districts are close",
+    "Reproducibility / privacy": "synthetic district codes only"
+   }
+  }
+ ],
+ "prev_links": {
+  "units_live_sha256": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30_sha256": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6"
+ },
+ "sha_records": {
+  "units_live": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6",
+  "labs_json_untouched": "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d",
+  "assessment_tasks_untouched": "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b",
+  "competencies_untouched": "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d"
+ },
+ "findings_en": [
+  "13 live labs (3 lab + 4 applied + 5 skills + 1 stub) with 1 under correction (applied_b) and 1 stub (labs_6_8) - the stub itself signals the platform already anticipated more labs.",
+  "Three competency-coverage gaps were found and answered with three fully specified draft labs (synthetic data plans, assessable outputs, per-domain rubric mappings). Drafts are NOT merged: labs.json byte-untouched, builder gate intact.",
+  "Competency-based assessment next step is owner-gated (lab-gate change + task merge); until then the engine remains at 13 tasks / 5 rubric domains."
+ ],
+ "findings_ar": [
+  "13 مختبرًا حيًا (3 مختبر + 4 تطبيقية + 5 مهارات + 1 هيكل) مع مختبر تحت التصحيح (applied_b) وهيكل واحد (labs_6_8) - والهيكل نفسه يدل أن المنصة توقعت مختبرات إضافية.",
+  "وُجدت ثلاث فجوات في تغطية الكفاءات وأُجيبت بثلاث مسودات مختبرات محددة بالكامل (خطط بيانات اصطناعية ومخرجات قابلة للتقييم ومطابقات سلم لكل مجال). المسودات غير مدمجة: labs.json لم يُلمس بايت واحد وبوابة المنشئ سليمة.",
+  "الخطوة التالية للتقييم القائم على الكفاءة محكومة بالمالك (تغيير بوابة المختبرات + دمج المهام)؛ وحينها يبقى المحرك عند 13 مهمة / 5 مجالات سلم."
+ ]
+}
