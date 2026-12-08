@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run verify.js (all checks)
+        working-directory: platform-new
+        run: node tests/verify.js
+
+      - name: Run all test suites
+        working-directory: platform-new
+        run: |
+          set -e
+          for f in tests/test_*.js tests/calc_equivalence.js; do
+            echo "== node $f"
+            node "$f"
+          done
