@@ -62,8 +62,8 @@ check("p28: zero backslashes in any block_html",
   content.units.every(t => t.block_html.indexOf("\\\\") < 0));
 
 // 6-8 units.json merge state
-check("p28: units.json has 99 units and exactly 24 Topic Depth markers (12 p27 + 12 p28)",
-  units.length === 99 && units.filter(u => u.content.indexOf(MARKER) >= 0).length === 24);
+check("p28: units.json has 99 units and Topic Depth markers at full-series count (69 = 12 p27 + 12 p28 + 45 p29 after tranche 3)",
+  units.length === 99 && units.filter(u => u.content.indexOf(MARKER) >= 0).length === 69);
 check("p28: raw units.json contains no double backslash", rawUnits.indexOf("\\\\") === -1);
 check("p28: level distribution unchanged (Basic 35 / Intermediate 32 / Advanced 32)",
   ["Basic","Intermediate","Advanced"].map(l => units.filter(u => u.level === l).length).join("/") === "35/32/32");
@@ -77,9 +77,9 @@ check("p28: block appears exactly once in each target unit, preceded by a single
     const at = c.lastIndexOf(b);
     return at === c.length - b.length && c.charAt(at - 1) === " " && c.indexOf(b) === at;
   }));
-check("p28: tranche-2 targets carry the marker; all other 87 units unchanged in marker status",
+check("p28: tranche-2 targets carry the marker; all other 54 units unchanged in marker status",
   T2.every(i => byId[i].content.indexOf(MARKER) >= 0) &&
-  units.filter(u => u.content.indexOf(MARKER) >= 0).length === 24);
+  units.filter(u => u.content.indexOf(MARKER) >= 0).length === 69);
 
 // 12-13 identity fields untouched
 check("p28: the 12 tranche-2 unit titles are byte-identical to their pinned prestate values",
@@ -95,9 +95,22 @@ check("p28: depth-progress schema/batch + 24 markers + 45 remaining generic",
 check("p28: depth-progress tranche-2 composition is the live-verified 7 Intermediate + 5 Advanced",
   prog.summary.tranche2_composition.intermediate.length === 7 && prog.summary.tranche2_composition.advanced.length === 5 &&
   JSON.stringify(prog.summary.tranche2_units.slice().sort((a,b)=>a-b)) === JSON.stringify(T2));
-check("p28: depth-progress sha_records match live files (units post, content-p28)",
-  prog.sha_records.units_post_batch28 === sha256File(path.join(DATA, "units.json")) &&
-  prog.sha_records.units_depth_content_p28 === sha256File(path.join(DATA, "units-depth-content-p28.json")));
+check("p28: depth-progress sha_records match live files (content-p28; units post reconstructed byte-exactly by stripping tranche-3 appends)",
+  (() => {
+    const c29 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p29.json"), "utf8"));
+    const recon = JSON.parse(JSON.stringify(units));
+    for (const u of recon){
+      const t = c29.units.find(v => v.id === u.id);
+      if (!t) continue;
+      const suffix = " " + t.block_html;
+      if (!u.content.endsWith(suffix)) return false;
+      u.content = u.content.slice(0, u.content.length - suffix.length);
+    }
+    const unitsPost28 = crypto.createHash("sha256").update(Buffer.from(JSON.stringify(recon, null, 1), "utf8")).digest("hex");
+    return prog.sha_records.units_post_batch28 === unitsPost28 &&
+      prog.sha_records.units_post_batch28 === "ba50427d6959b0a0fd2c2be050b9bb3a6bacfc3c4b2526af229170dbfd05b230" &&
+      prog.sha_records.units_depth_content_p28 === sha256File(path.join(DATA, "units-depth-content-p28.json"));
+  })());
 
 // 17-19 release
 const relPath = path.join(SITE, "releases", "EPIACADEMY-V2.6.4-BATCH28.html");
