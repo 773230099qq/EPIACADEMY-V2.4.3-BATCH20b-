@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "phase": "P7b",
+    "created": "2026-01-02",
+    "purpose_ar": "التصنيف النهائي المبرر للوحدات الـ26 التي لم تكن مرتبطة بمجال عملي، وحسم روابطها بالكفاءات والأدوات بناءً على هدف التعلم والمحتوى والدليل — لا على الاكتمال العددي.",
+    "input_sources": [
+      "data/no-domain-units-review.json (تصنيفات P7a)",
+      "data/units.json (الأهداف والمحتوى الفعلي)",
+      "data/unit-evidence.json (أدلة موجودة)",
+      "data/calculators-p7b-additions.json (الأدوات الجديدة)",
+      "data/gap-instruments-p7a.json (أدوات الفجوات)"
+    ],
+    "rule_ar": "لا يُعتمد رابط PC إلا إذا دعمه هدف التعلم + محتوى الوحدة + دليل الأداء مجتمعة. الوحدات المعرفية تُقيَّم بأدوات معرفة ولا تُربط بالكفاءات العملية قسراً.",
+    "status": "authored_p7b_pending_approval"
+  },
+  "decisions": [
+    {"unit_id": 1, "title": "Evolution of Public Health", "classification": "knowledge_conceptual", "final": "knowledge_unit", "pc_link": null, "instrument": "quiz + constructed response", "justification_ar": "هدف مفاهيمي (تطور المفاهيم)؛ لا نشاط مهني قابل للملاحظة في المحتوى. تقييم معرفة صحيح ولا ربط قسري.", "setting": null},
+    {"unit_id": 2, "title": "Core Epidemiology Terms", "classification": "knowledge_conceptual", "final": "knowledge_unit", "pc_link": null, "instrument": "quiz + glossary exercises", "justification_ar": "مصطلحات أساسية — أساس معرفي لاحق لكل الكفاءات، لكن لا نشاط مستقل الآن.", "setting": null},
+    {"unit_id": 5, "title": "Health Systems WHO 6", "classification": "knowledge_conceptual", "final": "knowledge_unit", "pc_link": null, "instrument": "quiz + short case reading", "justification_ar": "إطار نظري لبنية النظام الصحي؛ المحتوى وصفي لا تحليلي.", "setting": null},
+    {"unit_id": 6, "title": "Descriptive Epidemiology", "classification": "knowledge_conceptual", "final": "knowledge_unit_with_applied_extension", "pc_link": null, "instrument": "quiz + T1 guided exercise (person/place/time ازدواج مع PC-2)", "justification_ar": "المحتوى يشرح الزمن/المكان/الشخص نظرياً؛ التطبيق الفعلي يغطيه PC-2 في وحدات التحقيق. وصفية مساندة دون ربط مستقل.", "setting": "S1"},
+    {"unit_id": 8, "title": "Planning & Management Cycle", "classification": "applied_candidate", "final": "applied_pending_PC7_ratification", "pc_link": "PC-7 (proposed)", "instrument": "planning-cycle design artifact + BARS D7 (proposed)", "justification_ar": "الهدف 'يطبق دورة التخطيط' والمحتوى يحتاج تحليلاً وضعوية وأولويات وأهدافاً قابلة للقياس من بيانات لحج الحقيقية — نشاط تخطيط برامج حقيقي لا يملكه أي من PC-1..6. ضمن أصل: 15 وحدة تمس التخطيط/الإدارة/RCCE. قرار: كفاءة سابعة مقترحة PC-7 (انظر data/competency-framework-review-p7b.json) — ليس لتصفية وحدتين بل لأن المجال ممثل في المنهج وأدبيات AEC 2008/2023 (مجالات الإدارة والقيادة والسياسات).", "setting": "S1"},
+    {"unit_id": 13, "title": "Nutrition - Malnutrition", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-4", "instrument": "nutrition survey indicator task (stunting/wasting/MUAC prevalence + تفسير CFR المرتبط بسوء التغذية)", "justification_ar": "الهدف 'يقيّم سوء التغذية' والمحتوى يحسب مؤشرات سكانية (H/A, W/H, W/A, MUAC) ويفسرها مع الوباء — حساب وتفسير مؤشرات هو جوهر PC-4؛ جودة قياسات جسمانية مجال ثانوي PC-1.", "setting": "S2"},
+    {"unit_id": 14, "title": "Screening Concepts", "classification": "knowledge_conceptual", "final": "knowledge_unit_with_applied_extension", "pc_link": null, "instrument": "quiz + diagnostic_accuracy calculator exercise (الحاسبة موجودة أصلاً)", "justification_ar": "المفاهيم (حساسية/نوعية/قيم تنبؤية) معرفية، والحاسبة الموجودة تكفي تمريناً محسوباً دون ربط كفاءة قسري.", "setting": "S1"},
+    {"unit_id": 17, "title": "Health Promotion & Education", "classification": "applied_candidate", "final": "applied_pending_PC7_ratification", "pc_link": "PC-7 (proposed)", "instrument": "RCCE/health-promotion design artifact + BARS D7 (proposed)", "justification_ar": "الهدف 'يصمم تعزيز صحة' والمحتوى يتضمن RCCE لثلاث جماهير (مجتمع/عاملون/صانعو قرار) — تصميم تدخل مجتمعي نشاط مهني مستقل لا يغطيه PC-6 (اتصال تقارير) ولا PC-2 (استجابة فاشية). يُربط بمقترح PC-7 نفسه.", "setting": "S1"},
+    {"unit_id": 18, "title": "Demography & Vital Events", "classification": "knowledge_conceptual", "final": "knowledge_unit", "pc_link": null, "instrument": "quiz", "justification_ar": "مفاهيم ديموغرافية أساسية؛ الحساب العملي للمعدلات مغطى في حاسبات PC-4 المستقلة.", "setting": null},
+    {"unit_id": 22, "title": "Cost-Effectiveness", "classification": "applied_candidate", "final": "applied_no_forced_pc", "pc_link": null, "instrument": "cost-effectiveness calculator output (الخطة موجودة في unit-evidence)", "justification_ar": "قرار P7a: ربط provisional بـPC-3/PC-4 غير ضروري — أداة الحساب المستقلة تكفي دليلاً مقيَّماً؛ يُربط PC لاحقاً فقط إذا اعتمد مخرجها نشاطاً مهنياً كاملاً.", "setting": "S2"},
+    {"unit_id": 24, "title": "Health Information System HIS", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-1", "instrument": "HIS data-quality design artifact (completeness = reported/expected, timeliness) — امتداد لمهام PC-1", "justification_ar": "الهدف 'يصمم HIS' والمحتوى الفعلي يحسب الاكتمال والتوقيت ويحدد الفجوات (Culture 13.7%، اكتمال 85%) — تصميم جودة بيانات وبنيتها هو نواة PC-1 مع امتداد تصميمي يتجاوز مهمة التنظيف.", "setting": "S2"},
+    {"unit_id": 29, "title": "Literature Review & PRISMA", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-5", "instrument": "mini systematic-review protocol (سؤال PICO + معايير استبعاد + مخطط PRISMA مبسط) + دمج في APP-PC5-01 كمرجع منهجي", "justification_ar": "الهدف 'يجري مراجعة منهجية' والمحتوى (Search, Screen, Appraise, PRISMA flow) هو تصميم بروتوكول مراجعة — ينتج مخرج بروتوكول قابل للتقييم بروبريك PC-5.", "setting": "S2"},
+    {"unit_id": 36, "title": "Mixed Methods - Triangulation", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-5", "instrument": "mixed-methods design section within study protocol task (اختيار تصميم + خطة triangulation)", "justification_ar": "الهدف 'يصمم مناهج مختلطة' — تصميم منهجي يُكتب ضمن بروتوكول، فيقاس بأداة PC-5 نفسها دون أداة جديدة.", "setting": "S2"},
+    {"unit_id": 41, "title": "RCTs - CONSORT", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-5", "instrument": "extension component في بروتوكول T3 الحالي (عشوائية + إخفاء التوزيع + إعماء)", "justification_ar": "الهدف 'يصمم RCT' — عناصر CONSORT تُدمج كمكوّن ممتد في بروتوكول الدراسة الحالي، لا مهمة منفصلة تكرر التقييم.", "setting": "S2"},
+    {"unit_id": 46, "title": "Mean Median Mode", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-3", "instrument": "central_tendency calculator task (جديدة P7b) — مثال U46 نفسه", "justification_ar": "الهدف 'يحسب النزعة المركزية' نشاط حسابي/تفسيري إحصائي صريح — PC-3 مع الحاسبة الجديدة.", "setting": "S2"},
+    {"unit_id": 48, "title": "Probability - Bayes", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-3", "instrument": "bayes_posterior calculator task (جديدة P7b)", "justification_ar": "الهدف 'يحسب الاحتمال' مع صيغة بيز صريحة في المحتوى — PC-3.", "setting": "S2"},
+    {"unit_id": 49, "title": "Normal Distribution - Z Score", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-3", "instrument": "z_score calculator task (جديدة P7b)", "justification_ar": "الهدف 'يستخدم Z' مع جدول Z والنظرية المركزية في المحتوى — PC-3.", "setting": "S2"},
+    {"unit_id": 51, "title": "Data Interpretation", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-3", "instrument": "الخطة الحالية (risk_ratio) مقبولة لأن هدفها تفسيري (قرار P7a محفوظ)", "justification_ar": "مفتاح risk_ratio هنا مقبول لأن الهدف تفسير النسب لا قياس ارتباط — على عكس U55. ربط PC-3 عند اعتماد مخرج الخطة.", "setting": "S2"},
+    {"unit_id": 54, "title": "ANOVA", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-3", "instrument": "anova_oneway calculator task (جديدة P7b، تحدد F ودرجات الحرارة) + مختبر R/Python مصغر للقيمة الاحتمالية", "justification_ar": "الهدف 'يستخدم ANOVA' — الحاسبة الجديدة تعيد F وSS/MS، واستخراج p يؤجل صراحة لمختبر R/Python كما يقرر محتوى U54 نفسه (post-hoc).", "setting": "S2"},
+    {"unit_id": 55, "title": "Correlation - Pearson Spearman", "classification": "applied_candidate_instrument_mismatch", "final": "applied_confirmed_after_fix", "pc_link": "PC-3", "instrument": "correlation calculator task (جديدة P7b) — تفاصيل التصحيح في data/u55-correlation-fix-p7b.json", "justification_ar": "تصحيح إلزامي: استبدال أداة risk_ratio المخطئة بحاسبة ارتباط؛ خطأ حرج غير قابل للتعويض: تفسير ارتباط كسببية.", "setting": "S2"},
+    {"unit_id": 58, "title": "Outbreak Data Analysis", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-3", "instrument": "الخطة الحالية سليمة (تحليل منحنى وبائي) — تقييم بـBARS D3", "justification_ar": "الهدف تحليلي وخطته موجودة؛ ربط PC-3 أساسي مع إمكانية PC-4 ثانوية عند الحاجة.", "setting": "S2"},
+    {"unit_id": 63, "title": "Validity & Bias", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-5", "instrument": "APP-PC5-01 (أداة النقد P7a — بنوك عيوبها منها)", "justification_ar": "الهدف تقدير صلاحية/انحياز — أداة النقد التسعة تغطيه كمعيار مفاتيح A1-A7.", "setting": "S2"},
+    {"unit_id": 79, "title": "Evidence Hierarchy", "classification": "knowledge_conceptual_with_caveat", "final": "knowledge_unit_instrument_reference", "pc_link": null, "instrument": "quiz + مرجع مقيَّد في APP-PC5-01 (هرم إرشادي لا مطلق)", "justification_ar": "تصنيف المعرفة سليم؛ القيد: الهرم لا يستخدم كقاعدة مطلقة في أداة النقد (قرار P7a محفوظ) — الدليل المباشر أهم من الدرجة في الهرم.", "setting": null},
+    {"unit_id": 81, "title": "Reading a Scientific Paper", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-5", "instrument": "APP-PC5-01 (قراءة ورقة حقيقية بالمعايير التسعة)", "justification_ar": "الهدف قراءة نقدية للورقة — أداة النقد هي التطبيق المباشر لها مع U63/U79 كمراجع منهجية.", "setting": "S2"},
+    {"unit_id": 84, "title": "Surveillance Thresholds & Alerting", "classification": "applied_candidate", "final": "applied_confirmed", "pc_link": "PC-4", "instrument": "تمرين عتبات إنذار من بيانات T2-PC4-01 الأسبوعية (مكوّن إضافي للمهمة لا مهمة مكررة)", "justification_ar": "الهدف تطبيق عتبات الإنذار — بيانات المهمة المستقلة الجديدة (3 مناطق × 4 أسابيع) توفر السياق مباشرة دون تأليف بيانات مكررة.", "setting": "S2"},
+    {"unit_id": 96, "title": "One Health", "classification": "cross_sectoral_open", "final": "deferred_open", "pc_link": null, "instrument": null, "justification_ar": "حالة P7a محفوظة: مجال عابر للقطاعات لا يُجبر على ربط PC قائم؛ يعاد عند تصميم مسار التخصص أو توسعة PC-7.", "setting": null}
+  ],
+  "summary": {
+    "total": 26,
+    "applied_confirmed": 15,
+    "applied_pending_PC7_ratification": 2,
+    "applied_no_forced_pc": 1,
+    "knowledge_units": 6,
+    "knowledge_with_applied_extension": 2,
+    "deferred_open": 1,
+    "note_ar": "الفرق عن P7a: U8 وU17 حُسِما باتجاه PC-7 المقترحة (بانتظار مصادقة المالك)، وU84 اندمج في مهمة PC-4، وU55 أُصلحت أداة، وU46/U48/U49/U54 حصلت على أدواتها الجديدة."
+  },
+  "anti_double_counting_rules": [
+    "U41 وU36 وU29 تدخل كمكونات داخل أداة بروتوكول PC-5 الواحدة — لا مهام منفصلة تكرر نفس الدليل.",
+    "U84 مكوّن داخل T2-PC4-01 — لا تمرين مستقل بنفس البيانات.",
+    "دليل واحد لا يُحتسب لكفاءتين إلا بتبرير مكتوب في سجل EPA (قاعدة P7a محفوظة)."
+  ],
+  "change_log": [
+    {"date": "2026-01-02", "change_ar": "حسم نهائي مبرر للوحدات الـ26: 15 مؤكدة تطبيقية بربط PC مبرر، 2 بانتظار مصادقة PC-7، 1 بدون ربط قسري، 8 معرفية/ممتدة، 1 مؤجلة (U96).", "classification": "D"}
+  ]
+}

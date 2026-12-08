@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "phase": "P7b",
+    "created": "2026-01-02",
+    "purpose_ar": "مراجعة كفاية الإطار الكفائي الحالي (PC-1..PC-6) مقابل الأنشطة المهنية الحقيقية والمنهج الفعلي، وقرار موثق بشأن الفجوة المكتشفة.",
+    "method_ar": "مقارنة ثلاثية: (1) وحدات المنهج الـ99 وتصنيفاتها التطبيقية، (2) مجالات المراجع الدولية الموثقة، (3) الأنشطة المهنية للـEPAs السبعة.",
+    "status": "authored_p7b_pending_approval"
+  },
+  "coverage_audit": {
+    "units_touching_planning_management_rcce": {
+      "count": 15,
+      "units": [1, 3, 5, 8, 17, 21, 23, 24, 39, 75, 82, 92, 93, 94, 99],
+      "strong_applied_cores": [8, 17, 21, 23, 94, 99],
+      "finding_ar": "المجال ليس وحدتين معزولتين (U8/U17) بل نواة تطبيقية من ست وحدات على الأقل + حضور في تسع أخرى — أي أن افتراض كفاية الكفاءات الست كان غير صحيح."
+    },
+    "reference_basis": [
+      {
+        "source": "CDC/CSTE Applied Epidemiology Competencies (AECs) 2008",
+        "verified_domains": "8 مجالات مهارية تشمل صراحة: (6) Financial and Operational Planning and Management، (7) Leadership and Systems Thinking، (8) Policy Development — بالإضافة إلى مجالات التقييم والتحقيق والاستجابة والتواصل",
+        "url": "https://cdn.ymaws.com/www.cste.org/resource/resmgr/Workforce/CompleteAECDocument.pdf",
+        "classification": "P",
+        "explicit_non_claim_ar": "AEC إطار توصية مهنية أمريكي للحكومات؛ ليس معياراً ملزماً دولياً ولا يعني أن الأكاديمية ملزمة بسبع كفاءات."
+      },
+      {
+        "source": "CSTE 2023 Applied Epidemiology Competencies (revision of 2008 AECs)",
+        "verified_domains": "المجالات 5-7 بعنوان Leadership and Management (منها Management and Finance Skills)؛ ومستويات الإتقان أُعيدت هيكلتها Foundational → Intermediate → Practiced → Advanced",
+        "url": "https://cdn.ymaws.com/www.cste.org/resource/resmgr/docs/cste_aec_report_onlinedistri.pdf",
+        "classification": "P",
+        "explicit_non_claim_ar": "مراجعة 2023 لا تنسخ تلقائياً إلى سياق اليمن/الشرق الأوسط؛ تُستخدم كدليل على أن المجال معترف به مهنياً وليس ترفاً أكاديمياً."
+      }
+    ]
+  },
+  "decision": {
+    "id": "D-PC7",
+    "resolution_ar": "اعتماد اتجاه إضافة كفاءة سابعة مقترحة: PC-7 — تخطيط برامج الصحة العامة، إدارة التدخلات، والمشاركة المجتمعية (RCCE).",
+    "basis_classification": "P (توصية مهنية مدعومة بمجالات AEC) + D (قرار تصميمي للأكاديمية بالاعتماد ككفاءة قابلة للتقييم)",
+    "scope_ar": "تخطيط دورة التخطيط الكاملة من تحليل وضعية إلى M&E، تصميم تدخلات/RCCE لجماهير محددة، مراقبة تنفيذ وكيفية، وتقييم برنامج منجز.",
+    "linked_units_now": [8, 17],
+    "linked_units_after_expansion": [21, 23, 94, 99],
+    "future_epa_note_ar": "PC-7 تحتاج EPA مخصصاً (نشاط تخطيط/قيادة برنامج) — يُصمم في P7c بعد مصادقة الكفاءة، ولا يُخترع الآن.",
+    "instrument_plan": "أثر تصميم تدخل + BARS D7 (مدرج في rubrics-behavioral-p7b.json كمسودة) + مهمة T2 اصطناعية ببيانات لحج",
+    "what_is_NOT_done": "لم تُضف PC-7 إلى competencies.json التاريخي؛ لم تُصمم مهماتها؛ لم تُدرج في بوابات المستويات بعد."
+  },
+  "negative_findings": {
+    "domains_checked_and_found_covered": [
+      "الأخلاقيات والخصوصية — مدمجة في PC-1 (إعادة إنتاج/خصوصية) وقواعد المهام",
+      "التواصل مع صانع القرار — PC-6/EPA-07",
+      "جودة البيانات — PC-1/EPA-02",
+      "الاستجابة للفاشيات — PC-2/EPA-01"
+    ],
+    "domains_reviewed_and_deferred": [
+      {"domain": "الأمن الصحي العالمي/IHR", "reason_ar": "U99 يغطيه معرفياً؛ تعميقه مسار تخصص لا كفاءة أساسية.", "classification": "D"},
+      {"domain": "One Health", "reason_ar": "U96 مؤجلة — قرار محفوظ من P7a.", "classification": "D"}
+    ]
+  },
+  "change_log": [
+    {"date": "2026-01-02", "change_ar": "مراجعة كفاية الإطار: فجوة حقيقية مثبتة (15 وحدة) → اقتراح PC-7 موثق بمراجع AEC 2008/2023 المتحقق منها، دون المساس بالكفاءات التاريخية.", "classification": "D"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "phase": "P7b",
+    "created": "2026-01-02",
+    "purpose_ar": "توثيق قرار إصلاح عدم التطابق في U55 (الارتباط) المكتشف في P7a، وتحديد الأداة والهدف والدليل المصحح.",
+    "historical_files_untouched": ["data/linkage_review.json", "data/unit-evidence.json", "data/calculators.json"],
+    "status": "authored_p7b_pending_approval"
+  },
+  "unit": {"id": 55, "title": "Correlation - Pearson Spearman / الارتباط", "level": "Intermediate", "objective": "Interpret correlation / تفسير ارتباط"},
+  "mismatch_as_found": {
+    "discovered_in": "P7a (data/no-domain-units-review.json)",
+    "description_ar": "خطة الدليل في P4 (linkage_review.json) حددت أداة risk_ratio لحساب evidence_plan لوحدة هدفها تفسير الارتباط. نسبة الخطاف أداة قياس فروق بين مجموعتين ولا تقيس قوة الارتباط الخطي بين متغيرين؛ استخدامها هنا كان يقيس هدفاً غير المقصود.",
+    "classification": "D (قرار تصميمي تصحيحي مستند إلى تعريف الأداتين)"
+  },
+  "corrected_design": {
+    "instrument": {"type": "calculator_task", "calculator_id": "correlation", "defined_in": "data/calculators-p7b-additions.json"},
+    "corrected_objective_alignment_ar": "الهدف 'يفسّر الارتباط' يقاس بإخراج r (بيرسون) وrho (سبيرمان) من بيانات ميدانية مصغرة ثم تفسير القوة والاتجاه وتحذير اللاسببية — وليس بحساب نسبة خطورة.",
+    "evidence_outputs": [
+      "حساب r و rho لمجموعة بيانات من 10 أزواج على الأقل",
+      "اختيار الأداة الصحيحة (بيرسون/سبيرمان) مع تبرير بنوع البيانات",
+      "تفسير القوة والاتجاه وفق الفئات (ضعيف/متوسط/قوي)",
+      "عبارة إلزامية: الارتباط لا يعني السببية — وإلا اعتبر الخطأ حرجاً"
+    ],
+    "critical_error_non_compensable": "تفسير ارتباط دال كعلاقة سببية",
+    "pc_link": "PC-3 (تحليل إحصائي) — بديل صحيح عن ربط خاطئ ضمني بأدوات PC-4/قياس الأثر",
+    "linked_epa": "EPA-05"
+  },
+  "decision_rationale_ar": "الحفاظ على الهدف الأصلي للوحدة كما هو (لا تغيير محتوى تاريخي)، واستبدال الأداة فقط. البديل المقترح سابقاً (إعادة تحديد الهدف) رُفض لأنه يغير هدف التعلم المثبت من المصدر، بينما الخطأ كان في طبقة الأدوات لا في طبقة الأهداف.",
+  "integration_note_ar": "تُطبَّق التصحيحات في مصفوفة المنهج P7b (data/curriculum-matrix-p7b.json) وتُدمج في linkage الرسمي فقط بعد الاعتماد الأكاديمي، دون تعديل ملفات P4 التاريخية.",
+  "change_log": [
+    {"date": "2026-01-02", "change_ar": "توثيق التصحيح: أداة correlation بديلاً عن risk_ratio في دليل U55؛ ربط PC-3/EPA-05؛ خطأ حرج غير قابل للتعويض (سببية من ارتباط).", "classification": "D"}
+  ]
+}

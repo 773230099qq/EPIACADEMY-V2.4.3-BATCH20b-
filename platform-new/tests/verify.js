@@ -343,5 +343,99 @@ check("P7a PC-4 answer key internally consistent (computed re-verification)",
     return true;
   })());
 
+/* ---- P7b additions ---- */
+const calcAdd = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7b-additions.json"), "utf8"));
+const u55fix = JSON.parse(fs.readFileSync(path.join(DATA, "u55-correlation-fix-p7b.json"), "utf8"));
+const uld = JSON.parse(fs.readFileSync(path.join(DATA, "unit-links-decisions-p7b.json"), "utf8"));
+const cfr7 = JSON.parse(fs.readFileSync(path.join(DATA, "competency-framework-review-p7b.json"), "utf8"));
+const bars = JSON.parse(fs.readFileSync(path.join(DATA, "rubrics-behavioral-p7b.json"), "utf8"));
+const lap = JSON.parse(fs.readFileSync(path.join(DATA, "level-assessment-plan-p7b.json"), "utf8"));
+const matrix = JSON.parse(fs.readFileSync(path.join(DATA, "curriculum-matrix-p7b.json"), "utf8"));
+
+check("P7b calculators: 5 new instruments with worked examples and non-causation rule",
+  calcAdd.calculators.length === 5 &&
+  calcAdd.calculators.every(c => c.id && c.worked_example && c.worked_example.expected) &&
+  calcAdd.calculators.find(c => c.id === "correlation").params.mandatory_note_ar.includes("\u0627\u0644\u0633\u0628\u0628\u064a\u0629"));
+
+check("P7b calculator worked examples recompute exactly (correlation/central/Bayes/Z/ANOVA)",
+  (() => {
+    const byId = {}; for (const c of calcAdd.calculators) byId[c.id] = c;
+    const we = byId["correlation"].worked_example;
+    const X = we.input.x, Y = we.input.y;
+    const mx = X.reduce((a,b)=>a+b,0)/X.length, my = Y.reduce((a,b)=>a+b,0)/Y.length;
+    let num=0, sx=0, sy=0;
+    for (let i=0;i<X.length;i++){num+=(X[i]-mx)*(Y[i]-my);sx+=(X[i]-mx)**2;sy+=(Y[i]-my)**2;}
+    if (Math.abs(+(num/Math.sqrt(sx*sy)).toFixed(4) - we.expected.pearson_r) > 1e-9) return false;
+    const rk = a => { const s=[...a].sort((p,q)=>p-q); return a.map(v => (s.indexOf(v)+s.lastIndexOf(v))/2+1); };
+    const rx = rk(X), ry = rk(Y);
+    let d2=0; for (let i=0;i<X.length;i++) d2+=(rx[i]-ry[i])**2;
+    if (Math.abs(+(1 - 6*d2/(X.length*(X.length*X.length-1))).toFixed(4) - we.expected.spearman_rho) > 1e-9) return false;
+    const ct = byId["central_tendency"].worked_example;
+    const s = [...ct.input.values].sort((a,b)=>a-b);
+    const mean = +(s.reduce((a,b)=>a+b,0)/s.length).toFixed(1);
+    if (mean !== ct.expected.mean || s[Math.floor(s.length/2)] !== ct.expected.median) return false;
+    const b = byId["bayes_posterior"].worked_example;
+    const ppv = +(b.input.sensitivity*b.input.prevalence/(b.input.sensitivity*b.input.prevalence+(1-b.input.specificity)*(1-b.input.prevalence))*100).toFixed(2);
+    if (ppv !== b.expected.ppv_pct) return false;
+    const z = byId["z_score"].worked_example;
+    if (Math.abs(+((z.input.x-z.input.mean)/z.input.sd).toFixed(4) - z.expected.z) > 1e-9) return false;
+    const a = byId["anova_oneway"].worked_example;
+    const g = a.input.groups;
+    const all = Object.values(g).flat();
+    const gm = all.reduce((x,y)=>x+y,0)/all.length;
+    let ssb=0, ssw=0;
+    for (const k of Object.keys(g)) { const m=g[k].reduce((x,y)=>x+y,0)/g[k].length; ssb+=g[k].length*(m-gm)**2; for (const v of g[k]) ssw+=(v-m)**2; }
+    const k1 = Object.keys(g).length-1, k2 = all.length-Object.keys(g).length;
+    const F = +((ssb/k1)/(ssw/k2)).toFixed(2);
+    return ssb===a.expected.ss_between && ssw===a.expected.ss_within && F===a.expected.F && k1===a.expected.df_between && k2===a.expected.df_within;
+  })());
+
+check("P7b U55 fix: mismatch documented, correlation replaces risk_ratio, causation critical error",
+  u55fix.unit.id === 55 &&
+  u55fix.corrected_design.instrument.calculator_id === "correlation" &&
+  u55fix.corrected_design.critical_error_non_compensable.includes("\u0633\u0628\u0628\u064a\u0629") &&
+  u55fix.mismatch_as_found.discovered_in.includes("P7a"));
+
+check("P7b unit-link decisions: all 26 decided with triple-evidence justification, anti-double-counting rules present",
+  uld.decisions.length === 26 &&
+  uld.decisions.every(d => d.final && d.justification_ar && d.justification_ar.length > 40) &&
+  uld.decisions.filter(d => d.pc_link && !d.pc_link.includes("proposed")).length === 15 &&
+  uld.decisions.some(d => d.unit_id === 55 && d.final === "applied_confirmed_after_fix") &&
+  uld.anti_double_counting_rules.length >= 3);
+
+check("P7b competency framework review: PC-7 proposed with verified AEC basis and explicit non-claims",
+  cfr7.coverage_audit.units_touching_planning_management_rcce.count === 15 &&
+  cfr7.decision.id === "D-PC7" &&
+  cfr7.coverage_audit.reference_basis.every(r => r.classification === "P" && r.explicit_non_claim_ar) &&
+  cfr7.decision.what_is_NOT_done.includes("competencies.json"));
+
+check("P7b BARS: 7 behaviorally anchored domains, 4 observable levels each, critical errors per domain",
+  bars.bars.length === 7 &&
+  bars.bars.every(d => Object.keys(d.levels).length === 4 &&
+    Object.values(d.levels).every(v => v.length > 30) &&
+    d.critical_errors_non_compensable.length >= 3));
+
+check("P7b level assessment plan: 5 levels, rising entrustment targets, Kane IUA + defensibility rules",
+  lap.levels.length === 5 &&
+  lap.levels.map(l => l.entrustment_target).every((t,i,arr) => i===0 || t > arr[i-1]) &&
+  lap.levels.every(l => l.progression_rule_ar && l.portfolio_checkpoint) &&
+  lap.qualification_decision_mechanism.kane_iua_stages.decision &&
+  lap.qualification_decision_mechanism.defensibility_rules_ar.length >= 4);
+
+check("P7b curriculum matrix: 99 rows, U55 corrected, PC coverage totals consistent, reproducible generator exists",
+  matrix.rows.length === 99 &&
+  matrix.rows.every(r => r.unit_id && r.academic_level && Array.isArray(r.pcs_final)) &&
+  matrix.rows.find(r => r.unit_id === 55).instrument_fix &&
+  matrix.rows.find(r => r.unit_id === 55).pcs_final[0] === "PC-3" &&
+  matrix.rows.filter(r => r.pcs_final.length === 0).length === matrix.coverage.unlinked_units.length &&
+  fs.existsSync(path.join(__dirname, "gen_curriculum_matrix_p7b.js")));
+
+check("P7b decisions doc exists & covers the 5 resolved decisions + EPA validity review",
+  (() => {
+    const t = fs.readFileSync(path.join(ROOT, "docs", "p7b-decisions.md"), "utf8");
+    const heads = ["\u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u0623\u0648\u0644", "\u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u062b\u0627\u0646\u064a", "\u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u062b\u0627\u0644\u062b", "\u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u0631\u0627\u0628\u0639", "\u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u062e\u0627\u0645\u0633"];
+    return heads.every(s => t.includes(s)) && t.includes("EPA-01") && t.includes("Koo & Li 2016");
+  })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

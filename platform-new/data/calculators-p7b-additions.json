@@ -1,0 +1,143 @@
+{
+  "meta": {
+    "phase": "P7b",
+    "created": "2026-01-02",
+    "purpose_ar": "إضافة الحاسبات الإحصائية الناقصة التي كشفتها مراجعة P7a (عدم تطابق U55، ووحدات PC-3 الأربع دون أدوات). هذه إضافات جديدة مؤلَّفة، وليست تعديلاً على calculators.json المستخرج تاريخياً.",
+    "relationship_to_legacy": "calculators.json (12 حاسبة مستخرجة) لا يُعدَّل. هذه الملف إضافة مستقلة تُدمج في طبقة البيانات عند البناء بعد الاعتماد الأكاديمي.",
+    "verification_rule_ar": "كل حاسبة تتضمن مثالاً محسوباً (worked_example) تُعاد قيمه حسابياً في tests/verify.js عند كل تشغيل.",
+    "status": "authored_p7b_pending_approval"
+  },
+  "calculators": [
+    {
+      "id": "correlation",
+      "title_en": "Correlation (Pearson & Spearman)",
+      "title_ar": "الارتباط - بيرسون وسبيرمان",
+      "authored": "P7b",
+      "legacy_ref": null,
+      "linked_units": [55],
+      "linked_pc": "PC-3",
+      "linked_epa": "EPA-05",
+      "fixes": "U55 instrument mismatch discovered in P7a: P4 evidence plan specified risk_ratio calculator for a correlation objective. This calculator replaces that mismatched tool.",
+      "inputs": [
+        {"name": "x", "type": "array_number", "label_ar": "المتغير الأول (مثال: سنوات الخبرة)"},
+        {"name": "y", "type": "array_number", "label_ar": "المتغير الثاني (مثال: عدد الحالات)"}
+      ],
+      "outputs": ["pearson_r", "spearman_rho", "strength_interpretation", "note_non_causation"],
+      "params": {
+        "pearson_use": "بيانات كمية مستمرة، علاقة خطية، توزيع شبه طبيعي",
+        "spearman_use": "بيانات رتبية أو غير طبيعية أو ذوات قيم شاذة",
+        "strength_bands": {"weak": "0.00-0.29", "moderate": "0.30-0.69", "strong": "0.70-1.00"},
+        "mandatory_note_ar": "الارتباط لا يعني السببية — شرح إلزامي في المخرج (تكرار تعليمي مقصود من محتوى U55)"
+      },
+      "worked_example": {
+        "input": {"x": [1, 2, 3, 4, 5], "y": [2, 4, 5, 4, 5]},
+        "expected": {"pearson_r": 0.7746, "spearman_rho": 0.75, "spearman_note": "y has ties at 4 and 5 -> midranks 2.5 and 4.5"},
+        "interpretation_ar": "ارتباط قوي موجب (بيرسون) ومتوسط-قوي (سبيرمان بعد الرتب)؛ الفرق بينهما ناتج عن العلاقة غير الخطية تماماً."
+      }
+    },
+    {
+      "id": "central_tendency",
+      "title_en": "Mean, Median, Mode",
+      "title_ar": "الوسط الحسابي والوسيط والمنوال",
+      "authored": "P7b",
+      "legacy_ref": null,
+      "linked_units": [46],
+      "linked_pc": "PC-3",
+      "linked_epa": "EPA-05",
+      "inputs": [
+        {"name": "values", "type": "array_number", "label_ar": "القيم (مثال: أعمار الحالات)"}
+      ],
+      "outputs": ["mean", "median", "mode_or_null", "skew_hint"],
+      "params": {
+        "use_rule_ar": "الوسط للبيانات الطبيعية، الوسيط للبيانات الملتوية (قيم شاذة)، المنوال للفئوية",
+        "skew_hint_rule": "mean > median  =>  right skew (outlier pulls mean up)"
+      },
+      "worked_example": {
+        "input": {"values": [10, 12, 15, 20, 100]},
+        "expected": {"mean": 31.4, "median": 15, "mode": null, "skew_hint": "right_skew_mean_misleading"},
+        "interpretation_ar": "نفس مثال U46: القيمة 100 ترفع الوسط إلى 31.4 وهو مضلل؛ الوسيط 15 يمثل البيانات أفضل."
+      }
+    },
+    {
+      "id": "bayes_posterior",
+      "title_en": "Bayesian Posterior Probability (PPV / NPV)",
+      "title_ar": "احتمال بيز اللاحق - القيمتين التنبؤيتين",
+      "authored": "P7b",
+      "legacy_ref": null,
+      "linked_units": [48],
+      "linked_pc": "PC-3",
+      "linked_epa": "EPA-05",
+      "inputs": [
+        {"name": "sensitivity", "type": "number_0_1", "label_ar": "الحساسية"},
+        {"name": "specificity", "type": "number_0_1", "label_ar": "النوعية"},
+        {"name": "prevalence", "type": "number_0_1", "label_ar": "الانتشار السابق (الاحتمال السابق)"}
+      ],
+      "outputs": ["ppv", "npv", "formula_shown"],
+      "params": {
+        "formula_ar": "PPV = Se×Prev / (Se×Prev + (1-Sp)×(1-Prev)) — يجب عرض الصيغة في المخرج تعليمياً",
+        "teaching_note_ar": "القيمة التنبؤية تعتمد على الانتشار؛ نفس الاختبار يفقد قيمته في المجموعات منخفضة الانتشار"
+      },
+      "worked_example": {
+        "input": {"sensitivity": 0.90, "specificity": 0.95, "prevalence": 0.02},
+        "expected": {"ppv_pct": 26.87, "npv_pct": 99.79},
+        "interpretation_ar": "باحتشار 2% فقط نحو ربع النتائج الموجبة حقيقية — يوضح خطورة تفسير فحص إيجابي في انتشار منخفض."
+      }
+    },
+    {
+      "id": "z_score",
+      "title_en": "Z Score",
+      "title_ar": "الدرجة المعيارية Z",
+      "authored": "P7b",
+      "legacy_ref": null,
+      "linked_units": [49],
+      "linked_pc": "PC-3",
+      "linked_epa": "EPA-05",
+      "inputs": [
+        {"name": "x", "type": "number", "label_ar": "القيمة"},
+        {"name": "mean", "type": "number", "label_ar": "الوسط"},
+        {"name": "sd", "type": "number_positive", "label_ar": "الانحراف المعياري"}
+      ],
+      "outputs": ["z", "ci_reference"],
+      "params": {
+        "formula": "Z = (X - Mean) / SD",
+        "ci_reference_ar": "Z=1.96 للأكثر شيوعاً 95% (U49)، 2.58 لـ 99%، 1.64 لـ 90%"
+      },
+      "worked_example": {
+        "input": {"x": 120, "mean": 100, "sd": 15},
+        "expected": {"z": 1.3333},
+        "interpretation_ar": "قيمة أعلى من الوسط بـ 1.33 انحراف معياري — دون عتبة 1.96 للدلالة عند 95%."
+      }
+    },
+    {
+      "id": "anova_oneway",
+      "title_en": "One-way ANOVA (F statistic)",
+      "title_ar": "تحليل التباين أحادي العامل - إحصائية F",
+      "authored": "P7b",
+      "legacy_ref": null,
+      "linked_units": [54],
+      "linked_pc": "PC-3",
+      "linked_epa": "EPA-05",
+      "inputs": [
+        {"name": "groups", "type": "object_number_arrays", "label_ar": "مجموعتان أو أكثر من القيم الكمية"}
+      ],
+      "outputs": ["ss_between", "ss_within", "ms_between", "ms_within", "F", "df_between", "df_within", "posthoc_reminder"],
+      "params": {
+        "formula_ar": "F = تباين المجموعات (MSB) / التباين داخل المجموعات (MSW)",
+        "posthoc_rule_ar": "إذا كانت F دالة يلزم اختبار لاحق (مثل Tukey) لتحديد أي المجموعات تختلف — لا يكفي رفض العدم الكلي (تعليم U54)",
+        "scope_note_ar": "الحاسبة تعيد F ودرجات الحرارة؛ استخراج p-value يتطلب توزيع F ويؤجل إلى مختبر R/Python (U54 يذكر هذا التحديد صراحة في مراجعة P7a)"
+      },
+      "worked_example": {
+        "input": {"groups": {"A": [5, 6, 7], "B": [8, 9, 10], "C": [11, 12, 13]}},
+        "expected": {"ss_between": 54, "ss_within": 6, "ms_between": 27, "ms_within": 1, "F": 27, "df_between": 2, "df_within": 6},
+        "interpretation_ar": "F كبير جداً مقارنة بدرجات الحرارة — فرق دال بين المجموعات؛ يلزم اختبار لاحق لتحديد أزواج الفروق."
+      }
+    }
+  ],
+  "change_log": [
+    {
+      "date": "2026-01-02",
+      "change_ar": "تأليف 5 حاسبات جديدة (correlation, central_tendency, bayes_posterior, z_score, anova_oneway) بأمثلة محسوبة ومتحقق منها برمجياً، لمعالجة عدم تطابق U55 وفجوات أدوات PC-3 في U46/U48/U49/U54.",
+      "classification": "D"
+    }
+  ]
+}

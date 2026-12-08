@@ -1,0 +1,2491 @@
+{
+  "meta": {
+    "phase": "P7b",
+    "created": "2026-01-02",
+    "purpose_ar": "مصفوفة المنهج المتكاملة: كل وحدة من الـ99 بمستواها وتفكيرها وكفاءاتها النهائية وEPAs وأداتها وإعدادها.",
+    "reproducibility": "مولّدة بـ node tests/gen_curriculum_matrix_p7b.js من المصادر القائمة (units, linkage_review, unit-evidence, epa-definitions, unit-links-decisions-p7b) — قابلة لإعادة التشغيل.",
+    "rule_ar": "روابط PC-1..6 النهائية من قرار P7b حيث وُجد؛ وإلا مجالات P4؛ وإلا فارغة بصدق. EPAs مشتقة من الكفاءات عبر الربط الأساسي في epa-definitions.json.",
+    "sources_do_not_modify": [
+      "units.json",
+      "linkage_review.json",
+      "unit-evidence.json",
+      "epa-definitions.json"
+    ],
+    "status": "authored_p7b_pending_approval"
+  },
+  "pc_to_epa_primary_map": {
+    "PC-2": [
+      "EPA-01"
+    ],
+    "PC-1": [
+      "EPA-02"
+    ],
+    "PC-4": [
+      "EPA-03"
+    ],
+    "PC-5": [
+      "EPA-04",
+      "EPA-06"
+    ],
+    "PC-3": [
+      "EPA-05"
+    ],
+    "PC-6": [
+      "EPA-07"
+    ]
+  },
+  "rows": [
+    {
+      "unit_id": 1,
+      "title": "Evolution of Public Health / تطور الصحة العامة",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L1",
+      "bloom_max": "Understand",
+      "verbs_detected": [
+        "understand"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit",
+      "epas": [],
+      "instrument": "quiz + constructed response",
+      "instrument_fix": null,
+      "setting": null,
+      "status": "knowledge_unit"
+    },
+    {
+      "unit_id": 2,
+      "title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit",
+      "epas": [],
+      "instrument": "quiz + glossary exercises",
+      "instrument_fix": null,
+      "setting": null,
+      "status": "knowledge_unit"
+    },
+    {
+      "unit_id": 3,
+      "title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "distinguish"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 4,
+      "title": "Measurement - DALY QALY / القياس - DALY QALY",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 5,
+      "title": "Health Systems WHO 6 / النظم الصحية WHO 6",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "analy"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit",
+      "epas": [],
+      "instrument": "quiz + short case reading",
+      "instrument_fix": null,
+      "setting": null,
+      "status": "knowledge_unit"
+    },
+    {
+      "unit_id": 6,
+      "title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "distinguish"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit_with_applied_extension",
+      "epas": [],
+      "instrument": "quiz + T1 guided exercise (person/place/time ازدواج مع PC-2)",
+      "instrument_fix": null,
+      "setting": "S1",
+      "status": "knowledge_unit_with_applied_extension"
+    },
+    {
+      "unit_id": 7,
+      "title": "Health Policy - Triangle & Stages / السياسات الصحية",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 8,
+      "title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+      "academic_level": "Basic",
+      "category": "Public Health - 27",
+      "provisional_level": "L1",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "apply",
+        "manage",
+        "plan"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-7 (proposed)"
+      ],
+      "pc_basis": "p7b_pending_PC7_ratification",
+      "epas": [],
+      "instrument": "planning-cycle design artifact + BARS D7 (proposed)",
+      "instrument_fix": null,
+      "setting": "S1",
+      "status": "applied_pending_PC7_ratification"
+    },
+    {
+      "unit_id": 9,
+      "title": "Environmental & Occupational Health / صحة البيئة والمهنية",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "assess"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 10,
+      "title": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Understand",
+      "verbs_detected": [
+        "understand"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 11,
+      "title": "Emergencies & Disaster / الطوارئ والكوارث",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "manage"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-2",
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-01",
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 12,
+      "title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Understand",
+      "verbs_detected": [
+        "understand"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 13,
+      "title": "Nutrition - Malnutrition / التغذية",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "assess"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": "nutrition survey indicator task (stunting/wasting/MUAC prevalence + تفسير CFR المرتبط بسوء التغذية)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 14,
+      "title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Understand",
+      "verbs_detected": [
+        "understand"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit_with_applied_extension",
+      "epas": [],
+      "instrument": "quiz + diagnostic_accuracy calculator exercise (الحاسبة موجودة أصلاً)",
+      "instrument_fix": null,
+      "setting": "S1",
+      "status": "knowledge_unit_with_applied_extension"
+    },
+    {
+      "unit_id": 15,
+      "title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+      "academic_level": "Intermediate",
+      "category": "Public Health - 27",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "apply",
+        "link",
+        "list"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 16,
+      "title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "link"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 17,
+      "title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-7 (proposed)"
+      ],
+      "pc_basis": "p7b_pending_PC7_ratification",
+      "epas": [],
+      "instrument": "RCCE/health-promotion design artifact + BARS D7 (proposed)",
+      "instrument_fix": null,
+      "setting": "S1",
+      "status": "applied_pending_PC7_ratification"
+    },
+    {
+      "unit_id": 18,
+      "title": "Health Equity & Social Justice / العدالة الصحية",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "analy"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit",
+      "epas": [],
+      "instrument": "quiz",
+      "instrument_fix": null,
+      "setting": null,
+      "status": "knowledge_unit"
+    },
+    {
+      "unit_id": 19,
+      "title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 20,
+      "title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 21,
+      "title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "lead"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 22,
+      "title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [],
+      "pc_basis": "applied_no_forced_pc",
+      "epas": [],
+      "instrument": "cost-effectiveness calculator output (الخطة موجودة في unit-evidence)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_no_forced_pc"
+    },
+    {
+      "unit_id": 23,
+      "title": "Quality & Patient Safety / الجودة وسلامة المريض",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 24,
+      "title": "Health Information System HIS / نظام المعلومات الصحية",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-1"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-02"
+      ],
+      "instrument": "HIS data-quality design artifact (completeness = reported/expected, timeliness) — امتداد لمهام PC-1",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 25,
+      "title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "engage"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 26,
+      "title": "Climate Change & Health / تغير المناخ والصحة",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "link"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 27,
+      "title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+      "academic_level": "Advanced",
+      "category": "Public Health - 27",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 28,
+      "title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "formulate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 29,
+      "title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "review"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": "mini systematic-review protocol (سؤال PICO + معايير استبعاد + مخطط PRISMA مبسط) + دمج في APP-PC5-01 كمرجع منهجي",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 30,
+      "title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "analy",
+        "choose",
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 31,
+      "title": "Sampling - Random Stratified Cluster Systematic / العينات",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "choose"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 32,
+      "title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 33,
+      "title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "distinguish"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 34,
+      "title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+      "academic_level": "Basic",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 35,
+      "title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+      "academic_level": "Intermediate",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "analy"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 36,
+      "title": "Mixed Methods - Triangulation / المناهج المختلطة",
+      "academic_level": "Intermediate",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": "mixed-methods design section within study protocol task (اختيار تصميم + خطة triangulation)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 37,
+      "title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+      "academic_level": "Intermediate",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 38,
+      "title": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+      "academic_level": "Intermediate",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "write"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 39,
+      "title": "Data Management & Quality / إدارة البيانات والجودة",
+      "academic_level": "Intermediate",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "manage"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 40,
+      "title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+      "academic_level": "Intermediate",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "analy",
+        "plan"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 41,
+      "title": "RCTs - CONSORT / التجارب العشوائية",
+      "academic_level": "Advanced",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": "extension component في بروتوكول T3 الحالي (عشوائية + إخفاء التوزيع + إعماء)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 42,
+      "title": "Observational Studies - STROBE / دراسات رصدية",
+      "academic_level": "Advanced",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "report"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5",
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06",
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 43,
+      "title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+      "academic_level": "Advanced",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "list",
+        "report",
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1",
+        "PC-3",
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02",
+        "EPA-05",
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 44,
+      "title": "Publication & Dissemination / النشر والنشر العلمي",
+      "academic_level": "Advanced",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "publish"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 45,
+      "title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+      "academic_level": "Advanced",
+      "category": "Research Methodology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "appraise",
+        "critic",
+        "defend"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 46,
+      "title": "Mean Median Mode / المتوسط الوسيط المنوال",
+      "academic_level": "Basic",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "central_tendency calculator task (جديدة P7b) — مثال U46 نفسه",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 47,
+      "title": "Variance SD Range IQR / التباين والانحراف المعياري",
+      "academic_level": "Basic",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 48,
+      "title": "Probability - Bayes / الاحتمالات - بايز",
+      "academic_level": "Basic",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "bayes_posterior calculator task (جديدة P7b)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 49,
+      "title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+      "academic_level": "Basic",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "z_score calculator task (جديدة P7b)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 50,
+      "title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+      "academic_level": "Basic",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 51,
+      "title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+      "academic_level": "Basic",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "الخطة الحالية (risk_ratio) مقبولة لأن هدفها تفسيري (قرار P7a محفوظ)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 52,
+      "title": "T-test - Paired Independent / اختبار T",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "choose"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 53,
+      "title": "Chi-Square & Fisher / اختبار مربع كاي",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 54,
+      "title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "anova_oneway calculator task (جديدة P7b، تحدد F ودرجات الحرارة) + مختبر R/Python مصغر للقيمة الاحتمالية",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 55,
+      "title": "Correlation - Pearson Spearman / الارتباط",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "correlation calculator task (جديدة P7b) — تفاصيل التصحيح في data/u55-correlation-fix-p7b.json",
+      "instrument_fix": "correlation calculator (P7b) replaces mismatched risk_ratio plan",
+      "setting": "S2",
+      "status": "applied_confirmed_after_fix"
+    },
+    {
+      "unit_id": 56,
+      "title": "Regression - Linear Logistic / الانحدار",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 57,
+      "title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 58,
+      "title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": "الخطة الحالية سليمة (تحليل منحنى وبائي) — تقييم بـBARS D3",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 59,
+      "title": "Sample Size - Power / حجم العينة - القوة",
+      "academic_level": "Intermediate",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 60,
+      "title": "Non-parametric Tests / اختبارات لا معلمية",
+      "academic_level": "Advanced",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "choose"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 61,
+      "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+      "academic_level": "Advanced",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "analy",
+        "interpret",
+        "plan"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 62,
+      "title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+      "academic_level": "Advanced",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 63,
+      "title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+      "academic_level": "Advanced",
+      "category": "Biostatistics - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "critic",
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": "APP-PC5-01 (أداة النقد P7a — بنوك عيوبها منها)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 64,
+      "title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+      "academic_level": "Basic",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 65,
+      "title": "Bias - Selection Information / التحيز - اختيار معلومات",
+      "academic_level": "Basic",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "identify",
+        "select"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 66,
+      "title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+      "academic_level": "Basic",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "control"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 67,
+      "title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+      "academic_level": "Basic",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 68,
+      "title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+      "academic_level": "Basic",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 69,
+      "title": "Study Designs Overview / نظرة عامة على التصاميم",
+      "academic_level": "Basic",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "choose",
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 70,
+      "title": "Cohort Studies / الدراسات الأترابية",
+      "academic_level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 71,
+      "title": "Case-Control Studies / دراسات حالات شواهد",
+      "academic_level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "control",
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 72,
+      "title": "Cross-Sectional Studies / دراسات مقطعية",
+      "academic_level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "design"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 73,
+      "title": "Incidence Prevalence / الحدوث والانتشار",
+      "academic_level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 74,
+      "title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+      "academic_level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 75,
+      "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "academic_level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-2"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-01"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 76,
+      "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+      "academic_level": "Advanced",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "analy",
+        "interpret",
+        "plan"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 77,
+      "title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+      "academic_level": "Advanced",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "identify",
+        "lead"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 78,
+      "title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+      "academic_level": "Advanced",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "distinguish"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 79,
+      "title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+      "academic_level": "Advanced",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "knowledge_unit_instrument_reference",
+      "epas": [],
+      "instrument": "quiz + مرجع مقيَّد في APP-PC5-01 (هرم إرشادي لا مطلق)",
+      "instrument_fix": null,
+      "setting": null,
+      "status": "knowledge_unit_instrument_reference"
+    },
+    {
+      "unit_id": 80,
+      "title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+      "academic_level": "Advanced",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "analy",
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 81,
+      "title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+      "academic_level": "Advanced",
+      "category": "Epidemiology - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "appraise",
+        "critic"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-5"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-04",
+        "EPA-06"
+      ],
+      "instrument": "APP-PC5-01 (قراءة ورقة حقيقية بالمعايير التسعة)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 82,
+      "title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Remember",
+      "verbs_detected": [
+        "define"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 83,
+      "title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "calculate"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 84,
+      "title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p7b_unit_link_decision",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": "تمرين عتبات إنذار من بيانات T2-PC4-01 الأسبوعية (مكوّن إضافي للمهمة لا مهمة مكررة)",
+      "instrument_fix": null,
+      "setting": "S2",
+      "status": "applied_confirmed"
+    },
+    {
+      "unit_id": 85,
+      "title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L2",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1",
+        "PC-3",
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02",
+        "EPA-05",
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 86,
+      "title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-2"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-01"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 87,
+      "title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-2"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-01"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 88,
+      "title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "analy"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 89,
+      "title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+      "academic_level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L1",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "analy",
+        "describe"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 90,
+      "title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+      "academic_level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "interpret"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 91,
+      "title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+      "academic_level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-2"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-01"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 92,
+      "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "academic_level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-2"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-01"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 93,
+      "title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+      "academic_level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Analyze",
+      "verbs_detected": [
+        "apply",
+        "control"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-4"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-03"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 94,
+      "title": "SitRep & RCCE / تقرير الوضع والتواصل",
+      "academic_level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Create",
+      "verbs_detected": [
+        "write"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 95,
+      "title": "AAR - After Action Review / مراجعة بعد العمل",
+      "academic_level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "review"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 96,
+      "title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+      "academic_level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "apply"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_p6",
+      "pcs_final": [],
+      "pc_basis": "deferred_open",
+      "epas": [],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "deferred_open"
+    },
+    {
+      "unit_id": 97,
+      "title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+      "academic_level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Evaluate",
+      "verbs_detected": [
+        "assess"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1",
+        "PC-3"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02",
+        "EPA-05"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 98,
+      "title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+      "academic_level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "use"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-1"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-02"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    },
+    {
+      "unit_id": 99,
+      "title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+      "academic_level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "provisional_level": "L3",
+      "bloom_max": "Apply",
+      "verbs_detected": [
+        "ensure"
+      ],
+      "evidence_plan_present": true,
+      "unit_evidence_status": "authored_draft",
+      "pcs_final": [
+        "PC-3",
+        "PC-6"
+      ],
+      "pc_basis": "p4_axis2_domains",
+      "epas": [
+        "EPA-05",
+        "EPA-07"
+      ],
+      "instrument": null,
+      "instrument_fix": null,
+      "setting": null,
+      "status": "covered_in_p4"
+    }
+  ],
+  "coverage": {
+    "total_units": 99,
+    "by_pc": {
+      "PC-3": 42,
+      "PC-4": 14,
+      "PC-6": 12,
+      "PC-7 (proposed)": 2,
+      "PC-2": 6,
+      "PC-1": 9,
+      "PC-5": 22
+    },
+    "by_level": {
+      "Basic": 35,
+      "Intermediate": 32,
+      "Advanced": 32
+    },
+    "unlinked_units": [
+      1,
+      2,
+      5,
+      6,
+      14,
+      18,
+      22,
+      79,
+      96
+    ],
+    "multi_pc_units_flagged": [
+      43,
+      85
+    ],
+    "pc7_proposed_units": [
+      8,
+      17
+    ]
+  }
+}
