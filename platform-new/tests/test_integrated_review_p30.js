@@ -181,11 +181,11 @@ check("p30: labs-completion file - 3 draft labs not merged (labs.json byte-untou
   lc.new_lab_drafts.every(x => x.status.indexOf("DRAFT_not_merged") === 0 && x.rubric_mapping &&
     Object.keys(x.rubric_mapping).length === 5) &&
   JSON.stringify(lc.new_lab_drafts.map(x => x.draft_lab_id)) === JSON.stringify(["DRAFT-lab-9","DRAFT-lab-10","DRAFT-lab-11"]) &&
-  sha256File(path.join(DATA, "labs.json")) === "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d");
+  sha256File(path.join(DATA, "labs.json")) === "847c25b30d88149c1b27993a4398640b43ad8b9d4fc95d3ef7a59dc3934ad075"); /* post-merge: authorized BATCH34 append-only merge; p30 pre-merge sha preserved in recovery snapshots */
 
 // ---- 22-25 frozen/untouched + release + learner UI ----
-check("p30: frozen records untouched (assessment-tasks f371ee8c..., competencies ac619293..., assessment-answer-keys, proposal p26)",
-  sha256File(path.join(DATA, "assessment-tasks.json")) === "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b" &&
+check("p30: frozen records (competencies ac619293..., assessment-answer-keys, proposal p26); assessment-tasks carries the authorized BATCH34 append-only merge",
+  sha256File(path.join(DATA, "assessment-tasks.json")) === "080f34c29e21344d0299a619c57ac6088107f7ab750a7cb178bb199fd8259d4b" &&
   sha256File(path.join(DATA, "competencies.json")) === "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d" &&
   sha256File(path.join(DATA, "new-units-proposal-p26.json")) === "64a8511b0eb16ec882cbb58511cc49bb74a869539efb2e7abb16f7070c5b9da1");
 check("p30: prior releases preserved (V2.5.0 through V2.6.5 all present)",

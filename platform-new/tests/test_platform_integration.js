@@ -20,7 +20,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const RELEASE = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.6.9-BATCH33.html");
+const RELEASE = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.7.0-BATCH34.html");
 
 let failures = 0;
 function check(name, cond) {
@@ -61,9 +61,12 @@ check("embedded calculators = 12", Array.isArray(data["data/calculators.json"]) 
 check("embedded quiz banks F/I/E = 7/5/3", !!data["data/quizzes.json"] &&
   data["data/quizzes.json"].F.length === 7 && data["data/quizzes.json"].I.length === 5 &&
   data["data/quizzes.json"].E.length === 3);
-check("embedded labs = 13 and competencies = 6",
-  Array.isArray(data["data/labs.json"]) && data["data/labs.json"].length === 13 &&
-  Array.isArray(data["data/competencies.json"]) && data["data/competencies.json"].length === 6);
+check("embedded labs = 16 and competencies = 6 (3 executable labs merged) + learner assessment registry",
+  Array.isArray(data["data/labs.json"]) && data["data/labs.json"].length === 16 &&
+  Array.isArray(data["data/competencies.json"]) && data["data/competencies.json"].length === 6 &&
+  data["data/assessment-tasks-learner-p34.json"] &&
+  data["data/assessment-tasks-learner-p34.json"].tasks.length === 19 &&
+  JSON.stringify(data["data/assessment-tasks-learner-p34.json"]).indexOf("verified_answers") === -1);
 
 /* byte fidelity of every embedded lesson against source files */
 const lessonsIdentical = data && Object.keys(data)

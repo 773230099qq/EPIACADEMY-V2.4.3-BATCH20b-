@@ -70,9 +70,9 @@ check("calculator defs well-formed (id/title/template/inputs/params)",
     c.inputs.every(i => i.key && i.label_en && i.label_ar) && c.params));
 
 const labs = JSON.parse(fs.readFileSync(path.join(DATA, "labs.json"), "utf8"));
-check("labs count == 13 (3 lab + 4 applied + 5 skills + 1 stub)",
-  labs.length === 13 &&
-  labs.filter(l => l.family === "lab").length === 3 &&
+check("labs count == 16 (6 lab + 4 applied + 5 skills + 1 stub; 3 executable labs merged in the authorized append-only merge)",
+  labs.length === 16 &&
+  labs.filter(l => l.family === "lab").length === 6 &&
   labs.filter(l => l.family === "applied").length === 4 &&
   labs.filter(l => l.family === "skills").length === 5 &&
   labs.filter(l => l.family === "stub").length === 1,
@@ -82,7 +82,7 @@ check("labs well-formed (id/title/status/html + honest flags)",
 const appliedB = labs.find(l => l.id === "applied_b");
 check("Applied B stays under_correction with warning intact",
   appliedB.status === "under_correction" && appliedB.html.includes("Under correction"));
-check("labs ids unique", new Set(labs.map(l => l.id)).size === 13);
+check("labs ids unique", new Set(labs.map(l => l.id)).size === 16);
 
 const comps = JSON.parse(fs.readFileSync(path.join(DATA, "competencies.json"), "utf8"));
 check("six practical competencies PC-1..PC-6",
@@ -175,7 +175,7 @@ check("assessment framework: critical methodological errors block passing (non-c
   framework.pass_rule.critical_methodological_errors.length > 10);
 
 const labsReview = JSON.parse(fs.readFileSync(path.join(DATA, "labs-review.json"), "utf8"));
-check("labs review covers 13 labs, all provisional",
+check("labs review covers the original 13 labs, all provisional (frozen historical review file)",
   labsReview.reviews.length === 13 && labsReview.reviews.every(r => r.provisional === true));
 check("labs review: 10 approved, 3 blocked (applied_b, applied_c, labs_6_8)",
   labsReview.reviews.filter(r => r.approved_for_teaching).length === 10 &&
@@ -192,9 +192,12 @@ check("labs review: 10 approved, 3 blocked (applied_b, applied_c, labs_6_8)",
 /* ---- P5 additions ---- */
 const tasks = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-tasks.json"), "utf8"));
 const t2s = tasks.tasks.filter(t => t.mode === "independent_assessment");
-check("assessment tasks: 6 PCs x (T1 guided + T2 independent) + PC-5 T3 = 13 (P6 review)",
-  tasks.tasks.length === 13 && t2s.length === 7 &&
-  tasks.tasks.every(t => t.provisional === true));
+check("assessment tasks: 13 legacy (provisional) + 6 owner-approved independent = 19 after the authorized append-only merge",
+  tasks.tasks.length === 19 && t2s.length === 7 &&
+  tasks.tasks.filter(t => t.provisional === true).length === 13 &&
+  tasks.tasks.filter(t => t.status === "user_approved_live" && t.provisional === false).length === 6 &&
+  tasks.merge_provenance && tasks.merge_provenance.batch === "BATCH34" &&
+  tasks.merge_provenance.original_task_count === 13);
 check("T2 tasks: independent performance + new scenario + rubric targets + critical errors",
   t2s.every(t => t.independent_performance === true && t.scenario && t.deliverables.length >= 3 &&
     t.rubric_domains_targeted.length >= 2 &&
@@ -227,12 +230,13 @@ check("unit evidence: lab-linked tasks reference real labs and flag teaching rea
 });
 
 /* ---- P6 additions ---- */
-check("P5 checks updated: tasks now 13 (PC-5 T3 added in P6 review)",
-  tasks.tasks.length === 13 &&
-  tasks.tasks.filter(t => t.task_id === "PC-5-T3").length === 1);
+check("P5/P6 lineage intact: 19 tasks now (13 legacy incl. PC-5 T3 + 6 merged PC-n-D1)",
+  tasks.tasks.length === 19 &&
+  tasks.tasks.filter(t => t.task_id === "PC-5-T3").length === 1 &&
+  tasks.tasks.filter(t => /^PC-[1-6]-D1$/.test(t.task_id)).length === 6);
 
 const keysDoc = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-answer-keys.json"), "utf8"));
-check("answer keys: 13, one per task, all non-compensatory",
+check("answer keys: 13 frozen historical keys for legacy T1/T2 tasks, all non-compensatory (D1 tasks carry verified answers inline)",
   keysDoc.keys.length === 13 &&
   keysDoc.keys.every(k => k.non_compensatory === true && k.pass_rule.critical_errors_block === true));
 check("answer keys: every key has marking criteria (0/2/3) and T2/T3 keys have datasets",
@@ -241,7 +245,7 @@ check("answer keys: every key has marking criteria (0/2/3) and T2/T3 keys have d
   keysDoc.keys.filter(k => k.mode === "independent_assessment").every(k => k.dataset_definition));
 
 const sciReview = JSON.parse(fs.readFileSync(path.join(DATA, "t2-scientific-review.json"), "utf8"));
-check("scientific review: 13 tasks all sound, critical-error + uncertainty testing curated",
+check("scientific review: original 13 tasks all sound, critical-error + uncertainty testing curated (frozen historical file)",
   sciReview.tasks_reviewed.length === 13 &&
   sciReview.summary.tasks_sound === 13 &&
   sciReview.tasks_reviewed.every(t => t.critical_errors_testing.length > 0 && t.uncertainty_testing));
@@ -811,7 +815,7 @@ check("release has exactly one EMBED bootstrap and no external core refs",
     Array.isArray(d["data/dictionary.json"]) && d["data/dictionary.json"].length === 1000 &&
     !!d["data/courses.json"] && d["data/courses.json"].courses.length === 31 &&
     Object.keys(d).filter(k => /^data\/lessons\/u\d+\.html$/.test(k)).length === 63);
-  check("release embeds 12 calculators + F/I/E banks + 13 labs + 6 competencies",
+  check("release embeds 12 calculators + F/I/E banks + 13 labs + 6 competencies (historical V2.5.0 payload, unchanged)",
     !!emb && d["data/calculators.json"].length === 12 &&
     d["data/quizzes.json"].F.length === 7 && d["data/quizzes.json"].I.length === 5 &&
     d["data/quizzes.json"].E.length === 3 && d["data/labs.json"].length === 13 &&
@@ -1288,12 +1292,12 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
       lc.governance.labs_json_modified === false && lc.new_lab_drafts.length === 3 && lc.new_lab_drafts.every(x => x.status.indexOf("DRAFT") === 0) &&
       um.status.indexOf("owner_gated") !== -1 && lc.status.indexOf("owner_gated") !== -1;
   })());
-  check("p30: frozen files untouched (labs 3905ea06..., assessment-tasks f371ee8c..., competencies ac619293..., course-unit-map efccb950...)", (() => {
+  check("p30: competencies + course-unit-map frozen unchanged; labs/assessment-tasks carry the authorized append-only merge (pre-merge state preserved in recovery snapshots)", (() => {
     const sha = f => require("crypto").createHash("sha256").update(fs.readFileSync(f)).digest("hex");
-    return sha(path.join(DATA, "labs.json")) === "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d" &&
-      sha(path.join(DATA, "assessment-tasks.json")) === "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b" &&
-      sha(path.join(DATA, "competencies.json")) === "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d" &&
-      sha(path.join(DATA, "course-unit-map-p27.json")) === "efccb9505fb590162e1623918b6be4a67ff332116b2752444bb48b714c1b256a";
+    return sha(path.join(DATA, "competencies.json")) === "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d" &&
+      sha(path.join(DATA, "course-unit-map-p27.json")) === "efccb9505fb590162e1623918b6be4a67ff332116b2752444bb48b714c1b256a" &&
+      sha(path.join(DATA, "labs.json")) === "847c25b30d88149c1b27993a4398640b43ad8b9d4fc95d3ef7a59dc3934ad075" &&
+      sha(path.join(DATA, "assessment-tasks.json")) === "080f34c29e21344d0299a619c57ac6088107f7ab750a7cb178bb199fd8259d4b";
   })());
   check("p30: release V2.6.6 exists, self-identifies, embeds the 3 Review Correction blocks (escaped-slash JSON payload form)", (() => {
     const c = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
@@ -1313,10 +1317,10 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
   const cbc = JSON.parse(fs.readFileSync(p31a, "utf8"));
   const dlc = JSON.parse(fs.readFileSync(p31b, "utf8"));
   const shaF = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
-  check("p31: frozen registries untouched (assessment-tasks f371ee8c..., competencies ac619293..., labs 3905ea06...) and drafts not merged",
-    shaF(path.join(DATA, "assessment-tasks.json")) === "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b" &&
+  check("p31: competencies frozen; assessment-tasks/labs now carry the authorized append-only merge; draft files still byte-untouched and unpublished",
+    shaF(path.join(DATA, "assessment-tasks.json")) === "080f34c29e21344d0299a619c57ac6088107f7ab750a7cb178bb199fd8259d4b" &&
     shaF(path.join(DATA, "competencies.json")) === "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d" &&
-    shaF(path.join(DATA, "labs.json")) === "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d" &&
+    shaF(path.join(DATA, "labs.json")) === "847c25b30d88149c1b27993a4398640b43ad8b9d4fc95d3ef7a59dc3934ad075" &&
     cbc.governance.published === 0 && dlc.governance.published === 0);
   check("p31: competency blueprint - 6 draft tasks PC-1..PC-6, all 5 rubric domains each, coverage matrix matches 13 live tasks",
     cbc.schema === "epiacademy.competency-assessment/1" && cbc.batch === "BATCH31" && cbc.deterministic === true &&
@@ -1409,6 +1413,79 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     sr.status_transitions.length === 9 &&
     sr.status_transitions.every(t => t.new_status === "standards_ratified_pending_publication_decision") &&
     sr.prohibited_claims.list_en.indexOf("WHO-accredited") !== -1);
+})();
+
+// ---- BATCH34: full-authorization publish & merge (levels first) ----
+(function(){
+  const shaF = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+  check("p34: merged registries — 19 tasks (13 legacy preserved + 6 user_approved_live with verified answers + standards refs) and 16 labs (13 preserved + 3 executable)",
+    tasks.tasks.length === 19 &&
+    tasks.tasks.filter(t => t.status === "user_approved_live" && t.verified_answers && t.standards_refs).length === 6 &&
+    labs.length === 16 && labs.filter(l => ["lab_9","lab_10","lab_11"].includes(l.id) && l.status === "ready").length === 3);
+  check("p34: learner dataset carries NO answers (verified_answers/source/standards_refs stripped) and no technical labels",
+    (() => { const lp = path.join(DATA, "assessment-tasks-learner-p34.json");
+      const raw = fs.readFileSync(lp, "utf8");
+      const d = JSON.parse(raw);
+      return !raw.includes("verified_answers") && d.tasks.length === 19 &&
+        d.tasks.every(t => !("verified_answers" in t) && !("source" in t) && !("standards_refs" in t)) &&
+        !/BATCH|SHA-256|Internally Accredited|Under Review/.test(raw); })());
+  check("p34: the 6 merged tasks match the frozen draft blueprint content (scenario/given/outputs/answers deep-equal)",
+    (() => { const cbc = JSON.parse(fs.readFileSync(path.join(DATA, "competency-assessment-p31.json"), "utf8"));
+      return cbc.draft_tasks.every(d => { const t = tasks.tasks.find(x => x.task_id === d.draft_task_id);
+        return t && t.task_ar === d.scenario_ar && JSON.stringify(t.given) === JSON.stringify(d.given) &&
+          JSON.stringify(t.verified_answers) === JSON.stringify(d.verified_answers) &&
+          JSON.stringify(t.required_outputs_ar) === JSON.stringify(d.required_outputs_ar); }); })());
+  check("p34: composed lab html embeds the exact on-disk CSV via data-URI (sha-verified) + 12-row preview",
+    (() => { for (const [id, csvRel] of [["lab_9","data/lab-datasets-p32/draft-lab9-contacts.csv"],
+        ["lab_10","data/lab-datasets-p32/draft-lab10-kap.csv"],["lab_11","data/lab-datasets-p32/draft-lab11-equity.csv"]]) {
+        const l = labs.find(x => x.id === id);
+        const m = l.html.match(/href="data:text\/csv;charset=utf-8,([^"]+)"/);
+        if (!m) return false;
+        const decoded = decodeURIComponent(m[1]);
+        if (crypto.createHash("sha256").update(Buffer.from(decoded, "utf8")).digest("hex") !== shaF(path.join(ROOT, csvRel))) return false;
+        if (!l.html.includes("First 12 rows preview") && !l.html.includes("معاينة أول 12 صفاً")) return false;
+      } return true; })());
+  check("p34: level cards enriched — 5 levels with alignment + prerequisites + assessment lines (levels-first priority)",
+    (() => { const c = fs.readFileSync(path.join(siteDir, "core.js"), "utf8");
+      return (c.match(/align: "/g) || []).length === 5 && (c.match(/prereq: "/g) || []).length === 5 &&
+        (c.match(/assess: "/g) || []).length === 5 &&
+        c.includes("renderAssessments") && c.includes('data-view="assessments"') === false; })() &&
+    fs.readFileSync(path.join(siteDir, "index.html"), "utf8").includes('data-view="assessments"'));
+  check("p34: release V2.7.0 exists, self-identifies, embeds 16 labs + learner tasks + assessments view, prior releases preserved",
+    (() => { const relPath = path.join(siteDir, "releases", "EPIACADEMY-V2.7.0-BATCH34.html");
+      if (!fs.existsSync(relPath)) return false;
+      const rel = fs.readFileSync(relPath, "utf8");
+      const start = rel.indexOf("window.EPIACADEMY_EMBED = ");
+      const end = rel.indexOf(";\n</script>", start);
+      const emb = start !== -1 && end !== -1 ? JSON.parse(rel.slice(start + 26, end).replace(/<\\/g, "</")) : null;
+      const d = emb && emb.data ? emb.data : {};
+      return rel.indexOf("V2.7.0-BATCH34") !== -1 && rel.indexOf("lab_11") !== -1 &&
+        rel.indexOf("PC-1-D1") !== -1 && rel.indexOf("assessment-tasks-learner-p34.json") !== -1 &&
+        rel.indexOf("التقييم") !== -1 &&
+        d["data/labs.json"] && d["data/labs.json"].length === 16 &&
+        d["data/assessment-tasks-learner-p34.json"] &&
+        d["data/assessment-tasks-learner-p34.json"].tasks.length === 19 &&
+        JSON.stringify(d["data/assessment-tasks-learner-p34.json"]).indexOf("verified_answers") === -1; })() &&
+    ["V2.5.0-BATCH21a","V2.6.0-BATCH23","V2.6.1-BATCH25","V2.6.4-BATCH28","V2.6.5-BATCH29",
+     "V2.6.6-BATCH30","V2.6.7-BATCH31","V2.6.8-BATCH32","V2.6.9-BATCH33"]
+      .every(v => fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-" + v + ".html"))));
+  check("p34: frozen evidence bases untouched (competencies ac619293..., answer-keys 4e7ee7da..., units 705d859c..., refs 94965d51..., drafts cbc/dlc/tv/ana/sr intact)",
+    (() => { const shas = {
+      "competencies.json": "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d",
+      "assessment-answer-keys.json": "4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9",
+      "units.json": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+      "assessment-design-references.json": "94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a",
+      "competency-assessment-p31.json": "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434",
+      "draft-labs-content-p31.json": "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344",
+      "task-validation-p32.json": "6f428bada0a7c0098fca38aac2f1bebcd78dce190fab126d367fef2b5c844c89",
+      "lab-analysis-outputs-p32.json": "f4affdbc930c80773d0669902e975acbb16e6ea425218267a15109971b41115e",
+      "standards-ratification-p33.json": "dcd4de30bc4e6da1d287bd21e4060e4b0c483ec439fac500d93c9ad4f05c9a54" };
+      return Object.entries(shas).every(([f, h]) => shaF(path.join(DATA, f)) === h); })());
+  check("p34: new lab/task learner-visible content free of technical labels",
+    (() => { const newLabs = labs.filter(l => ["lab_9","lab_10","lab_11"].includes(l.id));
+      return newLabs.every(l => !/BATCH|SHA-256|Internally Accredited|Under Review/.test(l.html)) &&
+        tasks.tasks.filter(t => t.status === "user_approved_live").every(t =>
+          !/BATCH|SHA-256|Internally Accredited|Under Review/.test(JSON.stringify(t.task_ar) + JSON.stringify(t.required_outputs_ar))); })());
 })();
 
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);

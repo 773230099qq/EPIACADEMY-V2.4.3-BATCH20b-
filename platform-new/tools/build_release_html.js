@@ -22,7 +22,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
-const VERSION = "V2.6.9-BATCH33";
+const VERSION = "V2.7.0-BATCH34";
 const BUILD_STAMP = process.env.EPI_BUILD_STAMP || "platform-integration-1.0";
 const OUT = path.join(ROOT, "site", "releases", "EPIACADEMY-" + VERSION + ".html");
 
@@ -34,7 +34,8 @@ const DATASETS = [
   "quizzes.json",
   "labs.json",
   "competencies.json",
-  "lesson-assignment-p23.json"
+  "lesson-assignment-p23.json",
+  "assessment-tasks-learner-p34.json"
 ];
 const LESSON_COUNT = 63;
 

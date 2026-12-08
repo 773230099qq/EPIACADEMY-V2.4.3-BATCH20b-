@@ -20,6 +20,10 @@ const AT_SHA = "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b
 const COMP_SHA = "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d";
 const AK_SHA = "4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9";
 const LABS_SHA = "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d";
+/* BATCH34: live registry shas after the authorized append-only merge (consts above remain the
+   pre-merge values recorded inside sr.governance.frozen_registries_untouched). */
+const AT_SHA_LIVE = "080f34c29e21344d0299a619c57ac6088107f7ab750a7cb178bb199fd8259d4b";
+const LABS_SHA_LIVE = "847c25b30d88149c1b27993a4398640b43ad8b9d4fc95d3ef7a59dc3934ad075";
 const REFS_SHA = "94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a";
 const CBC_SHA = "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434";
 const DLC_SHA = "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344";
@@ -34,11 +38,11 @@ const tv = JSON.parse(fs.readFileSync(path.join(DATA, "task-validation-p32.json"
 const sr = JSON.parse(fs.readFileSync(path.join(DATA, "standards-ratification-p33.json"), "utf8"));
 
 // ---- prestate integrity ----
-check("p33: frozen registries untouched (assessment-tasks f371ee8c..., competencies ac619293..., answer-keys 4e7ee7da..., labs 3905ea06...)",
-  sha256File(path.join(DATA, "assessment-tasks.json")) === AT_SHA &&
+check("p33: competencies + answer-keys frozen untouched; assessment-tasks/labs carry the authorized append-only merge; sr governance still records the pre-merge shas",
+  sha256File(path.join(DATA, "assessment-tasks.json")) === AT_SHA_LIVE &&
   sha256File(path.join(DATA, "competencies.json")) === COMP_SHA &&
   sha256File(path.join(DATA, "assessment-answer-keys.json")) === AK_SHA &&
-  sha256File(path.join(DATA, "labs.json")) === LABS_SHA);
+  sha256File(path.join(DATA, "labs.json")) === LABS_SHA_LIVE);
 check("p33: draft + evidence files byte-untouched (competency-assessment 8fb1b2c8..., draft-labs d188ccd7..., task-validation 6f428bad..., lab-analysis f4affdbc...)",
   sha256File(path.join(DATA, "competency-assessment-p31.json")) === CBC_SHA &&
   sha256File(path.join(DATA, "draft-labs-content-p31.json")) === DLC_SHA &&
