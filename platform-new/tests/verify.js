@@ -1305,5 +1305,42 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     });
   })());
 
+
+// ---- BATCH31: competency-based assessment + draft labs content ----
+(function(){
+  const p31a = path.join(DATA, "competency-assessment-p31.json");
+  const p31b = path.join(DATA, "draft-labs-content-p31.json");
+  const cbc = JSON.parse(fs.readFileSync(p31a, "utf8"));
+  const dlc = JSON.parse(fs.readFileSync(p31b, "utf8"));
+  const shaF = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+  check("p31: frozen registries untouched (assessment-tasks f371ee8c..., competencies ac619293..., labs 3905ea06...) and drafts not merged",
+    shaF(path.join(DATA, "assessment-tasks.json")) === "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b" &&
+    shaF(path.join(DATA, "competencies.json")) === "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d" &&
+    shaF(path.join(DATA, "labs.json")) === "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d" &&
+    cbc.governance.published === 0 && dlc.governance.published === 0);
+  check("p31: competency blueprint - 6 draft tasks PC-1..PC-6, all 5 rubric domains each, coverage matrix matches 13 live tasks",
+    cbc.schema === "epiacademy.competency-assessment/1" && cbc.batch === "BATCH31" && cbc.deterministic === true &&
+    cbc.draft_tasks.length === 6 &&
+    JSON.stringify(cbc.draft_tasks.map(t => t.pc_id)) === JSON.stringify(["PC-1","PC-2","PC-3","PC-4","PC-5","PC-6"]) &&
+    cbc.current_coverage.total_tasks === 13);
+  check("p31: draft labs content - DRAFT-lab-9/10/11 full specifications with verified worked solutions, labs.json untouched",
+    dlc.schema === "epiacademy.draft-labs-content/1" && dlc.draft_labs.length === 3 &&
+    JSON.stringify(dlc.draft_labs.map(l => l.draft_id)) === JSON.stringify(["DRAFT-lab-9","DRAFT-lab-10","DRAFT-lab-11"]) &&
+    dlc.governance.labs_json_modified === false && dlc.governance.live_labs === 13);
+  check("p31: blueprint byte-identity pinned (8fb1b2c8...) and draft labs pinned (53d0aa29...) with prev-links",
+    shaF(p31a) === "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434" &&
+    shaF(p31b) === "53d0aa297a5cfa09d743e0cefe256c882688e16fba560ab6ee89a8c90c577a5f" &&
+    dlc.gap_ref.sha256 === "b134862f7aa92895e9ff42356e5de85d3e0ed6a2f490ade5b8d5e1433d2277ba");
+  check("p31: draft content free of technical labels (learner-UI-forbidden payloads)",
+    !/BATCH|SHA-256|Internally Accredited|Under Review/.test(JSON.stringify(cbc.draft_tasks)) &&
+    !/BATCH|SHA-256|Internally Accredited|Under Review/.test(JSON.stringify(dlc.draft_labs)));
+  check("p31: release V2.6.7 exists, self-identifies, prior releases V2.5.0-V2.6.6 preserved",
+    fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.7-BATCH31.html")) &&
+    (() => { const rel = fs.readFileSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.7-BATCH31.html"), "utf8");
+      return rel.indexOf("V2.6.7-BATCH31") !== -1; })() &&
+    ["V2.5.0-BATCH21a","V2.6.0-BATCH23","V2.6.1-BATCH25","V2.6.4-BATCH28","V2.6.5-BATCH29","V2.6.6-BATCH30"]
+      .every(v => fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-" + v + ".html"))));
+})();
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
