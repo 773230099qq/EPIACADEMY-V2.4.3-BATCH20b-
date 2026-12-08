@@ -1122,13 +1122,23 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
   check("p27: units.json depth merge append-only (12 Topic Depth blocks, pure append, no backslash defects)", (() => {
     const dc = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p27.json"), "utf8"));
     const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    // D-P30-3: BATCH30 Review Correction suffixes (U64/U71 of tranche-1) sit after the tranche blocks;
+    // the pure-append tail check is correction-aware (strip the correction suffix first).
+    const corr = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
     const marked = us.filter(u => u.content.indexOf("Topic Depth") >= 0);
     if (marked.length !== 69 || us.length !== 99) return false; // 12 p27 + 12 p28 + 45 p29 after tranche 3
     const rawUnits = fs.readFileSync(path.join(DATA, "units.json"), "utf8");
     return dc.units.every(t => {
       const u = us.find(v => v.id === t.id);
-      const at = u.content.lastIndexOf(t.block_html);
-      return u.content.endsWith(t.block_html) && at === u.content.length - t.block_html.length && u.content[at - 1] === " ";
+      const c = corr.corrections.find(v => v.unit_id === t.id);
+      let content = u.content;
+      if (c){
+        const sfx = " " + c.block_html;
+        if (!content.endsWith(sfx)) return false;
+        content = content.slice(0, content.length - sfx.length);
+      }
+      const at = content.lastIndexOf(t.block_html);
+      return content.endsWith(t.block_html) && at === content.length - t.block_html.length && content[at - 1] === " ";
     }) && rawUnits.indexOf("\\\\") === -1;
   })());
   check("p27: depth audit counts reproduced (35/64, 2 skeletons, sizes 8/8/7/6/6, tranche 12 = 7+5, remaining 57)", (() => {
@@ -1159,10 +1169,19 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     if (us.length !== 99 || dc.batch !== "BATCH28" || dc.units.length !== 12) return false;
     const marked = us.filter(u => u.content.indexOf("Topic Depth") >= 0);
     if (marked.length !== 69) return false; // 12 p27 + 12 p28 + 45 p29 after tranche 3
+    // D-P30-3: U53 carries a BATCH30 Review Correction suffix after its tranche-2 block
+    const corr = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
     return dc.units.every(t => {
       const u = us.find(v => v.id === t.id);
-      const at = u.content.lastIndexOf(t.block_html);
-      return u.content.endsWith(t.block_html) && at === u.content.length - t.block_html.length && u.content[at - 1] === " ";
+      const c = corr.corrections.find(v => v.unit_id === t.id);
+      let content = u.content;
+      if (c){
+        const sfx = " " + c.block_html;
+        if (!content.endsWith(sfx)) return false;
+        content = content.slice(0, content.length - sfx.length);
+      }
+      const at = content.lastIndexOf(t.block_html);
+      return content.endsWith(t.block_html) && at === content.length - t.block_html.length && content[at - 1] === " ";
     }) && rawUnits.indexOf("\\\\") === -1;
   })());
   check("p28: depth-progress record consistency (24 markers, 45 remaining generic, tranche-2 composition 7+5)", (() => {
@@ -1210,6 +1229,80 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     const ok28 = sha(path.join(DATA, "units-depth-content-p28.json")) === "bb6891f3e0a15f55c6c183d0c0ed1b84fd655061993fc27f669d0106b3871112";
     const ok27 = sha(path.join(DATA, "units-depth-content-p27.json")) === "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5";
     return rel.indexOf("V2.6.5-BATCH29") !== -1 && rel.indexOf("Topic Depth") !== -1 && ok28 && ok27;
+  })());
+
+  // ---- BATCH30: integrated academic review + arithmetic corrections ----
+  check("p30: corrections file integrity (schema/batch/3 corrections, prestate 52f00161..., sha 2421121b...)", (() => {
+    const c = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
+    const sha = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"))).digest("hex");
+    return c.schema === "epiacademy.units-corrections/1" && c.batch === "BATCH30" && c.corrections.length === 3 &&
+      c.governance.mode === "append_only_no_deletion_no_retroactive_edit" &&
+      c.prestate_units_json_sha256 === "52f001617789805103546733dbef6f9b7e3278d939d5e77aad8e87fbd7f8104c" &&
+      sha === "2421121b08c2443f756440dcccc56f67657fcad5093aeaace9fefeb5dd2f4a4c" &&
+      c.corrections.every(x => x.block_html.indexOf("Review Correction") !== -1 && x.block_html.indexOf("Topic Depth") === -1 &&
+        !/BATCH|SHA-256|Internally Accredited|Under Review/.test(x.block_html) && x.block_html.indexOf("\\\\") === -1);
+  })());
+  check("p30: units.json merge state - 99 units, exactly 3 Review Correction markers on U53/U64/U71, each correction pure-appended", (() => {
+    const c = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
+    const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    if (us.length !== 99) return false;
+    const rc = us.filter(u => u.content.indexOf("Review Correction") >= 0);
+    if (rc.length !== 3 || JSON.stringify(rc.map(u => u.id)) !== JSON.stringify([53,64,71])) return false;
+    return c.corrections.every(x => {
+      const u = us.find(v => v.id === x.unit_id);
+      const at = u.content.lastIndexOf(x.block_html);
+      return u.content.endsWith(x.block_html) && at === u.content.length - x.block_html.length &&
+        u.content[at - 1] === " " && u.content.indexOf(x.block_html) === at;
+    });
+  })());
+  check("p30: arithmetic verification 83/83 passed with 3 documented defects (U53/U64/U71), sha 78ded5af...", (() => {
+    const a = JSON.parse(fs.readFileSync(path.join(DATA, "arithmetic-verification-p30.json"), "utf8"));
+    const sha = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(DATA, "arithmetic-verification-p30.json"))).digest("hex");
+    return a.schema === "epiacademy.arithmetic-verification/1" && a.batch === "BATCH30" &&
+      a.scope.checks_run === 83 && a.scope.checks_passed === 83 && a.scope.checks_failed === 0 &&
+      a.results.length === 83 && a.defects_found.length === 3 &&
+      JSON.stringify(a.defects_found.map(d => d.unit_id)) === JSON.stringify([53,64,71]) &&
+      sha === "78ded5af60889dfe72aaa4b3c2a24624e3c50f030c478b5ae9a568009ec32f67";
+  })());
+  check("p30: integrated review - 99 units reviewed, grading monotonic, 0 shared prefixes, markers 69+3, sha 8086f60b...", (() => {
+    const r = JSON.parse(fs.readFileSync(path.join(DATA, "integrated-review-p30.json"), "utf8"));
+    const sha = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(DATA, "integrated-review-p30.json"))).digest("hex");
+    return r.schema === "epiacademy.integrated-review/1" && r.batch === "BATCH30" &&
+      r.summary.units_reviewed === 99 && r.per_unit.length === 99 &&
+      r.summary.level_grading_monotonic === true && r.summary.shared_content_prefix_groups === 0 &&
+      r.summary.topic_depth_markers === 69 && r.summary.review_correction_markers === 3 &&
+      r.summary.arithmetic_checks_passed === 83 && r.sha_records.units_live === require("crypto").createHash("sha256").update(fs.readFileSync(path.join(DATA, "units.json"))).digest("hex") &&
+      sha === "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6";
+  })());
+  check("p30: four authored review files exist with owner-gated governance and zero merges", (() => {
+    const um = JSON.parse(fs.readFileSync(path.join(DATA, "unmapped-units-p30.json"), "utf8"));
+    const dp = JSON.parse(fs.readFileSync(path.join(DATA, "duplicate-pairs-review-p30.json"), "utf8"));
+    const pu = JSON.parse(fs.readFileSync(path.join(DATA, "pu26-development-p30.json"), "utf8"));
+    const lc = JSON.parse(fs.readFileSync(path.join(DATA, "labs-completion-p30.json"), "utf8"));
+    const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    const titles = us.map(u => u.title);
+    const puNotMerged = pu.developments.every(d => !titles.includes(d.lesson_outline.title_en));
+    return um.batch === "BATCH30" && um.unmapped_units.length === 10 && um.unmapped_units.every(x => x.candidate_mapping_owner_gated && x.candidate_mapping_owner_gated.decision.indexOf("OWNER_DECISION_REQUIRED") === 0) &&
+      dp.summary.pairs_reviewed === 3 && dp.summary.pairs_merged === 0 && dp.summary.units_modified === 0 && dp.governance.units_touched.length === 0 &&
+      pu.summary.pu_drafts_developed === 6 && pu.summary.assessment_blueprint_items_authored === 12 && pu.governance.published === 0 && puNotMerged &&
+      lc.governance.labs_json_modified === false && lc.new_lab_drafts.length === 3 && lc.new_lab_drafts.every(x => x.status.indexOf("DRAFT") === 0) &&
+      um.status.indexOf("owner_gated") !== -1 && lc.status.indexOf("owner_gated") !== -1;
+  })());
+  check("p30: frozen files untouched (labs 3905ea06..., assessment-tasks f371ee8c..., competencies ac619293..., course-unit-map efccb950...)", (() => {
+    const sha = f => require("crypto").createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+    return sha(path.join(DATA, "labs.json")) === "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d" &&
+      sha(path.join(DATA, "assessment-tasks.json")) === "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b" &&
+      sha(path.join(DATA, "competencies.json")) === "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d" &&
+      sha(path.join(DATA, "course-unit-map-p27.json")) === "efccb9505fb590162e1623918b6be4a67ff332116b2752444bb48b714c1b256a";
+  })());
+  check("p30: release V2.6.6 exists, self-identifies, embeds the 3 Review Correction blocks (escaped-slash JSON payload form)", (() => {
+    const c = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
+    const relPath = path.join(siteDir, "releases", "EPIACADEMY-V2.6.6-BATCH30.html");
+    const rel = fs.existsSync(relPath) ? fs.readFileSync(relPath, "utf8") : "";
+    if (rel.length === 0 || rel.indexOf("V2.6.6-BATCH30") === -1 || rel.indexOf("Review Correction") === -1) return false;
+    return c.corrections.every(x => {
+      const esc = x.block_html.split("</").join("<\\/"); return rel.indexOf(x.block_html) !== -1 || rel.indexOf(esc) !== -1;
+    });
   })());
 
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);

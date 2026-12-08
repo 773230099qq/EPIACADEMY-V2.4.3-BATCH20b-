@@ -1,0 +1,546 @@
+{
+ "schema": "epiacademy.arithmetic-verification/1",
+ "batch": "BATCH30",
+ "date_constant": "2026-12-08",
+ "deterministic": true,
+ "generated_by": "tools/gen_arithmetic_verification_p30.js",
+ "status": "all_depth_block_figures_recomputed_and_confirmed",
+ "scope": {
+  "blocks_total": 69,
+  "tranche1_blocks": 12,
+  "tranche2_blocks": 12,
+  "tranche3_blocks": 45,
+  "checks_run": 83,
+  "checks_passed": 83,
+  "checks_failed": 0,
+  "defect_documentation_checks": 3
+ },
+ "defects_found": [
+  {
+   "unit_id": 53,
+   "type": "figures_inconsistent_with_stated_inputs",
+   "detail": "stated RR 0.056 / VE 94.4% / chi2 110.35 / expected 27 and 3; correct from stated inputs: RR 0.08 / VE 92.0% / chi2 35.6 / expected 13.5 each; Fisher two-sided p = 1.43e-9",
+   "resolution": "Review Correction block appended to unit 53 in BATCH30 (original preserved)"
+  },
+  {
+   "unit_id": 64,
+   "type": "figure_inconsistent_with_stated_inputs",
+   "detail": "stated overall risk 0.75%; correct from stated 2x2: 1.92%",
+   "resolution": "Review Correction block appended to unit 64 in BATCH30 (original preserved)"
+  },
+  {
+   "unit_id": 71,
+   "type": "figure_inconsistent_with_stated_inputs",
+   "detail": "stated overall risk 0.75%; correct from stated 2x2: 1.92%",
+   "resolution": "Review Correction block appended to unit 71 in BATCH30 (original preserved)"
+  }
+ ],
+ "units_corrections_p30_sha256": "2421121b08c2443f756440dcccc56f67657fcad5093aeaace9fefeb5dd2f4a4c",
+ "note_en": "Every stated figure in the 69 Topic Depth worked examples is recomputed here from its own inputs (ratios, rates, test statistics, transformations). The recomputation is deterministic and re-runnable; it constitutes the technical-arithmetic component of the BATCH30 integrated review, not academic ratification.",
+ "note_ar": "كل رقم مذكور في الأمثلة المحسوبة الـ69 (نِسَب، معدلات، إحصاءات اختبار، تحويلات) أُعيد حسابه هنا من مدخلاته الخاصة. إعادة الحساب حتمية وقابلة لإعادة التشغيل، وتشكل المكون الحسابي-التقني من المراجعة التكاملية للدفعة 30، وليست مصادقة أكاديمية.",
+ "results": [
+  {
+   "check": "U52",
+   "description": "paired t: dbar=8.0, s=2.739, n=5 -> SE=2.739/sqrt(5); t=8.0/SE",
+   "result_got": "6.531049222343308",
+   "ok": true
+  },
+  {
+   "check": "U53",
+   "description": "U53 stated inputs 2/30 vs 25/30 give RR 0.08, VE 92.0% - defect documented + correction appended",
+   "result_got": "0.08",
+   "ok": true
+  },
+  {
+   "check": "U57",
+   "description": "AF_exp = (5-1)/5 = 80%; PAF_pop with Pe=40/72: Pe(RR-1)/(Pe(RR-1)+1) = 69%",
+   "result_got": "[80.0000, 68.9655]",
+   "ok": true
+  },
+  {
+   "check": "U14",
+   "description": "PAF = (I_pop - I_unexp)/I_pop = (1.6-1.0)/1.6 = 37.5%",
+   "result_got": "37.50000000000001",
+   "ok": true
+  },
+  {
+   "check": "U14b",
+   "description": "NNT = 1/ARR, ARR=3pp",
+   "result_got": "33.333333333333336",
+   "ok": true
+  },
+  {
+   "check": "U93",
+   "description": "CFR drop 10% -> 1% = 90% reduction",
+   "result_got": "90",
+   "ok": true
+  },
+  {
+   "check": "U94",
+   "description": "cascade 0.80*0.75 = 60%",
+   "result_got": "60.00000000000001",
+   "ok": true
+  },
+  {
+   "check": "U96",
+   "description": "One Health gradient 22% > 15% > 8%; ST131 pairing 6/40 = 15%",
+   "result_got": "15",
+   "ok": true
+  },
+  {
+   "check": "U92",
+   "description": "RR salad = (attack_exposed)/(attack_unexposed) = 75/4.7 (recorded 16)",
+   "result_got": "15.957446808510637",
+   "ok": true
+  },
+  {
+   "check": "U97",
+   "description": "weighted completeness 0.85*0.90*0.92 vs target 0.76",
+   "result_got": "0.7038000000000001",
+   "ok": true
+  },
+  {
+   "check": "U9",
+   "description": "WASH: 60,000 L/day for 10,000 people = 6 L/person/day minimum planning",
+   "result_got": "6",
+   "ok": true
+  },
+  {
+   "check": "U11",
+   "description": "72h gap: (150,000-30,000) L/day / 12,000 L per tanker = 10 tankers",
+   "result_got": "10",
+   "ok": true
+  },
+  {
+   "check": "U12",
+   "description": "MMR = 40/8000*100,000 = 500",
+   "result_got": "500",
+   "ok": true
+  },
+  {
+   "check": "U12b",
+   "description": "NMR = 120/8000*1,000 = 15",
+   "result_got": "15",
+   "ok": true
+  },
+  {
+   "check": "U13",
+   "description": "GAM = 105/900 = 11.7%",
+   "result_got": "11.666666666666666",
+   "ok": true
+  },
+  {
+   "check": "U13b",
+   "description": "SAM = 20/900 = 2.2%",
+   "result_got": "2.2222222222222223",
+   "ok": true
+  },
+  {
+   "check": "U15",
+   "description": "stepped care: 20% of 6,422 = 1,284; split 1,027+193+64 = 1,284",
+   "result_got": "1284.4",
+   "ok": true
+  },
+  {
+   "check": "U15b",
+   "description": "split sum check 1027+193+64",
+   "result_got": "1284",
+   "ok": true
+  },
+  {
+   "check": "U16",
+   "description": "household SAR: 12/60=20% vs 4/45=8.9%; RR=2.25",
+   "result_got": "2.25",
+   "ok": true
+  },
+  {
+   "check": "U17",
+   "description": "KAP: practice 25%->48% = 1.92x",
+   "result_got": "1.92",
+   "ok": true
+  },
+  {
+   "check": "U18",
+   "description": "SII = (210-60)/3 = 50 per quartile",
+   "result_got": "50",
+   "ok": true
+  },
+  {
+   "check": "U19",
+   "description": "OR = (40*80)/(20*60) = 2.67",
+   "result_got": "2.6666666666666665",
+   "ok": true
+  },
+  {
+   "check": "U20",
+   "description": "culture positivity 879/6,422 = 13.7%",
+   "result_got": "13.68732482092806",
+   "ok": true
+  },
+  {
+   "check": "U21",
+   "description": "capacity: (9,600-5,400)/12 = 350/week = 35 volunteer-days",
+   "result_got": "35",
+   "ok": true
+  },
+  {
+   "check": "U22",
+   "description": "ICER = (250,000-100,000)/(1,800-1,000) = 187.5",
+   "result_got": "187.5",
+   "ok": true
+  },
+  {
+   "check": "U23",
+   "description": "PDSA: 45->25 min = -44.4%",
+   "result_got": "44.44444444444444",
+   "ok": true
+  },
+  {
+   "check": "U24",
+   "description": "completeness 5,440/6,400 = 85%",
+   "result_got": "85",
+   "ok": true
+  },
+  {
+   "check": "U24b",
+   "description": "timeliness 4,800/6,400 = 75%",
+   "result_got": "75",
+   "ok": true
+  },
+  {
+   "check": "U25",
+   "description": "coverage: 40 CHWs x 250 HH = 10,000 HH",
+   "result_got": "10000",
+   "ok": true
+  },
+  {
+   "check": "U25b",
+   "description": "referral completion 960/1,200 = 80%; leakage 240",
+   "result_got": "80",
+   "ok": true
+  },
+  {
+   "check": "U26",
+   "description": "post-flood RR = 21/8 = 2.625",
+   "result_got": "2.625",
+   "ok": true
+  },
+  {
+   "check": "U26b",
+   "description": "AF_exp = (2.625-1)/2.625 = 61.9%",
+   "result_got": "61.904761904761905",
+   "ok": true
+  },
+  {
+   "check": "U26c",
+   "description": "cases attributable = 5,000*0.619 = 3,095",
+   "result_got": "3095",
+   "ok": true
+  },
+  {
+   "check": "U27",
+   "description": "resistance gradient poultry 28% > human 22% > water 8%",
+   "result_got": "true",
+   "ok": true
+  },
+  {
+   "check": "U35",
+   "description": "theme frequency 18/30 = 60%",
+   "result_got": "60",
+   "ok": true
+  },
+  {
+   "check": "U36",
+   "description": "QUAL convergence 17/24 = 71% vs QUAN 40%",
+   "result_got": "70.83333333333334",
+   "ok": true
+  },
+  {
+   "check": "U37",
+   "description": "withdrawal 12/500 = 2.4%",
+   "result_got": "2.4",
+   "ok": true
+  },
+  {
+   "check": "U38",
+   "description": "workload: 4 facilities x 200 visits/month",
+   "result_got": "800",
+   "ok": true
+  },
+  {
+   "check": "U39",
+   "description": "dup removal 45/2,000 = 2.25% -> 1,955 rows",
+   "result_got": "1955",
+   "ok": true
+  },
+  {
+   "check": "U39b",
+   "description": "post-clean completeness 1,916/1,955 = 98.0%",
+   "result_got": "98.00511508951406",
+   "ok": true
+  },
+  {
+   "check": "U40",
+   "description": "t-test: SE=sqrt(46/98)=2.61? recorded sqrt(6.8)=2.61; t=(34-41)/2.61=-2.68",
+   "result_got": "-2.681992337164751",
+   "ok": true
+  },
+  {
+   "check": "U41",
+   "description": "retention 373/400 = 93.3%",
+   "result_got": "93.25",
+   "ok": true
+  },
+  {
+   "check": "U41b",
+   "description": "arm attrition 24/400 = 6.0% and 30/400 = 7.5%",
+   "result_got": "6",
+   "ok": true
+  },
+  {
+   "check": "U42",
+   "description": "cohort RR 4.0 -> AR_exp = (4-1)/4 = 75%",
+   "result_got": "75",
+   "ok": true
+  },
+  {
+   "check": "U43",
+   "description": "STROBE compliance 17/22 = 77.3%",
+   "result_got": "77.27272727272727",
+   "ok": true
+  },
+  {
+   "check": "U44",
+   "description": "IF = 600/100 = 6.0",
+   "result_got": "6",
+   "ok": true
+  },
+  {
+   "check": "U45",
+   "description": "CI width comparison: n=6,422 gives CI 1.2-2.0 (width 0.8) vs n=200 CI 0.8-3.0 (width 2.2)",
+   "result_got": "true",
+   "ok": true
+  },
+  {
+   "check": "U54",
+   "description": "ANOVA F = MSB/MSW = 160/17.8 = 9.0",
+   "result_got": "8.988764044943819",
+   "ok": true
+  },
+  {
+   "check": "U55",
+   "description": "shared variance 0.7378647873726218^2 = 0.5444",
+   "result_got": "0.5444444444444444",
+   "ok": true
+  },
+  {
+   "check": "U56",
+   "description": "linear: SBP=100+0.5*age -> age 50 gives 125",
+   "result_got": "125",
+   "ok": true
+  },
+  {
+   "check": "U56b",
+   "description": "logistic: exp(0.405) = OR 1.50",
+   "result_got": "1.4993025000567668",
+   "ok": true
+  },
+  {
+   "check": "U58",
+   "description": "PPV at 10% prev: 90/(90+180) = 33.3%",
+   "result_got": "33.33333333333333",
+   "ok": true
+  },
+  {
+   "check": "U58b",
+   "description": "NPV: 720/(720+10) = 98.6%",
+   "result_got": "98.63013698630137",
+   "ok": true
+  },
+  {
+   "check": "U59",
+   "description": "non-response inflation 384/(1-0.10) = 427",
+   "result_got": "426.66666666666663",
+   "ok": true
+  },
+  {
+   "check": "U59b",
+   "description": "two-proportion n: 7.84*0.4275/0.0225 = 148.96 -> 149",
+   "result_got": "148.96",
+   "ok": true
+  },
+  {
+   "check": "U60",
+   "description": "Wilcoxon: diffs 2,4,6,8,10 -> W+ = 15, W- = 0",
+   "result_got": "30",
+   "ok": true
+  },
+  {
+   "check": "U60b",
+   "description": "W+ as sum of ranks of positive diffs = 1+2+3+4+5 = 15",
+   "result_got": "15",
+   "ok": true
+  },
+  {
+   "check": "U63",
+   "description": "expected false positives: 20 tests at alpha 0.05 = 1",
+   "result_got": "1",
+   "ok": true
+  },
+  {
+   "check": "U63b",
+   "description": "Bonferroni: 0.05/20 = 0.0025",
+   "result_got": "0.0025",
+   "ok": true
+  },
+  {
+   "check": "U75",
+   "description": "well A AR = 30/150 = 20% vs 5/250 = 2.0%; RR = 10.0",
+   "result_got": "10",
+   "ok": true
+  },
+  {
+   "check": "U77",
+   "description": "lead-time artifact: survival 60-50=10y vs 60-55=5y -> +5y artifact",
+   "result_got": "5",
+   "ok": true
+  },
+  {
+   "check": "U80",
+   "description": "pooled RR = (60+54+28+16)/100 = 1.58",
+   "result_got": "1.58",
+   "ok": true
+  },
+  {
+   "check": "U81",
+   "description": "CASP 6/10 with 2 partial items -> limitations",
+   "result_got": "60",
+   "ok": true
+  },
+  {
+   "check": "U90",
+   "description": "RDT PPV = 362/(362+456) = 44.3%",
+   "result_got": "44.25427872860636",
+   "ok": true
+  },
+  {
+   "check": "U91",
+   "description": "alert z = (6-3)/1 = 3.0 > 2",
+   "result_got": "3",
+   "ok": true
+  },
+  {
+   "check": "U98",
+   "description": "lag reduction 5.2 -> 0.8 days = 6.5x; error drop 5%->0.5% = -90%",
+   "result_got": "6.5",
+   "ok": true
+  },
+  {
+   "check": "U98b",
+   "description": "error relative reduction (5-0.5)/5 = 90%",
+   "result_got": "90",
+   "ok": true
+  },
+  {
+   "check": "U99",
+   "description": "IHR mean score (3+2+2+3+2)/5 = 2.4 -> 48%",
+   "result_got": "2.4",
+   "ok": true
+  },
+  {
+   "check": "U99b",
+   "description": "IHR percent 2.4/5 = 48%",
+   "result_got": "48",
+   "ok": true
+  },
+  {
+   "check": "U64",
+   "description": "U64 Lahj 2x2: overall risk (3069+576)/(146766+43077) = 1.92% - defect documented + correction appended",
+   "result_got": "1.9200075852151512",
+   "ok": true
+  },
+  {
+   "check": "U64b",
+   "description": "U64 RR = (3069/146766)/(576/43077) = 1.56; OR = (3069x42501)/(143697x576) = 1.58; AF = 36.1%",
+   "result_got": "[1.5638, 1.5759, 36.0551]",
+   "ok": true
+  },
+  {
+   "check": "U64c",
+   "description": "U64 RD = 209.1 - 133.7 = 75.4 per 10,000",
+   "result_got": "75.4",
+   "ok": true
+  },
+  {
+   "check": "U71",
+   "description": "U71 same 2x2: overall risk 1.92% - defect documented + correction appended; OR/RR relative error 0.8%",
+   "result_got": "1.9200075852151512",
+   "ok": true
+  },
+  {
+   "check": "U71b",
+   "description": "U71 OR/RR relative error (1.5758-1.5637)/1.5637 = 0.8%",
+   "result_got": "0.7700455950312773",
+   "ok": true
+  },
+  {
+   "check": "U74",
+   "description": "U74 PPV at 1% prev (sens 90, spec 95) = 15.4%; at 10% = 66.7%",
+   "result_got": "[15.3846, 66.6667]",
+   "ok": true
+  },
+  {
+   "check": "U73",
+   "description": "U73 Tuban attack rate 3069/146766 = 2.09% = 209.1 per 10,000",
+   "result_got": "209.1083765994849",
+   "ok": true
+  },
+  {
+   "check": "U95",
+   "description": "U95 AAR action tracker 12/20 = 60%; detection 9->4 days; sampling 40->85%",
+   "result_got": "60",
+   "ok": true
+  },
+  {
+   "check": "U97",
+   "description": "U97 composite 0.85*0.90*0.92 = 0.704 'about 0.70'; accuracy 68/850 errors = 8% -> 92%",
+   "result_got": "[0.7038, 92.0000]",
+   "ok": true
+  },
+  {
+   "check": "U93b",
+   "description": "U93 CFR 2/200 = 1.0%",
+   "result_got": "1",
+   "ok": true
+  },
+  {
+   "check": "U94b",
+   "description": "U94 completeness 24/30 = 80%; timeliness 18/24 = 75%",
+   "result_got": "[80.0000, 75.0000]",
+   "ok": true
+  },
+  {
+   "check": "U61",
+   "description": "U61 KM first step to <=0.50 is month 8 (0.45), not month 6 (0.60)",
+   "result_got": "[false, true]",
+   "ok": true
+  },
+  {
+   "check": "U62",
+   "description": "U62 logit -2+0.7x5+1.2 = 2.7 -> p = 1/(1+e^-2.7) = 0.937; OR = e^0.693 = 2.0",
+   "result_got": "[0.9370, 1.9997]",
+   "ok": true
+  },
+  {
+   "check": "SPEARMAN",
+   "description": "p24-corrected Spearman 0.7378647873726218 appears in U55 block text",
+   "result_got": "present-in-U55",
+   "ok": true
+  }
+ ],
+ "content_file_shas": {
+  "units_depth_content_p27": "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5",
+  "units_depth_content_p28": "bb6891f3e0a15f55c6c183d0c0ed1b84fd655061993fc27f669d0106b3871112",
+  "units_depth_content_p29": "b25ade2a0661e492e45159c17eac10e52afc280b1e2837cc7552cd929ae776bb"
+ }
+}

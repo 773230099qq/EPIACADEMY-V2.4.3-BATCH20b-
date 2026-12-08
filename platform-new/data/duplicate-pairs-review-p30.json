@@ -1,0 +1,188 @@
+{
+ "schema": "epiacademy.duplicate-pairs-review/1",
+ "batch": "BATCH30",
+ "date_constant": "2026-12-08",
+ "deterministic": true,
+ "generated_by": "authored_review_batch30",
+ "status": "academic_comparison_complete_no_merge_no_deletion_owner_gated",
+ "governance": {
+  "owner_directive": "review the 3 similarity pairs WITHOUT auto-merge or deletion - executed as documented analysis only; zero bytes changed in units.json for these 6 units",
+  "units_touched": [],
+  "frozen_records_untouched": true
+ },
+ "summary": {
+  "pairs_reviewed": 3,
+  "pairs_merged": 0,
+  "pairs_deleted_from": 0,
+  "units_modified": 0,
+  "pairs_recommended_kept_with_documented_roles": [
+   "DUP-P30-1",
+   "DUP-P30-2",
+   "DUP-P30-3"
+  ],
+  "retitle_options_escalated": [
+   "U75 or U92",
+   "U61 or U76",
+   "U30 or U69"
+  ]
+ },
+ "prev_links": {
+  "units_live_sha256": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30_sha256": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6",
+  "course_unit_map_p27_sha256": "efccb9505fb590162e1623918b6be4a67ff332116b2752444bb48b714c1b256a"
+ },
+ "sha_records": {
+  "units_live": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6"
+ },
+ "pairs": [
+  {
+   "pair_id": "DUP-P30-1",
+   "units": [
+    75,
+    92
+   ],
+   "similarity_recorded_p27": 0.911,
+   "category_of_each": {
+    "75": "Epidemiology - 64-81",
+    "92": "Surveillance & Outbreak - 82-99"
+   },
+   "level": "Intermediate (both)",
+   "identity_overlap_en": "Identical title 'Outbreak Investigation - 10 Steps' and identical objective 'Apply 10 steps'; the two units share the cholera case (6,422 suspected cases) and the same 10-step skeleton.",
+   "identity_overlap_ar": "عنوان متطابق 'تحقيق فاشية - 10 خطوات' وهدف متطابق 'تطبيق 10 خطوات'؛ تشتركان في حالة الكوليرا (6422 حالة مشتبهة) والهيكل العشري نفسه.",
+   "functional_differentiation_evidence_en": [
+    "U75 (Epidemiology) carries the classroom-codable procedure: an AR-only step summary (تحضير، اكتشاف، تحقق، تعريف، وصف، تحليل، مكافحة، تواصل، مراجعة) plus the concentration statement '10x risk in one exposure' — a taxonomy-of-steps function inside the epidemiologic-methods chain.",
+    "U92 (Surveillance & Outbreak) carries the field-application function: laboratory confirmation counts (RDT 2,681, Culture 879), food-specific attack rates separating the vehicle (48/120 = 40% salad eaters vs 2.x% non-eaters), control package detail (WASH, chlorine, RRT, ORS) and the explicit conceptual statement that the 10 steps are 'a logic, not a sequence' — descriptive analysis generating the hypothesis, analytic attack rates testing it, control following evidence.",
+    "Both units were independently deepened (U75 tranche-3, U92 tranche-2) so post-BATCH29 stripped lengths differ (U75 ~3,703 chars vs U92 ~4,296 chars) even as the shared skeleton persists."
+   ],
+   "functional_differentiation_evidence_ar": [
+    "U75 (وبائيات) تحمل الوظيفة الإجرائية القابلة للترميز الصفّي: ملخص عربي للخطوات العشر مع عبارة تركيز الخطر عشرة أضعاف في تعرض واحد — وظيفة تصنيف خطوات داخل سلسلة المنهج الوبائي.",
+    "U92 (الترصد والفاشيات) تحمل وظيفة التطبيق الميداني: عدّادات التأكيد المخبري (RDT 2681، زرع 879)، معدلات هجومية حسب الطعام تفصل الناقل (48/120 = 40% تناولوا السلطة مقابل 2.x%)، تفصيل حزمة المكافحة (WASH وكلور وRRT ومحلول)، وعبارة مفاهيمية صريحة بأن الخطوات العشر 'منطق لا تسلسل'.",
+    "الوحدتان عُمّقت كل منهما على حدة (U75 دفعة ثالثة، U92 دفعة ثانية) فاختلف طولهما بعد BATCH29 (U75 نحو 3,703 حرفًا مقابل U92 نحو 4,296 حرفًا) مع بقاء الهيكل المشترك."
+   ],
+   "options_owner_gated": [
+    {
+     "option": "A - keep both, document roles",
+     "effect": "No content change; learner sees both units in their category chains.",
+     "assessment": "Defensible today: different categories, different worked-example depth; similarity persists only in the 10-step skeleton which is the shared canon of the topic.",
+     "recommended_by_reviewer": true
+    },
+    {
+     "option": "B - differentiate by retitling one unit (e.g. U75 '10 Steps - Procedure' vs U92 '10 Steps - Field Case')",
+     "effect": "Changes unit identity (title) — owner-gated escalation per standing rules.",
+     "assessment": "Reduces perceived duplication in the learner UI without deleting content.",
+     "recommended_by_reviewer": false
+    },
+    {
+     "option": "C - merge",
+     "effect": "DELETED-BY-DIRECTIVE: owner directed review without auto-merge or deletion.",
+     "assessment": "Not executed.",
+     "recommended_by_reviewer": false
+    }
+   ],
+   "decision": "OWNER_DECISION_REQUIRED - both units preserved byte-identical"
+  },
+  {
+   "pair_id": "DUP-P30-2",
+   "units": [
+    61,
+    76
+   ],
+   "similarity_recorded_p27": 0.927884,
+   "category_of_each": {
+    "61": "Biostatistics - 46-63",
+    "76": "Epidemiology - 64-81"
+   },
+   "level": "Advanced (both)",
+   "identity_overlap_en": "Near-identical titles ('Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير' vs '... - Kaplan-Meier / ... - كابلان-ماير'), same objective verb (interpret Kaplan-Meier/survival), same method core.",
+   "identity_overlap_ar": "عنوانان شبه متطابقين وهدف بنفس الفعل (تفسير كابلان-ماير/البقاء)، ونواة منهجية واحدة.",
+   "functional_differentiation_evidence_en": [
+    "U61 (Biostatistics) distinctive content: hazard-ratio interpretation discipline — 'HR 2.0 does not mean twice the probability of dying, it means twice the instantaneous event rate at every moment while proportionality holds' — a statistical-inference function inside the biostatistics chain.",
+    "U76 (Epidemiology) distinctive content: KM as step curve with median survival = time when survival hits 50%; the censoring trap (KM treats censoring as observation stopping, overestimating cumulative incidence under competing risks — competing-risk estimator named as the remedy); curve comparison by log-rank test and Cox modeling with Schoenfeld-residual PH check.",
+    "Both carry expansion blocks; the pair is genuinely two disciplinary treatments (statistical estimation vs clinical-epidemiologic interpretation) of one method — high textual similarity is inherent to sharing the Kaplan-Meier canon."
+   ],
+   "functional_differentiation_evidence_ar": [
+    "U61 (إحصاء حيوي) محتواها المميز: انضباط تفسير نسبة الخطر اللحظي — 'HR 2.0 لا تعني ضعف احتمال الوفاة بل ضعف معدل الحدث اللحظي في كل لحظة ما دم التناسب قائمًا' — وظيفة استدلال إحصائي داخل سلسلة الإحصاء الحيوي.",
+    "U76 (وبائيات) محتواها المميز: كابلان-ماير كمنحنى درجي مع البقاء الوسيط عند 50%؛ فخ الرقابة (المقدر يفترض توقف الملاحظة فيبالغ تقدير التراكمي تحت المخاطر المتنافسة — والمقدر البديل للمخاطر المتنافسة هو العلاج)؛ مقارنة المنحنيات باختبار لوغ-رانك ونمذجة كوكس مع فحص بقايا شونفيلد.",
+    "الوحدتان تحملان كتلي توسع؛ الثنائي معالجتان تخصصيتان حقيقيتان (تقدير إحصائي مقابل تفسير إكلينيكي-وبائي) لمنهج واحد، والتشابه النصي العالي ملازم لمشاركة قانون كابلان-ماير."
+   ],
+   "options_owner_gated": [
+    {
+     "option": "A - keep both, document roles",
+     "effect": "No content change.",
+     "assessment": "Defensible: category-distinct functions (HR inference vs clinical interpretation & traps); reviewer found no byte-level redundancy of the distinctive material.",
+     "recommended_by_reviewer": true
+    },
+    {
+     "option": "B - retitle one unit to a role-specific title",
+     "effect": "Unit identity change — owner-gated.",
+     "assessment": "Would clarify learner-facing distinction.",
+     "recommended_by_reviewer": false
+    },
+    {
+     "option": "C - merge",
+     "effect": "DELETED-BY-DIRECTIVE.",
+     "assessment": "Not executed.",
+     "recommended_by_reviewer": false
+    }
+   ],
+   "decision": "OWNER_DECISION_REQUIRED - both units preserved byte-identical"
+  },
+  {
+   "pair_id": "DUP-P30-3",
+   "units": [
+    30,
+    69
+   ],
+   "similarity_recorded_p27": 0.917706,
+   "category_of_each": {
+    "30": "Research Methodology - 28-45",
+    "69": "Epidemiology - 64-81"
+   },
+   "level": "Basic (both)",
+   "identity_overlap_en": "Both are Basic study-design overviews with the same objective verb ('Choose design'); the design hierarchy sentence is near-shared (U30 includes '> Expert opinion', U69 truncates at case series).",
+   "identity_overlap_ar": "كلاهما نظرة أساس على تصاميم الدراسات بنفس فعل الهدف ('اختيار التصميم')؛ جملة هرمية التصاميم شبه مشتركة (U30 تتضمن '> رأي الخبير' وU69 تنتهي عند سلسلة الحالات).",
+   "functional_differentiation_evidence_en": [
+    "U30 (Research Methodology) function: the full 3-family taxonomy (Descriptive: case report/series/cross-sectional/ecological; Analytical; Experimental) with the complete evidence hierarchy including expert opinion — the methods-chain framing unit.",
+    "U69 (Epidemiology) function: the descriptive-first epidemiology-chain introduction (same four descriptive families, hierarchy without expert opinion) — the entry unit of the epidemiology chain.",
+    "Neither unit received a Topic Depth block (both Basic, 2.3k chars); the duplication flag on this pair is the weakest of the three — content is a shared canon (design taxonomy) legitimately needed at the head of two different chains."
+   ],
+   "functional_differentiation_evidence_ar": [
+    "U30 (منهجية البحث) وظيفتها: التصنيف الثلاثي الكامل (وصفي: تقرير حالة/سلسلة/مقطعي/بيئي؛ تحليلي؛ تجريبي) مع الهرمية الكاملة متضمنة رأي الخبير — وحدة تأطير سلسلة المناهج.",
+    "U69 (وبائيات) وظيفتها: المدخل الوصفي أولًا لسلسلة الوبائيات (نفس العائلات الوصفية الأربع، هرمية دون رأي الخبير) — وحدة الدخول للسلسلة الوبائية.",
+    "لا ٱحد من الوحدتين تلقى كتلة توسع موضوعي (كلاهما أساس، ~2.3 ألف حرف)؛ علامة التكرار على هذا الزوج هي الأضعف بين الأزواج الثلاثة — المحتوى قانون مشترك (تصنيف التصاميم) مطلوب مشروعًا في رأس سلسلتين مختلفتين."
+   ],
+   "options_owner_gated": [
+    {
+     "option": "A - keep both, document roles",
+     "effect": "No content change.",
+     "assessment": "Recommended: the pair serves two chains at their respective entry points; deletion from either chain would break chain-internal sequencing.",
+     "recommended_by_reviewer": true
+    },
+    {
+     "option": "B - retitle U69 to emphasize its chain-entry role",
+     "effect": "Unit identity change — owner-gated.",
+     "assessment": "Would reduce learner-facing duplication perception.",
+     "recommended_by_reviewer": false
+    },
+    {
+     "option": "C - merge",
+     "effect": "DELETED-BY-DIRECTIVE.",
+     "assessment": "Not executed.",
+     "recommended_by_reviewer": false
+    }
+   ],
+   "decision": "OWNER_DECISION_REQUIRED - both units preserved byte-identical"
+  }
+ ],
+ "findings_en": [
+  "All three pairs are cross-category treatments of shared canonical content (10-step outbreak canon, Kaplan-Meier canon, design-taxonomy canon) rather than copy-paste redundancy; each pair has verifiable distinctive material documented above.",
+  "The reviewer recommends keeping all six units with documented roles; retitling and merging are owner decisions and were NOT executed.",
+  "Cross-check with the integrated review: none of the six units shares a 150-char content prefix with any other unit; the similarity figures measure overall topical overlap, not template cloning."
+ ],
+ "findings_ar": [
+  "الأزواج الثلاثة معالجات متقاطعة الفئات لمحتوى قانوني مشترك (قانون الخطوات العشر، قانون كابلان-ماير، قانون تصنيف التصاميم) وليست تكرارًا بنسخ-لصق؛ لكل زوج مادة مميزة قابلة للتحقق موثقة أعلاه.",
+  "يوصي المراجع بالإبقاء على الوحدات الست بأدوار موثقة؛ إعادة التسمية والدمج قرارات المالك ولم تُنفذ.",
+  "تدقيق متقاطع مع المراجعة التكاملية: لا من الوحدات الست يشترك مع أي وحدة أخرى في بادئة محتوى من 150 حرفًا؛ أرقام التشابه تقيس التداخل الموضوعي الكلي لا استنساخ قوالب."
+ ]
+}

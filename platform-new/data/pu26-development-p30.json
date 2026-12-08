@@ -1,0 +1,301 @@
+{
+ "schema": "epiacademy.pu26-development/1",
+ "batch": "BATCH30",
+ "date_constant": "2026-12-08",
+ "deterministic": true,
+ "generated_by": "authored_review_batch30",
+ "status": "drafts_extended_pending_specialist_review_not_published_not_merged",
+ "governance": {
+  "owner_directive": "continue developing PU-26-1..6 drafts WITHOUT publishing before review - outlines and assessment blueprints authored as DRAFTS; nothing added to units.json, courses.json, lessons, or any learner-visible surface; builder lab gate (13 labs) and unit count (99) untouched",
+  "proposals_total": 6,
+  "drafts_extended": 6,
+  "published": 0
+ },
+ "summary": {
+  "pu_drafts_developed": 6,
+  "lesson_outlines_authored": 6,
+  "assessment_blueprint_items_authored": 12,
+  "learner_ui_exposure": "none",
+  "cross_batch_link": "PU-26-4 reuses the corrected U53 arithmetic (RR 0.08, VE 92.0%) as its worked anchor"
+ },
+ "prev_links": {
+  "units_live_sha256": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30_sha256": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6",
+  "new_units_proposal_p26_sha256": "64a8511b0eb16ec882cbb58511cc49bb74a869539efb2e7abb16f7070c5b9da1"
+ },
+ "sha_records": {
+  "units_live": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6",
+  "new_units_proposal_p26": "64a8511b0eb16ec882cbb58511cc49bb74a869539efb2e7abb16f7070c5b9da1"
+ },
+ "developments": [
+  {
+   "proposal_id": "PU-26-1",
+   "title_en": "Basic & Effective Reproduction Number (R0, Re)",
+   "proposed_level": "Advanced",
+   "status": "draft_development_extended_not_published",
+   "lesson_outline": {
+    "outline_id": "LO-PU26-1",
+    "title_en": "From R0 to control decisions",
+    "title_ar": "من R0 إلى قرارات المكافحة",
+    "steps_en": [
+     "Worked opening: measles in an unvaccinated classroom, R0 = 15; compute the herd-immunity threshold 1 - 1/15 = 93.3% and show why 85% coverage still permits outbreaks.",
+     "Build Re = R0 x S/N on the same class: after a 60% immunity wave, S/N = 0.40 so Re = 6.0 > 1 — outbreak continues; after 95% coverage Re = 0.75 < 1 — outbreak contracts.",
+     "Boundary drill: influenza R0 = 1.3 vs measles R0 = 15 — why the same 50% coverage halts one and is irrelevant for the other.",
+     "Decision table exercise: given surveillance Re estimates (0.8, 1.05, 1.4), choose maintain/intensify/escalate and justify from the threshold Re < 1."
+    ],
+    "steps_ar": [
+     "افتتاح محسوب: حصبة في فصل غير مطعّم R0 = 15؛ احسب عتبة القطيع 1 - 1/15 = 93.3% وبيّن لماذا تسمح تغطية 85% بفاشيات.",
+     "ابنِ Re = R0 × S/N على الفصل نفسه: بعد موجة مناعة 60% يصبح S/N = 0.40 فـ Re = 6.0 > 1 — الفاشية مستمرة؛ وبعد تغطية 95% يصبح Re = 0.75 < 1 — الفاشية تنكمش.",
+     "تدريب حدودي: إنفلونزا R0 = 1.3 مقابل حصبة R0 = 15 — لماذا توقف التغطية نفسها (50%) الأولى ولا يهم للثانية.",
+     "تمرين جدول قرارات: معطيات Re ترصدية (0.8، 1.05، 1.4) اختر الحفاظ/التعزيز/التصعيد وبرر من عتبة Re < 1."
+    ]
+   },
+   "assessment_blueprint": [
+    {
+     "blueprint_id": "BP-PU26-1-1",
+     "assesses_en": "Compute Re and compare with threshold from a given scenario",
+     "assesses_ar": "حساب Re ومقارنته بالعتبة من سيناريو معطى",
+     "task_type": "numeric_worked_problem",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    },
+    {
+     "blueprint_id": "BP-PU26-1-2",
+     "assesses_en": "Justify a control escalation decision from Re trajectory",
+     "assesses_ar": "تبرير قرار تصعيد المكافحة من مسار Re",
+     "task_type": "short_reasoned_answer",
+     "rubric_domain": "decision_making",
+     "mastery_threshold": 2
+    }
+   ],
+   "note_en": "Draft only: content strings above are outlines for specialist authoring; nothing merged into units.json.",
+   "note_ar": "مسودة فقط: النصوص أعلاه مخططات لتنفيذ متخصص؛ لم يدمج شيء في units.json."
+  },
+  {
+   "proposal_id": "PU-26-2",
+   "title_en": "Generation & Serial Interval",
+   "proposed_level": "Advanced",
+   "status": "draft_development_extended_not_published",
+   "lesson_outline": {
+    "outline_id": "LO-PU26-2",
+    "title_en": "Two clocks of an outbreak",
+    "title_ar": "ساعتا الفاشية",
+    "steps_en": [
+     "Concept split: generation interval (infection-to-infection, unobservable) vs serial interval (onset-to-onset, observable); why the serial interval is the biased-but-available proxy.",
+     "Worked example: infector A symptoms day 0, infectee B symptoms day 5 → serial interval +5; B infects C who symptoms day 3 (before B!) → negative serial interval and why negative values are possible.",
+     "Use the serial-interval distribution to back out the generation interval and growth rate r; show how doubling time 7 days maps to r = ln2/7 ≈ 0.099/day.",
+     "Field use: a shortened serial interval (e.g. 3 days) explains why contact tracing windows must shrink even when R0 is unchanged."
+    ],
+    "steps_ar": [
+     "فصل مفاهيمي: الفاصل التوليدي (عدوى إلى عدوى، غير قابل للملاحظة) مقابل الفاصل التسلسلي (أعراض إلى أعراض، قابل للملاحظة)؛ ولماذا التسلسلي وكيل منحاز لكنه متاح.",
+     "مثال محسوب: المصاب A أعراضه يوم 0، والمصاب B يوم 5 → فاصل تسلسلي +5؛ وB يعدى C التي تظهر أعراضها يوم 3 (قبل B!) → فاصل تسلسلي سالب ولماذا القيم السالبة ممكنة.",
+     "استخدم توزيع الفاصل التسلسلي لاستخلاص الفاصل التوليدي ومعدل النمو r؛ وبيّن كيف يقابل زمن تضاعف 7 أيام r = ln2/7 ≈ 0.099/يوم.",
+     "الاستخدام الميداني: فاصل تسلسلي أقصر (مثلاً 3 أيام) يفسر لماذا يجب تقلص نافذة تتبع المخالطين حتى مع ثبات R0."
+    ]
+   },
+   "assessment_blueprint": [
+    {
+     "blueprint_id": "BP-PU26-2-1",
+     "assesses_en": "Distinguish generation vs serial interval and interpret a negative observation",
+     "assesses_ar": "التمييز بين التوليدي والتسلسلي وتفسير مشاهدة سالبة",
+     "task_type": "concept_question_with_reasoning",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    },
+    {
+     "blueprint_id": "BP-PU26-2-2",
+     "assesses_en": "Convert doubling time to growth rate and set a tracing window",
+     "assesses_ar": "تحويل زمن التضاعف إلى معدل نمو وتحديد نافذة التتبع",
+     "task_type": "numeric_worked_problem",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    }
+   ],
+   "note_en": "Draft only; not merged.",
+   "note_ar": "مسودة فقط؛ غير مدمجة."
+  },
+  {
+   "proposal_id": "PU-26-3",
+   "title_en": "Herd Effects & Indirect Protection",
+   "proposed_level": "Advanced",
+   "status": "draft_development_extended_not_published",
+   "lesson_outline": {
+    "outline_id": "LO-PU26-3",
+    "title_en": "Who protects whom",
+    "title_ar": "من يحمي من",
+    "steps_en": [
+     "Rebuild Vc = (1 - 1/R0)/VE from first principles: measles R0 = 15, VE = 0.95 → Vc = (1 - 1/15)/0.95 = 0.933/0.95 = 98.2% — show how a modest VE drop inflates the required coverage.",
+     "Indirect-effect arithmetic: ring-vaccination exercise — 80% coverage of a contact cluster reduces cluster Re even when district-wide coverage is 40%.",
+     "Failure modes: waning immunity, loss to follow-up, and the homogenous-mixing assumption; when clustering of unvaccinated (school pockets) defeats district-average coverage.",
+     "Ethics/communication: explaining indirect protection to a community that sees itself as already protected."
+    ],
+    "steps_ar": [
+     "أعد بناء Vc = (1 - 1/R0)/VE من المبادئ: حصبة R0 = 15 وVE = 0.95 → Vc = (1 - 1/15)/0.95 = 0.933/0.95 = 98.2% — بيّن كيف يؤدي انخفاض متواضع في الفعالية إلى تضخيم التغطية المطلوبة.",
+     "حساب التأثير غير المباشر: تمرين التطعيم الحلقي — تغطية 80% في عنقود مخالطين تخفض Re العنقودي رغم تغطية محافظة كلية 40%.",
+     "أنماط الفشل: تضاؤل المناعة والفقدان للمتابعة وافتراض الخلط المتجانس؛ ومتى تهزم جيوب غير المطعمين (جيوب مدرسية) التغطية المحافظة المتوسطة.",
+     "الأخلاقيات والتواصل: شرح الحماية غير المباشرة لمجتمع يرى نفسه محميًا أصلًا."
+    ]
+   },
+   "assessment_blueprint": [
+    {
+     "blueprint_id": "BP-PU26-3-1",
+     "assesses_en": "Compute critical coverage under varied VE",
+     "assesses_ar": "حساب التغطية الحرجية باختلاف الفعالية",
+     "task_type": "numeric_worked_problem",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    },
+    {
+     "blueprint_id": "BP-PU26-3-2",
+     "assesses_en": "Diagnose why district-average coverage failed a pocket outbreak",
+     "assesses_ar": "تشخيص سبب فشل التغطية المتوسطة في فاشية جيب",
+     "task_type": "short_reasoned_answer",
+     "rubric_domain": "decision_making",
+     "mastery_threshold": 2
+    }
+   ],
+   "note_en": "Draft only; not merged.",
+   "note_ar": "مسودة فقط؛ غير مدمجة."
+  },
+  {
+   "proposal_id": "PU-26-4",
+   "title_en": "Vaccine Efficacy vs Effectiveness (VE)",
+   "proposed_level": "Advanced",
+   "status": "draft_development_extended_not_published",
+   "lesson_outline": {
+    "outline_id": "LO-PU26-4",
+    "title_en": "Trial promise, field reality",
+    "title_ar": "وعد التجربة وواقع الميدان",
+    "steps_en": [
+     "Reconcile the two formulas: trial VE = 1 - RR; cohort VE = 1 - ARu/ARv; show they are the same quantity under different designs.",
+     "Cross-reference to the BATCH30 arithmetic corrections: the U53 vaccine-effectiveness example (2/30 vs 25/30 → RR = 0.08, VE = 92.0%) is reused as the worked anchor, now internally consistent.",
+     "The effectiveness gap: cold-chain breaks, dosing schedules, strain drift, comorbidity mix — each with a documented direction of bias (downward for effectiveness).",
+     "Case-coverage trap: why VE estimated from vaccinated-proportion-among-cases requires the screening method and its assumptions."
+    ],
+    "steps_ar": [
+     "التوفيق بين الصيغتين: فعالية تجريبية VE = 1 - RR؛ وفعالية أترابية VE = 1 - ARu/ARv؛ وبيّن أنهما الكمية نفسها تحت تصاميم مختلفة.",
+     "إحالة متقاطعة إلى تصحيحات BATCH30 الحسابية: مثال فعالية اللقاح في U53 (2/30 مقابل 25/30 → RR = 0.08، VE = 92.0%) يعاد استخدامه كمرساة محسوبة، وأصبح متسقًا داخليًا.",
+     "فجوة الميدان: انقطاع سلسلة التبريد وجداول الجرعات وانحراف السلالات ومزيج المراضة — لكل منها اتجاه تحيز موثق (نحو الأسفل للميدانية).",
+     "فخ نسبة الحالات: لماذا يتطلب تقدير VE من نسبة المطعمين بين الحالات طريقة المسح وافتراضاتها."
+    ]
+   },
+   "assessment_blueprint": [
+    {
+     "blueprint_id": "BP-PU26-4-1",
+     "assesses_en": "Recompute VE from 2x2 data and state the design",
+     "assesses_ar": "إعادة حساب VE من بيانات 2×2 وذكر التصميم",
+     "task_type": "numeric_worked_problem",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    },
+    {
+     "blueprint_id": "BP-PU26-4-2",
+     "assesses_en": "Explain two field mechanisms that widen the efficacy-effectiveness gap",
+     "assesses_ar": "شرح آليتين ميدانيتين توسعان الفجوة",
+     "task_type": "short_reasoned_answer",
+     "rubric_domain": "decision_making",
+     "mastery_threshold": 2
+    }
+   ],
+   "note_en": "Draft only; not merged. Cross-references the append-only U53 Review Correction.",
+   "note_ar": "مسودة فقط؛ غير مدمجة. تشير إلى تصحيح U53 اللاحق فقط."
+  },
+  {
+   "proposal_id": "PU-26-5",
+   "title_en": "Outbreak Modelling Concepts (SIR/SEIR)",
+   "proposed_level": "Expert",
+   "status": "draft_development_extended_not_published",
+   "lesson_outline": {
+    "outline_id": "LO-PU26-5",
+    "title_en": "Compartments as questions",
+    "title_ar": "الحيوزات كأسئلة",
+    "steps_en": [
+     "Build SIR from the balance equations and derive the transition parameters beta = R0/gamma from first principles; state gamma = 1/infectious-period.",
+     "Extend to SEIR: latency enters between S and I; show how a 5-day latent period with a 7-day doubling time reshapes the early curve versus SIR.",
+     "Conceptual fitting: given an epi curve with doubling time 6 days and serial interval 5 days, reason out whether R0 ≈ 2-3 is consistent — and what data would discriminate.",
+     "Limits discipline: when a static diagram suffices (communicable with clear generation chain) vs when compartmental assumptions fail (behavioral feedback, superspreading)."
+    ],
+    "steps_ar": [
+     "ابنِ SIR من معادلات التوازن واستنتج معاملي الانتقال beta = R0/gamma من المبادئ؛ وبيّن gamma = 1/فترة العدوى.",
+     "مُدّ إلى SEIR: فترة الحضانة تدخل بين S وI؛ وبيّن كيف يعيد فترة حضانة 5 أيام مع تضاعف 7 أيام تشكيل المنحنى المبكر مقارنة بـ SIR.",
+     "التوفيق المفاهيمي: بمنحنى فاشية زمن تضاعفه 6 أيام وفاصل تسلسلي 5 أيام، استنتج هل R0 ≈ 2-3 متسق — وما المعطيات التي تفصل ذلك.",
+     "انضباط الحدود: متى تكفي رسوم ثابتة (عدوى بسلسلة توليد واضحة) ومتى تفشل افتراضات الحيوزات (تغذية راجعة سلوكية، انتشار فائق)."
+    ]
+   },
+   "assessment_blueprint": [
+    {
+     "blueprint_id": "BP-PU26-5-1",
+     "assesses_en": "Derive beta and gamma from R0 and infectious period",
+     "assesses_ar": "اشتقاق beta وgamma من R0 وفترة العدوى",
+     "task_type": "numeric_worked_problem",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    },
+    {
+     "blueprint_id": "BP-PU26-5-2",
+     "assesses_en": "Judge model-choice adequacy for a stated outbreak",
+     "assesses_ar": "الحكم على كفاية اختيار النموذج لفاشية معلنة",
+     "task_type": "short_reasoned_answer",
+     "rubric_domain": "decision_making",
+     "mastery_threshold": 2
+    }
+   ],
+   "note_en": "Draft only; not merged.",
+   "note_ar": "مسودة فقط؛ غير مدمجة."
+  },
+  {
+   "proposal_id": "PU-26-6",
+   "title_en": "Scenario & Sensitivity Analysis (Models)",
+   "proposed_level": "Expert",
+   "status": "draft_development_extended_not_published",
+   "lesson_outline": {
+    "outline_id": "LO-PU26-6",
+    "title_en": "How wrong can the model be before the decision flips",
+    "title_ar": "كم يمكن أن يخطئ النموذج قبل انقلاب القرار",
+    "steps_en": [
+     "Frame the decision-first logic: identify the action threshold (e.g. close schools when projected Re > 1.2), then ask which parameter uncertainty can flip it.",
+     "One-way sensitivity: sweep R0 from 1.1 to 3.0 in an outbreak-projection table; record projected peak and final size; identify the flip point where the closure decision changes.",
+     "Scenario design: build 4 named scenarios (fast/slow x high/low ascertainment) with internally consistent parameter sets; prohibit mixing implausible combinations.",
+     "Probabilistic sampling concept: draw 1,000 parameter sets from stated ranges, report the decision-flip probability instead of a single projection; distinguish from tornado-diagram ranking."
+    ],
+    "steps_ar": [
+     "ضع منطق القرار أولًا: حدد عتبة الفعل (مثلاً إغلاق المدارس عند Re متوقع > 1.2)، ثم اسأل أي عدم يقين في المعاملات قادر على قلبها.",
+     "حساسية أحادية: امسح R0 من 1.1 إلى 3.0 في جدول إسقاط؛ سجل الذروة والحجم النهائي؛ وحدد نقطة الانقلاب التي يتغير عندها قرار الإغلاق.",
+     "تصميم السيناريوهات: ابنِ 4 سيناريوهات مسماة (سريع/بطيء × ارتفاع/انخفاض الاشتمال) بمجموعات معاملات متسقة داخليًا؛ وامنع خلط التوليفات غير المعقولة.",
+     "مفهوم السحب الاحتمالي: اسحب 1000 مجموعة معاملات من مدى معلن، وأفصح عن احتمال انقلاب القرار بدل إسقاط واحد؛ وميز ذلك عن ترتيب مخطط الإعصار."
+    ]
+   },
+   "assessment_blueprint": [
+    {
+     "blueprint_id": "BP-PU26-6-1",
+     "assesses_en": "Locate the decision flip point from a one-way sensitivity table",
+     "assesses_ar": "تحديد نقطة انقلاب القرار من جدول حساسية أحادي",
+     "task_type": "numeric_worked_problem",
+     "rubric_domain": "epi_analysis",
+     "mastery_threshold": 3
+    },
+    {
+     "blueprint_id": "BP-PU26-6-2",
+     "assesses_en": "Design two internally consistent scenarios and state what each tests",
+     "assesses_ar": "تصميم سيناريوهين متسقين داخليًا وبيان ما يختبره كل منهما",
+     "task_type": "short_reasoned_answer",
+     "rubric_domain": "decision_making",
+     "mastery_threshold": 2
+    }
+   ],
+   "note_en": "Draft only; not merged.",
+   "note_ar": "مسودة فقط؛ غير مدمجة."
+  }
+ ],
+ "findings_en": [
+  "All six PU-26 drafts now carry a full lesson outline (4 steps each, worked-example-led, arithmetic first) and 2 assessment blueprint items each mapped to rubric domains with mastery thresholds - ready for specialist authoring and ratification.",
+  "PU-26-4 deliberately anchors on the corrected U53 figures (RR 0.08, VE 92.0%) so that, upon future ratification, the draft and the live corrected unit will be internally consistent.",
+  "None of this content is learner-visible: drafts live only in this review file; unit count remains 99; course count remains 31."
+ ],
+ "findings_ar": [
+  "تحمل مسودات PU-26 الست الآن مخطط درس كاملًا (4 خطوات لكل منها، تقودها أمثلة محسوبة) وبندي مخطط تقييم لكل مسودة مرتبطين بمجالات سلم التقدير بعتبات إتقان - جاهزة للتنفيذ المتخصص والتصديق.",
+  "ترتكز PU-26-4 عمدًا على أرقام U53 المصححة (RR = 0.08، VE = 92.0%) بحيث تكون المسودة والوحدة الحية المصححة متسقتين داخليًا عند التصديق المستقبلي.",
+  "لا شيء من هذا المحتوى مرئي للمتعلم: المسودات في هذا الملف فقط؛ عدد الوحدات 99 وعدد المقررات 31 كما هما."
+ ]
+}

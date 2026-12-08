@@ -17,6 +17,23 @@ const T3 = [9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 2
 const T1 = [64,65,66,67,68,70,71,72,73,74,76,78];
 const T2 = [14,52,53,57,61,62,92,93,94,95,96,97];
 const UNITS_PRE_SHA = "ba50427d6959b0a0fd2c2be050b9bb3a6bacfc3c4b2526af229170dbfd05b230";
+// D-P30-3: BATCH30 appended 3 Review Correction blocks (U53 tranche-2 target, U64/U71 tranche-1
+// targets) AFTER the 45 tranche-3 blocks, so live units.json = post-B29 state + correction suffixes.
+// Reconstruction is now THREE-LEVEL: strip corrections first (post-B29 state 52f00161...), then
+// tranche-3 suffixes, then tranche-2, then tranche-1, as the cross-batch chain requires.
+const corr = JSON.parse(fs.readFileSync(path.join(DATA, "units-corrections-p30.json"), "utf8"));
+if (corr.batch !== "BATCH30" || corr.corrections.length !== 3) throw new Error("p30 corrections file precondition failed");
+// strips each Review Correction suffix from a deep copy of live units; returns the deep copy (post-B29 state)
+function unitsWithoutCorrections(){
+  const recon = JSON.parse(JSON.stringify(units));
+  for (const c of corr.corrections){
+    const u = recon.find(v => v.id === c.unit_id);
+    const suffix = " " + c.block_html;
+    if (!u.content.endsWith(suffix)) throw new Error("correction suffix missing on U" + c.unit_id);
+    u.content = u.content.slice(0, u.content.length - suffix.length);
+  }
+  return recon;
+}
 // spot identity pins (exact prestate values; transitive identity is proven byte-exactly by reconstruction)
 const PINNED = {
  9:  ["Environmental & Occupational Health / \u0635\u062d\u0629 \u0627\u0644\u0628\u064a\u0626\u0629 \u0648\u0627\u0644\u0645\u0647\u0646\u064a\u0629", "Intermediate"],
@@ -69,9 +86,9 @@ check("p29: marker set is exactly tranche-1 union tranche-2 union tranche-3 (69 
     return JSON.stringify(marked) === JSON.stringify(T1.concat(T2).concat(T3).sort((a,b)=>a-b)); })());
 
 // 12-14 byte-exact prestate reconstruction (pure-append invertibility)
-check("p29: stripping the 45 tranche-3 suffixes reconstructs the BATCH28 poststate byte-exactly (ba50427d...)",
+check("p29: three-level reconstruction (strip 3 BATCH30 correction suffixes, then the 45 tranche-3 suffixes) reconstructs the BATCH28 poststate byte-exactly (ba50427d...)",
   (() => {
-    const recon = JSON.parse(JSON.stringify(units));
+    const recon = unitsWithoutCorrections();
     for (const u of recon){
       const t = content.units.find(v => v.id === u.id);
       if (!t) continue;
@@ -81,6 +98,9 @@ check("p29: stripping the 45 tranche-3 suffixes reconstructs the BATCH28 poststa
     }
     return crypto.createHash("sha256").update(Buffer.from(JSON.stringify(recon, null, 1), "utf8")).digest("hex") === UNITS_PRE_SHA;
   })());
+check("p29: stripping only the 3 correction suffixes reconstructs the BATCH29 poststate byte-exactly (52f00161...)",
+  crypto.createHash("sha256").update(Buffer.from(JSON.stringify(unitsWithoutCorrections(), null, 1), "utf8")).digest("hex") ===
+    "52f001617789805103546733dbef6f9b7e3278d939d5e77aad8e87fbd7f8104c");
 check("p29: earlier-tranche blocks still intact (all 24 tranche-1/2 blocks still pure-appended)",
   (() => {
     const c27 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p27.json"), "utf8"));
@@ -120,7 +140,9 @@ check("p29: depth-progress schema/batch + 69 markers + 0 remaining generic + 3 t
 check("p29: depth-progress tranche-3 composition is the live-verified 20 Intermediate + 25 Advanced + sha records match live files",
   prog.summary.tranche3_composition.intermediate.length === 20 && prog.summary.tranche3_composition.advanced.length === 25 &&
   JSON.stringify(prog.summary.tranche3_units) === JSON.stringify(T3) &&
-  prog.sha_records.units_post_batch29 === sha256File(path.join(DATA, "units.json")) &&
+  // D-P30-3: live units.json now carries 3 correction suffixes, so units_post_batch29 is verified
+  // against the byte-exact reconstruction (corrections stripped), not the raw live file
+  prog.sha_records.units_post_batch29 === crypto.createHash("sha256").update(Buffer.from(JSON.stringify(unitsWithoutCorrections(), null, 1), "utf8")).digest("hex") &&
   prog.sha_records.units_pre_batch29 === UNITS_PRE_SHA &&
   prog.sha_records.units_depth_content_p29 === sha256File(path.join(DATA, "units-depth-content-p29.json")));
 

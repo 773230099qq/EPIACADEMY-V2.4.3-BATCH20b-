@@ -1,0 +1,76 @@
+{
+ "schema": "epiacademy.units-corrections/1",
+ "status": "appended_review_corrections_originals_preserved",
+ "batch": "BATCH30",
+ "governance": {
+  "mode": "append_only_no_deletion_no_retroactive_edit",
+  "units_modified": 3,
+  "other_units_byte_untouched": true,
+  "unit_titles_objectives_levels_untouched": true,
+  "authorization": "owner directive BATCH30: verify that examples and calculations are correct and specialized, fix errors; originals preserved, corrections appended prev-linked",
+  "learner_visible": true,
+  "technical_labels_in_content": "none - no BATCH/version/accreditation strings in block_html"
+ },
+ "marker": "Review Correction",
+ "rationale": "Integrated academic review (BATCH30) recomputed every stated figure in the 69 Topic Depth worked examples from their own inputs and found two arithmetic inconsistencies: U53 (tranche-2 block: stated RR 0.056 / VE 94.4% / chi-square 110.35 / expected cells 27 and 3 versus the stated inputs 2/30 vs 25/30 which give RR 0.08 / VE 92.0% / chi-square 35.6 / expected cells 13.5), and U64 + U71 (tranche-1 blocks: stated overall risk 0.75% versus 1.92% implied by the stated Lahj 2x2). Per the no-retroactive-edit governance rule, the original blocks are preserved byte-for-byte and these correction notes are appended prev-linked.",
+ "defects_found": [
+  {
+   "unit_id": 53,
+   "tranche": 2,
+   "type": "figures_inconsistent_with_stated_inputs",
+   "stated": {
+    "RR": 0.056,
+    "VE_percent": 94.4,
+    "chi_square": 110.35,
+    "expected_cells": "27 and 3"
+   },
+   "correct_from_stated_inputs": {
+    "RR": 0.08,
+    "VE_percent": 92.0,
+    "chi_square": 35.6,
+    "expected_cells": "13.5 each",
+    "fisher_two_sided_p": 1.4275657324116607e-09
+   }
+  },
+  {
+   "unit_id": 64,
+   "tranche": 1,
+   "type": "figure_inconsistent_with_stated_inputs",
+   "stated": {
+    "overall_risk_percent": 0.75
+   },
+   "correct_from_stated_inputs": {
+    "overall_risk_percent": 1.92
+   }
+  },
+  {
+   "unit_id": 71,
+   "tranche": 1,
+   "type": "figure_inconsistent_with_stated_inputs",
+   "stated": {
+    "overall_risk_percent": 0.75
+   },
+   "correct_from_stated_inputs": {
+    "overall_risk_percent": 1.92
+   }
+  }
+ ],
+ "prestate_units_json_sha256": "52f001617789805103546733dbef6f9b7e3278d939d5e77aad8e87fbd7f8104c",
+ "corrections": [
+  {
+   "unit_id": 53,
+   "topic": "Arithmetic review correction",
+   "block_html": "<h4 style='color:var(--green);margin-top:12px'>✅ Review Correction - تصحيح مراجعة</h4><p><b>EN:</b> Review correction (appended below the original example, which is preserved unchanged): with the stated inputs - 2 of 30 vaccinated and 25 of 30 unvaccinated children - the risk ratio is (2/30)/(25/30) = 2/25 = 0.08 and vaccine effectiveness = (1 - 0.08) x 100 = 92.0%, not 0.056 and 94.4%. The expected count under the null is 30 x 27 / 60 = 13.5 in every cell (not 27 and 3), and the chi-square statistic is 35.6 (not 110.35). The methodological conclusion stands: Fisher exact remains the appropriate and decisive test here (two-sided p < 0.001, about 1.4 x 10^-9), and the vaccine effect remains very large.</p><p><b>AR:</b> تصحيح مراجعة (أُلحِق أدناه من المثال الأصلي وقد حُفظ دون تغيير): بمدخلات المثال المذكورة - إصابتان من 30 ملقحًا و25 من 30 غير ملقحين - يكون الخطر النسبي (2/30)/(25/30) = 2/25 = 0.08 وكفاءة اللقاح (1 - 0.08) × 100 = 92.0%، لا 0.056 و94.4%. والعدد المتوقع تحت العدم هو 30 × 27 / 60 = 13.5 في كل خلية (لا 27 و3)، وإحصائائية مربع كاي 35.6 (لا 110.35). ويبقى الاستنتاج المنهجي قائمًا: اختبار فيشر الدقيق هو الأسلم والحاسم هنا (احتمالية ثنائية الجهة أقل من 0.001، حوالي 1.4 × 10^-9)، وأثر اللقاح يبقى كبيرًا جدًا.</p>"
+  },
+  {
+   "unit_id": 64,
+   "topic": "Arithmetic review correction",
+   "block_html": "<h4 style='color:var(--green);margin-top:12px'>✅ Review Correction - تصحيح مراجعة</h4><p><b>EN:</b> Review correction (appended below the original example, which is preserved unchanged): the overall risk implied by the stated 2x2 table is (3069 + 576) / (146766 + 43077) = 3645 / 189843 = 1.92%, not 0.75%. The rare-disease conclusion is unaffected: at 1.92% the odds ratio (1.58) still approximates the risk ratio (1.56) with a relative error of about 0.8%. All other figures in the example (RR 1.56, OR 1.58, RD 75.4 per 10,000, AF 36.1%) are correct as stated.</p><p><b>AR:</b> تصحيح مراجعة (أُلحِق أدناه من المثال الأصلي وقد حُفظ دون تغيير): الخطر الإجمالي المستنتج من الجدول 2×2 المذكور هو (3069 + 576) / (146766 + 43077) = 3645 / 189843 = 1.92%، لا 0.75%. ولا تتأثر خلاصة المرض النادر: عند 1.92% لا يزال الأودز (1.58) قريبًا من الخطر النسبي (1.56) بخطأ نسبي حوالي 0.8%. وجميع الأرقام الأخرى في المثال (RR 1.56، OR 1.58، RD 75.4 لكل 10,000، AF 36.1%) صحيحة كما ذُكرت.</p>"
+  },
+  {
+   "unit_id": 71,
+   "topic": "Arithmetic review correction",
+   "block_html": "<h4 style='color:var(--green);margin-top:12px'>✅ Review Correction - تصحيح مراجعة</h4><p><b>EN:</b> Review correction (appended below the original example, which is preserved unchanged): the overall risk implied by the stated Lahj 2x2 table (a=3069, b=143697, c=576, d=42501) is (3069 + 576) / (146766 + 43077) = 1.92%, not 0.75%. The stated conclusion is unchanged: at 1.92% the outcome is still uncommon enough that OR = 1.58 approximates RR = 1.56 with a relative error of about 0.8%, so the rare-disease assumption holds in practice. All other figures in the example are correct.</p><p><b>AR:</b> تصحيح مراجعة (أُلحِق أدناه من المثال الأصلي وقد حُفظ دون تغيير): الخطر الإجمالي المستنتج من جدول Lahj 2×2 المذكور (a=3069، b=143697، c=576، d=42501) هو (3069 + 576) / (146766 + 43077) = 1.92%، لا 0.75%. والخلاصة المذكورة بلا تغيير: عند 1.92% لا يزال الحدث غير شائع بما كفى ليقارب الأودز OR = 1.58 الخطر النسبي RR = 1.56 بخطأ نسبي حوالي 0.8%، فيبقى افتراض المرض النادر صالحًا عمليًا. وجميع الأرقام الأخرى في المثال صحيحة.</p>"
+  }
+ ]
+}

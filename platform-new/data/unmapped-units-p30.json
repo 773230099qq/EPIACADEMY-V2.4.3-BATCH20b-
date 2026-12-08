@@ -1,0 +1,219 @@
+{
+ "schema": "epiacademy.unmapped-units-review/1",
+ "batch": "BATCH30",
+ "date_constant": "2026-12-08",
+ "deterministic": true,
+ "generated_by": "authored_review_batch30",
+ "status": "analysis_and_proposals_only_owner_gated_no_map_modification",
+ "governance": {
+  "frozen_map": "data/course-unit-map-p27.json is FROZEN and untouched byte-identical; all mapping changes here are PROPOSALS requiring owner decision; no unit identity/objective/level change; no course creation (course identity owner-governed)"
+ },
+ "summary": {
+  "unmapped_units_total": 10,
+  "still_unmapped": 10,
+  "mapping_proposals_issued": 10,
+  "deepened_since_p27_map": [
+   "U18",
+   "U35",
+   "U36",
+   "U58"
+  ],
+  "proposals_level_aligned": [
+   "U1",
+   "U2",
+   "U3",
+   "U18",
+   "U44",
+   "U58",
+   "U72"
+  ],
+  "proposals_level_mismatch_disclosed": [
+   "U6",
+   "U35",
+   "U36"
+  ]
+ },
+ "prev_links": {
+  "units_live_sha256": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30_sha256": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6",
+  "course_unit_map_p27_sha256": "efccb9505fb590162e1623918b6be4a67ff332116b2752444bb48b714c1b256a"
+ },
+ "sha_records": {
+  "units_live": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+  "integrated_review_p30": "8086f60b9ba29c30707adb8d9ec15a4d26e5ffd7cae83d5e885cdb3d41da72b6",
+  "course_unit_map_p27": "efccb9505fb590162e1623918b6be4a67ff332116b2752444bb48b714c1b256a",
+  "this_file_before_write": "computed_at_generation"
+ },
+ "unmapped_units": [
+  {
+   "unit_id": 1,
+   "title_en": "Evolution of Public Health",
+   "level": "Basic",
+   "category": "Public Health",
+   "batch30_status": "still_unmapped_mapping_proposal_only",
+   "batch30_reanalysis_en": "Foundational historical unit. BATCH30 integrated review confirms content is pedagogically sound for orientation but no course in the 31-course catalog carries public-health history as an outcome. Unit has no Topic Depth block (Basic-level depth adequate at 2,4xx chars).",
+   "batch30_reanalysis_ar": "وحدة تأسيسية تاريخية. أكدت المراجعة التكاملية في BATCH30 أن المحتوى سليم تربويًا للتوجيه، لكن لا يوجد مقرر من المقررات الـ31 يحمل تاريخ الصحة العامة كمخرج تعلم. الوحدة بلا كتلة توسع علمي والعمق كافٍ لمستوى الأساس.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map as context/opening unit inside 'Introduction to Epidemiology' (Foundation)",
+    "justification_en": "Historical evolution is standard opening content of introductory epidemiology curricula; a context-edge mapping (non-assessed) avoids altering course outcomes.",
+    "justification_ar": "تطور الصحة العامة هو مفتاح قياسي في مناهج الوبائيات التمهيدية؛ الربط كوحدة سياق غير مقيَّمة يتجنب تغيير مخرجات المقررات.",
+    "level_fit": "Basic→Foundation: aligned",
+    "decision": "OWNER_DECISION_REQUIRED - frozen map untouched"
+   }
+  },
+  {
+   "unit_id": 2,
+   "title_en": "Determinants - Dahlgren Whitehead",
+   "level": "Basic",
+   "category": "Public Health",
+   "batch30_status": "still_unmapped_mapping_proposal_only",
+   "batch30_reanalysis_en": "Dahlgren-Whitehead determinants framework. Content verified; no catalog course outcome covers determinants. Natural companion of U18 (equity).",
+   "batch30_reanalysis_ar": "إطار محددات الصحة لدالغرين-وايت هيد. المحتوى مُتحقق منه؛ لا يغطي أي مخرج مقرر في الكتالوج المحددات، وهي مرافق طبيعي للوحدة U18 (العدالة).",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Anchor unit of a future 'Public Health Foundations' track (new-course creation is owner-governed); interim option: context mapping to 'Descriptive Epidemiology' (Foundation) as population-context material.",
+    "justification_en": "Determinants framework is a population-level lens, not an epidemiological-methods outcome; a foundations track is the scientifically correct home.",
+    "justification_ar": "إطار المحددات عدسة على مستوى المجتمع وليس مخرجًا لمناهج الوبائيات؛ مسار التأسيس هو الموطن العلمي الصحيح.",
+    "level_fit": "Basic→Foundation: aligned",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 3,
+   "title_en": "Prevention & Ottawa Charter",
+   "level": "Basic",
+   "category": "Public Health",
+   "batch30_status": "still_unmapped_mapping_proposal_only",
+   "batch30_reanalysis_en": "Prevention levels and Ottawa Charter. Content verified; distinguishes primary/secondary/tertiary prevention with correct clinical examples.",
+   "batch30_reanalysis_ar": "مستويات الوقاية وميثاق أوتاوا. المحتوى مُتحقق منه ويميز الوقاية الأولية والثانوية والثالثية بأمثلة إكلينيكية صحيحة.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Include in the future 'Public Health Foundations' track; interim option: context mapping to 'Basic Measures' (Foundation) which already teaches preventive measures in field practice.",
+    "justification_en": "Basic Measures operationalizes prevention in outbreaks; the Ottawa Charter gives it its conceptual frame, making a contextual fit defensible.",
+    "justification_ar": "الإجراءات الأساسية تنفذ الوقاية في الفاشيات، وميثاق أوتاوا يمنحها إطارها المفاهيمي، ما يجعل الربط السياقي مبرَّرًا.",
+    "level_fit": "Basic→Foundation: aligned",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 6,
+   "title_en": "PHC & UHC - Alma-Ata Astana",
+   "level": "Basic",
+   "category": "Public Health",
+   "batch30_status": "still_unmapped_mapping_proposal_only",
+   "batch30_reanalysis_en": "PHC/UHC (Alma-Ata/Astana). Content verified. Health-systems content sitting in a methods catalog.",
+   "batch30_reanalysis_ar": "الرعاية الأولية والتغطية الشاملة (ألما-آتا/أستانا). المحتوى مُتحقق منه وهو محتوى أنظمة صحية في كتالوج مناهج.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Health Systems & Program Evaluation' (Advanced) as an optional background unit, with level-mismatch disclosure (Basic unit inside Advanced course); alternative: future public-health track.",
+    "justification_en": "PHC/UHC is the systemic counterpart of the health-systems course; the level gap (Basic in Advanced course) must be surfaced to the owner as a background/optional placement.",
+    "justification_ar": "الرعاية الأولية والتغطية الشاملة هي المقابل المنظومي لمقرر الأنظمة الصحية؛ يجب إبراز فجوة المستوى (أساس داخل مقرر متقدم) للمالك كخيار خلفية/اختياري.",
+    "level_fit": "Basic→Advanced: level mismatch disclosed",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 18,
+   "title_en": "Health Equity & Social Justice",
+   "level": "Advanced",
+   "category": "Public Health",
+   "batch30_status": "still_unmapped_deepened_in_tranche3",
+   "batch30_reanalysis_en": "Health equity & social justice (Advanced). This unit RECEIVED a tranche-3 Topic Depth block in BATCH29 (graduated-gradient analysis, PR gap quantification), so its academic depth has been raised since the frozen p27 map was created. No catalog course outcome covers equity analysis; closest is leadership content.",
+   "batch30_reanalysis_ar": "العدالة الصحية والعدالة الاجتماعية (متقدم). تلقت هذه الوحدة كتلة توسع علمي في الدفعة الثالثة من BATCH29 (تحليل التدرج العدائي وقياس فجوات المخاطر النسبية)، فارتفع عمقها الأكاديمي بعد إنشاء الخريطة المجمدة في p27. لا يغطي أي مخرج مقرر تحليل العدالة؛ وأقرب محتوى هو القيادة.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Professional Practice & Leadership' (Professional) as an equity-leadership unit; the tranche-3 block (gradient analysis, decision framing) matches professional-level leadership outcomes.",
+    "justification_en": "Equity analysis with quantified gradients and intervention framing is a leadership competency (leading equitable programs), not a methods outcome.",
+    "justification_ar": "تحليل العدالة بتدرجات مُقاسة وصياغة التدخلات كفاءة قيادية (قيادة برامج عادلة) وليس مخرجًا مناهجيًا.",
+    "level_fit": "Advanced→Professional: acceptable (Professional exceeds Advanced)",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 35,
+   "title_en": "Qualitative Methods - Thematic Analysis",
+   "level": "Intermediate",
+   "category": "Research Methodology",
+   "batch30_status": "still_unmapped_deepened_in_tranche3",
+   "batch30_reanalysis_en": "Qualitative methods / thematic analysis (Intermediate). RECEIVED a tranche-3 Topic Depth block in BATCH29 (interview guides, coding frames, trustworthiness criteria). No qualitative-methods course exists in the catalog; nearest research design content lives at Expert level.",
+   "batch30_reanalysis_ar": "المناهج النوعية والتحليل الموضوعي (متوسط). تلقت كتلة توسع علمي في الدفعة الثالثة من BATCH29 (أدلة المقابلات وأطر الترميز ومعايير الموثوقية). لا يوجد مقرر مناهج نوعية في الكتالوج؛ وأقرب محتوى لتصميم البحوث في المستوى الخبير.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Expert: Research Design & Protocol' (Expert) as a methods-diversity unit with level-mismatch disclosure (Intermediate unit inside Expert course); alternative: future research-methods track.",
+    "justification_en": "Protocol design courses canonically cover qualitative components of mixed protocols; the level gap must be surfaced, not hidden.",
+    "justification_ar": "مقررات تصميم البروتوكولات تغطي اصطلاحًا المكونات النوعية للبروتوكولات المختلطة؛ يجب إبراز فجوة المستوى لا إخفاؤها.",
+    "level_fit": "Intermediate→Expert: level mismatch disclosed",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 36,
+   "title_en": "Mixed Methods - Triangulation",
+   "level": "Intermediate",
+   "category": "Research Methodology",
+   "batch30_status": "still_unmapped_deepened_in_tranche3",
+   "batch30_reanalysis_en": "Mixed methods / triangulation (Intermediate). RECEIVED a tranche-3 Topic Depth block in BATCH29 (convergent designs, triangulation matrix, integration validity). Same catalog gap as U35.",
+   "batch30_reanalysis_ar": "المناهج المختلطة والتثليث (متوسط). تلقت كتلة توسع علمي في الدفعة الثالثة من BATCH29 (تصاميم التقارب ومصفوفة التثليث وصلاحية التكامل). نفس الفجوة الكتالوجية للوحدة U35.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Expert: Research Design & Protocol' (Expert) together with U35, forming a qualitative/mixed-methods pair inside the protocol-design course, with level-mismatch disclosure.",
+    "justification_en": "U35+U36 are the two halves of methods diversity in protocol design; mapping them together preserves their pedagogic pairing.",
+    "justification_ar": "الوحدتان U35 وU36 هما نصفا تنوع المناهج في تصميم البروتوكولات؛ ربطهما معًا يحافظ على ثنائيتهما التربوية.",
+    "level_fit": "Intermediate→Expert: level mismatch disclosed",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 44,
+   "title_en": "Publication & Dissemination",
+   "level": "Advanced",
+   "category": "Research Methodology",
+   "batch30_status": "still_unmapped_mapping_proposal_only",
+   "batch30_reanalysis_en": "Publication & dissemination workflow (Advanced). Content verified (IMRaD, journal selection, reporting guidelines). No owning outcome; synthesis-adjacent courses exist at Expert level.",
+   "batch30_reanalysis_ar": "مسار النشر والبث العلمي (متقدم). المحتوى مُتحقق منه (IMRaD واختيار المجلات ومبادئ التقرير). لا يوجد مخرج مالك؛ وأقرب المقررات التجميعية في مستوى الخبير.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Expert: Evidence Synthesis & Guideline Methods' (Expert) as a dissemination unit with level-mismatch disclosure (Advanced in Expert); alternative: future research track.",
+    "justification_en": "Evidence synthesis courses canonically end with dissemination and guideline integration; reporting-guidelines content is a direct fit.",
+    "justification_ar": "مقررات تجميع الأدلة تُختم اصطلاحًا بالبث العلمي والتكامل مع المبادئ التوجيهية؛ محتوى مبادئ التقرير ملاءمة مباشرة.",
+    "level_fit": "Advanced→Expert: acceptable",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 58,
+   "title_en": "Sensitivity Specificity PPV NPV",
+   "level": "Intermediate",
+   "category": "Biostatistics",
+   "batch30_status": "still_unmapped_deepened_in_tranche3",
+   "batch30_reanalysis_en": "Sensitivity/Specificity/PPV/NPV (Intermediate). RECEIVED a tranche-3 Topic Depth block in BATCH29 (prevalence-dependence of PPV with a recomputed worked example (90%-sensitivity test at 10% prevalence yields PPV 90/(90+180) = 33.3%)). The frozen p27 map routes screening-diagnostic content through U74's chain; U58 remains the standalone biostatistics-category treatment.",
+   "batch30_reanalysis_ar": "الحساسية والنوعية والقيم التنبؤية (متوسط). تلقت كتلة توسع علمي في الدفعة الثالثة من BATCH29 (اعتماد القيمة التنبؤية الموجبة على الانتشار بمثال محسوب معادًا (اختبار حساسية 90% عند انتشار 10% يعطي قيمة تنبؤية موجبة 90/(90+180) = 33.3%)). الخريطة المجمدة في p27 تمرر محتوى المسح التشخيصي عبر سلسلة U74، وتبقى U58 المعالجة المستقلة ضمن فئة الإحصاء الحيوي.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Surveillance Systems' (Intermediate) as the diagnostic-accuracy unit of screening-system evaluation; the tranche-3 prevalence-dependence content directly supports surveillance test interpretation.",
+    "justification_en": "Screening/surveillance courses require test-accuracy interpretation; prevalence-dependence of PPV is the exact linkage between U58 content and surveillance outcomes.",
+    "justification_ar": "مقررات المسح والترصد تتطلب تفسير دقة الاختبار؛ اعتماد القيمة التنبؤية على الانتشار هو الرابط المباشر بين محتوى U58 ومخرجات الترصد.",
+    "level_fit": "Intermediate→Intermediate: aligned (strongest candidate)",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  },
+  {
+   "unit_id": 72,
+   "title_en": "Cross-Sectional Studies",
+   "level": "Intermediate",
+   "category": "Epidemiology",
+   "batch30_status": "still_unmapped_mapping_proposal_only",
+   "batch30_reanalysis_en": "Cross-sectional studies (Intermediate). Content verified (prevalence surveys, 2.4/5=48% coverage figure verified in arithmetic engine). Frozen map notes descriptive carrying by U69/U30 chains.",
+   "batch30_reanalysis_ar": "الدراسات المقطعية (متوسط). المحتوى مُتحقق منه (مسوح الانتشار ورقم التغطية 2.4/5=48% مُثبت في محرك التحقق الحسابي). تذكر الخريطة المجمدة الحمل الوصفي عبر سلسلتي U69 وU30.",
+   "candidate_mapping_owner_gated": {
+    "proposal": "Map to 'Domain Epidemiologies' (Intermediate) as the survey/prevalence-methods unit (domain surveys are the canonical cross-sectional application), with functional-differentiation note vs U69 (overview) and U30 (taxonomy).",
+    "justification_en": "Domain surveys (NHANES-type) are the canonical analytic cross-sectional application; this gives U72 a distinct function from the U69 overview and U30 taxonomy.",
+    "justification_ar": "المسوح المجالية (من نوع NHANES) هي التطبيق التحليلي القياسي للدراسات المقطعية؛ وهذا يمنح U72 وظيفة مميزة عن نظرة U69 العامة وتصنيف U30.",
+    "level_fit": "Intermediate→Intermediate: aligned",
+    "decision": "OWNER_DECISION_REQUIRED"
+   }
+  }
+ ],
+ "findings_en": [
+  "None of the 10 unmapped units could be mapped by the reviewer alone: every candidate mapping changes course outcomes or creates a new course, both owner-governed decisions.",
+  "4 of the 10 (U18, U35, U36, U58) received tranche-3 depth blocks in BATCH29, materially strengthening the evidence base for the proposals below.",
+  "Strongest candidate: U58 → 'Surveillance Systems' (level-aligned, tranche-3 prevalence-dependence content directly supports the outcome)."
+ ],
+ "findings_ar": [
+  "لم يمكن للمراجع وحده ربط أي من الوحدات العشر: كل ربط مرشح يغير مخرجات المقررات أو ينشئ مقررًا جديدًا، وكلاهما قرار يحكمه المالك.",
+  "أربع من العشر (U18 وU35 وU36 وU58) تلقت كتل عمق الدفعة الثالثة في BATCH29، ما قوّى أساس الأدلة للربط المقترح.",
+  "أقوى المرشحين: U58 إلى مقرر 'أنظمة الترصد' (متوافق المستوى، ومحتوى اعتماد القيمة التنبؤية على الانتشار يدعم المخرج مباشرة)."
+ ]
+}
