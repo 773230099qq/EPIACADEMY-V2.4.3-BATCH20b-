@@ -1,0 +1,171 @@
+{
+ "schema": "epiacademy.pron-accuracy-fix/1",
+ "batch": "BATCH26",
+ "status": "accuracy_corrections_applied_by_generator",
+ "date_constant": "2026-12-08",
+ "prev_link": {
+  "supersedes_finding": "F1/F5 (BATCH25, data-quality-audit-p25.json)",
+  "prior_dictionary_post_sha256": "af7d214862b09b2fc479f81684cfb733ba5174698176d08afe96dcdd7ea298bb"
+ },
+ "methodology": "Word-alignment consistency review (EN token count == pron token count, 966/1000 terms alignable) plus structural accuracy review of the 34 non-alignable terms. Two correction classes: (a) consistency: minority rendering of a frequent English word normalized to the platform-dominant rendering (dominance counted across all 1000 terms); (b) accuracy: clear transliteration defect (dropped/duplicated syllable, wrong split) corrected to the phonetically accurate rendering. Same English word now renders identically across all cards.",
+ "corrections": [
+  {
+   "id": 30,
+   "en": "case",
+   "before": "كاسي",
+   "after": "كيس",
+   "class": "consistency",
+   "evidence": "dominant كيس 21 terms (ids 501-508...) vs كاسي 2 (ids 30,49)"
+  },
+  {
+   "id": 33,
+   "en": "outbreak",
+   "before": "ووتبرياك",
+   "after": "أوتبريك",
+   "class": "consistency",
+   "evidence": "dominant أوتبريك 7 terms (ids 587-595) vs ووتبرياك 1; doubled initial وaw is a typo"
+  },
+  {
+   "id": 46,
+   "en": "transmission",
+   "before": "ترانسميسسيون",
+   "after": "ترانسفيشن",
+   "class": "consistency",
+   "evidence": "dominant ترانسفيشن 14 terms (ids 549-556...) vs ترانسميسسيون 1"
+  },
+  {
+   "id": 49,
+   "en": "case-definition",
+   "before": "كاسي ديفينيتيون",
+   "after": "كيس ديفينيتيون",
+   "class": "consistency",
+   "evidence": "same word case as id 30; dominant كيس 21 terms"
+  },
+  {
+   "id": 96,
+   "en": "analysis",
+   "before": "اناليسيس",
+   "after": "أناليسيس",
+   "class": "accuracy",
+   "evidence": "/əˈnæləsɪs/ = أناليسيس (vowel-restored + hamza); id 482 already uses أناليسيس"
+  },
+  {
+   "id": 101,
+   "en": "planning",
+   "before": "بلاننينج",
+   "after": "بلاننغ",
+   "class": "consistency",
+   "evidence": "dominant بلاننغ 3 terms (ids 857,867,980) + p25 convention -ng→نغ vs بلاننينج 2"
+  },
+  {
+   "id": 188,
+   "en": "water",
+   "before": "واتير",
+   "after": "ووتر",
+   "class": "consistency",
+   "evidence": "dominant ووتر 7 terms (ids 575,925-929,939) vs واتير 1"
+  },
+  {
+   "id": 225,
+   "en": "family-planning",
+   "before": "فاميلي بلاننينج",
+   "after": "فاميلي بلاننغ",
+   "class": "consistency",
+   "evidence": "same word planning as id 101"
+  },
+  {
+   "id": 423,
+   "en": "epidemiology",
+   "before": "إبي ديمييولوجي",
+   "after": "إبيديميولوجي",
+   "class": "accuracy",
+   "evidence": "before renders 'ibi dimimiology' (redundant م, wrong split); epi+demos+logos = إبيديميولوجي"
+  },
+  {
+   "id": 428,
+   "en": "tracing",
+   "before": "تريسنغ",
+   "after": "تريسينغ",
+   "class": "consistency",
+   "evidence": "dominant تريسينغ 4 terms (ids 526,534,535,536) vs تريسنغ 1 (dropped vowel)"
+  },
+  {
+   "id": 441,
+   "en": "care",
+   "before": "كير",
+   "after": "كاري",
+   "class": "consistency",
+   "evidence": "dominant كاري 3 terms pre-existing (ids 135,136,137) vs كير 2 (ids 441,869); one word must not change sound across cards"
+  },
+  {
+   "id": 849,
+   "en": "Absenteeism",
+   "before": "أبسن تيزم",
+   "after": "أبسينتييزم",
+   "class": "accuracy",
+   "evidence": "/ˌæbsənˈtiːɪzəm/ = أبسينتييزم; before drops the -ee- syllable and splits the -ism suffix"
+  },
+  {
+   "id": 850,
+   "en": "Presenteeism",
+   "before": "بريزن تيزم",
+   "after": "بريزنتييزم",
+   "class": "accuracy",
+   "evidence": "/ˌprezənˈtiːɪzəm/ = بريزنتييزم; same defect as id 849"
+  },
+  {
+   "id": 869,
+   "en": "Integrated care",
+   "before": "إنتيقرتد كير",
+   "after": "إنتيقرتد كاري",
+   "class": "consistency",
+   "evidence": "same word care as id 441; dominant كاري (ids 135-137)"
+  },
+  {
+   "id": 835,
+   "en": "Cost-effectiveness analysis",
+   "before": "كوست إفكتيفنس أنالسس",
+   "after": "كوست إفكتيفنس أناليسيس",
+   "class": "accuracy",
+   "evidence": "analysis -> 8-letter form with hamza; aligns ids 96,482"
+  },
+  {
+   "id": 836,
+   "en": "Cost-utility analysis",
+   "before": "كوست يوتلتي أنالسس",
+   "after": "كوست يوتلتي أناليسيس",
+   "class": "accuracy",
+   "evidence": "analysis -> 8-letter form with hamza; aligns ids 96,482"
+  },
+  {
+   "id": 837,
+   "en": "Cost-benefit analysis",
+   "before": "كوست بنفت أنالسس",
+   "after": "كوست بنفت أناليسيس",
+   "class": "accuracy",
+   "evidence": "analysis -> 8-letter form with hamza; aligns ids 96,482"
+  },
+  {
+   "id": 838,
+   "en": "Budget impact analysis",
+   "before": "بدجت إمباكت أنالسس",
+   "after": "بدجت إمباكت أناليسيس",
+   "class": "accuracy",
+   "evidence": "analysis -> 8-letter form with hamza; aligns ids 96,482"
+  },
+  {
+   "id": 883,
+   "en": "Failure mode and effects analysis",
+   "before": "فيلير مود آند إفكتس أنالسس",
+   "after": "فيلير مود آند إفكتس أناليسيس",
+   "class": "accuracy",
+   "evidence": "analysis -> 8-letter form with hamza; aligns ids 96,482"
+  }
+ ],
+ "corrections_total": 19,
+ "classes": {
+  "consistency": 10,
+  "accuracy": 9
+ },
+ "note": "Edits touch only the pron field of the listed term ids; all other dictionary fields byte-preserved. 8 corrections (ids 30-225) affect pre-existing pron values from the original 1-500 range and are justified by the BATCH26 owner directive: verify scientific and linguistic accuracy, not mere field presence."
+}

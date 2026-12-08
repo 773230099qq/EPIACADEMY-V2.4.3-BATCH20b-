@@ -63,17 +63,27 @@ check("p25 pron map: exactly 500 entries covering ids 501-1000, sequential",
   Object.keys(map).length === 500 &&
   Object.keys(map).map(Number).sort((a, b) => a - b).every((v, i) => v === 501 + i));
 
-check("p25 merge fidelity: dictionary pron for 501-1000 equals the authored map exactly",
-  dict.slice(500).every(t => t.pron === map[String(t.id)]));
+// BATCH26 extension: ids corrected by the successor accuracy fix (pron-accuracy-fix-p26.json,
+// prev-linked) legitimately supersede the p25 map values; everything else must still match.
+const p26fix = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "pron-accuracy-fix-p26.json"), "utf8"));
+const p26After = new Map(p26fix.corrections.map(c => [c.id, c.after]));
 
-check("p25 latin-fix map (finding F5): exactly 73 entries, Arabic-only, ids within 425-500, applied to dictionary",
+check("p25 merge fidelity: dictionary pron for 501-1000 equals the authored map exactly (except sha-pinned BATCH26 corrections)",
+  dict.slice(500).every(t => t.pron === (p26After.has(t.id) ? p26After.get(t.id) : map[String(t.id)])));
+
+check("p26 supersession is real: at least one 501-1000 id differs from the p25 map and equals the p26 target",
+  dict.slice(500).some(t => p26After.has(t.id) && t.pron !== map[String(t.id)] && t.pron === p26After.get(t.id)));
+
+check("p25 latin-fix map (finding F5): exactly 73 entries, Arabic-only, ids within 425-500, applied to dictionary (except sha-pinned BATCH26 corrections)",
   Object.keys(latinFix).length === 73 &&
   Object.keys(latinFix).map(Number).every(id => id >= 425 && id <= 500) &&
   Object.values(latinFix).every(v => ARABIC_ONLY.test(v) && !/[A-Za-z]/.test(v)) &&
-  Object.keys(latinFix).every(id => dict[id - 1].pron === latinFix[id]));
+  Object.keys(latinFix).every(id => dict[id - 1].pron === (p26After.has(Number(id)) ? p26After.get(Number(id)) : latinFix[id])));
 
-check("p25 merge fidelity: dictionary sha256 matches the post-change value recorded in the audit",
-  F("F1").verification.dictionary_sha256_post_change === sha256(dictRaw));
+check("p25 merge fidelity: dictionary sha256 matches the audit post-change value or a sha-pinned prev-linked successor post-state (BATCH26)",
+  F("F1").verification.dictionary_sha256_post_change === sha256(dictRaw) ||
+  (() => { try { const ar = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "academic-review-p26.json"), "utf8"));
+    return ar.sha_records.dictionary_post_b26 === sha256(dictRaw); } catch (e) { return false; } })());
 
 /* F2/F3: owner-flagged units are provably unedited */
 check("p25 units: U57 title byte-unchanged (defective Arabic half preserved as-is for the owner decision)",
