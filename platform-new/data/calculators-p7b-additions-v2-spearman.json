@@ -1,0 +1,348 @@
+{
+ "schema": "epiacademy.calculators-p7b-additions/1.1",
+ "meta": {
+  "phase": "P7b",
+  "batch": "BATCH24",
+  "created": "2026-01-02",
+  "corrected": "2026-12-08",
+  "corrected_by": "tools/gen_calculator_spec_v2_p24.js",
+  "purpose_ar": "إصدار موصَف مُصحَّح prev-linked لحاسبة الارتباط: تصحيح قيمة spearman_rho المتوقعة من 0.75 (اختصار بلا تعادلات) إلى القيمة الدقيقة 0.7378647873726218 (سبيرمان = بيرسون على المراتب الوسطى، واعي بالتعادلات)، استجابةً لنتيجة التحقق المستقل في data/calculator-verification-stages-p22.json. بقية الحاسبات الأربع منقولة حرفياً دون تغيير.",
+  "relationship_to_legacy": "calculators.json (12 حاسبة مستخرجة) لا يُعدَّل. هذه الملف إضافة مستقلة تُدمج في طبقة البيانات عند البناء بعد الاعتماد الأكاديمي.",
+  "verification_rule_ar": "كل حاسبة تتضمن مثالاً محسوباً (worked_example) تُعاد قيمه حسابياً في tests/verify.js عند كل تشغيل.",
+  "status": "corrected_prev_linked_pending_specialist_review",
+  "supersedes": {
+   "file": "data/calculators-p7b-additions.json",
+   "sha256": "1037824122610b5613ec76023242ce3cb6374932d20a1040b7729d5d23dcd81b",
+   "supersede_mode": "prev_linked_new_version_no_retroactive_edit",
+   "evidence_ref": "data/calculator-verification-stages-p22.json",
+   "finding_output": "spearman_rho",
+   "finding_severity": "scientific_accuracy"
+  }
+ },
+ "summary": {
+  "calculators_total": 5,
+  "calculators_modified": [
+   "correlation"
+  ],
+  "corrected_outputs": [
+   {
+    "calculator_id": "correlation",
+    "output": "spearman_rho",
+    "from": 0.75,
+    "to": 0.7378647873726218,
+    "display_4dp": 0.7379
+   }
+  ],
+  "calculators_unchanged_verbatim": [
+   "central_tendency",
+   "bayes_posterior",
+   "z_score",
+   "anova_oneway"
+  ],
+  "recorded_shortcut_rejected_as_exact": true,
+  "merged_into_calculators_json": false,
+  "learner_ui_exposure": false,
+  "merge_gating": "stages 4-6 of data/calculator-verification-stages-p22.json remain open; >=2 independent specialist reviewers required"
+ },
+ "calculators": [
+  {
+   "id": "correlation",
+   "title_en": "Correlation (Pearson & Spearman)",
+   "title_ar": "الارتباط - بيرسون وسبيرمان",
+   "assumptions_ar": "بيرسون: علاقة خطية، توزيع شبه طبيعي، حساسية للقيم الشاذة (يفحصها المتعلم قبل التفسير). سبيرمان: يفترض علاقة رتبية متطرفة فقط. كلاهما يقيس اقترانًا لا سببية.",
+   "authored": "P7b",
+   "legacy_ref": null,
+   "linked_units": [
+    55
+   ],
+   "linked_pc": "PC-3",
+   "linked_epa": "EPA-05",
+   "fixes": "U55 instrument mismatch discovered in P7a: P4 evidence plan specified risk_ratio calculator for a correlation objective. This calculator replaces that mismatched tool.",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "array_number",
+     "label_ar": "المتغير الأول (مثال: سنوات الخبرة)"
+    },
+    {
+     "name": "y",
+     "type": "array_number",
+     "label_ar": "المتغير الثاني (مثال: عدد الحالات)"
+    }
+   ],
+   "outputs": [
+    "pearson_r",
+    "spearman_rho",
+    "strength_interpretation",
+    "note_non_causation"
+   ],
+   "params": {
+    "pearson_use": "بيانات كمية مستمرة، علاقة خطية، توزيع شبه طبيعي",
+    "spearman_use": "بيانات رتبية أو غير طبيعية أو ذوات قيم شاذة",
+    "strength_bands": {
+     "weak": "0.00-0.29",
+     "moderate": "0.30-0.69",
+     "strong": "0.70-1.00"
+    },
+    "mandatory_note_ar": "الارتباط لا يعني السببية — شرح إلزامي في المخرج (تكرار تعليمي مقصود من محتوى U55)",
+    "spearman_algorithm_ar": "التعريف الدقيق: مراتب وسطى (midranks) لكل متغير، ثم معامل بيرسون على المراتب — هذه هي صيغة سبيرمان المعتمدة عند وجود تعادلات؛ صيغة 1-6*مجموع فروق المراتب التربيعية/(ن(ن²-1)) هي اختصار صحيح فقط بلا تعادلات."
+   },
+   "worked_example": {
+    "input": {
+     "x": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "y": [
+      2,
+      4,
+      5,
+      4,
+      5
+     ]
+    },
+    "expected": {
+     "pearson_r": 0.7746,
+     "pearson_r_exact": 0.7745966692414834,
+     "spearman_rho": 0.7378647873726218,
+     "spearman_rho_display_4dp": 0.7379,
+     "spearman_method": "exact_spearman_pearson_on_midranks_ties_aware",
+     "spearman_note": "y has ties at 4 and 5 -> midranks 2.5 and 4.5; exact Spearman is the Pearson correlation on these midranks",
+     "spearman_no_ties_shortcut_value": 0.75,
+     "spearman_no_ties_shortcut_status": "rejected_as_exact_value_applicable_only_without_ties",
+     "correction_ref": "BATCH24 prev-linked correction of the recorded 0.75 per the spearman_rho finding in data/calculator-verification-stages-p22.json"
+    },
+    "interpretation_ar": "ارتباط قوي موجب (بيرسون 0.7746) وقوي (سبيرمان الدقيق 0.7379 ضمن نطاق 0.70-1.00)؛ الفرق بينهما ناتج عن العلاقة غير الخطية تماماً."
+   }
+  },
+  {
+   "id": "central_tendency",
+   "title_en": "Mean, Median, Mode",
+   "title_ar": "الوسط الحسابي والوسيط والمنوال",
+   "authored": "P7b",
+   "legacy_ref": null,
+   "linked_units": [
+    46
+   ],
+   "linked_pc": "PC-3",
+   "linked_epa": "EPA-05",
+   "inputs": [
+    {
+     "name": "values",
+     "type": "array_number",
+     "label_ar": "القيم (مثال: أعمار الحالات)"
+    }
+   ],
+   "outputs": [
+    "mean",
+    "median",
+    "mode_or_null",
+    "skew_hint"
+   ],
+   "params": {
+    "use_rule_ar": "الوسط للبيانات الطبيعية، الوسيط للبيانات الملتوية (قيم شاذة)، المنوال للفئوية",
+    "skew_hint_rule": "mean > median  =>  right skew (outlier pulls mean up)"
+   },
+   "worked_example": {
+    "input": {
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      100
+     ]
+    },
+    "expected": {
+     "mean": 31.4,
+     "median": 15,
+     "mode": null,
+     "skew_hint": "right_skew_mean_misleading"
+    },
+    "interpretation_ar": "نفس مثال U46: القيمة 100 ترفع الوسط إلى 31.4 وهو مضلل؛ الوسيط 15 يمثل البيانات أفضل."
+   }
+  },
+  {
+   "id": "bayes_posterior",
+   "title_en": "Bayesian Posterior Probability (PPV / NPV)",
+   "title_ar": "احتمال بيز اللاحق - القيمتين التنبؤيتين",
+   "assumptions_ar": "يفترض ثبات الحساسية والنوعية عبر المجموعات واستقلال نتائج الفحوص؛ النتيجة صالحة للسكان الذي قِيس فيه الانتشار المُدخل.",
+   "authored": "P7b",
+   "legacy_ref": null,
+   "linked_units": [
+    48
+   ],
+   "linked_pc": "PC-3",
+   "linked_epa": "EPA-05",
+   "inputs": [
+    {
+     "name": "sensitivity",
+     "type": "number_0_1",
+     "label_ar": "الحساسية"
+    },
+    {
+     "name": "specificity",
+     "type": "number_0_1",
+     "label_ar": "النوعية"
+    },
+    {
+     "name": "prevalence",
+     "type": "number_0_1",
+     "label_ar": "الانتشار السابق (الاحتمال السابق)"
+    }
+   ],
+   "outputs": [
+    "ppv",
+    "npv",
+    "formula_shown"
+   ],
+   "params": {
+    "formula_ar": "PPV = Se×Prev / (Se×Prev + (1-Sp)×(1-Prev)) — يجب عرض الصيغة في المخرج تعليمياً",
+    "teaching_note_ar": "القيمة التنبؤية تعتمد على الانتشار؛ نفس الاختبار يفقد قيمته في المجموعات منخفضة الانتشار"
+   },
+   "worked_example": {
+    "input": {
+     "sensitivity": 0.9,
+     "specificity": 0.95,
+     "prevalence": 0.02
+    },
+    "expected": {
+     "ppv_pct": 26.87,
+     "npv_pct": 99.79
+    },
+    "interpretation_ar": "باحتشار 2% فقط نحو ربع النتائج الموجبة حقيقية — يوضح خطورة تفسير فحص إيجابي في انتشار منخفض."
+   }
+  },
+  {
+   "id": "z_score",
+   "title_en": "Z Score",
+   "title_ar": "الدرجة المعيارية Z",
+   "authored": "P7b",
+   "legacy_ref": null,
+   "linked_units": [
+    49
+   ],
+   "linked_pc": "PC-3",
+   "linked_epa": "EPA-05",
+   "inputs": [
+    {
+     "name": "x",
+     "type": "number",
+     "label_ar": "القيمة"
+    },
+    {
+     "name": "mean",
+     "type": "number",
+     "label_ar": "الوسط"
+    },
+    {
+     "name": "sd",
+     "type": "number_positive",
+     "label_ar": "الانحراف المعياري"
+    }
+   ],
+   "outputs": [
+    "z",
+    "ci_reference"
+   ],
+   "params": {
+    "formula": "Z = (X - Mean) / SD",
+    "ci_reference_ar": "Z=1.96 للأكثر شيوعاً 95% (U49)، 2.58 لـ 99%، 1.64 لـ 90%"
+   },
+   "worked_example": {
+    "input": {
+     "x": 120,
+     "mean": 100,
+     "sd": 15
+    },
+    "expected": {
+     "z": 1.3333
+    },
+    "interpretation_ar": "قيمة أعلى من الوسط بـ 1.33 انحراف معياري — دون عتبة 1.96 للدلالة عند 95%."
+   }
+  },
+  {
+   "id": "anova_oneway",
+   "title_en": "One-way ANOVA (F statistic)",
+   "title_ar": "تحليل التباين أحادي العامل - إحصائية F",
+   "assumptions_ar": "استقلال الملاحظات، طبيعية التوزيع داخل كل مجموعة، تجانس التباينات بين المجموعات — يفحصها المتعلم قبل تفسير F.",
+   "authored": "P7b",
+   "legacy_ref": null,
+   "linked_units": [
+    54
+   ],
+   "linked_pc": "PC-3",
+   "linked_epa": "EPA-05",
+   "inputs": [
+    {
+     "name": "groups",
+     "type": "object_number_arrays",
+     "label_ar": "مجموعتان أو أكثر من القيم الكمية"
+    }
+   ],
+   "outputs": [
+    "ss_between",
+    "ss_within",
+    "ms_between",
+    "ms_within",
+    "F",
+    "df_between",
+    "df_within",
+    "posthoc_reminder"
+   ],
+   "params": {
+    "formula_ar": "F = تباين المجموعات (MSB) / التباين داخل المجموعات (MSW)",
+    "posthoc_rule_ar": "إذا كانت F دالة يلزم اختبار لاحق (مثل Tukey) لتحديد أي المجموعات تختلف — لا يكفي رفض العدم الكلي (تعليم U54)",
+    "scope_note_ar": "الحاسبة تعيد F ودرجات الحرارة؛ استخراج p-value يتطلب توزيع F ويؤجل إلى مختبر R/Python (U54 يذكر هذا التحديد صراحة في مراجعة P7a)"
+   },
+   "worked_example": {
+    "input": {
+     "groups": {
+      "A": [
+       5,
+       6,
+       7
+      ],
+      "B": [
+       8,
+       9,
+       10
+      ],
+      "C": [
+       11,
+       12,
+       13
+      ]
+     }
+    },
+    "expected": {
+     "ss_between": 54,
+     "ss_within": 6,
+     "ms_between": 27,
+     "ms_within": 1,
+     "F": 27,
+     "df_between": 2,
+     "df_within": 6
+    },
+    "interpretation_ar": "F كبير جداً مقارنة بدرجات الحرارة — فرق دال بين المجموعات؛ يلزم اختبار لاحق لتحديد أزواج الفروق."
+   }
+  }
+ ],
+ "change_log": [
+  {
+   "date": "2026-01-02",
+   "change_ar": "تأليف 5 حاسبات جديدة (correlation, central_tendency, bayes_posterior, z_score, anova_oneway) بأمثلة محسوبة ومتحقق منها برمجياً، لمعالجة عدم تطابق U55 وفجوات أدوات PC-3 في U46/U48/U49/U54.",
+   "classification": "D"
+  },
+  {
+   "date": "2026-12-08",
+   "change_ar": "تصحيح prev-linked (BATCH24): قيمة spearman_rho المتوقعة في مثال حاسبة الارتباط صححت من 0.75 (اختصار بلا تعادلات) إلى القيمة الدقيقة 0.7378647873726218 (0.7379 على 4 خانات) مع توثيق الصيغة الدقيقة واعتماد المراتب الوسطى، وإضافة pearson_r_exact، وتصحيح سطر التفسير إلى النطاق القوي، ورفض قيمة الاختصار كقيمة دقيقة. الملف الأصلي data/calculators-p7b-additions.json بقي بلا مساس حرفياً.",
+   "classification": "D",
+   "evidence": "data/calculator-verification-stages-p22.json -> calculators[correlation].findings[spearman_rho]"
+  }
+ ],
+ "governance": "No merge into calculators.json (stays 12), no learner-UI exposure, no accreditation status change. This v2 file is the superseding candidate spec; the merge of the five P7b calculators remains gated on stages 4-6 with >=2 independent specialist reviewers. The original spec file is preserved byte-identical as a prev-linked record."
+}
