@@ -744,5 +744,38 @@ check("p9b dashboard with separated dimension columns",
     return t.includes("\u0645\u062a\u0648\u0633\u0637 \u0627\u0643\u062a\u0645\u0627\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a") &&
       t.includes("not_assessed") && t.includes("32 = 31"); })());
 
+/* ------- P9c: specialist review package (prepared, not executed) ------- */
+const p9cPkg = JSON.parse(fs.readFileSync(path.join(DATA, "specialist-review-package-p9c.json"), "utf8"));
+
+check("p9c package prepared_not_executed with owner decision and no reviewer filled",
+  p9cPkg.meta.status === "prepared_not_executed" &&
+  p9cPkg.meta.version === "p9c-review-package-1.0" &&
+  String(p9cPkg.meta.owner_decision_ar).includes("P10") &&
+  p9cPkg.signoff.status === "not_signed" && p9cPkg.signoff.reviewers.length === 0);
+check("p9c scope: 64 R1/R3 units + 2 AP banks (10 items) + 358 extracted statements",
+  p9cPkg.sections.B_flagged_units.length === 64 &&
+  p9cPkg.sections.A_ap_banks.length === 2 &&
+  p9cPkg.sections.A_ap_banks.reduce((n, b) => n + b.items.length, 0) === 10 &&
+  p9cPkg.meta.scope.computational_statements === 329 &&
+  p9cPkg.meta.scope.measure_with_digits_statements === 9 &&
+  p9cPkg.meta.scope.causal_statements === 20);
+check("p9c flagged-unit set equals P9b registry Under Review units exactly",
+  JSON.stringify(p9cPkg.sections.B_flagged_units.map(u => u.unit_id).sort()) ===
+  JSON.stringify(p9bItems.cards.filter(c => c.item_type === "unit" && c.decision.status === "Under Review")
+    .map(c => c.item_id).sort()));
+check("p9c every flagged unit has statements + documented flag definitions",
+  p9cPkg.sections.B_flagged_units.every(u => u.statements_count >= 1 &&
+    u.risk_flag_definitions.length > 0 &&
+    u.risk_flag_definitions.every(d => !!d.documented_definition)));
+check("p9c evidence digests valid against current source files",
+  (() => { const crypto = require("crypto");
+    return p9cPkg.meta.evidence_sources.every(e => /^[0-9a-f]{64}$/.test(e.sha256) &&
+      crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, e.file))).digest("hex") === e.sha256);
+  })());
+check("p9c reviewer guide with protocol and constraints",
+  fs.existsSync(path.join(ROOT, "docs", "specialist-review-package-p9c.md")) &&
+  fs.readFileSync(path.join(ROOT, "docs", "specialist-review-package-p9c.md"), "utf8")
+    .includes("بروتوكول المراجعة"));
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
