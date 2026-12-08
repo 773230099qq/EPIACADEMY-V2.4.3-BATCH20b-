@@ -7,6 +7,8 @@ f017c8401501240ff6881438282b84e306a26a5620db4a0639962291e0c58a2c  ./data/calcula
 ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d  ./data/competencies.json
 f0115de4c15bcc3e82576b794ab66a69f96484991b40c22cf72b684fca96c639  ./data/courses.json
 e18d794754d350ca55082e657bfc04ba09d75fade9d8a90d6b5027aaaef79f09  ./data/dictionary.json
+42bcdc246f055ddfe179f15998ccffbf02397d621dfe5ceafb5b74e3f8cc2db8  ./data/epa-definitions.json
+f7734d0e72cd2054b7351390330604491ffe9a923ddc684cf18bf860f4f21264  ./data/gap-instruments-p7a.json
 97cb780746128411ef3e632ad4037bb4019a2b40c3e4af1e937a431fde4b8823  ./data/i205-conflict.json
 3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d  ./data/labs.json
 bffbc6100bcc521eaa8756798e5e362e492a3f603a8860bb8f67424a74ec7192  ./data/labs-review.json
@@ -75,13 +77,15 @@ baebb336bd9087da2caa9046582f79eed44692653abb53fe201bab82afab8cd3  ./data/lessons
 f2969d31b694eeb6ba668e5438c78d86751138dfcf20b7796693afa406d8525f  ./data/lessons/u9.html
 ef82cea53ef4191296dbce403efa0680ca4a1a2a0a38ea8c5831acfc646f085c  ./data/linkage.json
 09083b7e8b689afa49f22f17783e87f3967cb2adc0730426f5acde9c0e052592  ./data/linkage_review.json
+ba6a1e314038e0f27adcb2980b8b8b6ebc6f38f6abe5ee2893ab427d12dffee3  ./data/no-domain-units-review.json
+0ce10e2ca292643ecac102fb7aa1cfa6079d004945b8563b42ea93f8b0fa8c2f  ./data/portfolio-framework.json
 1298c7283001c0d470730fc213c3799bc2ca293e653497cce7a72e46ed15efcc  ./data/quizzes.json
 266e506ecb6c58db12524e56331701f64a079c30c6d029d50e5df464ee6ddc06  ./data/rubric-legacy.json
 0c01551ea265eb6fe5f2de33cfb6d4705d50106937bb8a44aad0f07cd617ecc9  ./data/t2-scientific-review.json
 6f78811564bad03ca76146486d8ed8ca451560a3c447d2eef4ac228c8a766394  ./data/traceability.json
 8ffa885cd75fb5cdf9d4c72931f7f5202a1b7437af558bd6abd4eab0206f803b  ./data/unit-evidence.json
 1861a6a5bd494c108bf6801e3dabf71ec0dd4ac553476bbf6f50c897412d44d3  ./data/units.json
-79861f7da9de03a65d8d931583a53d6d98afbe96b708f0e3ac55807379aa949a  ./docs/approval-status.md
+c11796da4c1b79d64d550176437eb636d1784b4b38eaacaf9574c1a9e05dceb4  ./docs/approval-status.md
 618f50a1ffe2d760b85d86755ad0ddafbc233db1e94b5f8c25f6842f0db6ba30  ./docs/assessment-answer-keys.md
 38c41978b3f25527fea5ecd9d0e91cb5d993a9158ea403f1e46e6d88a540b2e3  ./docs/assessment-system-design.md
 39a907c4ab9f0b41d7e0bcc8ae45cf78ec43f78a47cd3a0e571b5ad6ac4efab5  ./docs/assessment-tasks.md
@@ -93,6 +97,7 @@ f39f2e33f64663298a5fb18d5d0f45ffc40b993f611ad95b943bc3e7cae8939d  ./docs/gap-c67
 213a9b43182d821c6cbc779e4b206943db6d32f0609a8d2212ee4f7290fd54f4  ./docs/labs-review.md
 fe9075281755f762ca79d184c4162a9fa2d4097fd68bf732e71d30a15eca12b2  ./docs/linkage-matrix.md
 d74b6f0a5be24405480f40b7bfc3d386b7ba3d5c87d1893771278f599e99267d  ./docs/linkage-review-p4.md
+b104b06d8c6056bf48a794b58753d3d60b4886ee13d724809fa764ddbd29959a  ./docs/p7a-decisions-review.md
 cc78cffe9bd2a0021151827cc44f9fbf6304353d45306423b93c46d9dfc9d7a3  ./docs/t2-scientific-review.md
 3690a793ba6e6d72e3e1e2ba96801b4179ee3e3a4da87402d42e68e3bd5dc537  ./docs/traceability-matrix.md
 a2a58b0394426c442e69d5a6a15c3dc291265b470e5c872cd5eb29b68b458b6c  ./docs/unit-evidence.md
@@ -103,7 +108,7 @@ f0235d7cae6370297a12d02b491d550101c134e76060839954e50597951713b3  ./site/core.cs
 80e29d861ff4370137db845887efe1faf2ed8da21ff61b62ab51aaf387500d7b  ./site/index.html
 c61d07502036f89fbffc6ae668641c3a71031ada680e6ffd89d9d9acb58e0dfe  ./site/sw.js
 a95cab253ce0d538f98d8836882fcd7f934319a36d82ff1180b9712c6d0f5fcf  ./tests/calc_equivalence.js
-5d65651b0a2570811d2248ec2d4aa31be6b73a4e0522dec55f86f9ff6a1ff4e8  ./tests/verify.js
+c73b1a6c99430ca0ee109bbf829b0bec16ce68a8d73fbf67b13102114fc44743  ./tests/verify.js
 d5f3cf534b7814aac70e735d6c784100e7332f9937415d09ded6e96baeb65f3b  ./tools/build_answer_keys.py
 aa05debe4324b65ce5c43bf6473c9bc97550e9ded2a9df5c89a3f5444a8c8f70  ./tools/build_assessment_framework.py
 a847308be870a7de90b657117d8c59720e6ead76ad014d01963ea02cfa85a645  ./tools/build_assessment_tasks.py

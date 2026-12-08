@@ -282,5 +282,66 @@ check("P7 references: >=10 verified sources, each with citation & classification
   refs.references.every(r => r.verified === true && r.details && r.classification) &&
   refs.references.some(r => r.id === "REF-01" && r.classification === "professional_recommendation"));
 
+/* ---- P7a additions ---- */
+const epa = JSON.parse(fs.readFileSync(path.join(DATA, "epa-definitions.json"), "utf8"));
+const amee8 = ["activity_spec_ar","boundaries_ar","supervision_levels_ar","decision_information_ar","riche_behaviors_ar","references"];
+check("P7a EPAs: exactly 7, each with AMEE-140 components, 5-level supervision scale, RICH behaviors, PC mapping with justified secondary evidence",
+  epa.epas.length === 7 &&
+  epa.epas.every(e => e.id && e.title_ar && e.activity_rationale_ar &&
+    amee8.every(k => e.amee140 && e.amee140[k]) &&
+    Object.keys(e.amee140.supervision_levels_ar).length === 5 &&
+    e.amee140.riche_behaviors_ar.length === 5 &&
+    e.primary_pcs.length >= 1 && e.level_expectations &&
+    Object.keys(e.level_expectations).length === 5) &&
+  epa.epas.filter(e => e.secondary_pcs.length > 0).every(e => e.secondary_pcs.every(s => s.justification_ar)));
+
+const ndr = JSON.parse(fs.readFileSync(path.join(DATA, "no-domain-units-review.json"), "utf8"));
+check("P7a 26-unit review: all 26 reviewed individually, each with objective read + classification + action, U55 mismatch flagged",
+  ndr.unit_reviews.length === 26 &&
+  ndr.unit_reviews.every(u => u.objective_read && u.classification && u.action && u.status) &&
+  ndr.unit_reviews.some(u => u.unit_id === 55 && u.classification === "applied_candidate_instrument_mismatch") &&
+  ndr.findings_summary.total === 26);
+
+const gi = JSON.parse(fs.readFileSync(path.join(DATA, "gap-instruments-p7a.json"), "utf8"));
+check("P7a gap instruments: PC-4 T2 task with synthetic data + key, PC-5 appraisal instrument (9 criteria), PC-6 SitRep rubric domain (4 levels)",
+  gi.pc4_independent_task_draft.type === "T2_independent_performance" &&
+  gi.pc4_independent_task_draft.weekly_surveillance_data.weeks.length === 4 &&
+  gi.pc4_independent_task_draft.marking.pass_rule.critical_error_non_compensable === true &&
+  Object.keys(gi.pc5_critical_appraisal_instrument_draft.appraisal_criteria).length === 9 &&
+  gi.pc6_sitrep_decision_audience_domain.levels &&
+  Object.keys(gi.pc6_sitrep_decision_audience_domain.levels).length === 4);
+
+const pf = JSON.parse(fs.readFileSync(path.join(DATA, "portfolio-framework.json"), "utf8"));
+check("P7a portfolio framework: timeline + growth checkpoints + derived profile + Kane IUA decision log with defensibility checklist",
+  pf.schema && pf.schema.learner_portfolio &&
+  pf.schema.learner_portfolio.evidence_timeline &&
+  pf.schema.learner_portfolio.growth_checkpoints &&
+  pf.schema.learner_portfolio.competency_profile.type === "derived" &&
+  pf.schema.learner_portfolio.decision_log &&
+  pf.schema.learner_portfolio.decision_log.item.iua.scoring_evidence &&
+  pf.rules_ar.length >= 4);
+
+check("P7a decisions review doc exists & covers all 8 decisions",
+  fs.existsSync(path.join(ROOT, "docs", "p7a-decisions-review.md")) &&
+  [1,2,3,4,5,6,7,8].every(n =>
+    fs.readFileSync(path.join(ROOT, "docs", "p7a-decisions-review.md"), "utf8").includes(`\u0627\u0644\u0642\u0631\u0627\u0631 ${n}:`)));
+
+check("P7a PC-4 answer key internally consistent (computed re-verification)",
+  (() => {
+    const k = gi.pc4_independent_task_draft.answer_key, d = gi.pc4_independent_task_draft.weekly_surveillance_data;
+    for (const region of Object.keys(d.reported_cases)) {
+      for (let i = 0; i < d.weeks.length; i++) {
+        const cases = d.reported_cases[region][i];
+        const deaths = d.reported_deaths[region][i];
+        const stated = k.cfr_pct_weekly[region][i];
+        const calc = cases > 0 ? +(deaths/cases*100).toFixed(2) : null;
+        if (!(stated === null ? calc === null : Math.abs(stated - calc) < 0.01)) return false;
+        const rc = k.reporting_completeness_pct[region][i];
+        if (rc !== +(d.chw_reports_received[region][i]/4*100).toFixed(1)) return false;
+      }
+    }
+    return true;
+  })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
