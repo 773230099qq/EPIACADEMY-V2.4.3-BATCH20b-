@@ -1,0 +1,28 @@
+{
+	"meta": {
+		"phase": "P9b",
+		"status": "design_decision_D_next_cycle_only",
+		"generated_at": "2026-01-05T00:00:00Z",
+		"engine_version": "p9b-engine-1.0",
+		"standards_version": "p9b-standards-2.0"
+	},
+	"calibration": {
+		"distribution": {
+			"n": 165,
+			"min": 0,
+			"p25": 1,
+			"median": 1,
+			"p75": 1,
+			"max": 1
+		},
+		"proposed_threshold": 1,
+		"method_ar": "العتبة المقترحة = وسيط التوزيع الفعلي لدرجات الجودة (165 عنصراً) مع سقف أدنى 0.75، مقرّبة إلى 0.05 — قرارات تصميمية [D] تُعاير دورياً",
+		"proven_ar": "غير مثبتة علمياً — تُعاد المعايرة كل دورة تقييم",
+		"effective_ar": "معايرة [D] لدورة إعادة التقييم التالية فقط — بلا أثر رجعي على أحكام P9 أو على بطاقات P9b الحالية",
+		"current_thresholds": {
+			"default": 0.75,
+			"IT-ASSESS": 0.8,
+			"IT-CALC": 0.8
+		}
+	}
+}

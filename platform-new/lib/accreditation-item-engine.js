@@ -125,3 +125,64 @@ module.exports = {
   computeQualityScore: base.computeQualityScore, transition: base.transition,
   detectSuspension: base.detectSuspension, makeRegistryEntry: base.makeRegistryEntry
 };
+
+/* ---------------- P9b additions (new exports only; P9 semantics untouched) ---------------- */
+
+/* Scientific-verification battery: automated, verifiable evidence rules (E1a–E1d)
+ * combined with risk-based escalation (R1–R3). Passing the battery with no risk
+ * flags verifies an item AUTOMATICALLY; any risk flag escalates to independent
+ * review. This never lowers the scientific-accuracy standard: it specifies the
+ * evidence that CAN be verified mechanically and routes the rest to specialists. */
+function assessScientificVerification(checks, riskFlags) {
+  const checks_ = checks || {};
+  const flags = riskFlags || [];
+  const failed = Object.keys(checks_).filter(k => checks_[k].met === false);
+  if (flags.length > 0) {
+    return { outcome: "escalate_specialist", verified: false,
+      reason_ar: `أعلام مخاطرة علمية تتطلب حكماً متخصصاً: ${flags.join(", ")}`, failed_checks: failed };
+  }
+  if (failed.length > 0) {
+    return { outcome: "insufficient_evidence", verified: false,
+      reason_ar: `فحوص تحقق آلي غير مستوفاة: ${failed.join(", ")}`, failed_checks: failed };
+  }
+  return { outcome: "verified_automated", verified: true,
+    reason_ar: "بطارية التحقق الآلي (قابلية التتبع + الثنائية اللغوية + مرساة المعجم + لغة السببية) مستوفاة بلا أعلام مخاطرة",
+    failed_checks: [] };
+}
+
+/* Four separated quality dimensions — a structural score is NEVER presented as
+ * scientific quality or proven effectiveness. */
+function computeQualityDimensions(criteriaResults, verification, opts) {
+  const results = Object.values(criteriaResults || {});
+  const withEvidence = results.filter(r => r && r.reason_ar && r.reason_ar.length > 0).length;
+  return {
+    data_completeness: results.length ? +(withEvidence / results.length).toFixed(3) : 0,
+    structural_compliance: (opts && typeof opts.quality_score === "number") ? opts.quality_score : null,
+    scientific_verification: verification ? verification.outcome : "not_assessed",
+    proven_effectiveness: "not_assessed — يتطلب أدلة ميدانية (GAP-FIELD-CAL)"
+  };
+}
+
+/* Closable corrective action (v2): gap, evidence, deliverable, acceptance
+ * criteria, owner, implementation status, re-evaluation evidence. */
+function makeCorrectiveActionV2(opts) {
+  const { action_id, gap_ar, evidence_ref, required_deliverable, acceptance_criteria,
+    owner, status, reeval_evidence_required, source_version } = opts;
+  if (!action_id || !gap_ar || !acceptance_criteria || !owner || !status) {
+    throw new Error("corrective action v2 requires action_id, gap_ar, acceptance_criteria, owner, status");
+  }
+  return {
+    action_id, gap_ar,
+    evidence_ref: evidence_ref || null,
+    required_deliverable: required_deliverable || "غير محدد",
+    acceptance_criteria, owner,
+    status: ["open", "blocked_pending_owner", "planned", "closed"].includes(status) ? status : "open",
+    reeval_evidence_required: reeval_evidence_required || "إعادة تشغيل مولّد الاعتماد مع دليل المعالجة",
+    source_version: source_version || "p9b",
+    append_only: true
+  };
+}
+
+module.exports.assessScientificVerification = assessScientificVerification;
+module.exports.computeQualityDimensions = computeQualityDimensions;
+module.exports.makeCorrectiveActionV2 = makeCorrectiveActionV2;

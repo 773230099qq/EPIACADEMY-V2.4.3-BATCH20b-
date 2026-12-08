@@ -1,0 +1,178 @@
+{
+	"meta": {
+		"phase": "P9b",
+		"status": "verification_plan_v1",
+		"version": "calc-verification-plan-1.0",
+		"purpose_ar": "خطة تحقق مستقلة للحاسبات الأربع عشرة تتجاوز نجاح اختبارات JavaScript: توثّق الصيغة، افتراضات الاستخدام، الحالات الحدية، مواصفة الاختبار المرجعي المستقل، ومعيار القبول لكل حاسبة. نجاح الفحوص البرمجية دليل لازم غير كافٍ — الصلاحية الإحصائية تثبت بمراجع مستقلة منفذة لا بمرور الاختبارات.",
+		"status_semantics_ar": "executed_p7d_hand_derived: قيم مرجعية مشتقة يدوياً بصيغ مغلقة نُفذت فعلياً في tests/test_stats_p7d.js (14/14) خلال P7d — تحقق مستقل محدود النطاق (الطبقة lib/stats-ci.js والترقيات المسماة) وليس تدقيقاً خارجياً شاملاً. planned: لم يُنفذ بعد — لا ادعاء تنفيذ إطلاقاً.",
+		"acceptance_policy_ar": "معيار قبول موحد: تطابق القيم المرجعية المستقلة حتى 6 خانات عشرية (أو حسب دقة الطريقة)، تغطية الحالات الحدية المذكورة، وتوثيق القيود المنهجية في كل مخرج. لا تُعلَم حاسبة Validated قبل تنفيذ بند الحالة الخاص بها فعلياً.",
+		"change_log": [
+			{
+				"date": "2026-01-05",
+				"change_ar": "إنشاء الخطة ضمن P9b استجابةً لتوجيه: خطة تحقق مستقلة للحاسبات الـ14 (صيغ، افتراضات، حالات حدية، اختبارات مرجعية مستقلة) — نجاح اختبارات JS غير كافٍ."
+			}
+		]
+	},
+	"entries": [
+		{
+			"calculator_id": "risk_ratio",
+			"formula_ar": "RR = (a/(a+b)) / (c/(c+d))؛ CI لوغاريتمي (Katz): SE(lnRR) = sqrt(1/a − 1/(a+b) + 1/c − 1/(c+d))",
+			"assumptions_ar": "أفراد مستقلون، مجموعات مغلقة خلال فترة المتابعة، مخاطر ثابتة ضمن كل مجموعة، خلايا متوقعة غير صفرية (تصحيح Haldane-Anscombe عند الصفر مع وسماً).",
+			"edge_cases_ar": "خلايا صفرية → تصحيح +0.5 للخلايا الأربعة مع وسملة؛ RR=0 عند b=0 أو d=0 غير معرّف → رسالة حدية.",
+			"independent_reference_spec_ar": "جدول 2×2 (a=30,b=70,c=15,d=85): RR=2.0، SE=sqrt(0.08)، CI95=[1.148866, 3.481694] — مشتق يدوياً.",
+			"acceptance_criteria_ar": "تطابق RR وحدود CI حتى 6 خانات عشرية مع المشتق اليدوي؛ وسملة التصحيح تظهر في المخرج.",
+			"status": "executed_p7d_hand_derived",
+			"evidence_ref": "tests/test_stats_p7d.js + data/calculators-p7d-ci-upgrades.json (rr_ci)",
+			"ui_integration_note_ar": "الصيغة الأساسية في الحاسبة التراثية صحيحة (تدقيق P7c)؛ CI متاح عبر lib/stats-ci.js كأداة مسماة مع الحفاظ على الأداة التراثية كما هي."
+		},
+		{
+			"calculator_id": "odds_ratio",
+			"formula_ar": "OR = (a·d)/(b·c)؛ CI (Woolf): SE(lnOR) = sqrt(1/a+1/b+1/c+1/d)",
+			"assumptions_ar": "عينات مستقلة (أو أخذ عينات تراكمي)، OR تقريب جيد للـRR عند ندرة النواتج، خلايا غير صفرية (تصحيح عند الصفر مع وسماً).",
+			"edge_cases_ar": "خلية صفرية → تصحيح Haldane-Anscombe +0.5 للخلايا الأربعة؛ تحذير صفر الخلية الأصلي يظهر؛ OR=∞ عند c=0 أو b=0.",
+			"independent_reference_spec_ar": "المرجع المنفذ: OR=4/9 مع SE=5/12 وCI95=[0.196401, 1.005753] — مشتق يدوياً ومنفذ في tests/test_stats_p7d.js.",
+			"acceptance_criteria_ar": "تطابق OR وحدود CI حتى 6 خانات مع المشتق اليدوي المنفذ.",
+			"status": "executed_p7d_hand_derived",
+			"evidence_ref": "tests/test_stats_p7d.js + data/calculators-p7d-ci-upgrades.json (or_ci)",
+			"ui_integration_note_ar": "الحاسبة التراثية تحمل تحذير خلية الصفر الأصلي (نقطة قوة موثقة في التدقيق)؛ CI عبر lib/stats-ci.js."
+		},
+		{
+			"calculator_id": "proportion_ci",
+			"formula_ar": "Wilson score interval للنسبة p̂=x/n؛ يُقدَّم بجانب Wald التراثي دون استبداله",
+			"assumptions_ar": "عينة عشوائية مستقلة، n كبير كفاية للاستدلال الطبيعي؛ Wilson مُقيَّد تحليلياً في [0,1].",
+			"edge_cases_ar": "x=0 → الحد الأدنى 0 بالضبط؛ x=n → الحد الأعلى 1؛ n صغيرة → Wilson يبقى محافظاً حيث يشوّه Wald بالقص.",
+			"independent_reference_spec_ar": "x=15, n=100: Wilson95=[0.093059, 0.232837] يختلف عن Wald ويطابق الحل المغلق — مشتق يدوياً.",
+			"acceptance_criteria_ar": "تطابق حدود Wilson حتى 6 خانات؛ سلوك حدّي صحيح عند x=0 وx=n.",
+			"status": "executed_p7d_hand_derived",
+			"evidence_ref": "tests/test_stats_p7d.js + data/calculators-p7d-ci-upgrades.json (wilson_proportion_ci)",
+			"ui_integration_note_ar": "Wald التراثي بقيدين موثقين (تدقيق P7c: تشويه القص)؛ Wilson متاح كأداة مسماة دون إزالة القديم (قاعدة عدم الحذف)."
+		},
+		{
+			"calculator_id": "sample_size_proportion",
+			"formula_ar": "n0 = z²·p(1−p)/d²؛ ثم DEFF ثم FPC: n = n0·DEFF / (1 + (n0·DEFF−1)/N)",
+			"assumptions_ar": "تقدير مسبق p، دقة مطلقة d، ترتيب التصميم: DEFF بعد العينة البسيطة ثم FPC (قرار تصميمي مصنف [D]).",
+			"edge_cases_ar": "d<0.02 → تحذير عملي؛ N كبير → FPC≈1؛ DEFF افتراضي 1.0 معلن كافتراض لا ادعاء.",
+			"independent_reference_spec_ar": "سلسلة مشتقة يدوياً: 385 → (DEFF=1.5) 577 → (FPC N=1000) 448.",
+			"acceptance_criteria_ar": "تطابق السلسلة الثلاثية حتى 6 خانات؛ ظهور التحذيرات المعلنة.",
+			"status": "executed_p7d_hand_derived",
+			"evidence_ref": "tests/test_stats_p7d.js + data/calculators-p7d-ci-upgrades.json (sample_size_design)",
+			"ui_integration_note_ar": "الحاسبة التراثية بلا DEFF (تدقيق P7c)؛ طبقة التصميم متاحة كأداة مسماة p7d."
+		},
+		{
+			"calculator_id": "diagnostic_accuracy",
+			"formula_ar": "Sensitivity=a/(a+c)، Specificity=d/(b+d)، PPV=a/(a+b)، NPV=d/(c+d)؛ LR+=Sens/(1−Spec)، LR−=(1−Sens)/Spec مع حراس خلية الصفر",
+			"assumptions_ar": "مرجع تشخيصي ذهبي صالح، عينة متقاطعة مستقلة؛ PPV/NPV تعتمد على الانتشار (مفارقة الانتشار).",
+			"edge_cases_ar": "Spec=1 → LR+=∞ (رسالة حدية)؛ Sens=1 → LR−=0؛ خلايا صفرية → حراس معلنون.",
+			"independent_reference_spec_ar": "Sens=0.9, Spec=0.75: LR+=3.6، LR−=0.133333؛ ومثال مرجعي LR 4.5/0.125 المنفذ (Sens=0.9, Spec=0.8) — مشتق يدوياً.",
+			"acceptance_criteria_ar": "تطابق LR+/LR− حتى 6 خانات وسلوك حدي صحيح عند القيم القصوى.",
+			"status": "executed_p7d_hand_derived",
+			"evidence_ref": "tests/test_stats_p7d.js + data/calculators-p7d-ci-upgrades.json (likelihood_ratios)",
+			"ui_integration_note_ar": "تدقيق P7c: الحاسبة التراثية صيغها صحيحة مع نصيحة جيدة؛ LRs كأداة مسماة."
+		},
+		{
+			"calculator_id": "vaccine_efficacy",
+			"formula_ar": "VE = 1 − RR؛ CI من حدود RR: [1−RR_upper, 1−RR_lower]",
+			"assumptions_ar": "مجموعات مستقلة (ملقّح/غير ملقّح)، متابعة كاملة، خلايا غير صفرية (تصحيح مع وسماً).",
+			"edge_cases_ar": "VE سالب (فعالية سلبية) → حارس معلن دون إخفاء النتيجة؛ RR=0 → VE=100%.",
+			"independent_reference_spec_ar": "RR=2.0 مثال: VE=0.5 وCI95=[0.129577, 0.712783] (من CI RR [1.148866, 3.481694]) — مشتق يدوياً.",
+			"acceptance_criteria_ar": "تطابق VE وحدود CI حتى 6 خانات؛ حارس السلبية يظهر دون قص النتيجة.",
+			"status": "executed_p7d_hand_derived",
+			"evidence_ref": "tests/test_stats_p7d.js + data/calculators-p7d-ci-upgrades.json (ve_ci)",
+			"ui_integration_note_ar": "الحاسبة التراثية بنقاط قوتها (حارس السلبية) كما هي؛ CI عبر lib/stats-ci.js."
+		},
+		{
+			"calculator_id": "standardized_rate",
+			"formula_ar": "المعدل المعياري المباشر = Σ(w_i · rate_i) بأوزان معيارية موحدة",
+			"assumptions_ar": "توزيع أعمار/طبقات مرجعي مناسب ومعلن، معدلات لكل طبقة مستقرة، أوزان مجموعها 1.",
+			"edge_cases_ar": "طبقة بمعدل غير معرّف (قاسم صفر) → استبعاد موثق أم رفض؟ يجب حسم السلوك وتوثيقه؛ حساسية النتيجة لاختيار المعيار يجب عرضها.",
+			"independent_reference_spec_ar": "حساب يدوي على معيار مرجعي معروف (مثل WHO standard) لسكان افتراضيين من طبقتين: قيمة مستهدفة تُشتق يدوياً قبل التنفيذ وتُقارن بها.",
+			"acceptance_criteria_ar": "تطابق القيمة المستهدفة؛ عرض الأوزان المستخدمة؛ سلوك موثق للطبقات غير المعرفة.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct_two_strata_limit)",
+			"ui_integration_note_ar": "تدقيق P7c: صحيح بحد طبقتين — يُقيد التحقق بنفس النطاق المعلن."
+		},
+		{
+			"calculator_id": "incidence_density",
+			"formula_ar": "كثافة الوبائية = الحالات الجديدة / شخص-زمن؛ ومعدل لكل 1000 = (الحالات/السكان)×1000",
+			"assumptions_ar": "شخص-زمن محسوب بدقة (دخول/خروج)، الحالات الجديدة فقط، السكان خطرة في المعدل الخام.",
+			"edge_cases_ar": "شخص-زمن صفر → رفض؛ خلط شخص-زمن مع سكان منتصف المدة يجب أن يُوسم صراحة؛ الأداتان مكررتان وظيفياً (موثق، لا يُحذف إحداهما).",
+			"independent_reference_spec_ar": "مثال يدوي: 5 حالات في 250 شخص-سنة = 0.02/شخص-سنة (20 لكل 1000 شخص-سنة)؛ مقابل معدل خام 5/1000×1000 لسكان 10,000.",
+			"acceptance_criteria_ar": "تطابق القيم اليدوية؛ وسملة واضحة لوحدة الشخص-زمن مقابل السكان؛ حالة التكرار الوظيفي تبقى موثقة.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (duplicate_templates_documented_not_removed)",
+			"ui_integration_note_ar": "التكرار الوظيفي موثق لا يُزال (قاعدة عدم الحذف) — التحقق يغطي الأداتين معاً."
+		},
+		{
+			"calculator_id": "cfr / attack_rate / prevalence",
+			"formula_ar": "CFR = وفيات/حالات مؤكدة؛ Attack rate = حالات/معرضين؛ Prevalence = حالات قائمة/سكان",
+			"assumptions_ar": "فترة زمنية محددة لكل مؤشر؛ CFR حساسة لاكتمال الاكتشاف والتأخر الزمني؛ Prevalence نقطة مقابل فترة.",
+			"edge_cases_ar": "حالات=0 → رفض؛ خلط CFR مع معدل الوفيات السكاني خطأ شائع يجب أن يُنصح عليه داخل المخرج.",
+			"independent_reference_spec_ar": "فاشية: 200 حالة، 10 وفيات → CFR=5%؛ هجوم: 50/400=12.5%؛ انتشار نقطة 250/10,000=2.5%.",
+			"acceptance_criteria_ar": "تطابق القيم اليدوية الثلاث وتمايز النصائح الإرشادية بين المؤشرات الثلاثة.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct)",
+			"ui_integration_note_ar": "قالب مجمّع لثلاثة مؤشرات — يتحقق كل مؤشر مستقلاً."
+		},
+		{
+			"calculator_id": "correlation",
+			"formula_ar": "بيرسون r = Σ(x−x̄)(y−ȳ)/√(Σ(x−x̄)²Σ(y−ȳ)²)؛ سبيرمان بمراتب متوسطة للروابط",
+			"assumptions_ar": "بيرسون: خطية، علاقة بيهوية-هيسلينغ، لا قيم شاذة مسيطرة؛ سبيرمان: علاقة رتيبة.",
+			"edge_cases_ar": "تباين صفري → غير معرف؛ الروابط → مراتب متوسطة؛ n صغيرة → CI غير مستقر؛ الارتباط ≠ سببية (خطأ حرج غير قابل للتعويض في التقييم المرتبط U55).",
+			"independent_reference_spec_ar": "مثال U55 المنفذ في P7b: بيرسون 0.7746 وسبيرمان 0.75 (مع روابط) — إعادة حساب برنامجية في المولّد؛ يُشترط مشتق يدوي موثق أيضاً.",
+			"acceptance_criteria_ar": "تطابق r والرتب حتى 4 خانات؛ تحذير السببية حاضر دائماً.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct_assumptions_added_p7c) + data/units.json U55",
+			"ui_integration_note_ar": "أُضيفت الافتراضات في P7c؛ المشتق اليدوي المستقل بقيت خطته هنا فقط — لم يُنفذ بند الاشتقاق اليدوي الموثق."
+		},
+		{
+			"calculator_id": "central_tendency",
+			"formula_ar": "الوسط، الوسيط، المنوال؛ الوسيط بترتيب القيم واتخاذ القيمة الوسطى أو متوسط الاثنتين",
+			"assumptions_ar": "بيانات رقمية نظيفة (معالجة القيم المفقودة يجب توثيقها)؛ اختيار المقياس حسب شكل التوزيع.",
+			"edge_cases_ar": "n=0 → رفض؛ قيم شاذة → يُنصح بالوسيط؛ توزيع ثنائي المنوال → عرض المنوالين.",
+			"independent_reference_spec_ar": "مجموعة مرجعية {2,4,4,4,5,5,7,9}: وسط=5، وسيط=4.5، منوال=4 — اشتقاق يدوي.",
+			"acceptance_criteria_ar": "تطابق المقاييس الثلاثة على المجموعة المرجعية والسلوك الحدي لـn=1.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct)",
+			"ui_integration_note_ar": "صيغ بسيطة منخفضة المخاطرة — تنفيذ التحقق بقى في الخطة لا في الادعاء."
+		},
+		{
+			"calculator_id": "bayes_posterior",
+			"formula_ar": "الاحتمال البعدي = (Sens·Prior)/((Sens·Prior)+((1−Spec)·(1−Prior)))",
+			"assumptions_ar": "ثبات الحساسية والنوعية عبر السياقات (افتراض معلن في P7c)، انتشار مستقل، احتمال مسبق معلن.",
+			"edge_cases_ar": "Prior=0 أو 1 → بعدي 0 أو 1؛ Sens=0 → البعدي=0 مهما كان المسبق؛ تجنب تفسير البعدي كاحتمال إصابة مستقبلية.",
+			"independent_reference_spec_ar": "Prior=1%, Sens=90%, Spec=95%: بعدي = (0.9·0.01)/((0.9·0.01)+(0.05·0.99)) = 0.009/0.0585 ≈ 15.38% — متوافق مع مثال PPV المعتمد في المنصة (15.4%) كمشتق يدوي.",
+			"acceptance_criteria_ar": "تطابق البعدي حتى 4 خانات مع المثال اليدوي وتفسير صحيح لتحول المسبق.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct_assumptions_added_p7c)",
+			"ui_integration_note_ar": "افتراضا الحساسية/النوعية الثابتين أضيفا في P7c — التحقق يثبت السلوك العددي فقط."
+		},
+		{
+			"calculator_id": "z_score",
+			"formula_ar": "z = (x−μ)/σ؛ من عينة: z=(x−x̄)/s",
+			"assumptions_ar": "توزيع مرجعي معلن (μ وσ سكانيان أو عينيان بوسم واضح)؛ تفسير ذيلي يتطلب افتراض الشكل.",
+			"edge_cases_ar": "σ=0 → رفض؛ قيمة خارج النطاق → z شديد مع وسملة؛ لا خلط بين σ السكانية وs العينية.",
+			"independent_reference_spec_ar": "x=130، μ=100، σ=15 → z=2.0؛ ومن عينة {10,12,14,16,18}: x̄=14, s=√10, z(18)=4/√10≈1.2649 — اشتقاق يدوي.",
+			"acceptance_criteria_ar": "تطابق z حتى 4 خانات للحالتين السكانية والعينية ورفض σ=0.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct)",
+			"ui_integration_note_ar": "منخفضة المخاطرة — بند الاشتقاق اليدوي في الخطة."
+		},
+		{
+			"calculator_id": "anova_oneway",
+			"formula_ar": "F = MS_between/MS_within من مجموع المربعات بين وداخل المجموعات",
+			"assumptions_ar": "استقلال الملاحظات، اعتدالية البواقي لكل مجموعة، تجانس التباين (أضيفت في P7c)؛ حجم مجموعة ≥2.",
+			"edge_cases_ar": "مجموعة واحدة → رفض؛ تباين صفري داخل مجموعة → سلوك حدّي موثق؛ نتيجة دالّة لا تحدد أي مجموعة (يحتاج اختبارات بعدية خارج النطاق).",
+			"independent_reference_spec_ar": "ثلاث مجموعات بقيم مرجعية يدوية {2,4,6},{3,5,7},{8,10,12}: SS_between=54, SS_within=8, F=(54/2)/(8/6)=20.25 — اشتقاق يدوي.",
+			"acceptance_criteria_ar": "تطابق F حتى 4 خانات مع الاشتقاق اليدوي وعرض الافتراضات الثلاثة.",
+			"status": "planned",
+			"evidence_ref": "data/calculators-audit-p7c.json (correct_assumptions_added_p7c)",
+			"ui_integration_note_ar": "أعلى الحاسبات المخططة مخاطرة إحصائياً (افتراضات) — أولوية في التنفيذ عند معالجة الخطة."
+		}
+	],
+	"summary": {
+		"total": 14,
+		"executed_p7d_hand_derived": 6,
+		"planned": 8,
+		"note_ar": "الحالة المصنفة هنا هي مرجع قرار K-E1 في معايير p9b: الست المنفذة → Validated بسقف المجال؛ الثماني المخططة → Under Review إلى مراجعة مستقلة حتى تنفيذ بنودها بنداً بنداً. لا يُرفع أي بند من planned إلى executed إلا بدليل تنفيذ فعلي مضاف إلى الاختبارات."
+	}
+}

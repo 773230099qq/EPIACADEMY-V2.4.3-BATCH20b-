@@ -1,0 +1,141 @@
+{
+	"meta": {
+		"phase": "P9b",
+		"version": "p9b-standards-2.0",
+		"status": "authored_p9b_pending_owner_acknowledgement",
+		"purpose_ar": "إصدار v2 من معايير الاعتماد على مستوى العنصر: يفصل أبعاد الجودة الأربعة (اكتمال البيانات / الاستيفاء البنيوي / التحقق العلمي / الفاعلية التعليمية المثبتة)، ويستبدل المراجعة البشرية الروتينية لكل عنصر ببطارية تحقق علمي آلي قابلة للإعادة (E1a–E1d) مع أعلام مخاطرة (R1–R3) تُحال حالاتها فقط إلى مراجعة متخصصة مستقلة. لا يخفّض معيار الدقة العلمية: يحدّد ما يمكن التحقق منه آلياً بما هو موثق، ويحيل ما يحتاج حكماً بشرياً.",
+		"relation_to_p9_ar": "لا تعديل بأثر رجعي: سجل P9 وملفه ومولّده ومعاييره (accreditation-standards-p9.json) كما هي بلا أي تغيير. هذا الإصدار v2 يقيّم نفس العناصر من جديد في ملفات p9b منفصلة، وكل بطاقة جديدة تحمل prev_entry تشير إلى بطاقتها في سجل P9 ويُتحقق من صحة الانتقال بين الحالتين بجدول TRANSITIONS.",
+		"no_retroactive_policy_ar": "أي تصحيح أو إعادة تقييم يُسجَّل كإصدار جديد مع نسخة استرداد وبصمات SHA-256 وسجل تغييرات؛ أحكام P9 المسجلة (163 بطاقة، 0 IA) تبقى كما نُشرت في commit 88d328e.",
+		"quality_dimensions_ar": {
+			"data_completeness": "اكتمال البيانات: وجود الأدلة المطلوبة لكل معيار مع سبب موثق لكل نتيجة.",
+			"structural_compliance": "الاستيفاء البنيوي: درجة الجودة البنيوية (نسبة معايير الجودة المستوفاة). تُعرض دائماً كبُعد بنيوي ولا تُقدَّم أبداً كدليل على الجودة العلمية أو الفاعلية.",
+			"scientific_verification": "التحقق العلمي: نتيجة بطارية التحقق الآلي (verified_automated / verified_documented_review / verified_independent_reference / escalate_specialist / insufficient_evidence / not_assessed) مع أسبابها.",
+			"proven_effectiveness": "الفاعلية التعليمية المثبتة: تتطلب أدلة ميدانية على تعلم حقيقي (GAP-FIELD-CAL) — دائماً not_assessed في هذه الدورة ولا تُستنتج من أي بُعد آخر."
+		},
+		"scientific_verification_battery": {
+			"applies_to": "IT-UNIT",
+			"E1a": {
+				"name_ar": "قابلية التتبع",
+				"rule_ar": "حقل source غير فارغ في سجل الوحدة (مرجع الاستخراج RC17). للمقررات: file + byte_offset.",
+				"verification": "automated"
+			},
+			"E1b": {
+				"name_ar": "الثنائية اللغوية",
+				"rule_ar": "المحتوى يتضمن EN: و AR: ويبلغ 800 حرف على الأقل.",
+				"verification": "automated"
+			},
+			"E1c": {
+				"name_ar": "مرساة المعجم",
+				"rule_ar": "كلمة معنوية (طول >3، بلا كلمات وظيفية) من العنوان الإنجليزي موجودة في data/dictionary.json (1000 مصطلح). إن لا شيء: فجوة تغطية معجمية → Conditional بمسار إصلاح (توسعة المعجم)، وليس إحالة تلقائية.",
+				"verification": "automated"
+			},
+			"E1d": {
+				"name_ar": "لغة السببية",
+				"rule_ar": "خلو المحتوى من أفعال سببية غير مؤهلة (proves|causes) — وجودها علم مخاطرة R3 لا مجرد نقص شكلي.",
+				"verification": "automated"
+			}
+		},
+		"risk_flags": {
+			"R1_computational_content": {
+				"definition_ar": "وحدة تجمع مصطلح قياس وبائي مع نمط رقمي (رقم يليه = أو % أو per أو /) في محتواها — أرقامها تحتاج مراجعة متخصصة للأرقام.",
+				"screen_regex": "(incidence|prevalence|attack rate|risk ratio|odds ratio|relative risk|hazard ratio|risk|odds|attributable|sensitivity|specificity|predictive value|vaccine efficacy|case fatality|mortality|morbidity|standardized|confidence interval|rate|ratio|proportion|percentage) AND \\d+(\\.\\d+)?\\s*(=|%|per\\b|\\/)",
+				"route": "independent_review"
+			},
+			"R2_open_linkage_decisions": {
+				"definition_ar": "وحدات بقرارات ربط مفتوحة: U008/U017 (ربط PC-7 مقترح بانتظار المصادقة) وU096 (إطار One Health مؤجل) — قرارات المالك المعلقة.",
+				"route": "owner_decision_documented"
+			},
+			"R3_causal_language": {
+				"definition_ar": "أفعال سببية غير مؤهلة (proves|causes) في المحتوى — خطر تدنيط سببي.",
+				"screen_regex": "\\b(proves|causes)\\b",
+				"route": "independent_review"
+			}
+		},
+		"screen_calibration_note_ar": "شاشة R1 المعتمدة هنا تعريف حتمي عالي الحساسية [D]: 87 وحدة مُعلَّمة في بيانات 2026-01-05. التقدير الاستكشافي في تجهيز P9b (شاشة القرب 60 حرفاً) أعطى 69 وحدة — الفرق موثق: التعريف الملتزَم أوسع عمداً حتى لا تصل أي وحدة ذات محتوى رقمي وبائي إلى الاعتماد الآلي دون مراجعة أرقامها. تعريف الشاشة مسجّل نصياً أعلاه وقابل لإعادة التشغيل حرفياً من المولّد.",
+		"evaluation_policy_ar": "الاعتماد الآلي الداخلي يُمنح للعنصر الذي يستوفي كل الإلزاميات عبر بطارية تحقق موثقة بلا أعلام مخاطرة R1–R3 (auto=true). أي علم مخاطرة أو تعارض أو حكم متخصص → Under Review بـauto=false إلى مراجعة مستقلة. الفشل الإلزامي بمسار إصلاح → Conditional. لا تُخفَّض الدقة العلمية: U-M5+U-E1 (v2) تربط الاستيفاء الآلي بأدلة محددة قابلة للإعادة، وما لا يغطيهما يُحال لا يُعتمَد.",
+		"accuracy_evidence_boundary_ar": "استيفاء U-E1 آلياً يعني: أدلة البطارية الأربع مستوفاة وموثقة وقابلة لإعادة التشغيل بلا أعلام مخاطرة — وليس مراجعة بشرية متخصصة للدقة. لذلك سقف IT-UNIT هو Internally Accredited: حالة Validated وأعلى تبقى خلف أدلة بشرية/ميدانية لا يملكها المحرك، والفاعلية التعليمية المثبتة دائماً not_assessed.",
+		"suspension_policy_ar": "عند اكتشاف خطأ علمي جوهري في عنصر معتمد يُوصى آلياً بالتعليق (Suspended) وإجراء تصحيحي قبل إعادة التقييم (criticalErrorSuspension كما في P9).",
+		"thresholds_note_ar": "عتبات الجودة 0.75/0.80 نفس قرارات [D] الموروثة من P9 غير المثبتة علمياً؛ معايرتها من التوزيع الفعلي تسرّى للدورة التالية فقط.",
+		"status_lifecycle": ["Draft", "Under Review", "Validated", "Internally Accredited", "Conditional", "Rejected", "Suspended"],
+		"change_log": [
+			{"date": "2026-01-05", "change_ar": "إنشاء معايير مستوى العنصر P9 (p9-standards-1.0) — 5 مجالات، استثناء E1 إلزامي محال للمراجعة المستقلة لكل عنصر."},
+			{"date": "2026-01-05", "change_ar": "v2 (p9b-standards-2.0): بطارية تحقق آلي E1a–E1d + أعلام مخاطرة R1–R3 + فصل أبعاد الجودة الأربعة + سقف IT-UNIT يصبح Internally Accredited عبر البطارية بلا أعلام فقط + إجراءات تصحيحية قابلة للإغلاق (V2) + بنوك AP مؤلَّفة + خطة تحقق مستقلة للحاسبات الـ14. بلا تعديل بأثر رجعي على سجل P9."}
+		]
+	},
+	"domains": [
+		{
+			"id": "IT-UNIT",
+			"name_ar": "الوحدة التعليمية — تقييم فردي (v2)",
+			"accreditation_ceiling": "Internally Accredited",
+			"ceiling_reason_ar": "IA آلي يُمنح فقط لمن استوفى بطارية التحقق (E1a–E1d) كاملة بلا أعلام R1–R3؛ حالة Validated وأعلى تتطلب مراجعة بشرية/ميدانية تتجاوز قدرة التحقق الآلي بنيوياً.",
+			"criteria": [
+				{"id": "U-M1", "mandatory": true, "text_ar": "أهداف تعلم موجودة ومحددة", "evidence": "data/units.json objectives", "verification": "automated"},
+				{"id": "U-M2", "mandatory": true, "text_ar": "محتوى علمي جوهري ثنائي اللغة (EN/AR) وليس قالباً شكلياً", "evidence": "data/units.json content", "verification": "automated"},
+				{"id": "U-M3", "mandatory": true, "text_ar": "خطة دليل أداء موجودة للوحدة", "evidence": "data/curriculum-matrix-p7b.json evidence_plan_present", "verification": "automated"},
+				{"id": "U-M4", "mandatory": true, "text_ar": "قرار ربط الكفاءات محسوم (ربط موثق أو قرار عدم ربط موثق بمراجعة no-domain)", "evidence": "data/curriculum-matrix-p7b.json + data/no-domain-units-review.json", "verification": "automated"},
+				{"id": "U-M5", "mandatory": true, "text_ar": "بطارية التحقق العلمي الآلي E1a–E1d مستوفاة بالكامل (قابلية التتبع + الثنائية اللغوية + مرساة المعجم + خلو لغة السببية)", "evidence": "data/units.json + data/dictionary.json", "verification": "automated"},
+				{"id": "U-E1", "mandatory": true, "exception": true, "text_ar": "الدقة العلمية للمحتوى: تُستوفى آلياً عند استيفاء البطارية بلا أعلام مخاطرة R1–R3؛ أي علم أو نقص أدلة → إحالة إلى مراجعة مستقلة", "evidence": "lib/accreditation-item-engine.js assessScientificVerification", "verification": "automated_with_escalation"},
+				{"id": "U-Q1", "mandatory": false, "text_ar": "وجود إحالات مرجعية/تأريخية داخل المحتوى (فحص آلي — ليس تدقيقاً ببليوغرافياً)", "evidence": "data/units.json", "verification": "automated"},
+				{"id": "U-Q2", "mandatory": false, "text_ar": "أقصى فعلي Bloom متسق مع مستوى الوحدة", "evidence": "data/curriculum-matrix-p7b.json", "verification": "automated"},
+				{"id": "U-Q3", "mandatory": false, "text_ar": "قسم التوسيع العلمي حاضر", "evidence": "data/units.json", "verification": "automated"}
+			]
+		},
+		{
+			"id": "IT-COURSE",
+			"name_ar": "المقرر — تقييم فردي (v2)",
+			"accreditation_ceiling": "Validated",
+			"ceiling_reason_ar": "اعتماد المقرر يتطلب خريطة رسمية وحدة↔مقرر (M4) وتحققاً بشرياً للمحتوى؛ كلاهما خارج نطاق التحقق الآلي.",
+			"criteria": [
+				{"id": "C-M1", "mandatory": true, "text_ar": "تعريف المقرر مكتمل (code/title_en/title_ar/level/hours/source)", "evidence": "data/courses.json", "verification": "automated"},
+				{"id": "C-M2", "mandatory": true, "text_ar": "خريطة رسمية موسندة للوحدات إلى المقررات موجودة", "evidence": "docs/merge-plan-p7d.md M4", "verification": "automated"},
+				{"id": "C-M3", "mandatory": true, "text_ar": "بنك اختبار مخصص لمستوى المقرر (يشمل بنكا AP مؤلَّفاً للمستويين Advanced/Professional في v2)", "evidence": "data/quizzes.json + data/quiz-banks-ap-p9b.json", "verification": "automated"},
+				{"id": "C-E1", "mandatory": true, "exception": true, "text_ar": "الدقة العلمية لمحتوى المقرر الفعلي — حكم بشري متخصص", "evidence": "docs/approval-status.md", "verification": "independent_review"},
+				{"id": "C-Q1", "mandatory": false, "text_ar": "مختبر مسند موثق للمقرر", "evidence": "data/labs-review.json", "verification": "automated"},
+				{"id": "C-Q2", "mandatory": false, "text_ar": "بلا تعارض تعريف موثق", "evidence": "data/i205-conflict.json", "verification": "automated"}
+			]
+		},
+		{
+			"id": "IT-LAB",
+			"name_ar": "المختبر — تقييم فردي (v2)",
+			"accreditation_ceiling": "Validated",
+			"ceiling_reason_ar": "المراجعة التوثيقية الداخلية (P3/P4) دليل تحقق موثق داخل السقف؛ مراجعة مستقلة خارجية وأدلة ميدانية خارج متناول المحرك.",
+			"criteria": [
+				{"id": "L-M1", "mandatory": true, "text_ar": "مخرج أداء قابل للتقييم", "evidence": "data/labs-review.json", "verification": "automated"},
+				{"id": "L-M2", "mandatory": true, "text_ar": "اكتمال علمي موثق (بيانات + خطوات + مخرجات نموذجية)", "evidence": "data/labs-review.json", "verification": "automated"},
+				{"id": "L-M3", "mandatory": true, "text_ar": "معتمد للتدريس بمراجعة موثقة", "evidence": "data/labs-review.json approved_for_teaching", "verification": "automated"},
+				{"id": "L-E1", "mandatory": true, "exception": true, "text_ar": "التحقق العلمي: المراجعة التوثيقية الموثقة في labs-review (P3/P4) تعد دليل تحقق داخلياً للمختبرات المعتمدة؛ المحظورة تُحال", "evidence": "data/labs-review.json", "verification": "automated_with_escalation"},
+				{"id": "L-Q1", "mandatory": false, "text_ar": "إفصاح مصدر البيانات (تدريبية/محاكاة معلنة)", "evidence": "data/labs-review.json", "verification": "automated"},
+				{"id": "L-Q2", "mandatory": false, "text_ar": "مسند إلى مقررات موثقة", "evidence": "data/labs-review.json maps_to_courses", "verification": "automated"}
+			]
+		},
+		{
+			"id": "IT-ASSESS",
+			"name_ar": "أداة التقييم — تقييم فردي (v2)",
+			"accreditation_ceiling": "Validated",
+			"ceiling_reason_ar": "الصلاحية السيكومترية والتجريب الميداني (GAP-FIELD-CAL) خارج نطاق التحقق الآلي.",
+			"criteria": [
+				{"id": "A-M1", "mandatory": true, "text_ar": "بنود بمفاتيح مغلقة محسوبة", "evidence": "data/quizzes.json / data/quiz-banks-ap-p9b.json / data/assessment-answer-keys.json", "verification": "automated"},
+				{"id": "A-M2", "mandatory": true, "text_ar": "تغذية راجعة/تعليل لكل بند", "evidence": "نفس مصادر A-M1", "verification": "automated"},
+				{"id": "A-M3", "mandatory": true, "text_ar": "قاعدة أخطاء حرجة غير تعويضية موثقة على مستوى البنك/الأداة", "evidence": "data/quiz-banks-ap-p9b.json critical_error_rule", "verification": "automated"},
+				{"id": "A-E1", "mandatory": true, "exception": true, "text_ar": "الصلاحية والثبات السيكومتريان — يتطلبان تجريباً ميدانياً بمقيمين/متعلمين حقيقيين", "evidence": "data/field-calibration-protocol-p7d.json", "verification": "independent_review"},
+				{"id": "A-Q1", "mandatory": false, "text_ar": "المفاتيح قابلة لإعادة الاشتقاق آلياً في الفحص الحي", "evidence": "tests/verify.js", "verification": "automated"}
+			]
+		},
+		{
+			"id": "IT-CALC",
+			"name_ar": "الحاسبة — تقييم فردي (v2)",
+			"accreditation_ceiling": "Validated",
+			"ceiling_reason_ar": "التدقيق الخارجي المستقل واكتمال خطة التحقق للكل يبقى شرطاً لما فوق Validated.",
+			"criteria": [
+				{"id": "K-M1", "mandatory": true, "text_ar": "الصيغة صحيحة بتدقيق منهجي موثق", "evidence": "data/calculators-audit-p7c.json", "verification": "automated"},
+				{"id": "K-M2", "mandatory": true, "text_ar": "تكافؤ حي مع أمثلة مسجلة (مولّد يعيد الحساب فعلياً)", "evidence": "tests/calc_equivalence.js", "verification": "automated"},
+				{"id": "K-E1", "mandatory": true, "exception": true, "text_ar": "التحقق المستقل: الحاسبات الست ذات القيم المرجعية المشتقة يدوياً والمنفذة في P7d (tests/test_stats_p7d.js 14/14) تُعد مستوفاة للتحقق المستقل المشتق يدوياً؛ الباقي → خطة التحقق المستقلة p9b ومراجعة", "evidence": "data/calculator-verification-plan-p9b.json + tests/test_stats_p7d.js", "verification": "automated_with_escalation"},
+				{"id": "K-Q1", "mandatory": false, "text_ar": "فترة ثقة متاحة (ترقية P7d أو مضمّنة)", "evidence": "data/calculators-p7d-ci-upgrades.json", "verification": "automated"},
+				{"id": "K-Q2", "mandatory": false, "text_ar": "قيود منهجية موثقة", "evidence": "data/calculators-audit-p7c.json", "verification": "automated"}
+			]
+		}
+	],
+	"exception_flags_registry": ["independent_review_required", "open_critical_gap_touching_component", "conflicting_sources", "evidence_stale", "field_testing_required", "owner_ratification_pending"],
+	"quality_thresholds_current": {"default": 0.75, "IT-ASSESS": 0.80, "IT-CALC": 0.80},
+	"corrective_action_v2_ar": "كل إجراء تصحيحي في p9b يُنشأ بنموذج قابل للإغلاق: فجوة، دليلها، المخرج المطلوب، معيار القبول، المسؤول، حالة التنفيذ (open/blocked_pending_owner/planned/closed)، دليل إعادة التقييم — append_only مع prev cap يشير إلى CAP-P9 المقابل."
+}

@@ -690,5 +690,59 @@ check("P9 dashboard + tests + I-205 conflict card exist",
   p9Items.cards.some(c => c.item_id === "I-205-CONFLICT" &&
     c.decision.status === "Conditional" && p9Items.meta.p8_reconciliation_note_ar.length > 50));
 
+
+/* ---------------- P9b: remediation & audit round ---------------- */
+const p9bStandards = JSON.parse(fs.readFileSync(path.join(DATA, "accreditation-standards-p9b.json"), "utf8"));
+const p9bItems = JSON.parse(fs.readFileSync(path.join(DATA, "accreditation-items-p9b.json"), "utf8"));
+const p9bCaps = JSON.parse(fs.readFileSync(path.join(DATA, "corrective-actions-p9b.json"), "utf8"));
+const p9bCal = JSON.parse(fs.readFileSync(path.join(DATA, "threshold-calibration-p9b.json"), "utf8"));
+const calcPlanP9b = JSON.parse(fs.readFileSync(path.join(DATA, "calculator-verification-plan-p9b.json"), "utf8"));
+const apBanksP9b = JSON.parse(fs.readFileSync(path.join(DATA, "quiz-banks-ap-p9b.json"), "utf8"));
+
+check("p9b standards v2 exist with 5 domains and IT-UNIT ceiling IA",
+  p9bStandards.meta.version === "p9b-standards-2.0" && p9bStandards.domains.length === 5 &&
+  p9bStandards.domains.find(d => d.id === "IT-UNIT").accreditation_ceiling === "Internally Accredited");
+check("p9b standards: battery E1a-E1d + risk flags R1-R3 + four quality dimensions documented",
+  ["E1a","E1b","E1c","E1d"].every(k => p9bStandards.meta.scientific_verification_battery[k]) &&
+  ["R1_computational_content","R3_causal_language"].every(k => p9bStandards.meta.risk_flags[k]) &&
+  !!p9bStandards.meta.quality_dimensions_ar);
+check("p9b standards: no-retroactive policy + thresholds [D] unchanged",
+  String(p9bStandards.meta.no_retroactive_policy_ar).length > 40 &&
+  JSON.stringify(p9bStandards.quality_thresholds_current) === '{"default":0.75,"IT-ASSESS":0.8,"IT-CALC":0.8}');
+check("p9b registry: 165 cards, prev-linked P9, zero invalid transitions",
+  p9bItems.cards.length === 165 && p9bItems.meta.prev_registry.linked_cards === 163 &&
+  p9bItems.meta.transitions.invalid === 0 && p9bItems.meta.status === "authored_p9b_pending_owner_acknowledgement");
+check("p9b IA automatic only on unflagged units",
+  p9bItems.meta.status_counts["Internally Accredited"] === 8 &&
+  p9bItems.cards.filter(c => c.decision.status === "Internally Accredited").every(c => c.item_type === "unit"));
+check("p9b calculators: 6 Validated / 8 Under Review matching plan 6 executed / 8 planned",
+  p9bItems.meta.by_type.calculator.status_counts["Validated"] === 6 &&
+  p9bItems.meta.by_type.calculator.status_counts["Under Review"] === 8 &&
+  calcPlanP9b.summary.executed_p7d_hand_derived === 6 && calcPlanP9b.summary.planned === 8);
+check("p9b AP banks authored and Under Review pending specialist review",
+  apBanksP9b.meta.status === "authored_p9b_pending_specialist_review" &&
+  p9bItems.cards.filter(c => c.item_id === "quiz-bank-AP-Advanced" || c.item_id === "quiz-bank-AP-Professional")
+    .every(c => c.decision.status === "Under Review"));
+check("p9b course reconciliation: 32 cards = 31 defined + I-205 conflict",
+  p9bItems.meta.by_type.course.total === 32 &&
+  p9bItems.meta.p9_reconciliation_note_ar.includes("31") &&
+  fs.existsSync(path.join(ROOT, "docs", "course-registry-reconciliation-p9b.md")));
+check("p9b CAPs V2 closable with owner/status routing and no silent closure",
+  p9bCaps.actions.every(a => a.action_id && a.gap_ar && a.acceptance_criteria && a.owner && a.status &&
+    a.status !== "closed") &&
+  p9bCaps.meta.status_counts.blocked_pending_owner > 0 && p9bCaps.meta.status_counts.planned > 0);
+check("p9b quality dimensions separated on every card (proven effectiveness never assessed)",
+  p9bItems.cards.every(c => c.quality_dimensions &&
+    typeof c.quality_dimensions.data_completeness === "number" &&
+    String(c.quality_dimensions.proven_effectiveness).startsWith("not_assessed")));
+check("p9b threshold calibration [D] next-cycle-only",
+  p9bCal.calibration.effective_ar.includes("\u062f\u0648\u0631\u0629") &&
+  typeof p9bCal.calibration.proposed_threshold === "number" &&
+  p9bCal.meta.status === "design_decision_D_next_cycle_only");
+check("p9b dashboard with separated dimension columns",
+  (() => { const t = fs.readFileSync(path.join(ROOT, "docs", "accreditation-items-dashboard-p9b.md"), "utf8");
+    return t.includes("\u0645\u062a\u0648\u0633\u0637 \u0627\u0643\u062a\u0645\u0627\u0644 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a") &&
+      t.includes("not_assessed") && t.includes("32 = 31"); })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

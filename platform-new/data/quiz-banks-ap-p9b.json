@@ -1,0 +1,164 @@
+{
+	"meta": {
+		"phase": "P9b",
+		"status": "authored_p9b_pending_specialist_review",
+		"version": "ap-quiz-banks-1.0",
+		"purpose_ar": "بنكا اختبارات معرفية للمستويين Advanced وProfessional لسد فجوة C-M3 المسجلة في P9 (بنوك غائبة لهذين المستويين). محتوى مؤلَّف حديثاً داخل P9b — ليس مُستخرجاً من مصدر تاريخي — ويبقى Under Review بانتظار مراجعة متخصصة مستقلة (علم independent_review_required).",
+		"authoring_note_ar": "كل بند: سؤال، 4 بدائل، مفتاح c (فهرس صحيح)، شرح ex يعلّل المفتاح ويرفض البدائل الجوهرية. قاعدة الأخطاء الحرجة على مستوى البنك غير تعويضية: خطأ حرج واحد يمنع الاجتياز مهما بلغت الدرجة الإجمالية.",
+		"critical_error_rule": {
+			"rule_ar": "قاعدة غير تعويضية على مستوى البنك: الخطأ الحرج المحدد لكل بند (critical_error_ar) يمنع الاجتياز بغض النظر عن الدرجة الكلية.",
+			"level_scope": "bank_level",
+			"basis_ar": "[P] توصية مهنية متسقة مع قاعدة الأخطاء الحرجة غير التعويضية المعتمدة في مهام T1/T2 ومفاتيح assessment-answer-keys.json (خطأ منهجي مانع للنجاح لا يُعوَّض بمجموع الدرجات)."
+		},
+		"items_per_bank": 5,
+		"change_log": [
+			{
+				"date": "2026-01-05",
+				"change_ar": "تأليف البنكين ضمن P9b — authored_p9b_pending_specialist_review؛ لا ادعاء صلاحية سيكومترية قبل التجريب الميداني (GAP-FIELD-CAL)."
+			}
+		]
+	},
+	"banks": [
+		{
+			"bank_id": "quiz-bank-AP-Advanced",
+			"level": "Advanced",
+			"title_ar": "بنك اختبارات المستوى المتقدم — تحليل الوبائيات وتفسيرها",
+			"maps_to_levels": [
+				"Advanced"
+			],
+			"items": [
+				{
+					"q": "A cohort study reports a crude risk ratio of 3.0. When stratified by age, both stratum-specific risk ratios are 1.2. What is the most appropriate interpretation?",
+					"a": [
+						"Effect modification by age — report the stratum-specific estimates separately",
+						"Strong positive confounding by age — report the adjusted estimate (≈1.2)",
+						"No confounding — the crude estimate is unbiased",
+						"Information bias — the crude estimate must be discarded"
+					],
+					"c": 1,
+					"critical_error_ar": "علاج الاختلاط (confounding) كتعديل أثر أو إهمال الفارق الجوهري بين الخام والمصنف",
+					"ex": "The stratum-specific estimates are homogeneous (both ≈1.2) but far from the crude 3.0, which is the classic pattern of confounding: the crude RR mixes the exposure effect with the age distribution difference. With similar stratum estimates you report the adjusted (pooled) estimate of about 1.2, not separate estimates (that is the effect-modification pathway) and you do not declare the crude estimate unbiased."
+				},
+				{
+					"q": "In a case-control study, OR = 2.5 with a 95% CI of 0.9–6.9. The correct interpretation is:",
+					"a": [
+						"The OR is biased because the interval crosses 1",
+						"There is a statistically significant positive association",
+						"The estimate is imprecise; the data are compatible with anywhere from a modest negative to a strong positive association",
+						"The true OR is exactly 1.0"
+					],
+					"c": 2,
+					"critical_error_ar": "قراءة فترة الثقة كصحة/خطأ للنقطة أو ادعاء الدلالة عند احتواء الفارق للعدد 1",
+					"ex": "A CI containing the null value (1) means the association is not statistically significant at the 0.05 level, but the point estimate 2.5 remains the best single estimate. The wide interval signals low precision (small sample), so the data are compatible with a range of effects. The CI does not make the estimate biased, does not prove significance, and does not fix the true value."
+				},
+				{
+					"q": "Population attributable fraction is computed when exposure prevalence (Pe) = 0.30 and RR = 2.0. Using PAF = Pe(RR−1) / [Pe(RR−1)+1], the PAF is closest to:",
+					"a": [
+						"20%",
+						"23%",
+						"30%",
+						"43%"
+					],
+					"c": 1,
+					"critical_error_ar": "استخدام RR بدل Pe(RR−1) في البسط أو الخلط بين PAF وAR% لدى المكشوفين",
+					"ex": "Pe(RR−1) = 0.30 × 1.0 = 0.30; denominator = 0.30 + 1 = 1.30; PAF = 0.30/1.30 ≈ 0.231, i.e. about 23% of cases in this population are attributable to the exposure. 30% would confuse the exposure prevalence (or risk among exposed) with the attributable fraction, and 43% arises from the erroneous form RR−1 divided without the Pe weighting."
+				},
+				{
+					"q": "Which design choice most directly controls confounding at the analysis stage (rather than the design stage)?",
+					"a": [
+						"Restriction of study eligibility criteria",
+						"Stratified analysis or regression adjustment",
+						"Matching in the selection of controls",
+						"Randomization of exposure"
+					],
+					"c": 1,
+					"critical_error_ar": "تصنيف التقنين أو المطابقة أو التوزيع العشوائي كتقنيات مرحلة التحليل",
+					"ex": "Restriction and matching act at the design stage (who enters or how comparison subjects are selected), and randomization controls both known and unknown confounders in experiments. Stratified analysis and regression models handle confounding after data collection, at the analysis stage — though they adjust only for measured confounders."
+				},
+				{
+					"q": "A screening test is applied to a population with prevalence 2%. Sensitivity = 90%, specificity = 95%. The positive predictive value is closest to:",
+					"a": [
+						"27%",
+						"50%",
+						"90%",
+						"95%"
+					],
+					"c": 0,
+					"critical_error_ar": "احتساب PPV دون مراعاة انخفاض الانتشار (مفارقة الانتشار) أو الخلط بين PPV والحساسية",
+					"ex": "Per 10,000 people: 200 diseased → 180 true positives; 9,800 healthy → 9,895... 0.95 specificity gives 491 false positives. PPV = 180/(180+491) ≈ 26.8% ≈ 27%. With low prevalence most positives are false positives, so PPV collapses far below sensitivity — this is the prevalence paradox, and it is why population-level screening decisions cannot be read off sensitivity alone."
+				}
+			]
+		},
+		{
+			"bank_id": "quiz-bank-AP-Professional",
+			"level": "Professional",
+			"title_ar": "بنك اختبارات المستوى المهني — إدارة البرامج والتحقيق والقيادة",
+			"maps_to_levels": [
+				"Professional"
+			],
+			"items": [
+				{
+					"q": "An epidemic curve shows a single sharp peak with all cases within one incubation period of exposure. The most appropriate interpretation is:",
+					"a": [
+						"A propagated (person-to-person) epidemic",
+						"A common point-source exposure",
+						"A continuous common-source outbreak",
+						"A data artifact of delayed reporting"
+					],
+					"c": 1,
+					"critical_error_ar": "تفسير منحنى وبائي  دون أساس زمن احتضان أو وصف النمط خطأً كانتشار من شخص لشخص",
+					"ex": "One sharp peak with cases clustered within a single incubation period after a common exposure is the signature of a point-source outbreak. A propagated curve shows successive waves separated by roughly one incubation period, and a continuous common source produces a plateau rather than a single peak. Before discarding the pattern as a reporting artifact you must check the case ascertainment and dates at source."
+				},
+				{
+					"q": "In evaluating a surveillance system, which attribute measures the proportion of reported cases that actually have the condition under surveillance?",
+					"a": [
+						"Timeliness",
+						"Positive predictive value (PPV)",
+						"Representativeness",
+						"Acceptability"
+					],
+					"c": 1,
+					"critical_error_ar": "الخلط بين سمات نظام الترصد (CDC Updated Guidelines) واستخدام حساسية الفرد بدل PPV النظام",
+					"ex": "Under the CDC Updated Guidelines for Evaluating Public Health Surveillance Systems, PPV is the attribute capturing the proportion of reported cases that truly meet the case definition, and it directly reflects the burden of false reports on the system. Timeliness is speed between steps, representativeness is whether the system portrays the population/event accurately, and acceptability is willingness of participants to use the system."
+				},
+				{
+					"q": "A new screening program detects disease earlier, but randomized evidence shows no change in time from onset to death. The mortality rate is unchanged. The most likely explanation is:",
+					"a": [
+						"Lead-time bias — survival looks longer only because diagnosis moved earlier",
+						"Length bias — the program preferentially detects aggressive cases",
+						"Sensitivity bias — the test misses fast-growing disease",
+						"Selection bias — participants are healthier than non-participants"
+					],
+					"c": 0,
+					"critical_error_ar": "احتساب نجاح برنامج الفحص من تحسّن البقاء بعد التشخيص دون قياس الوفيات (تحيّز الوقت المسبق)",
+					"ex": "If diagnosis happens earlier but death occurs at the same biological time, post-diagnosis survival increases without any mortality benefit — the definition of lead-time bias. This is why the decisive endpoint for screening evaluation is population mortality, not survival after diagnosis. Length bias concerns over-detection of indolent disease, not earlier detection of the same disease course."
+				},
+				{
+					"q": "A vaccination program reports 90% of planned doses administered at mid-cycle, while population coverage with the complete schedule is 52% against a 60% target. The strongest professional reading of these indicators is:",
+					"a": [
+						"The program is succeeding because activity output is high",
+						"The program is failing and should be stopped",
+						"Activity output is high but outcome coverage is below target at mid-cycle — the program is late but recoverable and should be adjusted, with coverage monitored against the trajectory",
+						"Coverage and output are interchangeable measures of effectiveness"
+					],
+					"c": 2,
+					"critical_error_ar": "إعلان نجاح البرنامج من مخرجات النشاط (جرعات مقدَّمة) بدل تغطية النتيجة، أو إيقاف البرنامج من مؤشر نصف المدة",
+					"ex": "Doses administered measure activity, not effect; 90% activity output with 52% outcome coverage at half the duration means the program is behind its outcome target (gap of 8 points) but not past recovery — the correct managerial action is to diagnose the coverage gap (access, schedule completion, demand) and adjust, continuing to monitor coverage against the expected trajectory. Stopping on a mid-cycle outcome indicator and calling activity output 'effectiveness' are the two classic management errors this item encodes."
+				},
+				{
+					"q": "When weighing causal inference for an observed association, which Bradford Hill viewpoint is generally considered the one that cannot be overridden by the others?",
+					"a": [
+						"Strength of association",
+						"Temporality — exposure precedes outcome",
+						"Biological gradient (dose-response)",
+						"Coherence with existing knowledge"
+					],
+					"c": 1,
+					"critical_error_ar": "معاملة وجهات Bradford Hill كقائمة نقاط متساوية أو ادعاء السببية من قوة الارتباط وحدها",
+					"ex": "Temporality is the necessary condition: an exposure that does not precede the outcome cannot be its cause, regardless of strength, gradient, or coherence. The other Hill viewpoints are supportive but optional — weak associations can be causal, gradients can be absent, and coherence depends on the state of prior knowledge. The viewpoints are aids to judgment, not a scored checklist; causality is inferred, not computed."
+				}
+			]
+		}
+	],
+	"open_questions_ar": "الأبنود ثابتة وبلا مفاتيح مشتقة من محتوى المنصة (بنوك AP مؤلَّفة وليست مستخرجة) — المفاتيح أعلاه مراجعة ذاتية واحدة تحتاج مراجعة متخصصة مستقلة و ≥6 محكمين (modified Angoff) قبل أي استخدام بواباتي."
+}
