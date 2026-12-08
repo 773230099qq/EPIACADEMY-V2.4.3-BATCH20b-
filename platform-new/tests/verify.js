@@ -811,5 +811,27 @@ check("learner site exposes courses catalog without accreditation/dev labels",
   fs.readFileSync(path.join(siteDir, "core.js"), "utf8").includes("buildCourses") &&
   !fs.readFileSync(path.join(siteDir, "core.js"), "utf8").match(/ Internally Accredited|Under Review|SHA-256|BATCH/));
 
+/* ---------- BATCH21a final reconciliation audit ---------- */
+const auditPath = path.join(ROOT, "data", "final-audit-batch21a.json");
+check("final audit file exists with reconciliation-only status",
+  fs.existsSync(auditPath) &&
+  JSON.parse(fs.readFileSync(auditPath, "utf8")).status === "reconciliation_evidence_only_no_accreditation_change");
+const finAudit = JSON.parse(fs.readFileSync(auditPath, "utf8")).sections;
+check("final audit: 31 courses (33 declared, 3 absent explained, I-205 open) + 12/14 calculators (5 unmerged with reason)",
+  finAudit.course_reconciliation.full_courses_found === 31 &&
+  finAudit.course_reconciliation.absent_full_headings.length === 3 &&
+  finAudit.course_reconciliation.i205_resolution.indexOf("open") !== -1 &&
+  finAudit.calculators.legacy_interactive_in_release === 12 &&
+  finAudit.calculators.p9_registry_cards === 14 && finAudit.calculators.not_merged.length === 5);
+check("final audit: fidelity 99/99 units + 63/63 lessons + 31/31 course titles with corpus digests",
+  finAudit.historical_fidelity.units_found === 99 && finAudit.historical_fidelity.lessons_found === 63 &&
+  finAudit.historical_fidelity.course_titles_found === 31 &&
+  finAudit.historical_fidelity.corpus.every(h => /^[0-9a-f]{64}$/.test(h.sha256)));
+check("final audit: coverage honest — 0 unit->course links (M4 open), 63/99 full lessons, GAP-C67 open",
+  finAudit.coverage_map.summary.units_with_course_link === 0 &&
+  finAudit.coverage_map.summary.units_with_full_lesson === 63 &&
+  finAudit.coverage_map.provisional === true &&
+  finAudit.competencies.historical_status === "GAP-C67 — open");
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
