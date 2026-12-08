@@ -1,0 +1,148 @@
+{
+ "schema": "epiacademy.data-quality-audit/1",
+ "batch": "BATCH25",
+ "generated": "2026-12-08",
+ "status": "audit_with_fixes_and_owner_flags",
+ "prev_links": [
+  {
+   "ref": "docs/final-reconciliation-audit.md",
+   "note": "BATCH21b reconciliation audit"
+  },
+  {
+   "ref": "data/lesson-assignment-p23.json",
+   "note": "BATCH23 lesson-unit pairing (D-B23-1)"
+  }
+ ],
+ "scope": {
+  "units": "data/units.json (99)",
+  "dictionary": "data/dictionary.json (1000)",
+  "courses": "data/courses.json (31)"
+ },
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "medium",
+   "area": "dictionary",
+   "finding": "Terms 1-500 carry a `pron` value while terms 501-1000 carried an empty string, and site/core.js renders the pronunciation line conditionally (if (t.pron)), so 500 of 1000 dictionary cards silently showed no pronunciation line.",
+   "evidence": {
+    "terms_missing_pron_before": 500,
+    "affected_ids": "501-1000",
+    "learner_impact": "site/core.js conditional render (t.pron truthiness)"
+   },
+   "action": "fixed_in_batch",
+   "fixed_in_batch": "BATCH25",
+   "fix": "tools/gen_dictionary_pron_p25.js merged the authored map data/dictionary-pron-p25.json (500 Arabic transliterations, style matched to the corpus) additively into dictionary.json.",
+   "verification": {
+    "pron_completed": 500,
+    "only_field_changed": "pron (ids 501-1000 only; deep-diff verified)",
+    "dictionary_sha256_pre_change": "e18d794754d350ca55082e657bfc04ba09d75fade9d8a90d6b5027aaaef79f09",
+    "dictionary_sha256_post_change": "af7d214862b09b2fc479f81684cfb733ba5174698176d08afe96dcdd7ea298bb",
+    "note": "sha256_post_change is the final post-F1+post-F5 state; the F1 pre-state e18d7947… is the committed BATCH24 dictionary"
+   }
+  },
+  {
+   "id": "F2",
+   "severity": "low",
+   "area": "units",
+   "finding": "U57 title Arabic half is defective: the title duplicates the English acronyms instead of providing Arabic. The unit's content itself contains a proper Arabic block, so the defect is title-only.",
+   "evidence": {
+    "unit_id": 57,
+    "title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+    "arabic_half": "RR OR RD AF",
+    "category": "Biostatistics - 18",
+    "level": "Intermediate"
+   },
+   "action": "owner_flagged",
+   "edited": false,
+   "proposal_only": {
+    "proposed_arabic_title": "مقاييس الأثر – الخطر النسبي والأودز وفروق المخاطر والكسر الخطر المنسوب",
+    "note": "Proposal only. Unit titles/content are owner-escalation items; no edit was made or is authorized by this audit."
+   }
+  },
+  {
+   "id": "F3",
+   "severity": "medium",
+   "area": "units",
+   "finding": "U75 (Epidemiology) and U92 (Surveillance & Outbreak) are a near-duplicate pair across categories: identical bilingual title, identical objective, and content similarity above 0.9 (U92 is the fuller version).",
+   "evidence": {
+    "unit_ids": [
+     75,
+     92
+    ],
+    "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+    "objective": "Apply 10 steps / تطبيق 10 خطوات",
+    "similarity_method": "count-weighted character-bigram cosine on HTML-stripped content",
+    "similarity_reproducible": 0.984841,
+    "similarity_diagnostic_scan": 0.911,
+    "stripped_chars": {
+     "U75": 2337,
+     "U92": 2746
+    },
+    "fuller_version": "U92"
+   },
+   "action": "owner_flagged",
+   "edited": false,
+   "options": [
+    "Differentiate: keep U92 as the canonical 10-steps unit; re-scope U75 to a field-application case exercise within its Epidemiology category.",
+    "Merge: retire one unit with a cross-reference; unit retirement changes course/unit identity and requires an owner decision."
+   ],
+   "note": "No edit was made. Both units remain live and unchanged."
+  },
+  {
+   "id": "F4",
+   "severity": "info",
+   "area": "negative-findings",
+   "finding": "Checks executed with clean results — no action required.",
+   "evidence": {
+    "mojibake_scan": {
+     "checked": "units.json + dictionary.json (serialized)",
+     "matches": 0
+    },
+    "duplicate_unit_titles": "1 (the single pair is finding F3)",
+    "units_missing_objectives": 0,
+    "units_missing_content": 0,
+    "units_without_arabic_content_block": 0,
+    "dictionary_duplicate_en_terms": 0,
+    "dictionary_missing_ar": 0,
+    "dictionary_other_field_changes": "none (deep-diff: only the pron field changed, see F1/F5)",
+    "courses": {
+     "count": 31,
+     "hours_zero_or_missing": 0,
+     "note": "31 courses, all with hours > 0"
+    }
+   },
+   "action": "none_required"
+  },
+  {
+   "id": "F5",
+   "severity": "medium",
+   "area": "dictionary",
+   "finding": "Discovered during BATCH25 test authoring (not by the initial diagnostic scan): 73 terms in the ids 425-500 range carry a LATIN placeholder as `pron` (the English word itself, e.g. 'aerosol', 'tuberculosis') instead of an Arabic transliteration — the same learner-visible defect class as F1, since the conditional render shows the English word as the pronunciation line.",
+   "evidence": {
+    "affected_count": 73,
+    "affected_id_range": "425-500 (non-contiguous; bands 400-500)",
+    "pre_values_reversible": "all 73 pre-change Latin placeholder values are recoverable from git history at the F1-intermediate state"
+   },
+   "action": "fixed_in_batch",
+   "fixed_in_batch": "BATCH25",
+   "fix": "tools/gen_dictionary_pron_p25.js applied the authored normalization map data/dictionary-pron-latin-fix-p25.json (73 Arabic transliterations, style matched to the corpus); strictly pron-field-only.",
+   "verification": {
+    "normalized": 73,
+    "non_arabic_pron_remaining": 0,
+    "only_field_changed": "pron (73 ids in 425-500 only)"
+   }
+  }
+ ],
+ "summary": {
+  "findings_total": 5,
+  "fixed_in_batch": 2,
+  "owner_flagged": 2,
+  "negative_findings": 1,
+  "pron_filled": 500,
+  "pron_normalized_latin_to_arabic": 73,
+  "pron_completed_total": 573,
+  "pron_coverage_after": "1000/1000 (Arabic-only)",
+  "edits_beyond_pron_field": 0,
+  "units_edited": 0
+ }
+}

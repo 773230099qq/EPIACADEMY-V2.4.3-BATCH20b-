@@ -1027,5 +1027,42 @@ check("p24 governance: no merge (calculators.json stays 12), v2 spec absent from
       calcSite.indexOf(v2Name) === -1 && core.indexOf(v2Name) === -1 && rel.indexOf(v2Name) === -1;
   })());
 
+/* ---------- p25: data-quality & bilingual completion (BATCH25) ---------- */
+check("p25 dictionary: 1000/1000 terms carry a non-empty Arabic-only pronunciation",
+  (() => {
+    const d = JSON.parse(fs.readFileSync(path.join(DATA, "dictionary.json"), "utf8"));
+    const ar = /^[\u0600-\u06FF\s\u0640]+$/;
+    return d.length === 1000 && d.every(t => typeof t.pron === "string" && t.pron.trim() &&
+      ar.test(t.pron) && !/[A-Za-z]/.test(t.pron));
+  })());
+check("p25 dictionary: per-term key set/order unchanged (id,en,ar,pron,cat,example,exampleAr) for all 1000 terms",
+  (() => {
+    const d = JSON.parse(fs.readFileSync(path.join(DATA, "dictionary.json"), "utf8"));
+    return d.every(t => Object.keys(t).join(",") === "id,en,ar,pron,cat,example,exampleAr");
+  })());
+check("p25 units: U57/U75/U92 owner-flagged findings left byte-unchanged (no edits by BATCH25)",
+  (() => {
+    const u = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    const t57 = u.find(x => x.id === 57).title;
+    const t75 = u.find(x => x.id === 75).title;
+    const t92 = u.find(x => x.id === 92).title;
+    return t57 === "RR OR RD AF - Effect Measures / RR OR RD AF" &&
+      t75 === "Outbreak Investigation - 10 Steps / \u062a\u062d\u0642\u064a\u0642 \u0641\u0627\u0634\u064a\u0629 - 10 \u062e\u0637\u0648\u0627\u062a" &&
+      t92 === t75;
+  })());
+check("p25 audit + release: audit file with owner flags and 573 pron completions; release V2.6.1 embeds the completed dictionary; V2.6.0 preserved",
+  (() => {
+    const a = JSON.parse(fs.readFileSync(path.join(DATA, "data-quality-audit-p25.json"), "utf8"));
+    const relOk = fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.1-BATCH25.html")) &&
+      fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.0-BATCH23.html"));
+    const rel = relOk ? fs.readFileSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.1-BATCH25.html"), "utf8") : "";
+    return a.schema === "epiacademy.data-quality-audit/1" &&
+      a.status === "audit_with_fixes_and_owner_flags" &&
+      a.findings.length === 5 && a.summary.fixed_in_batch === 2 && a.summary.owner_flagged === 2 &&
+      a.summary.pron_completed_total === 573 && a.summary.units_edited === 0 &&
+      rel.indexOf("\u0633\u0627\u0633\u0628\u064a\u0643\u062a\u062f \u0643\u064a\u0633") !== -1 &&
+      rel.indexOf("\u0628\u064a\u0644\u0627\u063a\u0631\u0627") !== -1;
+  })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
