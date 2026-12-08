@@ -1,0 +1,82 @@
+{
+  "schema": "epiacademy.domain-references/1",
+  "batch_internal": "p37",
+  "generated_by": "authored in p37 independent academic review (BATCH37); no generator writes this file",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "verified_domain_references_active",
+  "governance": {
+    "purpose_en": "Domain-science reference layer for the Professional Track (PU-36-1..4). The p36 standards ratification used the assessment-design references registry (methodology standards); the owner's BATCH37 directive requires references that also match the scientific content itself. This registry is additive and does not modify the frozen assessment-design references registry.",
+    "purpose_ar": "طبقة مراجع علمية مجالية للمسار المهني (PU-36-1..4). اعتماد p36 المعياري استخدم سجل مراجع منهجية التقييم؛ وتوجيه المالك في BATCH37 يقتضي مراجع تطابق المحتوى العلمي نفسه. هذا السجل إضافي ولا يعدّل سجل مراجع التقييم المجمد.",
+    "frozen_registries_read_only": [
+      "data/assessment-design-references.json"
+    ],
+    "owner_authorization": {
+      "directive_ar": "مراجعة المراجع الأصلية وحداثتها وموثوقيتها ومطابقتها للمحتوى ... لا نريده الاعتماد قائما فقط على المراجعة البشرية أو الاعتماد الخارجي بل يجب أن يستند أيضا إلى معايير أكاديمية ومهنية معلنة ومؤشرات قابلة للقياس وأدلة تحقق قابلة لإعادة الاختبار والمراجعة المستقلة",
+      "directive_date": "2026-12-08",
+      "model_note_ar": "استمرارا لنموذج الاعتماد بالمعايير المتفق عليه في BATCH33: الاعتماد بالمعايير والمراجع والأدلة القابلة لإعادة الاختبار، مع بقاء المراجعة البشرية المتخصصة تيار أدلة مفتوحا لا بوابة."
+    }
+  },
+  "references": [
+    {
+      "id": "DOM-01",
+      "short_name": "Heymann CCDM 21e (2022)",
+      "title": "Control of Communicable Diseases Manual, 21st edition",
+      "authors": "Heymann DL, editor; American Public Health Association",
+      "year": 2022,
+      "publisher": "APHA Press, Washington DC",
+      "details": "The standard international manual for communicable disease control: case definitions, outbreak investigation, attack-rate analysis by place/person/time, and control measures. Current 21st edition (2022).",
+      "classification": "domain_science",
+      "verified": true,
+      "role_in_system_ar": "المرجع المجالي القياسي لتحقيق الفاشيات وتحليل معدلات الهجوم حسب المكان والزمان والشخص وتعريفات الحالات؛ يغطي المحتوى العلمي لوحدتي قيادة الفرق الميدانية والتحقيق التطبيقي."
+    },
+    {
+      "id": "DOM-02",
+      "short_name": "CDC Principles of Epidemiology 3e (2012)",
+      "title": "Principles of Epidemiology in Public Health Practice: An Introduction to Applied Epidemiology and Biostatistics, 3rd edition (self-study course SS1000)",
+      "authors": "US Centers for Disease Control and Prevention (CDC)",
+      "year": 2012,
+      "publisher": "US Department of Health and Human Services, Atlanta",
+      "details": "CDC's standard applied-epidemiology textbook: attack rates and risk ratios, screening test characteristics (sensitivity, specificity, parallel and serial combination arithmetic), and prevented fraction in the population.",
+      "classification": "domain_science",
+      "verified": true,
+      "role_in_system_ar": "الكتاب المدرسي المعياري للوبائيات التطبيقية: معدلات الهجوم ونسب المخاطر وحساب الخصائص التشغيلية للفحص المتوازي والمتسلسل والكسر المتوقَّى في المجتمع؛ يدعم المحتوى الحسابي للوحدات 1 و2 و4."
+    },
+    {
+      "id": "DOM-03",
+      "short_name": "Cochrane Handbook v6.5 (2024)",
+      "title": "Cochrane Handbook for Systematic Reviews of Interventions, version 6.5",
+      "authors": "Higgins JPT, Thomas J, Chandler J, et al., editors",
+      "year": 2024,
+      "publisher": "Cochrane, www.training.cochrane.org/handbook",
+      "details": "The authoritative methodological standard for evidence synthesis: pooling ratio measures on the log scale, inverse-variance weighting, heterogeneity assessment, and when not to pool. Current version 6.5 (2024).",
+      "classification": "domain_science",
+      "verified": true,
+      "role_in_system_ar": "المعيار المنهجي المرجعي لتوليف الأدلة: التجميع على المقياس اللوغاريتمي لمقاييس النسب وأوزان معكوس التباين وتقييم التباين بين الدراسات وحالات رفض التجميع؛ يغطي المحتوى العلمي لوحدة التوليف المادي لقرارات السياسات."
+    },
+    {
+      "id": "DOM-04",
+      "short_name": "Drummond 4e (2015)",
+      "title": "Methods for the Economic Evaluation of Health Care Programmes, 4th edition",
+      "authors": "Drummond MF, Sculpher MJ, Claxton K, Stoddart GL, Torrance GW",
+      "year": 2015,
+      "publisher": "Oxford University Press",
+      "details": "The standard textbook of health-economic evaluation: cost per case averted and cost per DALY, the distinction between efficiency and affordability, and explicit naming of assumptions in economic arguments.",
+      "classification": "domain_science",
+      "verified": true,
+      "role_in_system_ar": "الكتاب المعياري للتقييم الاقتصادي الصحي: تكلفة الحالة المتوقَّاة وتكلفة سنوات العمر المصححة بجودة الإعاقة والفرق بين الكفاءة والقدرة على الإنفاق وتسمية الافتراضات صراحة؛ يغطي المحتوى العلمي لوحدة اقتصاديات الصحة."
+    },
+    {
+      "id": "DOM-05",
+      "short_name": "WHO CEA Guide (2003)",
+      "title": "WHO Guide to Cost-Effectiveness Analysis (Making Choices in Health: WHO Guide to Cost-Effectiveness Analysis)",
+      "authors": "Edejer TT-T, Baltussen R, Adam T, et al., editors; World Health Organization",
+      "year": 2003,
+      "publisher": "World Health Organization, Geneva",
+      "details": "WHO's official guide to cost-effectiveness analysis: cost per DALY averted, reference thresholds, and generalised cost-effectiveness methods used by funding bodies when judging programme value.",
+      "classification": "domain_science",
+      "verified": true,
+      "role_in_system_ar": "دليل منظمة الصحة العالمية الرسمي لتحليل كلفة الفعالية: تكلفة سنوات العمر المصححة بجودة الإعاقة والعتبات المرجعية التي تستخدمها هيئات التمويل عند الحكم على قيمة البرامج؛ يدعم امتداد الوحدة الرابعة من تكلفة الحالة إلى تكلفة سنوات العمر."
+    }
+  ]
+}

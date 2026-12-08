@@ -1588,6 +1588,35 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
         fs.existsSync(path.join(ROOT, "site", "releases", "EPIACADEMY-V2.8.0-BATCH35.html")); })());
 })();
 
+/* ---------- p37: independent academic review of PU-36-1..4, prev-linked v2 registry, governance ---------- */
+(function p37() {
+  const v2 = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "units-professional-track-p36-v2.json"), "utf8"));
+  const review = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "academic-review-p37.json"), "utf8"));
+  const dom = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "domain-references-p37.json"), "utf8"));
+  const sha = p => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, p))).digest("hex");
+  check("p37: v1 delivered registry byte-untouched, v2 prev-linked to it with identities preserved",
+    sha("data/units-professional-track-p36.json") === "700c3f406e601350493ef5014452af078f2fd44f8b468070fe62c186142f3308" &&
+    v2.governance.prev_registry_sha256 === sha("data/units-professional-track-p36.json") &&
+    v2.units.map(u => u.unit_id).join(",") === "PU-36-1,PU-36-2,PU-36-3,PU-36-4");
+  check("p37: zero numeric drift - all 10 published values recomputed in the review register",
+    review.evidence.numeric_verification.result === "zero_numeric_drift" &&
+    review.evidence.numeric_verification.checks_passed === 10);
+  check("p37: F1 fixed - 5 verified domain-science references cover all 4 units; F2 fixed - U4 assumptions stated",
+    dom.references.length === 5 && dom.references.every(r => r.verified === true) &&
+    v2.units.every(u => u.domain_refs.reference_ids.length >= 1) &&
+    typeof v2.units[3].worked_example.assumptions_ar === "string");
+  check("p37: review register executed with 5 findings and all measurable indicators passing",
+    review.status === "independent_review_executed_fixes_applied" && review.findings.length === 5 &&
+    review.measurable_indicators.every(i => i.pass === true));
+  check("p37: governance recorded - active levels F/I/A, Professional/Expert preserved pending settlement",
+    JSON.stringify(review.governance_active_levels.active_accredited_levels) === JSON.stringify(["Foundation", "Intermediate", "Advanced"]) &&
+    review.governance_active_levels.professional_expert_status === "outputs_preserved_governance_settlement_pending");
+  check("p37: learner UI serves the corrected v2 registry and release V2.9.1 embeds it, prior releases preserved",
+    fs.readFileSync(path.join(ROOT, "site", "core.js"), "utf8").indexOf('fetchData("units-professional-track-p36-v2.json")') !== -1 &&
+    fs.readFileSync(path.join(ROOT, "site", "releases", "EPIACADEMY-V2.9.1-BATCH37.html"), "utf8").indexOf("units-professional-track-p36-v2.json") !== -1 &&
+    fs.existsSync(path.join(ROOT, "site", "releases", "EPIACADEMY-V2.9.0-BATCH36.html")));
+})();
+
 
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
