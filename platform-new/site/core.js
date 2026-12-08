@@ -20,6 +20,7 @@
     labs: null,
     comps: null,
     courses: null,
+    lessonMap: { assignments: {} },
     done: JSON.parse(localStorage.getItem("epiacademy.done") || "{}")
   };
 
@@ -162,10 +163,16 @@
     body.innerHTML = u.content || "";
     root.appendChild(body);
 
-    if (u.id <= 63) {
-      var openBtn = el("button", "open-lesson", "فتح الدرس الكامل");
+    /* Lesson availability comes from the generated assignment
+       (data/lesson-assignment-p23.json), not from identity numbering. A unit
+       with no verified topic-matched lesson shows no full-lesson button. */
+    var lessonFiles = (state.lessonMap && state.lessonMap.assignments &&
+      state.lessonMap.assignments["u" + u.id] && state.lessonMap.assignments["u" + u.id].lesson_files) || [];
+    lessonFiles.forEach(function (lf, li) {
+      var openBtn = el("button", "open-lesson",
+        li === 0 ? "فتح الدرس الكامل" : "درس مرافق (" + (li + 1) + ")");
       openBtn.addEventListener("click", function () {
-        fetchFirst(dataCandidates("lessons/u" + u.id + ".html"))
+        fetchFirst(dataCandidates(lf))
           .then(function (html) {
             var full = el("div", "lesson-body");
             full.innerHTML = html;
@@ -173,10 +180,10 @@
             openBtn.disabled = true;
             openBtn.textContent = "الدرس الكامل معروض أدناه";
           })
-          .catch(function () { openBtn.textContent = "تعذر تحميل الدرس الكامل"; });
+          .catch(function () { openBtn.textContent = "تعذّر تحميل الدرس الكامل"; });
       });
       root.appendChild(openBtn);
-    }
+    });
     show("unit");
   }
 
@@ -516,10 +523,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     Promise.all([
       fetchData("units.json"),
-      fetchData("dictionary.json")
+      fetchData("dictionary.json"),
+      fetchData("lesson-assignment-p23.json").catch(function () { return { assignments: {} }; })
     ]).then(function (res) {
       state.units = res[0];
       state.dict = res[1];
+      state.lessonMap = res[2];
       renderLevels();
       renderDictionary();
     }).catch(function (e) {

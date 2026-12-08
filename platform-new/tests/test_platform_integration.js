@@ -2,7 +2,7 @@
 /* EPIACADEMY BATCH21a platform-integration tests.
  *
  * Verifies the single-file cumulative release AND the learner-site updates:
- *   1. structural gates on site/releases/EPIACADEMY-V2.5.0-BATCH21a.html
+ *   1. structural gates on site/releases/EPIACADEMY-V2.6.0-BATCH23.html
  *   2. embedded datasets complete and byte-faithful (99 units, 1000 terms,
  *      31 courses, 63 lessons, 12 calculators, F/I/E banks, 13 labs, 6 comps)
  *   3. site/core.js + site/core.css + site/calculators.js inlined verbatim
@@ -20,7 +20,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const RELEASE = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.5.0-BATCH21a.html");
+const RELEASE = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.6.0-BATCH23.html");
 
 let failures = 0;
 function check(name, cond) {
@@ -216,10 +216,11 @@ if (bootError) console.log("   boot error: " + (bootError && bootError.message))
   check("dictionary view renders from embedded 1000-term dataset",
     dict.children.length >= 3 && JSON.stringify(dict.children.map(function (c) { return c.textContent; })).indexOf("قاموس المصطلحات") !== -1);
 
-  /* open level L1 -> unit list -> unit U1 -> lazy full lesson from EMBED */
+  /* open level Advanced -> unit list -> unit U19 (assigned lesson u1 per the
+     generated lesson-assignment manifest) -> lazy full lesson from EMBED */
   const levelCard = ctx.findEl(function (e) {
     return e._handlers.click && e._handlers.click.length &&
-      deepText(e).indexOf("Foundation") !== -1 && !e._consumed;
+      deepText(e).indexOf("Advanced") !== -1 && deepText(e).indexOf("Intermediate") === -1 && !e._consumed;
   });
   if (levelCard) levelCard._consumed = true;
   check("level card is clickable", !!levelCard);
@@ -227,11 +228,11 @@ if (bootError) console.log("   boot error: " + (bootError && bootError.message))
     levelCard._handlers.click[0]();
     await ctx.flush();
     const unitView = ctx.views["#view-unit"];
-    check("L1 unit list renders units with titles",
+    check("L3 unit list renders units with titles",
       deepText(unitView).indexOf("U") !== -1 && unitView.children.length > 2);
     const unitCard = ctx.findEl(function (e) {
       return e._handlers.click && e._handlers.click.length &&
-        deepText(e).indexOf("U1 ") !== -1;
+        deepText(e).indexOf("U19 ") !== -1;
     });
     check("unit card is clickable", !!unitCard);
     if (unitCard) {
@@ -240,7 +241,7 @@ if (bootError) console.log("   boot error: " + (bootError && bootError.message))
       const openBtn = ctx.findEl(function (e) {
         return e._handlers.click && String(e.textContent).indexOf("فتح الدرس الكامل") !== -1;
       });
-      check("unit view offers the full-lesson lazy loader", !!openBtn);
+      check("unit U19 offers the full-lesson lazy loader (lesson u1 assigned by topic)", !!openBtn);
       if (openBtn) {
         openBtn._handlers.click[0]();
         await ctx.flush();
@@ -249,6 +250,30 @@ if (bootError) console.log("   boot error: " + (bootError && bootError.message))
           openBtn.disabled === true &&
           String(openBtn.textContent).indexOf("معروض") !== -1);
       }
+    }
+  }
+
+  /* negative check: unit U1 (Evolution of Public Health) has no verified
+     topic-matched lesson, so the learner UI shows no full-lesson button */
+  const fLevelCard = ctx.findEl(function (e) {
+    return e._handlers.click && e._handlers.click.length &&
+      deepText(e).indexOf("Foundation") !== -1 && !e._consumed;
+  });
+  if (fLevelCard) {
+    fLevelCard._consumed = true;
+    fLevelCard._handlers.click[0]();
+    await ctx.flush();
+    const u1Card = ctx.findEl(function (e) {
+      return e._handlers.click && e._handlers.click.length &&
+        deepText(e).indexOf("U1 ") !== -1;
+    });
+    if (u1Card) {
+      u1Card._handlers.click[0]();
+      await ctx.flush();
+      const wrongBtn = ctx.findEl(function (e) {
+        return String(e.textContent || "").indexOf("فتح الدرس الكامل") !== -1;
+      });
+      check("unit U1 shows no full-lesson button (no verified topic match, D-B23-1)", !wrongBtn);
     }
   }
 

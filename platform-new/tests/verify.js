@@ -934,5 +934,49 @@ check("p22 M4 v2: 29 provisional links on 26 units (supersedes v1, no retroactiv
       m.status === "provisional_pending_specialist_review";
   })());
 
+
+/* ---------- BATCH23 numbering-divergence repair (D-B23-1) ---------- */
+check("p23 source index: 96 h3 occurrences / 95 unique FV23 ids / 99 cards, committed FV23 digest",
+  fs.existsSync(path.join(DATA, "fv23-source-index-p23.json")) && (() => {
+    const x = JSON.parse(fs.readFileSync(path.join(DATA, "fv23-source-index-p23.json"), "utf8"));
+    return x.schema === "epiacademy.fv23-source-index/1" &&
+      x.summary.h3_occurrences === 96 && x.summary.h3_unique_units === 95 &&
+      x.summary.unit_cards === 99 && x.summary.cards_cover_all_1_99 === true &&
+      x.source.sha256 === "399750b352f56f8b29c3137daf1723eba591052d092a98a88038fcf2fa9cd0f5" &&
+      x.verification.runtime_digest_verified === true;
+  })());
+check("p23 topic map: 78 curated edges + 21 none_found = 99 cards accounted, provisional review status",
+  fs.existsSync(path.join(DATA, "fv23-platform-topic-map-p23.json")) && (() => {
+    const m = JSON.parse(fs.readFileSync(path.join(DATA, "fv23-platform-topic-map-p23.json"), "utf8"));
+    return m.schema === "epiacademy.fv23-platform-topic-map/1" &&
+      m.summary.edges === 78 && m.summary.cards_none_found === 21 &&
+      m.status === "curated_evidence_based_provisional_pending_specialist_review";
+  })());
+check("p23 audit: 63 lessons audited \u2014 61/63 identity pairings topic-incorrect (only U6, U15 coincide), 6 withheld",
+  fs.existsSync(path.join(DATA, "fv23-numbering-audit-p23.json")) && (() => {
+    const a = JSON.parse(fs.readFileSync(path.join(DATA, "fv23-numbering-audit-p23.json"), "utf8"));
+    return a.schema === "epiacademy.fv23-numbering-audit/1" &&
+      a.summary.lessons_audited === 63 && a.summary.identity_pairing_confirmed === 2 &&
+      a.summary.identity_pairing_mismatch === 61 && a.summary.lessons_withheld_no_platform_target === 6;
+  })());
+check("p23 assignment: 44 units with topic-correct lessons, 57/63 lessons in learner UI, manifest consumed by core.js",
+  fs.existsSync(path.join(DATA, "lesson-assignment-p23.json")) && (() => {
+    const a = JSON.parse(fs.readFileSync(path.join(DATA, "lesson-assignment-p23.json"), "utf8"));
+    const core = fs.readFileSync(path.join(siteDir, "core.js"), "utf8");
+    return a.schema === "epiacademy.lesson-assignment/1" &&
+      a.status === "provisional_pending_specialist_review" && a.decision === "D-B23-1" &&
+      a.summary.units_with_lessons === 44 && a.summary.lessons_in_learner_ui === 57 &&
+      a.summary.lessons_withheld === 6 &&
+      core.indexOf("u.id <= 63") === -1 &&
+      core.indexOf("lesson-assignment-p23.json") !== -1;
+  })());
+check("p23 release V2.6.0-BATCH23 exists and embeds the assignment manifest (63 lessons still embedded, no content loss)",
+  fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.0-BATCH23.html")) && (() => {
+    const r = fs.readFileSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.0-BATCH23.html"), "utf8");
+    return r.indexOf("lesson-assignment-p23.json") !== -1 &&
+      (r.match(/data\/lessons\/u\d+\.html/g) || []).length >= 63 &&
+      r.replace(/\s+$/, "").endsWith("</html>");
+  })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

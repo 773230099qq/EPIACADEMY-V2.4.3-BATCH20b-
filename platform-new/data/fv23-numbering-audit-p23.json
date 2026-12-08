@@ -1,0 +1,1053 @@
+{
+  "schema": "epiacademy.fv23-numbering-audit/1",
+  "batch": "BATCH23",
+  "generated_by": "tools/gen_lesson_pairing_p23.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "numbering_divergence_confirmed_correction_prepared_not_applied_until_this_batch",
+  "finding": {
+    "headline": "All 63 committed full lessons follow FV23 LOCAL unit numbering (FV23 cards + REV deep blocks), not the platform units.json numbering. The learner UI pairs lesson uN with unit N by identity; 62 of 63 identity pairings are topic-incorrect (only U6 PHC & UHC coincides).",
+    "evidence_examples": [
+      "lesson u21 teaches 'Cohort design' (FV23 card U21 = Cohort design) but platform unit 21 = 'Leadership & Future of PH'",
+      "lesson u46 teaches 'R0 & Re' (FV23 card U46) but platform unit 46 = 'Mean Median Mode'",
+      "lesson u50 teaches 'Diagnostic accuracy' (FV23 card U50) but platform unit 50 = 'Confidence Interval & Standard Error'",
+      "lesson u9 teaches 'Line list' (FV23 card U9; FV23 REV-03 deep block U9 'Line List') but platform unit 9 = 'Environmental & Occupational Health'"
+    ],
+    "fv23_internal_inconsistency": "FV23 h3 U9 appears twice with different titles: library 'Surveillance: Purpose' (pos ~482k) and REV-03 deep block 'Line List' (pos ~1052k); FV23 card U9 = 'Line list' — the lessons follow the card/deep-block numbering, not the library h3 numbering.",
+    "contradicted_prior_artifacts": [
+      "data/units-64-99-completion-plan.json (p21b): historical_source_material pointers assume FV23 unit_range U64-U75 corresponds to platform units 64-75 by identity — contradicted by title evidence (36/36 p22 extract unit_title_platform pairings are false)",
+      "data/fv23-unit-extracts-u64-99.json (p22): committed verbatim extract of FV23 tranche U64-99 keyed by identity pairing with platform titles; the file itself is byte-untouched and remains valid as FV23-local verbatim evidence; its platform pairing is superseded by this audit"
+    ],
+    "no_retroactive_edit": "p21b plan and p22 extracts are NOT modified; this audit is the new prev-linked record superseding their numbering assumption."
+  },
+  "summary": {
+    "lessons_audited": 63,
+    "identity_pairing_confirmed": 2,
+    "identity_pairing_mismatch": 61,
+    "lessons_reassigned": 57,
+    "lessons_withheld_no_platform_target": 6,
+    "units_with_lesson_after_repair": 44,
+    "units_losing_mispaired_lesson": 36
+  },
+  "source_index": {
+    "file": "data/fv23-source-index-p23.json",
+    "fv23_sha256": "399750b352f56f8b29c3137daf1723eba591052d092a98a88038fcf2fa9cd0f5"
+  },
+  "lessons": [
+    {
+      "lesson_id": 1,
+      "lesson_file": "lessons/u1.html",
+      "fv23_card_id": 1,
+      "fv23_card_title_en": "What is epidemiology?",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "This lesson answers one question: what does epidemiology do, and how do you know when you are doing it? You will learn to state the definition precisely, separate description from explanation, and turn a count into a dec",
+      "platform_unit_id_identity": 1,
+      "platform_unit_title_identity": "Evolution of Public Health / تطور الصحة العامة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        19
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 2,
+      "lesson_file": "lessons/u2.html",
+      "fv23_card_id": 2,
+      "fv23_card_title_en": "Person, place, time",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Describe before you explain why. This lesson teaches descriptive epidemiology: describe cases by person, place, and time, then form a hypothesis. If you explain why before you describe, you test the wrong idea.",
+      "platform_unit_id_identity": 2,
+      "platform_unit_title_identity": "Determinants - Dahlgren Whitehead / محددات الصحة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        87,
+        88,
+        89
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 3,
+      "lesson_file": "lessons/u3.html",
+      "fv23_card_id": 3,
+      "fv23_card_title_en": "Incidence",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Incidence answers: how many new cases occurred, among those at risk, over what time? It is a measure of risk. If you count old cases or omit time, it is not incidence.",
+      "platform_unit_id_identity": 3,
+      "platform_unit_title_identity": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        73
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 4,
+      "lesson_file": "lessons/u4.html",
+      "fv23_card_id": 4,
+      "fv23_card_title_en": "Prevalence",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Prevalence answers: how many existing cases are there, in the total population, at a time? It is a measure of burden. If you count only new cases, it is not prevalence.",
+      "platform_unit_id_identity": 4,
+      "platform_unit_title_identity": "Measurement - DALY QALY / القياس - DALY QALY",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        73
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 5,
+      "lesson_file": "lessons/u5.html",
+      "fv23_card_id": 5,
+      "fv23_card_title_en": "Mortality measures",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Mortality measures answer: how many died, in what population, over what time, from what cause, and among whom? A death count without a population and time is not a rate.",
+      "platform_unit_id_identity": 5,
+      "platform_unit_title_identity": "Health Systems WHO 6 / النظم الصحية WHO 6",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        4
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 6,
+      "lesson_file": "lessons/u6.html",
+      "fv23_card_id": 6,
+      "fv23_card_title_en": "PHC & UHC",
+      "fv23_card_title_ar": "Library-only",
+      "lesson_topic_snippet": "A clinic can exist while people cannot reach it or cannot pay for it. This lesson separates two ideas that are often confused: Primary Health Care (PHC), the service-delivery base, and Universal Health Coverage (UHC), th",
+      "platform_unit_id_identity": 6,
+      "platform_unit_title_identity": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+      "identity_pairing_topic_correct": true,
+      "repaired_targets": [
+        6
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_pairing_confirmed"
+    },
+    {
+      "lesson_id": 7,
+      "lesson_file": "lessons/u7.html",
+      "fv23_card_id": 7,
+      "fv23_card_title_en": "Attack rate & CFR",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "In an outbreak you need two numbers fast: how many of those at risk became ill, and how many of the ill died. This lesson teaches both — attack rate and case-fatality ratio — and shows why neither is a rate, even though ",
+      "platform_unit_id_identity": 7,
+      "platform_unit_title_identity": "Health Policy - Triangle & Stages / السياسات الصحية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        75,
+        92
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 8,
+      "lesson_file": "lessons/u8.html",
+      "fv23_card_id": 8,
+      "fv23_card_title_en": "Epi curve",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "An epi curve is a histogram of cases by date of onset. Its shape suggests how the disease spread — point source, continuous common source, or propagated — and when exposure likely occurred. If you plot by report date, th",
+      "platform_unit_id_identity": 8,
+      "platform_unit_title_identity": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        87
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 9,
+      "lesson_file": "lessons/u9.html",
+      "fv23_card_id": 9,
+      "fv23_card_title_en": "Line list",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "A line list is the working table of an outbreak: one row per case, one column per variable. If the line list is messy, every later step — epi curve, attack rate, hypothesis — is messy. Build it clean, keep the raw unchan",
+      "platform_unit_id_identity": 9,
+      "platform_unit_title_identity": "Environmental & Occupational Health / صحة البيئة والمهنية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        75,
+        92
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 10,
+      "lesson_file": "lessons/u10.html",
+      "fv23_card_id": 10,
+      "fv23_card_title_en": "Case definition",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "A case definition is the rule that decides who counts as a case. Without it, two people count different cases, and the epi curve, attack rate, and hypothesis all shift. Write it in one sentence, with person, place, time,",
+      "platform_unit_id_identity": 10,
+      "platform_unit_title_identity": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        86
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 11,
+      "lesson_file": "lessons/u11.html",
+      "fv23_card_id": 11,
+      "fv23_card_title_en": "Surveillance: purpose",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Surveillance is not a study and not an outbreak investigation. It is the ongoing, systematic collection, analysis, interpretation, and dissemination of health data to those who need to know, linked to prevention and cont",
+      "platform_unit_id_identity": 11,
+      "platform_unit_title_identity": "Emergencies & Disaster / الطوارئ والكوارث",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        82
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 12,
+      "lesson_file": "lessons/u12.html",
+      "fv23_card_id": 12,
+      "fv23_card_title_en": "Environmental epidemiology",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Environmental epidemiology studies how environmental exposures relate to health in populations. Exposure is contact, not disease. A person can be exposed and not become ill, and a person can become ill without that expos",
+      "platform_unit_id_identity": 12,
+      "platform_unit_title_identity": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        9
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 13,
+      "lesson_file": "lessons/u13.html",
+      "fv23_card_id": 13,
+      "fv23_card_title_en": "MCH epidemiology",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Maternal and child health (MCH) epidemiology measures health around pregnancy, birth, and early childhood, so programmes can act where risk is highest. The indicators look simple — deaths divided by births — but each one",
+      "platform_unit_id_identity": 13,
+      "platform_unit_title_identity": "Nutrition - Malnutrition / التغذية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        12
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 14,
+      "lesson_file": "lessons/u14.html",
+      "fv23_card_id": 14,
+      "fv23_card_title_en": "Nutrition epidemiology",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Nutrition epidemiology studies how diet relates to health and disease, and how malnutrition is measured. Diet is hard to measure: people forget, portions vary, and one day is not usual diet. Your job is to choose a dieta",
+      "platform_unit_id_identity": 14,
+      "platform_unit_title_identity": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        13
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 15,
+      "lesson_file": "lessons/u15.html",
+      "fv23_card_id": 15,
+      "fv23_card_title_en": "Mental-health epidemiology",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Mental-health epidemiology measures how common mental disorders are, how much disability they cause, and how many people who need care do not receive it. The numbers look simple — a prevalence, a treatment gap — but a sc",
+      "platform_unit_id_identity": 15,
+      "platform_unit_title_identity": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+      "identity_pairing_topic_correct": true,
+      "repaired_targets": [
+        15
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_pairing_confirmed"
+    },
+    {
+      "lesson_id": 16,
+      "lesson_file": "lessons/u16.html",
+      "fv23_card_id": 16,
+      "fv23_card_title_en": "Data completeness",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Data completeness asks: “How much of what should have arrived did arrive, and how much of what arrived has the field filled?” Missing data: count it, do not hide it. A rate without completeness is a guess. A 100% field-c",
+      "platform_unit_id_identity": 16,
+      "platform_unit_title_identity": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        83,
+        97
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 17,
+      "lesson_file": "lessons/u17.html",
+      "fv23_card_id": 17,
+      "fv23_card_title_en": "Timeliness",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Timeliness asks: “Did the information arrive fast enough to act?” A complete, valid report that arrives after the outbreak has spread is a late report. Measure the whole delay chain — onset to care, to detection, to noti",
+      "platform_unit_id_identity": 17,
+      "platform_unit_title_identity": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        83,
+        97
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 18,
+      "lesson_file": "lessons/u18.html",
+      "fv23_card_id": 18,
+      "fv23_card_title_en": "Validity & verification",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "Validity asks: “Are the data true?” Verification is the set of checks you run before analysis to find errors. Deduplicate first, then validate, then analyse — because the same record can carry two errors, and subtracting",
+      "platform_unit_id_identity": 18,
+      "platform_unit_title_identity": "Health Equity & Social Justice / العدالة الصحية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        33
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 19,
+      "lesson_file": "lessons/u19.html",
+      "fv23_card_id": 19,
+      "fv23_card_title_en": "Denominators",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "No rate without denominator. A count alone cannot be compared. The denominator is the population at risk, in the same time, place, and person as the numerator. If the denominator is wrong, the rate is wrong — even if eve",
+      "platform_unit_id_identity": 19,
+      "platform_unit_title_identity": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        73
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 20,
+      "lesson_file": "lessons/u20.html",
+      "fv23_card_id": 20,
+      "fv23_card_title_en": "Descriptive tables & graphs",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 20,
+      "platform_unit_title_identity": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        88,
+        89
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 21,
+      "lesson_file": "lessons/u21.html",
+      "fv23_card_id": 21,
+      "fv23_card_title_en": "Cohort design",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 21,
+      "platform_unit_title_identity": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        70
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 22,
+      "lesson_file": "lessons/u22.html",
+      "fv23_card_id": 22,
+      "fv23_card_title_en": "Risk ratio",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 22,
+      "platform_unit_title_identity": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        64
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 23,
+      "lesson_file": "lessons/u23.html",
+      "fv23_card_id": 23,
+      "fv23_card_title_en": "Person-time",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 23,
+      "platform_unit_title_identity": "Quality & Patient Safety / الجودة وسلامة المريض",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        70,
+        73
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 24,
+      "lesson_file": "lessons/u24.html",
+      "fv23_card_id": 24,
+      "fv23_card_title_en": "Attributable risk",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 24,
+      "platform_unit_title_identity": "Health Information System HIS / نظام المعلومات الصحية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        64
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 25,
+      "lesson_file": "lessons/u25.html",
+      "fv23_card_id": 25,
+      "fv23_card_title_en": "Case-control design",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 25,
+      "platform_unit_title_identity": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        71
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 26,
+      "lesson_file": "lessons/u26.html",
+      "fv23_card_id": 26,
+      "fv23_card_title_en": "Odds ratio",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 26,
+      "platform_unit_title_identity": "Climate Change & Health / تغير المناخ والصحة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        64
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 27,
+      "lesson_file": "lessons/u27.html",
+      "fv23_card_id": 27,
+      "fv23_card_title_en": "Selection bias",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 27,
+      "platform_unit_title_identity": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        65
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 28,
+      "lesson_file": "lessons/u28.html",
+      "fv23_card_id": 28,
+      "fv23_card_title_en": "Information bias",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 28,
+      "platform_unit_title_identity": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        65
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 29,
+      "lesson_file": "lessons/u29.html",
+      "fv23_card_id": 29,
+      "fv23_card_title_en": "Confounding",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 29,
+      "platform_unit_title_identity": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        66
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 30,
+      "lesson_file": "lessons/u30.html",
+      "fv23_card_id": 30,
+      "fv23_card_title_en": "Stratification",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 30,
+      "platform_unit_title_identity": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        66
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 31,
+      "lesson_file": "lessons/u31.html",
+      "fv23_card_id": 31,
+      "fv23_card_title_en": "Standardisation",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 31,
+      "platform_unit_title_identity": "Sampling - Random Stratified Cluster Systematic / العينات",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        66
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 32,
+      "lesson_file": "lessons/u32.html",
+      "fv23_card_id": 32,
+      "fv23_card_title_en": "DAGs",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 32,
+      "platform_unit_title_identity": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        67
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 33,
+      "lesson_file": "lessons/u33.html",
+      "fv23_card_id": 33,
+      "fv23_card_title_en": "Outbreak steps 1-6",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 33,
+      "platform_unit_title_identity": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        75,
+        92
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 34,
+      "lesson_file": "lessons/u34.html",
+      "fv23_card_id": 34,
+      "fv23_card_title_en": "Outbreak steps 7-13",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 34,
+      "platform_unit_title_identity": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        75,
+        92
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 35,
+      "lesson_file": "lessons/u35.html",
+      "fv23_card_id": 35,
+      "fv23_card_title_en": "Hypothesis testing concepts",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 35,
+      "platform_unit_title_identity": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        51
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 36,
+      "lesson_file": "lessons/u36.html",
+      "fv23_card_id": 36,
+      "fv23_card_title_en": "Confidence intervals",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 36,
+      "platform_unit_title_identity": "Mixed Methods - Triangulation / المناهج المختلطة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        50
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 37,
+      "lesson_file": "lessons/u37.html",
+      "fv23_card_id": 37,
+      "fv23_card_title_en": "Power & sample size",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 37,
+      "platform_unit_title_identity": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        59,
+        32
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 38,
+      "lesson_file": "lessons/u38.html",
+      "fv23_card_id": 38,
+      "fv23_card_title_en": "R: data cleaning",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 38,
+      "platform_unit_title_identity": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        39
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 39,
+      "lesson_file": "lessons/u39.html",
+      "fv23_card_id": 39,
+      "fv23_card_title_en": "R: descriptive analysis",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 39,
+      "platform_unit_title_identity": "Data Management & Quality / إدارة البيانات والجودة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        40
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 40,
+      "lesson_file": "lessons/u40.html",
+      "fv23_card_id": 40,
+      "fv23_card_title_en": "Surveillance evaluation",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 40,
+      "platform_unit_title_identity": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        82
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 41,
+      "lesson_file": "lessons/u41.html",
+      "fv23_card_id": 41,
+      "fv23_card_title_en": "Indicator vs event-based",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 41,
+      "platform_unit_title_identity": "RCTs - CONSORT / التجارب العشوائية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        82
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 42,
+      "lesson_file": "lessons/u42.html",
+      "fv23_card_id": 42,
+      "fv23_card_title_en": "Alert thresholds",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 42,
+      "platform_unit_title_identity": "Observational Studies - STROBE / دراسات رصدية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        91,
+        84
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 43,
+      "lesson_file": "lessons/u43.html",
+      "fv23_card_id": 43,
+      "fv23_card_title_en": "Case investigation form",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 43,
+      "platform_unit_title_identity": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        75,
+        92
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 44,
+      "lesson_file": "lessons/u44.html",
+      "fv23_card_id": 44,
+      "fv23_card_title_en": "Contact tracing concepts",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 44,
+      "platform_unit_title_identity": "Publication & Dissemination / النشر والنشر العلمي",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        93
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 45,
+      "lesson_file": "lessons/u45.html",
+      "fv23_card_id": 45,
+      "fv23_card_title_en": "Infection prevention basics",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 45,
+      "platform_unit_title_identity": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        93
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 46,
+      "lesson_file": "lessons/u46.html",
+      "fv23_card_id": 46,
+      "fv23_card_title_en": "R0 & Re",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 46,
+      "platform_unit_title_identity": "Mean Median Mode / المتوسط الوسيط المنوال",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [],
+      "repaired_confidence": "none",
+      "status": "no_verified_platform_target_lesson_withheld_from_learner_ui"
+    },
+    {
+      "lesson_id": 47,
+      "lesson_file": "lessons/u47.html",
+      "fv23_card_id": 47,
+      "fv23_card_title_en": "Generation interval",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 47,
+      "platform_unit_title_identity": "Variance SD Range IQR / التباين والانحراف المعياري",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [],
+      "repaired_confidence": "none",
+      "status": "no_verified_platform_target_lesson_withheld_from_learner_ui"
+    },
+    {
+      "lesson_id": 48,
+      "lesson_file": "lessons/u48.html",
+      "fv23_card_id": 48,
+      "fv23_card_title_en": "Herd effects",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 48,
+      "platform_unit_title_identity": "Probability - Bayes / الاحتمالات - بايز",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [],
+      "repaired_confidence": "none",
+      "status": "no_verified_platform_target_lesson_withheld_from_learner_ui"
+    },
+    {
+      "lesson_id": 49,
+      "lesson_file": "lessons/u49.html",
+      "fv23_card_id": 49,
+      "fv23_card_title_en": "Vaccine efficacy vs effectiveness",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 49,
+      "platform_unit_title_identity": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [],
+      "repaired_confidence": "none",
+      "status": "no_verified_platform_target_lesson_withheld_from_learner_ui"
+    },
+    {
+      "lesson_id": 50,
+      "lesson_file": "lessons/u50.html",
+      "fv23_card_id": 50,
+      "fv23_card_title_en": "Diagnostic accuracy",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 50,
+      "platform_unit_title_identity": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        58
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 51,
+      "lesson_file": "lessons/u51.html",
+      "fv23_card_id": 51,
+      "fv23_card_title_en": "Screening",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 51,
+      "platform_unit_title_identity": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        74
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 52,
+      "lesson_file": "lessons/u52.html",
+      "fv23_card_id": 52,
+      "fv23_card_title_en": "Systematic review steps",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 52,
+      "platform_unit_title_identity": "T-test - Paired Independent / اختبار T",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        29
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 53,
+      "lesson_file": "lessons/u53.html",
+      "fv23_card_id": 53,
+      "fv23_card_title_en": "Risk of bias appraisal",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 53,
+      "platform_unit_title_identity": "Chi-Square & Fisher / اختبار مربع كاي",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        81
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 54,
+      "lesson_file": "lessons/u54.html",
+      "fv23_card_id": 54,
+      "fv23_card_title_en": "Meta-analysis concepts",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 54,
+      "platform_unit_title_identity": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        80
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 55,
+      "lesson_file": "lessons/u55.html",
+      "fv23_card_id": 55,
+      "fv23_card_title_en": "GRADE concepts",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 55,
+      "platform_unit_title_identity": "Correlation - Pearson Spearman / الارتباط",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        79
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 56,
+      "lesson_file": "lessons/u56.html",
+      "fv23_card_id": 56,
+      "fv23_card_title_en": "Program logic model",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 56,
+      "platform_unit_title_identity": "Regression - Linear Logistic / الانحدار",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        8
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 57,
+      "lesson_file": "lessons/u57.html",
+      "fv23_card_id": 57,
+      "fv23_card_title_en": "Coverage & equity",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 57,
+      "platform_unit_title_identity": "RR OR RD AF - Effect Measures / RR OR RD AF",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        18
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 58,
+      "lesson_file": "lessons/u58.html",
+      "fv23_card_id": 58,
+      "fv23_card_title_en": "Health systems building blocks",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 58,
+      "platform_unit_title_identity": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        5
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 59,
+      "lesson_file": "lessons/u59.html",
+      "fv23_card_id": 59,
+      "fv23_card_title_en": "Outbreak modelling concepts",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 59,
+      "platform_unit_title_identity": "Sample Size - Power / حجم العينة - القوة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [],
+      "repaired_confidence": "none",
+      "status": "no_verified_platform_target_lesson_withheld_from_learner_ui"
+    },
+    {
+      "lesson_id": 60,
+      "lesson_file": "lessons/u60.html",
+      "fv23_card_id": 60,
+      "fv23_card_title_en": "Scenario & sensitivity",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 60,
+      "platform_unit_title_identity": "Non-parametric Tests / اختبارات لا معلمية",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [],
+      "repaired_confidence": "none",
+      "status": "no_verified_platform_target_lesson_withheld_from_learner_ui"
+    },
+    {
+      "lesson_id": 61,
+      "lesson_file": "lessons/u61.html",
+      "fv23_card_id": 61,
+      "fv23_card_title_en": "Quantitative bias analysis",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 61,
+      "platform_unit_title_identity": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        77
+      ],
+      "repaired_confidence": "medium",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 62,
+      "lesson_file": "lessons/u62.html",
+      "fv23_card_id": 62,
+      "fv23_card_title_en": "Effect modification",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 62,
+      "platform_unit_title_identity": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        78
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    },
+    {
+      "lesson_id": 63,
+      "lesson_file": "lessons/u63.html",
+      "fv23_card_id": 63,
+      "fv23_card_title_en": "Interaction",
+      "fv23_card_title_ar": null,
+      "lesson_topic_snippet": "English-only lesson. This lesson is currently available in English only. Arabic support is in the dictionary/glossary.",
+      "platform_unit_id_identity": 63,
+      "platform_unit_title_identity": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+      "identity_pairing_topic_correct": false,
+      "repaired_targets": [
+        78
+      ],
+      "repaired_confidence": "high",
+      "status": "identity_mismatch_repaired_by_D-B23-1"
+    }
+  ],
+  "governance": {
+    "frozen_registries_touched": false,
+    "lesson_files_modified": false,
+    "decision": "D-B23-1 (reversible): re-pair existing lessons to topic-matched platform units via data/lesson-assignment-p23.json; identity pairing recorded here as superseded evidence",
+    "prev_link": "data/units-64-99-completion-plan.json (p21b) + data/fv23-unit-extracts-u64-99.json (p22) — both byte-untouched"
+  }
+}
