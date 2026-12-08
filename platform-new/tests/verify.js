@@ -1541,6 +1541,51 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
       return r.indexOf("units-expert-track-p35.json") !== -1 &&
         ["PU-26-1", "PU-26-2", "PU-26-3", "PU-26-4", "PU-26-5", "PU-26-6"].every(pid => r.indexOf(pid) !== -1) &&
         fs.existsSync(path.join(ROOT, "site", "releases", "EPIACADEMY-V2.7.0-BATCH34.html")); })());
+
+
+})();
+
+/* ---------- p36: Professional Track (four fully-developed L4 units, standards ratification, learner publication) ---------- */
+(function p36() {
+  const track = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "units-professional-track-p36.json"), "utf8"));
+  const rat = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "professional-track-ratification-p36.json"), "utf8"));
+  check("p36: professional track registry - 4 developed L4 units (Professional), standards_ratified_published_owner_authorized, P-402 untouched",
+    track.schema === "epiacademy.units-professional-track/1" && track.units.length === 4 &&
+    track.units.every(u => u.level === "Professional") &&
+    JSON.stringify(track.governance.owner_reserved_not_touched).indexOf("P-402") !== -1);
+  check("p36: worked examples carry verified numbers (independent spot recomputation: parallel Se 0.98, pooled RR 0.6560, cost/case 1307.19)",
+    (function () {
+      const u2 = track.units.find(x => x.unit_id === "PU-36-2"), u3 = track.units.find(x => x.unit_id === "PU-36-3"), u4 = track.units.find(x => x.unit_id === "PU-36-4");
+      const se = u2.worked_example.given.Se_rapid + u2.worked_example.given.Se_culture_confirm - u2.worked_example.given.Se_rapid * u2.worked_example.given.Se_culture_confirm;
+      const g3 = u3.worked_example.given;
+      const rr = Math.exp(g3.weight_study1 * Math.log(g3.RR_study1) + g3.weight_study2 * Math.log(g3.RR_study2));
+      const g4 = u4.worked_example.given;
+      const cost = g4.programme_cost_USD / (g4.baseline_risk_cases_per_1000 * g4.coverage_Pe * g4.vaccine_efficacy_VE);
+      const grab = s => String(s).replace(/,/g, "").match(/-?\d+(\.\d+)?/g).map(parseFloat);
+      const near = (s, v, t) => grab(s).some(x => Math.abs(x - v) <= t);
+      return near(u2.worked_example.results.Se_combined_parallel, se, 0.001) &&
+        near(u3.worked_example.results.RR_pooled, rr, 0.001) && rr < 0.675 &&
+        near(u4.worked_example.results.cost_per_case_averted_USD, cost, 0.01);
+    })());
+  check("p36: ratification register active - 4 entries x 4 verified international references with bilingual justifications",
+    rat.status === "standards_based_ratification_active" && rat.ratifications.length === 4 &&
+    rat.ratifications.every(r => r.standards_refs.reference_ids.length === 4 &&
+      Object.values(r.reference_justifications).every(j => j.length >= 80 && j.indexOf("/") !== -1)));
+  check("p36: learner professional view wired and safe - renderer + nav + view present, zero technical labels",
+    fs.readFileSync(path.join(ROOT, "site", "core.js"), "utf8").indexOf("function renderProfessionalTrack()") !== -1 &&
+    fs.readFileSync(path.join(ROOT, "site", "index.html"), "utf8").indexOf('data-view="professional"') !== -1 &&
+    !/BATCH|SHA-256|Internally Accredited|Under Review/.test(track.units.map(u => u.content).join(" ")));
+  check("p36: frozen registries byte-untouched - units 705d859c..., expert track p35 d4a6e384..., references pinned in sha_records",
+    crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "data", "units.json"))).digest("hex") === "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e" &&
+    crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "data", "units-expert-track-p35.json"))).digest("hex") === "d4a6e3845010717d81db068bcada71c3676644ee9e77d23d549379f2fda7bbb1" &&
+    track.sha_records.assessment_design_references_sha256 === crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "data", "assessment-design-references.json"))).digest("hex"));
+  check("p36: release V2.9.0 embeds the 4-unit professional track and preserves the prior V2.8.0 release",
+    (function () {
+      const rel = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.9.0-BATCH36.html");
+      const r = fs.readFileSync(rel, "utf8");
+      return r.indexOf("units-professional-track-p36.json") !== -1 &&
+        ["PU-36-1", "PU-36-2", "PU-36-3", "PU-36-4"].every(pid => r.indexOf(pid) !== -1) &&
+        fs.existsSync(path.join(ROOT, "site", "releases", "EPIACADEMY-V2.8.0-BATCH35.html")); })());
 })();
 
 

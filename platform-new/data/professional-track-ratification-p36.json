@@ -1,0 +1,128 @@
+{
+  "schema": "epiacademy.professional-track-ratification/1",
+  "batch_internal": "p36",
+  "generated_by": "tools/gen_units_professional_track_p36.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "standards_based_ratification_active",
+  "model_note_ar": "التصديق وفق النموذج المتفق عليه مع المالك: مواءمة مع مراجع دولية متحقق منها + أدلة تحقق تقنية منفذة - دون حاجة إلى لجنة مراجعة بشرية خارجية.",
+  "source_track_sha256_at_generation": "700c3f406e601350493ef5014452af078f2fd44f8b468070fe62c186142f3308",
+  "ratifications": [
+    {
+      "unit_id": "PU-36-1",
+      "title_en": "Leading Field Epidemiology Teams and Situation Reporting",
+      "title_ar": "قيادة فرق الوبائيات الميدانية والتقارير الظرفية",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-03",
+          "REF-05",
+          "REF-08"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3b leadership competencies cover directing field teams and producing decision-ready situation reporting / تغطي كفاءات القيادة (الطبقة 3b) توجيه الفرق الميدانية وإنتاج تقارير ظرفية جاهزة للقرار.",
+        "REF-03": "The FETP development handbook places team leadership and SitRep writing at the professional tier of field training / يضع دليل تطوير برامج FETP قيادة الفريق وكتابة التقرير الظرفي في الطبقة المهنية من التدريب الميداني.",
+        "REF-05": "The unit maps onto entrustable professional activities for supervising an outbreak response end to end / تستوفي هذه الوحدة أنشطة مهنية قابلة للتفويض تشمل الإشراف على استجابة فاشية من طرف إلى طرف.",
+        "REF-08": "Work-based assessment frames the SitRep and escalation decision as observable workplace performance / يصوغ تقييم العمل الميداني التقرير الظرفي وقرار التصعيد كأداء ملاحَظ في بيئة العمل."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_professional_track_p36 and inside this generator (assertClose)",
+        "graph_fidelity": "prerequisites resolve to live units.json ids (U27/U63/U64/U73/U92); target courses resolve to live courses.json codes (P-401/P-403/P-404)",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material",
+        "prev_linkage": "units.json frozen sha and p35 expert-track sha verified byte-identical at generation"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-36-2",
+      "title_en": "Applied Outbreak Investigation and Screening Strategy Design",
+      "title_ar": "تحقيق الفاشيات التطبيقي وتصميم استراتيجيات الفرز",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-03",
+          "REF-04",
+          "REF-08"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Applied-epidemiology competencies require designing and budgeting screening strategies during outbreak response / تتطلب كفاءات الوبائيات التطبيقية تصميم استراتيجيات الفرز وميزنتها أثناء الاستجابة للفاشية.",
+        "REF-03": "The FETP handbook treats screening sensitivity-specificity trade-offs as core field investigation skill / يعالج دليل FETP موازنات الحساسية والنوعية في الفرز بوصفها مهارة تحقيق ميداني جوهرية.",
+        "REF-04": "Miller's framework positions this calculation at the 'shows how' tier of assessment design / يضع إطار ميلر هذا الحساب في طبقة «يُظهر كيف» من تصميم التقييم.",
+        "REF-08": "The parallel-vs-serial decision is a workplace judgement assessable through observed field practice / قرار التوازي مقابل التسلسل حكم ميداني يُقيَّم عبر الممارسة الملاحَظة."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_professional_track_p36 and inside this generator (assertClose)",
+        "graph_fidelity": "prerequisites resolve to live units.json ids (U27/U63/U64/U73/U92); target courses resolve to live courses.json codes (P-401/P-403/P-404)",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material",
+        "prev_linkage": "units.json frozen sha and p35 expert-track sha verified byte-identical at generation"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-36-3",
+      "title_en": "Evidence Synthesis for Policy Recommendations",
+      "title_ar": "التوليف الدليلي من أجل التوصيات السياساتية",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-06",
+          "REF-07",
+          "REF-09"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Applied-epidemiology competencies include synthesising evidence for policy audiences / تشمل كفاءات الوبائيات التطبيقية توليف الدليل لجمهور السياسات.",
+        "REF-06": "Norcini's professional-competence framework supports assessing synthesis and recommendation quality / يدعم إطار Norcini لقياس الكفاية المهنية تقييم جودة التوليف والتوصيات.",
+        "REF-07": "Kane's argument-based validation links pooled-estimate evidence to the recommendation-use claim / تربط حجة Kane القائمة على التبرير أدلة التقدير المجمع بدعاء استخدام التوصية.",
+        "REF-09": "Standard-setting methods (modified Angoff, borderline groups) underpin the named decision thresholds / تدعم طرق ضبط المعايير (أنجوف المعدلة، المجموعات الحدية) عتبات القرار المسماة في الوحدة."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_professional_track_p36 and inside this generator (assertClose)",
+        "graph_fidelity": "prerequisites resolve to live units.json ids (U27/U63/U64/U73/U92); target courses resolve to live courses.json codes (P-401/P-403/P-404)",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material",
+        "prev_linkage": "units.json frozen sha and p35 expert-track sha verified byte-identical at generation"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-36-4",
+      "title_en": "Health Economics and Decision-Making in Public Health Programmes",
+      "title_ar": "اقتصاديات الصحة واتخاذ القرار في البرامج الصحية",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-06",
+          "REF-07",
+          "REF-09"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Applied-epidemiology competencies require communicating programme value to decision-makers / تتطلب كفاءات الوبائيات التطبيقية إبلاغ قيمة البرنامج إلى صناع القرار.",
+        "REF-06": "Professional-competence assessment includes economic reasoning and assumption transparency in decisions / يشمل تقييم الكفاية المهنية الاستدلال الاقتصادي وشفافية الافتراضات في القرارات.",
+        "REF-07": "The validity argument runs from prevented-fraction arithmetic to the funded-action claim / تمتد حجة الصلاحية من حسابية الكسر المتوقَّى إلى دعاء العمل الممول.",
+        "REF-09": "The committee threshold functions as a standard set by borderline-group logic, made explicit here / تعمل عتبة اللجنة بوصفها معيارًا مضبوطًا بمنطق المجموعات الحدية، وقد جُعل صريحًا هنا."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_professional_track_p36 and inside this generator (assertClose)",
+        "graph_fidelity": "prerequisites resolve to live units.json ids (U27/U63/U64/U73/U92); target courses resolve to live courses.json codes (P-401/P-403/P-404)",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material",
+        "prev_linkage": "units.json frozen sha and p35 expert-track sha verified byte-identical at generation"
+      },
+      "prohibited_claims_respected": true
+    }
+  ]
+}

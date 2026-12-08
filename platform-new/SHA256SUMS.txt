@@ -138,6 +138,7 @@ ba6a1e314038e0f27adcb2980b8b8b6ebc6f38f6abe5ee2893ab427d12dffee3  ./data/no-doma
 9b2e8bb0cbec822ccaa6e07c5b9ca19bdf9c752edcf9ab954ce81adae89f3493  ./data/pc7-tasks-p7c.json
 665057e4f5501248a04b344d8ff588fca7c97edf72c7df3284e3cfcf17460ae6  ./data/pc7-validation-p7c.json
 0ce10e2ca292643ecac102fb7aa1cfa6079d004945b8563b42ea93f8b0fa8c2f  ./data/portfolio-framework.json
+1330b9715db5a99115583e784bc39803241dde74b5fcfd44f4d3de3dc42efb8f  ./data/professional-track-ratification-p36.json
 d54ab27a1a386b978a93f3aa1eab4f570b958316a558b59f43c9ae5006dc1601  ./data/pron-accuracy-fix-p26.json
 d6391de52455d7d55cb67df039fced81f72e7e2cff04b0805b1a0a7b7405952e  ./data/pu26-development-p30.json
 30dab041a59b154af75675896283b9cd792c32fe110f9e170e6022ba33ce7853  ./data/quiz-banks-ap-p9b.json
@@ -161,6 +162,7 @@ a6cfd6093a4623d8acc1a2a3007d66ea1de5a03e78dc357b3fd2a3b84aaf4926  ./data/thresho
 bb6891f3e0a15f55c6c183d0c0ed1b84fd655061993fc27f669d0106b3871112  ./data/units-depth-content-p28.json
 b25ade2a0661e492e45159c17eac10e52afc280b1e2837cc7552cd929ae776bb  ./data/units-depth-content-p29.json
 d4a6e3845010717d81db068bcada71c3676644ee9e77d23d549379f2fda7bbb1  ./data/units-expert-track-p35.json
+700c3f406e601350493ef5014452af078f2fd44f8b468070fe62c186142f3308  ./data/units-professional-track-p36.json
 705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e  ./data/units.json
 a6636fa488b1ea1f6f502f0f236e30effef350f7f7a4869d9faef4db6bd6f3f6  ./data/unmapped-units-p30.json
 5f673e1e5f92786d88d00a44a4b5d60fffa21d06160dd238af86c5f1e505932a  ./docs/L4-curriculum-draft.md
@@ -170,7 +172,7 @@ c7163b5e75ed94e2334ff6cfac5f778b04a9c4aafb387fec7c4f9dda4638e53e  ./docs/academi
 8f30eb24e3f711c6a44c4a82b8cc26fe0468b3762ad45dcc304dfd0b84a4d1e8  ./docs/accreditation-dashboard-p8.md
 9fb0cefba1100f0210c7e6ab51e1c0a018d021f9fa9685acdf3a256c775112d9  ./docs/accreditation-items-dashboard-p9.md
 5b66543e32d8def5c74bcde993b04b65ae42ff6a5e6ffd16b423d6c6dfcfa43a  ./docs/accreditation-items-dashboard-p9b.md
-b14c7c85282083d8d7020e404908585b27d0be83e3827615ff14140ab8f7ac76  ./docs/approval-status.md
+51466404a0759c45363dbaa655d5c93ce83c4ad9aa72afe5832c1cd66dbdeba9  ./docs/approval-status.md
 618f50a1ffe2d760b85d86755ad0ddafbc233db1e94b5f8c25f6842f0db6ba30  ./docs/assessment-answer-keys.md
 38c41978b3f25527fea5ecd9d0e91cb5d993a9158ea403f1e46e6d88a540b2e3  ./docs/assessment-system-design.md
 39a907c4ab9f0b41d7e0bcc8ae45cf78ec43f78a47cd3a0e571b5ad6ac4efab5  ./docs/assessment-tasks.md
@@ -206,6 +208,7 @@ a9ac3fb200ad86f9892c5f6e21de63810a67242e15777a944678594554e90801  ./docs/p7d-rep
 4480e730c301f8dee8741bbc456ebcbd2060e1cbe1cc5d39706b706867afb92a  ./docs/p9b-report.md
 1b5438c8ecdbf42ee791c5d2fd126a956b4396c44d0f5bc19d606e5ff555fdcc  ./docs/p9c-report.md
 f6cd35598ff21c90382608bb4d727a149e0d31af4d317e134665a3ca329591aa  ./docs/platform-integration-report.md
+d234a611e6611ce20825539d23ce64d2ec024513085b36de8ae7d500b3125c44  ./docs/professional-track-report-p36.md
 0fe0c82015a191069a1208448a21e1fa743f96fb9c9c2b43fa0ceee670ae2c55  ./docs/publication-merge-report-p34.md
 6b3fe9a9698bca9b447b5578d1b2199e811377327ccffdc601da85e5ae79a5e6  ./docs/specialist-review-package-p9c.md
 2a6cbe80b3e36e1c259d4273643f8f4734c1d0509737a6ed5c54e5c16802d1fe  ./docs/standards-ratification-report-p33.md
@@ -220,8 +223,8 @@ db9513b4bc53722163a836edfda9e692b5c955b24b3d87d372f172d88917acf2  ./lib/portfoli
 b7b08f53c26eee4afab5d5e4157c52e994b8f8a2eee246042958ac9705962ac5  ./lib/stats-ci.js
 24710f4385b24037054cb6ba3bdbb356a3ae8a584e56cb27cca4f16c8cda057a  ./site/calculators.js
 df56042f5f2423ce99792764788a1f31aee39201bee1a4ba9403b15eeedffed4  ./site/core.css
-a06b75e9cb619c51536c09dbf942362246bc29b6f7a8635d1c5fc4b003634330  ./site/core.js
-d6aa76131421b15b59837e89761cc495613c98ffba84da82578d40a90084f8fc  ./site/index.html
+5d15480f5e05f197b3bdbdb0ed9f024193dd87f122563ae1aa33dbd01e244560  ./site/core.js
+865863233df3e8e2981b8f147bb374eb212c141baf8fc9435e083a991802a313  ./site/index.html
 788facf38f2931bd6723bd91529d67a153680d84d19d8652caf6e772e5acd5e3  ./site/releases/EPIACADEMY-V2.5.0-BATCH21a.html
 bb5106dff3f9d3114a0d3eb239793ba28a45cd444941811d8279cd8653be6b40  ./site/releases/EPIACADEMY-V2.6.0-BATCH23.html
 d3ffc765037e70efa5ace927701d2d3ff52f7bf5bd37b147c4e8b17a95a06823  ./site/releases/EPIACADEMY-V2.6.1-BATCH25.html
@@ -235,6 +238,7 @@ e0b17f97d40d083ba8dc0aa3144dd05c502e3d907ef88a0c3c609c3560dff33d  ./site/release
 7aa0f90259d00b4b449427e47d726a3042836c7ea02599d31236e2297494ec44  ./site/releases/EPIACADEMY-V2.6.9-BATCH33.html
 c1472dd3ec142a4a351076f776fe7658f4de4427a4a8d3783168306a9dc6458f  ./site/releases/EPIACADEMY-V2.7.0-BATCH34.html
 0270df4c18966cb8ceacd32874967b670327691e3d7b36dcd54f5a57749529c6  ./site/releases/EPIACADEMY-V2.8.0-BATCH35.html
+945c21e2d138f4f788c9a967a8ae8005d0af4f981c1ded57a428208e5e550f7f  ./site/releases/EPIACADEMY-V2.9.0-BATCH36.html
 5b06671e3b21da4071ff9f63297415d6e542eed17a0b4b3b9aaadd920f948247  ./site/sw.js
 a95cab253ce0d538f98d8836882fcd7f934319a36d82ff1180b9712c6d0f5fcf  ./tests/calc_equivalence.js
 c468589964ed777100e5d42e98adea1d147ffc324784a1dda8f99083c7729e56  ./tests/gen_accreditation_items_p9.js
@@ -260,13 +264,14 @@ e6d47411e8c05ab6652658b4f1cd54029ed9207c0ce4fe6d7684bd40bc7bdd2c  ./tests/test_d
 04a67797e484885d51ad77d9413724938325d4bc23d0d16ded340636afb735fe  ./tests/test_gap_closure_p22.js
 6a4eceaf2f01c1edbbb83ed3cc520a5aa3326f8cf671876ac31603234126e17f  ./tests/test_integrated_review_p30.js
 56a0e6a4ad19c569240345d13650fc421c6e54d9764b669024db48664fd3be89  ./tests/test_lesson_pairing_p23.js
-ad3fff4c40006c70df597323836a1dd0e9919abbc78f03c6f1855394d9286508  ./tests/test_platform_integration.js
-2be13d56c991ac8f34d8b51cb948002f2f19f993e7647beeb12818efb816c219  ./tests/test_publication_p34.js
+5b04c71dab4aa7fe72d75c2cfc9fdcd395606e9d2c85a39286a0580913a3dab0  ./tests/test_platform_integration.js
+6293ff73ead30560e31b6df3583c0748df620a7ccffaa79622cfe929866d9bce  ./tests/test_professional_track_p36.js
+f67e18f3793039d914b6f4589a5f8feca689313897fea1ad7b8deeb8ef1fdab0  ./tests/test_publication_p34.js
 a3aeff3853e98bd36fc13ce34f078469819e1fc8237b74095b37514c564af791  ./tests/test_specialist_review_package_p9c.js
 5ab017b2a98c4a7cc62538fd05c204ef51be095234ed5ccf1684a03be1ad41dd  ./tests/test_standards_ratification_p33.js
 3e5b51de577e8d358511cbed24694cc4ea075fbe538cd3d26e1226e7f629e440  ./tests/test_stats_p7d.js
 0639d8b14f1a8982dd72043c25fcce5c1949b2a853447808439f272cddb7fff9  ./tests/test_validation_p32.js
-08fdb837ced3b52d1fae8f10c8083f900ecd95adc8fcb9141239c9b3fb59e8c4  ./tests/verify.js
+c9c77633244f7999b17861801fff72d58cb17942359b7946cd9feb66e0a5a163  ./tests/verify.js
 45cd2ce7c7a019f32d65bdf5a13079b9020bb22c8dd5a974efa1fe838cda1f7f  ./tools/analyze_draft_labs_p32.js
 bc187bbc6d114c94652030aeb1fe07c00af551480fd6226995b73f2d5de0d3a5  ./tools/audit_final_reconciliation.js
 d5f3cf534b7814aac70e735d6c784100e7332f9937415d09ded6e96baeb65f3b  ./tools/build_answer_keys.py
@@ -275,7 +280,7 @@ a847308be870a7de90b657117d8c59720e6ead76ad014d01963ea02cfa85a645  ./tools/build_
 b3dd994fe62bf77bc830da0c725c75cf5c093f2f09e9031954cbb141a1b9cc82  ./tools/build_labs_review.py
 27ec83060a54e4f0d7bf6d4b3c77fa03d78425e17c9121f93791c779e2af2f46  ./tools/build_linkage.py
 2185a88b64ac87f096e5da6f85785cdf34192fe1542a58a9b9ad567c9446c988  ./tools/build_linkage_p4.py
-031770982567bf1cdcf27e1159981f4da1d89187ec7ea6967925159ae66364ae  ./tools/build_release_html.js
+9a33967122a84a034614a2f265a23e37245caa3c93fc703f700abe68af752d10  ./tools/build_release_html.js
 76b3b2839f2a0a3e5bd470b801cc26e71d86aad7e3a12a87006ffc50a984b18b  ./tools/build_traceability.py
 96aac9a7dfe0eb04b7d807078b459ca035a7070bc0406f281e44615aad4c2850  ./tools/build_unit_evidence.py
 5110b3baaede1cadc459c2701f6936303560cda0196da91d9c8e48a85de9786f  ./tools/build_unit_evidence_p6.py
@@ -317,4 +322,6 @@ ded088efe1fcd49d5a1bcf4549b0b1814cdeeac75b8296023f0da2e7c050ecbb  ./tools/gen_ta
 1f98fdfe13100965f4985be6d077a85fd38e618f1e01035128c9528bb4164b82  ./tools/gen_units_depth_p29.js
 0cae1e2bebcf56e6c4df96ca2dad5eaecf219368e1c780ea7b3ec1a8d0441053  ./tools/gen_units_escape_repair_p26.js
 df71465e74209c8cfa7f3531023130304dcccffd261e68db17aed3e37a268690  ./tools/gen_units_expert_track_p35.js
+fad952b850f1aaf0035293502cd90df2e6de3f8838e81340e65b15ec907e96dd  ./tools/gen_units_professional_track_p36.js
+15797cb2b77abd9f736ec64c551c4a831effc2362faa70f6d0f3fe8601fd58e4  ./tools/professional_track_content_p36.js
 7ca3fa185c904ccd493d62ac015f9b513a811ea798acf3512e3c340a386541cc  ./tools/verify_t2_scientific.py
