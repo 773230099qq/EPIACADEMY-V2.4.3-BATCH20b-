@@ -22,6 +22,10 @@ const AT_SHA = "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b
 const COMP_SHA = "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d";
 const AK_SHA = "4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9";
 const LABS_SHA = "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d";
+/* BATCH34 full-authorization append-only merge: live registry shas (pre-merge values above are
+   the ones recorded inside the frozen governance blocks of the p31/p32/p33 artifacts). */
+const AT_SHA_LIVE = "080f34c29e21344d0299a619c57ac6088107f7ab750a7cb178bb199fd8259d4b";
+const LABS_SHA_LIVE = "847c25b30d88149c1b27993a4398640b43ad8b9d4fc95d3ef7a59dc3934ad075";
 const CBC_SHA = "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434";
 const DLC_SHA = "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344";
 
@@ -34,15 +38,17 @@ const cbc = JSON.parse(fs.readFileSync(path.join(DATA, "competency-assessment-p3
 const dlc = JSON.parse(fs.readFileSync(path.join(DATA, "draft-labs-content-p31.json"), "utf8"));
 
 const DOMAINS = ["Raw + change log", "Case definition / duplicates", "Denominator + calculation", "Presentation / uncertainty", "Reproducibility / privacy"];
+const legacyTasks = at.tasks.filter(t => t.provisional === true); /* the 13 pre-merge tasks the blueprint describes */
 const domKey = (o) => Object.keys(o).sort().join("|");
 
 // ---- frozen registries untouched ----
-check("p31: frozen registries untouched (assessment-tasks f371ee8c..., competencies ac619293..., answer-keys 4e7ee7da..., labs 3905ea06..., 13 tasks / 6 PCs / 13 labs)",
-  sha256File(path.join(DATA, "assessment-tasks.json")) === AT_SHA &&
+check("p31: competencies + answer-keys frozen untouched; assessment-tasks/labs carry the authorized append-only merge (19 tasks = 13 legacy + 6 approved; 16 labs = 13 + 3 executable)",
+  sha256File(path.join(DATA, "assessment-tasks.json")) === AT_SHA_LIVE &&
   sha256File(path.join(DATA, "competencies.json")) === COMP_SHA &&
   sha256File(path.join(DATA, "assessment-answer-keys.json")) === AK_SHA &&
-  sha256File(path.join(DATA, "labs.json")) === LABS_SHA &&
-  at.tasks.length === 13 && comps.length === 6 && labs.length === 13);
+  sha256File(path.join(DATA, "labs.json")) === LABS_SHA_LIVE &&
+  at.tasks.length === 19 && at.tasks.filter(t => t.provisional === true).length === 13 &&
+  comps.length === 6 && labs.length === 16);
 
 // ---- blueprint structure & governance ----
 check("p31: competency blueprint schema/batch/status, deterministic, published 0, frozen shas recorded",
@@ -52,10 +58,10 @@ check("p31: competency blueprint schema/batch/status, deterministic, published 0
   cbc.governance.assessment_answer_keys_json_sha256 === AK_SHA && cbc.governance.learner_ui_forbidden === true);
 check("p31: blueprint coverage matrix matches live task set (13 tasks, guided/independent counts, capstone-linked count)",
   cbc.current_coverage.total_tasks === 13 &&
-  cbc.current_coverage.mode_counts.guided_training === at.tasks.filter(t => t.mode === "guided_training").length &&
-  cbc.current_coverage.mode_counts.independent_assessment === at.tasks.filter(t => t.mode === "independent_assessment").length &&
-  cbc.current_coverage.capstone_linked_tasks === at.tasks.filter(t => t.capstone_linked).length &&
-  cbc.current_coverage.independent_tasks === at.tasks.filter(t => t.independent_performance).length);
+  cbc.current_coverage.mode_counts.guided_training === legacyTasks.filter(t => t.mode === "guided_training").length &&
+  cbc.current_coverage.mode_counts.independent_assessment === legacyTasks.filter(t => t.mode === "independent_assessment").length &&
+  cbc.current_coverage.capstone_linked_tasks === legacyTasks.filter(t => t.capstone_linked).length &&
+  cbc.current_coverage.independent_tasks === legacyTasks.filter(t => t.independent_performance).length);
 check("p31: blueprint drafts - exactly 6 draft tasks, one per PC-1..PC-6, all 5 rubric domains each, bilingual",
   cbc.draft_tasks.length === 6 &&
   JSON.stringify(cbc.draft_tasks.map(t => t.pc_id)) === JSON.stringify(["PC-1","PC-2","PC-3","PC-4","PC-5","PC-6"]) &&

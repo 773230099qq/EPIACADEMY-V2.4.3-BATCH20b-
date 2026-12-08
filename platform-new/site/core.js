@@ -5,11 +5,26 @@
   "use strict";
 
   var LEVELS = [
-    { id: "L1", name: "Foundation — التأسيسي", desc: "لغة الوبائيات الأساسية: الوصف، القياس الأولي، أساسيات الترصد." },
-    { id: "L2", name: "Intermediate — المتوسط", desc: "الانتقال إلى القياس والتفسير: مقاييس الارتباط، الإحصاء الاستدلالي، تصميم الدراسات." },
-    { id: "L3", name: "Advanced — المتقدم", desc: "التحليل المتقدم والاستدلال السببي ونقد الأدلة وإدارة الفاشيات." },
-    { id: "L4", name: "Professional — المهني", desc: "ممارسة مهنية كاملة: إدارة بيانات، تحليل ترصد، تقييم برامج، قيادة وقرار. (قيَد التأسيس — مسودة منهج بانتظار الاعتماد)" },
-    { id: "L5", name: "Expert — الخبير", desc: "بحث أصيل، تركيب أدلة، سياسات صحية وقيادة منظومات. (قيَد التأسيس)" }
+    { id: "L1", name: "Foundation — التأسيسي", desc: "لغة الوبائيات الأساسية: الوصف، القياس الأولي، أساسيات الترصد.",
+      align: "مواءمة معيارية: Tier 1 في الأكاديميات الأوروبية لطبّ الوبائيات (AEC) · Frontline في برامج علم الأوبئة الميداني (FETP).",
+      prereq: "المتطلبات السابقة: لا شيء — هذه هي نقطة الدخول.",
+      assess: "التقييم: حساب + وصف + قائمة خط + منحنى، ثم مهام أداء مستقلة." },
+    { id: "L2", name: "Intermediate — المتوسط", desc: "الانتقال إلى القياس والتفسير: مقاييس الارتباط، الإحصاء الاستدلالي، تصميم الدراسات.",
+      align: "مواءمة معيارية: Tier 2 (AEC) · Intermediate (FETP).",
+      prereq: "المتطلبات السابقة: إتمام مستوى التأسيس (F-101 إلى F-108).",
+      assess: "التقييم: جداول 2×2 + طبّقية + تقييم ترصد، ثم مهام أداء مستقلة." },
+    { id: "L3", name: "Advanced — المتقدم", desc: "التحليل المتقدم والاستدلال السببي ونقد الأدلة وإدارة الفاشيات.",
+      align: "مواءمة معيارية: Tier 3a (AEC) · Advanced (FETP).",
+      prereq: "المتطلبات السابقة: إتمام المستوى المتوسط (I-201 إلى I-209).",
+      assess: "التقييم: DAG + تحليل + نموذج + حساسية، ثم مهام أداء مستقلة." },
+    { id: "L4", name: "Professional — المهني", desc: "ممارسة مهنية كاملة: إدارة بيانات، تحليل ترصد، تقييم برامج، قيادة وقرار. (قيَد التأسيس — مسودة منهج بانتظار الاعتماد)",
+      align: "مواءمة معيارية: ممارسة مُوكَّلة عبر EPAs (ten Cate) مع أدوات تقييم العمل (Norcini).",
+      prereq: "المتطلبات السابقة: إتمام المستوى المتقدم (A-301 إلى A-307).",
+      assess: "التقييم: تحقيق فاشية + SitRep + قرار قابل للدفاع، ثم مهام أداء مستقلة." },
+    { id: "L5", name: "Expert — الخبير", desc: "بحث أصيل، تركيب أدلة، سياسات صحية وقيادة منظومات. (قيَد التأسيس)",
+      align: "مواءمة معيارية: قيادة علمية Tier 3b (AEC) مع حجة صلاحية لقرارات الاعتماد (Kane).",
+      prereq: "المتطلبات السابقة: إتمام المستوى المهني (P-401 إلى P-404).",
+      assess: "التقييم: مشروع ختامي + دفاع + ملف مهني، ثم مهام أداء مستقلة." }
   ];
 
   var state = {
@@ -20,6 +35,7 @@
     labs: null,
     comps: null,
     courses: null,
+    tasks: null,
     lessonMap: { assignments: {} },
     done: JSON.parse(localStorage.getItem("epiacademy.done") || "{}")
   };
@@ -100,6 +116,9 @@
       card.appendChild(badge);
       card.appendChild(el("h3", null, lv.name));
       card.appendChild(el("p", null, lv.desc));
+      if (lv.align) card.appendChild(el("p", "level-align", lv.align));
+      if (lv.prereq) card.appendChild(el("p", "level-prereq", lv.prereq));
+      if (lv.assess) card.appendChild(el("p", "level-assess", lv.assess));
       card.addEventListener("click", function () { renderLevelUnits(lv.id); });
       grid.appendChild(card);
     });
@@ -496,6 +515,49 @@
   }
 
   /* ---------- Progress ---------- */
+  function renderAssessments() {
+    var root = $("#view-assessments");
+    root.innerHTML = "";
+    root.appendChild(el("h2", null, "مهام الأداء المستقل"));
+    fetchData("assessment-tasks-learner-p34.json").then(function (doc) {
+      state.tasks = doc;
+      if (root.children.length > 2) return;
+      root.appendChild(el("p", "empty-note", doc.note || ""));
+      var intro = el("p", null, "لكل مهمة: اقرأ السيناريو، استخدم المعطيات، وأنتِج المخرجات المطلوبة من عملك الخاص قبل مقارنة أي حل نموذجي.");
+      root.appendChild(intro);
+      var grid = el("div", "grid");
+      (doc.tasks || []).forEach(function (t) {
+        var card = el("div", "card task-card");
+        card.appendChild(el("span", "level-badge", t.pc_id + " · " + (t.pc_name_ar || "")));
+        card.appendChild(el("h3", null, t.title_ar || t.title_en || t.task_id));
+        if (t.task_ar) card.appendChild(el("p", null, t.task_ar));
+        if (t.given && Object.keys(t.given).length) {
+          var given = el("p", "task-given", "المعطيات: " +
+            Object.keys(t.given).map(function (k) { return k + " = " + t.given[k]; }).join("؛ "));
+          card.appendChild(given);
+        }
+        if (t.required_outputs_ar && t.required_outputs_ar.length) {
+          var ol = el("ol", "task-outputs");
+          t.required_outputs_ar.forEach(function (o) { ol.appendChild(el("li", null, o)); });
+          card.appendChild(ol);
+        }
+        if (t.mastery_threshold_proposal) card.appendChild(el("p", "task-threshold", "حد الإتقان: " + t.mastery_threshold_proposal));
+        if (t.critical_errors_checked && t.critical_errors_checked.length) {
+          var ce = el("p", "task-critical", "أخطاء منهجية تُبطِل الاجتياز: " + t.critical_errors_checked.join(" · "));
+          card.appendChild(ce);
+        }
+        grid.appendChild(card);
+      });
+      root.appendChild(grid);
+      var rub = el("div", "card rubric-card");
+      rub.appendChild(el("h3", null, "مجالات الروبرك الخمسة"));
+      (doc.rubric_domains || []).forEach(function (d) { rub.appendChild(el("p", null, d)); });
+      root.appendChild(rub);
+    }).catch(function (e) {
+      root.appendChild(el("p", "empty-note", "تعذّر تحميل بيانات التقييم."));
+    });
+  }
+
   function renderProgress() {
     var root = $("#view-progress");
     root.innerHTML = "";
@@ -549,6 +611,7 @@
       else if (v === "calculators") renderCalculators();
       else if (v === "quiz") renderQuiz();
       else if (v === "labs") renderLabs();
+      else if (v === "assessments") renderAssessments();
       else show(v);
     });
 

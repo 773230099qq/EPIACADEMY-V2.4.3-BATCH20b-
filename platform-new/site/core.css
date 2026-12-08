@@ -126,3 +126,12 @@ main { max-width: 1000px; margin: 0 auto; padding: 1.4rem; min-height: 55vh; }
   .card { transition: none; }
 }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+/* level enrichment + assessment cards */
+.level-align, .level-prereq, .level-assess { font-size: .88em; margin: .25em 0; color: #444; }
+.level-prereq { font-weight: 600; }
+.task-card .task-given { font-size: .9em; background: #f5f7fa; padding: .5em; border-radius: 6px; }
+.task-card .task-threshold { font-size: .9em; }
+.task-card .task-critical { font-size: .88em; color: #7a2d2d; }
+.rubric-card { margin-top: 1em; }
+.lab-dataset-link { display: inline-block; margin: .4em 0; font-weight: 600; }

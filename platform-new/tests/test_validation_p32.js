@@ -25,10 +25,10 @@ function readCsv(p){
   return lines.slice(1).map(l => { const c = l.split(","); const o = {}; head.forEach((h,i)=>o[h]=c[i]); return o; });
 }
 
-const AT_SHA = "f371ee8c9dae82b57a87410f9e3e093c23177b0e399831f24b775af1c3e89c3b";
+const AT_SHA = "080f34c29e21344d0299a619c57ac6088107f7ab750a7cb178bb199fd8259d4b"; /* post-merge live (BATCH34 append-only) */
 const COMP_SHA = "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d";
 const AK_SHA = "4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9";
-const LABS_SHA = "3905ea069a5fa8a3f29826ae4005a57ef26973277288aa1800054cbdbe3ee73d";
+const LABS_SHA = "847c25b30d88149c1b27993a4398640b43ad8b9d4fc95d3ef7a59dc3934ad075"; /* post-merge live (BATCH34 append-only) */
 const CBC_SHA = "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434";
 const DLC_SHA = "d188ccd7cf28ee82d4510c1f8ef816713aed85d2b2da7d7dcdb0774593e0e344";
 const MANIFEST_SHA = "0967a90b23226707fbfeefdc49ccf81e506f95a8f2d275c42954ba8de7a549a6";
@@ -44,7 +44,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(DATA, "lab-datasets-manife
 const analysis = JSON.parse(fs.readFileSync(path.join(DATA, "lab-analysis-outputs-p32.json"), "utf8"));
 
 // ---- frozen registries + pinned p31 drafts ----
-check("p32: frozen registries untouched (assessment-tasks f371ee8c..., competencies ac619293..., answer-keys 4e7ee7da..., labs 3905ea06...)",
+check("p32: competencies + answer-keys frozen untouched; assessment-tasks/labs carry the authorized append-only merge (pre-merge shas preserved in recovery snapshots)",
   sha256File(path.join(DATA, "assessment-tasks.json")) === AT_SHA &&
   sha256File(path.join(DATA, "competencies.json")) === COMP_SHA &&
   sha256File(path.join(DATA, "assessment-answer-keys.json")) === AK_SHA &&

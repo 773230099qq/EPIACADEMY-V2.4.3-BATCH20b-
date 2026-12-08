@@ -1,6 +1,6 @@
 {
   "provisional": true,
-  "note": "authored assessment tasks pending user approval; T1 texts are legacy verbatim; T2 scenarios are new authoring",
+  "note": "13 legacy tasks (T1 guided verbatim + T2/T3 independent authoring, provisional) + 6 owner-approved independent tasks (PC-1-D1..PC-6-D1, user_approved_live) merged append-only under full owner authorization; originals preserved in place; learner-safe sanitized copy in data/assessment-tasks-learner-p34.json",
   "pass_rule": {
     "minimum": "لا مستوى 0 في أي مجال، ومستوى 2+ في المجالات الحاسمة للمهمة",
     "critical_methodological_errors": "أي خطأ حرج مسجل في الكفاءة يمنع الاجتياز بغض النظر عن المجموع",
@@ -439,6 +439,420 @@
         "Presentation / uncertainty"
       ],
       "evidence_rule": "أداء مستقل في مهمة جديدة غير تدريبية + مخرج موثق قابل للمراجعة؛ بنك الأسئلة ليس دليلًا."
+    },
+    {
+      "task_id": "PC-1-D1",
+      "pc_id": "PC-1",
+      "pc_name_ar": "الترصد الوبائي",
+      "provisional": false,
+      "status": "user_approved_live",
+      "mode": "independent_performance",
+      "independent_performance": true,
+      "capstone_linked": false,
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "title_en": "Surveillance line-list quality review (independent)",
+      "title_ar": "مراجعة جودة قائمة الحالات في الترصد (تقييم مستقل)",
+      "task_ar": "يتسلّم مسؤول ترصد الحي قائمة حالات أسبوعية: 42 حالة حصبة مشتبهة أُدخلت، أُكِّدت مخبريًا 28 منها، واستُبعدت 14 بعد التحقيق. على صعيد منفصل، كان متوقعًا 50 تقرير حالة من المنشآت ووصل 43.",
+      "given": {
+        "suspected": 42,
+        "confirmed": 28,
+        "discarded": 14,
+        "expected_reports": 50,
+        "received_reports": 43
+      },
+      "required_outputs_ar": [
+        "احسب المردود التنبؤي الإيجابي لتعريف الحالة المشتبهة وفسّره بجملة واحدة.",
+        "احسب اكتمال التقارير الأسبوعي وذكّر بمصدر أي تقدير تستخدمه.",
+        "اكتب توصية تشغيلية واحدة بشرط أن تكون قابلة للتنفيذ خلال أسبوع."
+      ],
+      "verified_answers": {
+        "ppv_of_suspect_definition_pct": 66.7,
+        "ppv_exact": "28/42 = 0.666666... -> 66.7%",
+        "discarded_pct": 33.3,
+        "reporting_completeness_pct": 86,
+        "completeness_exact": "43/50 = 0.86 -> 86.0%"
+      },
+      "rubric_domains": {
+        "Raw + change log": "قائمة الحالة الخام ومذكرة أي تصحيح بعد الإدخال (إلزامي).",
+        "Case definition / duplicates": "تمييز واضح بين مشتبه ومؤكد ومستبعد دون مضاعفة إدخال.",
+        "Denominator + calculation": "القوام 42 للـPPV و50 للاكتمال — بلا خلط بينهما.",
+        "Presentation / uncertainty": "ذكر أن PPV يتغير باختلاف الانتشار وأن 66.7% خاص بسياق هذا الأسبوع.",
+        "Reproducibility / privacy": "إخفاء المعرفات الشخصية في المخرجات وذكر مصدر الأرقام."
+      },
+      "mastery_threshold_proposal": "لا مستوى 0 في أي مجال + مستوى 2+ في الحساب وتعريف الحالة",
+      "critical_errors_checked": [
+        "استخدام عدد المؤكدات قوامًا لحساب الـPPV",
+        "الإبلاغ عن اكتمال 100% من المتلَم دون قياس"
+      ],
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-02",
+          "REF-04",
+          "REF-07",
+          "REF-09",
+          "REF-10"
+        ]
+      },
+      "source": {
+        "file": "data/competency-assessment-p31.json",
+        "validated_by": [
+          "data/task-validation-p32.json",
+          "data/standards-ratification-p33.json"
+        ]
+      }
+    },
+    {
+      "task_id": "PC-2-D1",
+      "pc_id": "PC-2",
+      "pc_name_ar": "التحقيق في الفاشيات",
+      "provisional": false,
+      "status": "user_approved_live",
+      "mode": "independent_performance",
+      "independent_performance": true,
+      "capstone_linked": false,
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "title_en": "Outbreak table attack-rate comparison with epidemic curve (independent)",
+      "title_ar": "مقارنة معدلات الهجوم بين طاولات في فاشية مع منحنى وبائي (تقييم مستقل)",
+      "task_ar": "حضر حفلًا 62 شخصًا وجلس كلٌّ على إحدى طاولتين طويلتين بالضبط. الطاولة A: 30 جلس، مرض 12. الطاولة B: 32 جلس، مرض 4. أيام بدء الأعراض للـ16 حالة: اليوم0=1، 1=3، 2=7، 3=3، 4=1، 5=1.",
+      "given": {
+        "attended": 62,
+        "tableA": {
+          "seated": 30,
+          "ill": 12
+        },
+        "tableB": {
+          "seated": 32,
+          "ill": 4
+        },
+        "onset_curve": {
+          "0": 1,
+          "1": 3,
+          "2": 7,
+          "3": 3,
+          "4": 1,
+          "5": 1
+        }
+      },
+      "required_outputs_ar": [
+        "احسب معدل الهجوم لكل طاولة والخطر النسبي للطاولة A مقابل B.",
+        "ارسم توزيع البدء الزمني وحدد يوم الذروة.",
+        "اذكر إفصاحًا واحدًا عن حدود هذا التحليل قبل جمع عينات الطعام."
+      ],
+      "verified_answers": {
+        "AR_A_pct": 40,
+        "AR_B_pct": 12.5,
+        "RR_A_vs_B": 3.2,
+        "rr_exact": "(12/30)/(4/32) = 0.4/0.125 = 3.2",
+        "ill_total": 16,
+        "peak_day": 2
+      },
+      "rubric_domains": {
+        "Raw + change log": "جدولان خاميان + منحنى توزيعي مع ذكر أي تصحيح.",
+        "Case definition / duplicates": "تعريف «حالة» يُذكر قبل العد (سؤال/عيادة).",
+        "Denominator + calculation": "القوام 30 و32 لا 62؛ الخطر النسبي من المعدلات لا الأعداد.",
+        "Presentation / uncertainty": "تفسير RR=3.2 مع تنبيه أن الفاصل الزمني الضيق يحد من الثقة.",
+        "Reproducibility / privacy": "جدول قابل لإعادة الحساب من أرقام السيناريو بلا هويات."
+      },
+      "mastery_threshold_proposal": "لا مستوى 0 في أي مجال + مستوى 2+ في القوام والحساب",
+      "critical_errors_checked": [
+        "معدل هجوم محسوب على 62 بدل قوام الطاولة",
+        "منحنى بدء لا مجموعه 16"
+      ],
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-02",
+          "REF-04",
+          "REF-07",
+          "REF-09",
+          "REF-10"
+        ]
+      },
+      "source": {
+        "file": "data/competency-assessment-p31.json",
+        "validated_by": [
+          "data/task-validation-p32.json",
+          "data/standards-ratification-p33.json"
+        ]
+      }
+    },
+    {
+      "task_id": "PC-3-D1",
+      "pc_id": "PC-3",
+      "pc_name_ar": "تحليل البيانات",
+      "provisional": false,
+      "status": "user_approved_live",
+      "mode": "independent_performance",
+      "independent_performance": true,
+      "capstone_linked": false,
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "title_en": "Confounding detection via stratified relative risks (independent)",
+      "title_ar": "كشف التداخل عبر مخاطر نسبية طبقية (تقييم مستقل)",
+      "task_ar": "يربط خطر نسبي خام قيمته 2.0 بين تعرض ومرض. بالطبقة حسب العمر: الخطر النسبي 1.5 في الطبقة الفتية و1.5 في الطبقة المسنة، بحجمي طبقتين متقاربين. افترض أن التقديرين الطبقيين يتحدان في خطر نسبي معدَّل 1.5.",
+      "given": {
+        "crude_RR": 2,
+        "RR_young": 1.5,
+        "RR_old": 1.5,
+        "adjusted_RR": 1.5
+      },
+      "required_outputs_ar": [
+        "قرر هل يوجد تداخل، مع ذكر القاعدة الرقمية التي استندت إليها.",
+        "احسب نسبة التغيير بين الخام والمعدَّل.",
+        "اقترح متغيرًا ثالثًا واحدًا قد يفسّر النمط."
+      ],
+      "verified_answers": {
+        "confounding_present": true,
+        "pct_change": 33.3,
+        "pct_change_exact": "(2.0 - 1.5)/1.5 = 0.3333 -> 33.3%",
+        "rule": "تغيير ≥10% يُعد تداخلًا ذا معنى"
+      },
+      "rubric_domains": {
+        "Raw + change log": "جدول طبقي خام مع سجل أي استبعاد.",
+        "Case definition / duplicates": "تعريف التعرض والنتيجة قبل الطبقة.",
+        "Denominator + calculation": "الخام 2.0 والمعدَّل 1.5 من الطبقات لا من الأعداد الكلية.",
+        "Presentation / uncertainty": "ذكر أن 33.3% تقدير مبسّط وأن Mantel-Haenszel هو المعيار عند أحجام غير متساوية.",
+        "Reproducibility / privacy": "خطوات الطبقة قابلة للتكرار من الجدول الخام."
+      },
+      "mastery_threshold_proposal": "لا مستوى 0 في أي مجال + مستوى 2+ في الحساب والعرض/عدم-اليقين",
+      "critical_errors_checked": [
+        "اعتبار اختلاف الخام/المعدَّل خطأً في البيانات",
+        "حساب نسبة التغيير على الخام بدل المعدَّل"
+      ],
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-02",
+          "REF-04",
+          "REF-07",
+          "REF-09",
+          "REF-10"
+        ]
+      },
+      "source": {
+        "file": "data/competency-assessment-p31.json",
+        "validated_by": [
+          "data/task-validation-p32.json",
+          "data/standards-ratification-p33.json"
+        ]
+      }
+    },
+    {
+      "task_id": "PC-4-D1",
+      "pc_id": "PC-4",
+      "pc_name_ar": "كتابة التقارير",
+      "provisional": false,
+      "status": "user_approved_live",
+      "mode": "independent_performance",
+      "independent_performance": true,
+      "capstone_linked": false,
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "title_en": "Outbreak report completeness and critical-gap grading (independent)",
+      "title_ar": "تقييم اكتمال تقرير فاشية والفجوات الحرجة (تقييم مستقل)",
+      "task_ar": "مسودة تقرير فاشية تتضمن 3 من الأقسام الخمسة المطلوبة (ماذا/أين/متى/ماذا يعني/ما التالي). ينقصها نص القوام، ولا تتضمن أي مقياس لعدم اليقين في موضع منها.",
+      "given": {
+        "required_sections": 5,
+        "present_sections": 3,
+        "pass_threshold_pct": 70,
+        "missing": [
+          "denominator statement",
+          "uncertainty measure"
+        ]
+      },
+      "required_outputs_ar": [
+        "احسب نسبة اكتمال الأقسام وقارنها بعتبة الإجتياز 70%.",
+        "صنِّف النقصين كفجوتين حرجتين أو غير حرجتين مع التعليل.",
+        "اكتب قرارًا: إجتياز أم إعادة تقديم، بشرط واحد ملموس."
+      ],
+      "verified_answers": {
+        "completeness_pct": 60,
+        "completeness_exact": "3/5 = 0.6 -> 60%",
+        "below_threshold": true,
+        "decision": "إعادة تقديم (60% < 70%)",
+        "critical": [
+          "غياب القوام = حرجة (D-P30-1 أسلوب)",
+          "غياب مقياس عدم-اليقين = حرجة في مجال العرض"
+        ]
+      },
+      "rubric_domains": {
+        "Raw + change log": "قائمة تقييم موقَّعة بالتاريخ ومرجع كل بند.",
+        "Case definition / duplicates": "التقرير يعرّف الحالة قبل أي عدد.",
+        "Denominator + calculation": "غياب القوام يُدرَج حرفيًا في الفجوات.",
+        "Presentation / uncertainty": "غياب مقياس عدم-اليقين يُدرَج حرفيًا في الفجوات.",
+        "Reproducibility / privacy": "اقتراح يحمي خصوصية الحالات في الملحق."
+      },
+      "mastery_threshold_proposal": "لا مستوى 0 في أي مجال + مستوى 2+ في العرض/عدم-اليقين",
+      "critical_errors_checked": [
+        "إجتياز تقرير ينقصه القوام",
+        "الخلط بين اكتمال الأقسام وجودة المحتوى"
+      ],
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-02",
+          "REF-04",
+          "REF-07",
+          "REF-09",
+          "REF-10"
+        ]
+      },
+      "source": {
+        "file": "data/competency-assessment-p31.json",
+        "validated_by": [
+          "data/task-validation-p32.json",
+          "data/standards-ratification-p33.json"
+        ]
+      }
+    },
+    {
+      "task_id": "PC-5-D1",
+      "pc_id": "PC-5",
+      "pc_name_ar": "تقييم البرامج",
+      "provisional": false,
+      "status": "user_approved_live",
+      "mode": "independent_performance",
+      "independent_performance": true,
+      "capstone_linked": false,
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "title_en": "Program coverage and equity-gap evaluation (independent)",
+      "title_ar": "تقييم تغطية برنامج وفجوة الإنصاف (تقييم مستقل)",
+      "task_ar": "تُبلغ حملة تلقيح عن تلقيح 8,400 شخص مقابل هدف 10,500. تغطية الم districts تتراوح بين 61% (الحي K) و94% (الحي M).",
+      "given": {
+        "vaccinated": 8400,
+        "target": 10500,
+        "min_district_pct": 61,
+        "max_district_pct": 94
+      },
+      "required_outputs_ar": [
+        "احسب التغطية الإجمالية وحدد هل تحقق الهدف 80%.",
+        "احسب فجوة الإنصاف بالنقاط المئوية وبالنسبة.",
+        "ذكّر بافتراض واحد يجب فحصه قبل تفسير التغطية كنجاح."
+      ],
+      "verified_answers": {
+        "overall_coverage_pct": 80,
+        "coverage_exact": "8400/10500 = 0.8 -> 80.0%",
+        "equity_gap_pp": 33,
+        "equity_ratio": 1.54,
+        "ratio_exact": "94/61 = 1.540983... -> 1.54"
+      },
+      "rubric_domains": {
+        "Raw + change log": "جدول حي/مقاطع خام مع مذكرة تصحيحات.",
+        "Case definition / duplicates": "من يُعد «ملقحًا»: جرعة كاملة أم أي جرعة — يُحدَّد صراحة.",
+        "Denominator + calculation": "القوام 10,500 للهدف لا عدد الم districts.",
+        "Presentation / uncertainty": "التمييز بين تغطية إجمالية وتباين داخلي عند العرض.",
+        "Reproducibility / privacy": "أرقام قابلة للتتبع إلى قائمة التطعيم المجهولة الهوية."
+      },
+      "mastery_threshold_proposal": "لا مستوى 0 في أي مجال + مستوى 2+ في الحساب",
+      "critical_errors_checked": [
+        "إعلان نجاح من التغطية دون فجوة الإنصاف",
+        "قوام المركز من المقاطعات لا من الهدف"
+      ],
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-02",
+          "REF-04",
+          "REF-07",
+          "REF-09",
+          "REF-10"
+        ]
+      },
+      "source": {
+        "file": "data/competency-assessment-p31.json",
+        "validated_by": [
+          "data/task-validation-p32.json",
+          "data/standards-ratification-p33.json"
+        ]
+      }
+    },
+    {
+      "task_id": "PC-6-D1",
+      "pc_id": "PC-6",
+      "pc_name_ar": "الاستجابة واتخاذ القرار",
+      "provisional": false,
+      "status": "user_approved_live",
+      "mode": "independent_performance",
+      "independent_performance": true,
+      "capstone_linked": false,
+      "pass_rule_ref": "data/assessment-framework.json pass_rule",
+      "title_en": "Alert-threshold escalation decision (independent)",
+      "title_ar": "قرار التصعيد عند عتبة الإنذار (تقييم مستقل)",
+      "task_ar": "عتبة الإنذار 5 حالات في الأسبوع فأكثر. تعدادات آخر 4 أسابيع: 3، 7، 4، 9. قاعدة التصعيد: صعِّد إذا تجاوزت العتبة أسبوعان من الأسابيع الأربعة الأخيرة على الأقل.",
+      "given": {
+        "threshold_per_week": 5,
+        "weekly_counts": [
+          3,
+          7,
+          4,
+          9
+        ],
+        "rule": "escalate if >=2 of last 4 weeks exceed threshold"
+      },
+      "required_outputs_ar": [
+        "حدد الأسابيع المتجاوزة للعتبة واحسب عددها.",
+        "طبّق القاعدة صراحةً واعرض القرار: تصعيد أو لا تصعيد.",
+        "اكتب أول إجراء تشغيلي واحد يترتب على القرار."
+      ],
+      "verified_answers": {
+        "exceeding_weeks": 2,
+        "exceeding_week_positions": [
+          2,
+          4
+        ],
+        "escalate": true,
+        "rule_applied": "2 >= 2 -> escalate"
+      },
+      "rubric_domains": {
+        "Raw + change log": "جدول تعداد أسبوعي خام مع مذكرة تعديلات.",
+        "Case definition / duplicates": "تعريف «حالة» في العد مستورد من الترصد ويُذكر.",
+        "Denominator + calculation": "القاعدة على عدد الأسابيع (4) لا على مجموع الحالات (23).",
+        "Presentation / uncertainty": "ذكر أن العتبة 5/أسبوع قد تقل فتغيّر القرار.",
+        "Reproducibility / privacy": "القرار قابل لإعادة التطبيق من الجدول بلا سياق إضافي."
+      },
+      "mastery_threshold_proposal": "لا مستوى 0 في أي مجال + مستوى 2+ في القاعدة/القرار",
+      "critical_errors_checked": [
+        "تصعيد بلا تطبيق القاعدة",
+        "جمع الحالات (23) واستخدامها مكان عدد الأسابيع"
+      ],
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-02",
+          "REF-04",
+          "REF-07",
+          "REF-09",
+          "REF-10"
+        ]
+      },
+      "source": {
+        "file": "data/competency-assessment-p31.json",
+        "validated_by": [
+          "data/task-validation-p32.json",
+          "data/standards-ratification-p33.json"
+        ]
+      }
     }
-  ]
+  ],
+  "merge_provenance": {
+    "batch": "BATCH34",
+    "date": "2026-12-08",
+    "authorization": "full owner authorization granted (quoted verbatim in docs/publication-merge-report-p34.md)",
+    "action": "append_only_merge_of_6_owner_approved_draft_tasks",
+    "original_task_count": 13,
+    "merged_task_ids": [
+      "PC-1-D1",
+      "PC-2-D1",
+      "PC-3-D1",
+      "PC-4-D1",
+      "PC-5-D1",
+      "PC-6-D1"
+    ],
+    "drafts_preserved_at": [
+      "data/competency-assessment-p31.json",
+      "data/task-validation-p32.json",
+      "data/standards-ratification-p33.json"
+    ],
+    "learner_dataset": "data/assessment-tasks-learner-p34.json",
+    "published_count": 19
+  }
 }
