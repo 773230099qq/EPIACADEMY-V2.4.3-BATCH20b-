@@ -888,5 +888,51 @@ check("p21b plan: 36/36 units without full lesson, all planned_not_authored with
 check("p21b: calculators.json still 12 (5 postponed calculators NOT merged this batch)",
   JSON.parse(fs.readFileSync(path.join(DATA, "calculators.json"), "utf8")).length === 12);
 
+/* ---------- BATCH22 content progress ---------- */
+const extPath = path.join(DATA, "fv23-unit-extracts-u64-99.json");
+check("p22 extracts: 36/36 verbatim FV23 deep-lesson blocks (U64-U99) as draft source material, U76 card absent, learner-UI forbidden",
+  fs.existsSync(extPath) && (() => {
+    const e = JSON.parse(fs.readFileSync(extPath, "utf8"));
+    const ks = Object.keys(e.extracts);
+    return e.status === "verbatim_extraction_source_material_draft" &&
+      ks.length === 36 && ks.every((k, i) => k === "u" + (64 + i)) &&
+      Object.values(e.extracts).every(v => v.span_utf16[1] - v.span_utf16[0] === v.chars && v.verbatim.length === v.chars) &&
+      e.summary.compact_cards_present === 35 && e.summary.compact_cards_absent[0] === 76 &&
+      e.governance.learner_ui.indexOf("MUST NOT") !== -1;
+  })());
+const cvPath = path.join(DATA, "calculator-verification-stages-p22.json");
+check("p22 calc verification: 5 calculators stages 1-3 executed (Spearman finding recorded), stages 4-6 open, no merge",
+  fs.existsSync(cvPath) && (() => {
+    const c = JSON.parse(fs.readFileSync(cvPath, "utf8"));
+    const corr = c.calculators.find(x => x.calculator_id === "correlation");
+    return c.summary.stage2_all_pass === true && c.summary.stage3_all_match === 4 &&
+      c.summary.stage3_findings === 1 &&
+      corr.findings[0].output === "spearman_rho" && corr.merge_allowed === false &&
+      c.calculators.every(x => x.merge_allowed === false);
+  })());
+check("p22 I-205 register: 3 definitions + reversible decision without identity change, I-205/I-209 both present",
+  fs.existsSync(path.join(DATA, "conflict-register-i205.json")) && (() => {
+    const r = JSON.parse(fs.readFileSync(path.join(DATA, "conflict-register-i205.json"), "utf8"));
+    return r.definitions_in_conflict.length === 3 && r.decision.identity_change === false &&
+      r.decision.reversible === true;
+  })());
+check("p22 competency review package: prepared_not_executed, unsigned, PC-1..PC-6 still ratified framework",
+  fs.existsSync(path.join(DATA, "specialist-review-package-competencies-p22.json")) && (() => {
+    const p = JSON.parse(fs.readFileSync(path.join(DATA, "specialist-review-package-competencies-p22.json"), "utf8"));
+    return p.status === "prepared_not_executed" && p.candidate_assets.length === 2 &&
+      p.signoff.signoff === "not_signed";
+  })());
+check("p22 M4 v2: 29 provisional links on 26 units (supersedes v1, no retroactive edit), level-consistent",
+  fs.existsSync(path.join(DATA, "course-unit-linkage-m4-v2.json")) && (() => {
+    const m = JSON.parse(fs.readFileSync(path.join(DATA, "course-unit-linkage-m4-v2.json"), "utf8"));
+    return m.schema === "epiacademy.course-unit-linkage-m4/1.1" &&
+      m.summary.total_links === 29 && m.summary.units_with_provisional_links === 26 &&
+      m.rows.every(r => r.links.every(l =>
+        (r.unit_level === "Basic" && /^F-/.test(l.course_code)) ||
+        (r.unit_level === "Intermediate" && /^I-/.test(l.course_code)) ||
+        (r.unit_level === "Advanced" && /^A-/.test(l.course_code)))) &&
+      m.status === "provisional_pending_specialist_review";
+  })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

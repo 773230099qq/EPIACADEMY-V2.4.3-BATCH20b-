@@ -1,0 +1,1564 @@
+{
+  "schema": "epiacademy.course-unit-linkage-m4/1.1",
+  "batch": "BATCH22",
+  "generated_by": "tools/gen_linkage_m4_v2.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "provisional_pending_specialist_review",
+  "supersedes": {
+    "file": "data/course-unit-linkage-m4.json",
+    "schema": "epiacademy.course-unit-linkage-m4/1.0",
+    "note": "v1 remains committed and unchanged; v2 is a new version, not a retroactive edit."
+  },
+  "method": {
+    "inherited_rules": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "D6",
+      "D7",
+      "D8"
+    ],
+    "new_rules": [
+      "D9 course tokens from FV23 curriculum-table outcome text (verbatim spans + digests), joined with title",
+      "D10 negative finding: zero course-code mentions inside U64-U99 deep-lesson blocks",
+      "D11 explicit v1->v2 delta per unit; same provisional gating as v1"
+    ],
+    "stopwords": [
+      "about",
+      "across",
+      "after",
+      "against",
+      "all",
+      "also",
+      "among",
+      "amongst",
+      "and",
+      "any",
+      "are",
+      "based",
+      "before",
+      "between",
+      "both",
+      "but",
+      "can",
+      "during",
+      "each",
+      "first",
+      "for",
+      "from",
+      "had",
+      "has",
+      "have",
+      "her",
+      "his",
+      "how",
+      "include",
+      "includes",
+      "including",
+      "into",
+      "its",
+      "least",
+      "less",
+      "may",
+      "more",
+      "most",
+      "must",
+      "not",
+      "over",
+      "per",
+      "than",
+      "that",
+      "the",
+      "their",
+      "then",
+      "this",
+      "toward",
+      "towards",
+      "under",
+      "upon",
+      "use",
+      "used",
+      "using",
+      "via",
+      "was",
+      "were",
+      "what",
+      "when",
+      "which",
+      "will",
+      "with",
+      "within",
+      "without"
+    ],
+    "generic_tokens_excluded": [
+      "advanced",
+      "analysis",
+      "applied",
+      "apply",
+      "basic",
+      "basics",
+      "build",
+      "calculate",
+      "concept",
+      "concepts",
+      "data",
+      "define",
+      "describe",
+      "discuss",
+      "epidemiological",
+      "epidemiology",
+      "field",
+      "general",
+      "health",
+      "intermediate",
+      "interpret",
+      "introduction",
+      "list",
+      "method",
+      "methods",
+      "outcome",
+      "outcomes",
+      "overview",
+      "practical",
+      "practice",
+      "principle",
+      "principles",
+      "public",
+      "research",
+      "science",
+      "sciences",
+      "special",
+      "specialised",
+      "state",
+      "studies",
+      "study"
+    ],
+    "ambiguous_tokens_excluded": [
+      "control",
+      "management",
+      "quality",
+      "review"
+    ],
+    "min_shared_tokens": 2
+  },
+  "fv23_course_outcomes_source": {
+    "file": "FV23-A302-BATCH07-MASTER",
+    "sha256": "399750b352f56f8b29c3137daf1723eba591052d092a98a88038fcf2fa9cd0f5",
+    "rows_parsed": 27,
+    "coverage_note": "The FV23 outcome table covers Foundation/Intermediate/Advanced (+ Professional cards). Professional/Expert titles sit in a separate directive table without outcome text; those levels receive no unit links under rule D4 anyway.",
+    "courses_without_fv23_row": [
+      "I-209",
+      "E-501",
+      "E-502",
+      "E-503",
+      "E-504"
+    ]
+  },
+  "course_code_cross_reference_finding": {
+    "searched": "36 REV-07 deep-lesson blocks (U64-U99), verbatim extracts",
+    "mentions_found": 0,
+    "conclusion": "FV23 unit lessons do not reference course codes; linkage remains keyword/objective-evidence only."
+  },
+  "summary": {
+    "units_total": 99,
+    "units_with_provisional_links": 26,
+    "units_unlinked": 73,
+    "courses_total": 31,
+    "courses_with_provisional_units": 15,
+    "total_links": 29,
+    "v1_total_links": 7,
+    "units_changed_vs_v1": 22
+  },
+  "governance": {
+    "review_required_before_any_use": "Same as v1: no learner-UI appearance, no coverage claims, no established status until independent specialist review ratifies or rejects each cluster.",
+    "accreditation_status_unchanged": true,
+    "learner_ui_untouched": true,
+    "no_retroactive_edit": true
+  },
+  "rows": [
+    {
+      "unit_id": 1,
+      "unit_title": "Evolution of Public Health / تطور الصحة العامة",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 2,
+      "unit_title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-101",
+          "shared_tokens": [
+            "determinants"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-101"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 3,
+      "unit_title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 4,
+      "unit_title": "Measurement - DALY QALY / القياس - DALY QALY",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-103",
+          "shared_tokens": [
+            "cfr"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-103"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 5,
+      "unit_title": "Health Systems WHO 6 / النظم الصحية WHO 6",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 6,
+      "unit_title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 7,
+      "unit_title": "Health Policy - Triangle & Stages / السياسات الصحية",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 8,
+      "unit_title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 9,
+      "unit_title": "Environmental & Occupational Health / صحة البيئة والمهنية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-208",
+          "shared_tokens": [
+            "environmental",
+            "occupational"
+          ],
+          "score": 2,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "I-208"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 10,
+      "unit_title": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 11,
+      "unit_title": "Emergencies & Disaster / الطوارئ والكوارث",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 12,
+      "unit_title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 13,
+      "unit_title": "Nutrition - Malnutrition / التغذية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-208",
+          "shared_tokens": [
+            "nutrition"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "I-208"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 14,
+      "unit_title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 15,
+      "unit_title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-208",
+          "shared_tokens": [
+            "mental"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "I-208"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 16,
+      "unit_title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 17,
+      "unit_title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 18,
+      "unit_title": "Health Equity & Social Justice / العدالة الصحية",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 19,
+      "unit_title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-302",
+          "shared_tokens": [
+            "measures"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-302"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 20,
+      "unit_title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 21,
+      "unit_title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 22,
+      "unit_title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-307",
+          "shared_tokens": [
+            "effectiveness"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-307"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 23,
+      "unit_title": "Quality & Patient Safety / الجودة وسلامة المريض",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 24,
+      "unit_title": "Health Information System HIS / نظام المعلومات الصحية",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 25,
+      "unit_title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 26,
+      "unit_title": "Climate Change & Health / تغير المناخ والصحة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 27,
+      "unit_title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 28,
+      "unit_title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 29,
+      "unit_title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 30,
+      "unit_title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": {
+        "gained": [],
+        "lost": [
+          "F-102",
+          "F-104"
+        ]
+      }
+    },
+    {
+      "unit_id": 31,
+      "unit_title": "Sampling - Random Stratified Cluster Systematic / العينات",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 32,
+      "unit_title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 33,
+      "unit_title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-105",
+          "shared_tokens": [
+            "validity"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-105"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 34,
+      "unit_title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 35,
+      "unit_title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 36,
+      "unit_title": "Mixed Methods - Triangulation / المناهج المختلطة",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 37,
+      "unit_title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 38,
+      "unit_title": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 39,
+      "unit_title": "Data Management & Quality / إدارة البيانات والجودة",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 40,
+      "unit_title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 41,
+      "unit_title": "RCTs - CONSORT / التجارب العشوائية",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 42,
+      "unit_title": "Observational Studies - STROBE / دراسات رصدية",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 43,
+      "unit_title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 44,
+      "unit_title": "Publication & Dissemination / النشر والنشر العلمي",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 45,
+      "unit_title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-306",
+          "shared_tokens": [
+            "appraise"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-306"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 46,
+      "unit_title": "Mean Median Mode / المتوسط الوسيط المنوال",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 47,
+      "unit_title": "Variance SD Range IQR / التباين والانحراف المعياري",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 48,
+      "unit_title": "Probability - Bayes / الاحتمالات - بايز",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 49,
+      "unit_title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-101",
+          "shared_tokens": [
+            "distribution"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-101"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 50,
+      "unit_title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 51,
+      "unit_title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 52,
+      "unit_title": "T-test - Paired Independent / اختبار T",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-205",
+          "shared_tokens": [
+            "test"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "I-205"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 53,
+      "unit_title": "Chi-Square & Fisher / اختبار مربع كاي",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 54,
+      "unit_title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 55,
+      "unit_title": "Correlation - Pearson Spearman / الارتباط",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 56,
+      "unit_title": "Regression - Linear Logistic / الانحدار",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 57,
+      "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 58,
+      "unit_title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 59,
+      "unit_title": "Sample Size - Power / حجم العينة - القوة",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-206",
+          "shared_tokens": [
+            "power"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "I-206"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 60,
+      "unit_title": "Non-parametric Tests / اختبارات لا معلمية",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 61,
+      "unit_title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 62,
+      "unit_title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-301",
+          "shared_tokens": [
+            "regression"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        },
+        {
+          "course_code": "A-302",
+          "shared_tokens": [
+            "regression"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-301",
+          "A-302"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 63,
+      "unit_title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 64,
+      "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-103",
+          "shared_tokens": [
+            "measures"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 65,
+      "unit_title": "Bias - Selection Information / التحيز - اختيار معلومات",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 66,
+      "unit_title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 67,
+      "unit_title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 68,
+      "unit_title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 69,
+      "unit_title": "Study Designs Overview / نظرة عامة على التصاميم",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 70,
+      "unit_title": "Cohort Studies / الدراسات الأترابية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-201",
+          "shared_tokens": [
+            "cohort",
+            "design"
+          ],
+          "score": 2,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 71,
+      "unit_title": "Case-Control Studies / دراسات حالات شواهد",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-203",
+          "shared_tokens": [
+            "case",
+            "control",
+            "design"
+          ],
+          "score": 3,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 72,
+      "unit_title": "Cross-Sectional Studies / دراسات مقطعية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 73,
+      "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 74,
+      "unit_title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 75,
+      "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-205",
+          "shared_tokens": [
+            "investigation",
+            "outbreak",
+            "steps"
+          ],
+          "score": 3,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 76,
+      "unit_title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 77,
+      "unit_title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-304",
+          "shared_tokens": [
+            "lead"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        },
+        {
+          "course_code": "A-306",
+          "shared_tokens": [
+            "bias"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-304",
+          "A-306"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 78,
+      "unit_title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 79,
+      "unit_title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 80,
+      "unit_title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 81,
+      "unit_title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-306",
+          "shared_tokens": [
+            "appraise"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-306"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 82,
+      "unit_title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 83,
+      "unit_title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-105",
+          "shared_tokens": [
+            "completeness",
+            "timeliness"
+          ],
+          "score": 2,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-105"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 84,
+      "unit_title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 85,
+      "unit_title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 86,
+      "unit_title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-105",
+          "shared_tokens": [
+            "case"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-105"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 87,
+      "unit_title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-106",
+          "shared_tokens": [
+            "curve",
+            "epi"
+          ],
+          "score": 2,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        },
+        {
+          "course_code": "F-102",
+          "shared_tokens": [
+            "epi"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-102",
+          "F-106"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 88,
+      "unit_title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-102",
+          "shared_tokens": [
+            "place"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-102"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 89,
+      "unit_title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+      "unit_level": "Basic",
+      "compatible_course_level": "Foundation",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "F-102",
+          "shared_tokens": [
+            "person",
+            "place",
+            "time"
+          ],
+          "score": 3,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "F-102"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 90,
+      "unit_title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 91,
+      "unit_title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 92,
+      "unit_title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "I-205",
+          "shared_tokens": [
+            "investigation",
+            "outbreak",
+            "steps"
+          ],
+          "score": 3,
+          "match_rule": "D3_min_two_tokens",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 93,
+      "unit_title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 94,
+      "unit_title": "SitRep & RCCE / تقرير الوضع والتواصل",
+      "unit_level": "Intermediate",
+      "compatible_course_level": "Intermediate",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 95,
+      "unit_title": "AAR - After Action Review / مراجعة بعد العمل",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 96,
+      "unit_title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 97,
+      "unit_title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "provisional_keyword_overlap",
+      "links": [
+        {
+          "course_code": "A-306",
+          "shared_tokens": [
+            "assess"
+          ],
+          "score": 1,
+          "match_rule": "D7_distinctive_token_df_le_2",
+          "matched_against": "title+fv23_outcome"
+        }
+      ],
+      "delta_vs_v1": {
+        "gained": [
+          "A-306"
+        ],
+        "lost": []
+      }
+    },
+    {
+      "unit_id": 98,
+      "unit_title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    },
+    {
+      "unit_id": 99,
+      "unit_title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+      "unit_level": "Advanced",
+      "compatible_course_level": "Advanced",
+      "linkage_status": "unlinked",
+      "links": [],
+      "delta_vs_v1": "unchanged"
+    }
+  ],
+  "per_course_provisional_units": {
+    "F-102": [
+      87,
+      88,
+      89
+    ],
+    "F-106": [
+      87
+    ],
+    "I-203": [
+      71
+    ],
+    "A-302": [
+      19,
+      62
+    ],
+    "A-303": [],
+    "A-304": [
+      77
+    ],
+    "A-305": [],
+    "A-306": [
+      45,
+      77,
+      81,
+      97
+    ],
+    "P-403": [],
+    "F-103": [
+      4,
+      64
+    ],
+    "F-104": [],
+    "F-105": [
+      33,
+      83,
+      86
+    ],
+    "F-107": [],
+    "I-204": [],
+    "I-206": [
+      59
+    ],
+    "I-207": [],
+    "A-301": [
+      62
+    ],
+    "P-404": [],
+    "F-101": [
+      2,
+      49
+    ],
+    "F-108": [],
+    "I-201": [
+      70
+    ],
+    "I-202": [],
+    "I-205": [
+      52,
+      75,
+      92
+    ],
+    "I-208": [
+      9,
+      13,
+      15
+    ],
+    "I-209": [],
+    "A-307": [
+      22
+    ],
+    "P-401": [],
+    "E-501": [],
+    "E-502": [],
+    "E-503": [],
+    "E-504": []
+  }
+}

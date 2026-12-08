@@ -1,0 +1,323 @@
+{
+ "schema": "epiacademy.calculator-verification-stages/1.0",
+ "batch": "BATCH22",
+ "generated_by": "tools/gen_calculator_verification_p22.js",
+ "deterministic": true,
+ "date_constant": "2026-12-08",
+ "plan_ref": "docs/calculators-merge-plan-p21b.md",
+ "spec_source": {
+  "file": "data/calculators-p7b-additions.json",
+  "sha256": "8fc7db87f322b168dc1cb6ec34f963c245bedf09f890b79cdacbf2b1ba6a4fff"
+ },
+ "summary": {
+  "calculators_verified": 5,
+  "stage1_documented": 3,
+  "stage2_edge_cases_executed": 12,
+  "stage2_all_pass": true,
+  "stage3_all_match": 4,
+  "stage3_findings": 1,
+  "stages_4_6": "not_executed_pending_independent_specialist_review",
+  "merged_into_calculators_json": false
+ },
+ "verification_note": "Stage 3 recomputation uses independent implementations written in the generator; agreement with the recorded worked_example expected values is a verification of the spec's own reference numbers, not of a runtime implementation, because these five calculators are not merged into the release.",
+ "calculators": [
+  {
+   "calculator_id": "correlation",
+   "authored": "P7b",
+   "merged_in_release": false,
+   "stage1_formula_documented": true,
+   "stage1_assumptions_documented": true,
+   "stage2_edge_cases": [
+    {
+     "case": "constant x (zero variance)",
+     "expect": "undefined_r_zero_variance",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "n < 2",
+     "expect": "undefined_r_insufficient_n",
+     "executed": true,
+     "pass": true
+    }
+   ],
+   "stage3_reference_recomputation": {
+    "method": "independent reimplementation in this generator (no platform calculator code reused)",
+    "tolerance": "exact rel 1e-9, else match at the recorded decimal precision (expected values are recorded rounded)",
+    "comparisons": [
+     {
+      "output": "pearson_r",
+      "kind": "numeric_rounded_match",
+      "expected": 0.7746,
+      "computed": 0.7745966692414834,
+      "match": true
+     },
+     {
+      "output": "spearman_rho",
+      "kind": "numeric",
+      "expected": 0.75,
+      "computed": 0.7378647873726218,
+      "match": false
+     },
+     {
+      "output": "spearman_note",
+      "kind": "text_note",
+      "recorded": "y has ties at 4 and 5 -> midranks 2.5 and 4.5",
+      "computed": null,
+      "match": null
+     }
+    ],
+    "pass": false
+   },
+   "findings": [
+    {
+     "calculator_id": "correlation",
+     "output": "spearman_rho",
+     "recorded_expected": 0.75,
+     "exact_midrank_pearson": 0.7378647873726218,
+     "no_ties_shortcut_value": 0.75,
+     "finding": "Recorded 0.75 equals the no-ties shortcut 1-6*sum(d^2)/(n(n^2-1)) evaluated on midranks, but y contains ties (midranks 2.5 and 4.5 as the spec's own note states). The exact Spearman correlation (Pearson on midranks) is 0.7378647873726218. With ties the shortcut is an approximation and should not be presented as the exact value.",
+     "required_action": "Correct the spec's expected spearman_rho to 0.7379 (4 dp) or explicitly label the 0.75 as the no-ties shortcut approximation before any merge.",
+     "severity": "scientific_accuracy"
+    }
+   ],
+   "stage4_5_6_status": "not_executed_acceptance_signoff_and_independent_specialist_review_and_merge_pending",
+   "merge_allowed": false
+  },
+  {
+   "calculator_id": "central_tendency",
+   "authored": "P7b",
+   "merged_in_release": false,
+   "stage1_formula_documented": true,
+   "stage1_assumptions_documented": false,
+   "stage2_edge_cases": [
+    {
+     "case": "single value",
+     "expect": "mean=median=7, mode null",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "all identical (mode defined)",
+     "expect": "mode=4",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "even n median average",
+     "expect": "median=2.5",
+     "executed": true,
+     "pass": true
+    }
+   ],
+   "stage3_reference_recomputation": {
+    "method": "independent reimplementation in this generator (no platform calculator code reused)",
+    "tolerance": "exact rel 1e-9, else match at the recorded decimal precision (expected values are recorded rounded)",
+    "comparisons": [
+     {
+      "output": "mean",
+      "kind": "numeric",
+      "expected": 31.4,
+      "computed": 31.4,
+      "match": true
+     },
+     {
+      "output": "median",
+      "kind": "numeric",
+      "expected": 15,
+      "computed": 15,
+      "match": true
+     },
+     {
+      "output": "mode",
+      "kind": "numeric",
+      "expected": null,
+      "computed": null,
+      "match": true
+     },
+     {
+      "output": "skew_hint",
+      "kind": "text_note",
+      "recorded": "right_skew_mean_misleading",
+      "computed": null,
+      "match": null
+     }
+    ],
+    "pass": true
+   },
+   "findings": [],
+   "stage4_5_6_status": "not_executed_acceptance_signoff_and_independent_specialist_review_and_merge_pending",
+   "merge_allowed": false
+  },
+  {
+   "calculator_id": "bayes_posterior",
+   "authored": "P7b",
+   "merged_in_release": false,
+   "stage1_formula_documented": true,
+   "stage1_assumptions_documented": true,
+   "stage2_edge_cases": [
+    {
+     "case": "prevalence 0",
+     "expect": "ppv=0, npv=1",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "prevalence 1",
+     "expect": "ppv=1, npv=0",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "perfect test",
+     "expect": "ppv=npv=100",
+     "executed": true,
+     "pass": true
+    }
+   ],
+   "stage3_reference_recomputation": {
+    "method": "independent reimplementation in this generator (no platform calculator code reused)",
+    "tolerance": "exact rel 1e-9, else match at the recorded decimal precision (expected values are recorded rounded)",
+    "comparisons": [
+     {
+      "output": "ppv_pct",
+      "kind": "numeric_rounded_match",
+      "expected": 26.87,
+      "computed": 26.865671641791028,
+      "match": true
+     },
+     {
+      "output": "npv_pct",
+      "kind": "numeric_rounded_match",
+      "expected": 99.79,
+      "computed": 99.78563772775992,
+      "match": true
+     }
+    ],
+    "pass": true
+   },
+   "findings": [],
+   "stage4_5_6_status": "not_executed_acceptance_signoff_and_independent_specialist_review_and_merge_pending",
+   "merge_allowed": false
+  },
+  {
+   "calculator_id": "z_score",
+   "authored": "P7b",
+   "merged_in_release": false,
+   "stage1_formula_documented": true,
+   "stage1_assumptions_documented": false,
+   "stage2_edge_cases": [
+    {
+     "case": "sd = 0",
+     "expect": "undefined_z_zero_sd",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "x == mean",
+     "expect": "z=0",
+     "executed": true,
+     "pass": true
+    }
+   ],
+   "stage3_reference_recomputation": {
+    "method": "independent reimplementation in this generator (no platform calculator code reused)",
+    "tolerance": "exact rel 1e-9, else match at the recorded decimal precision (expected values are recorded rounded)",
+    "comparisons": [
+     {
+      "output": "z",
+      "kind": "numeric_rounded_match",
+      "expected": 1.3333,
+      "computed": 1.3333333333333333,
+      "match": true
+     }
+    ],
+    "pass": true
+   },
+   "findings": [],
+   "stage4_5_6_status": "not_executed_acceptance_signoff_and_independent_specialist_review_and_merge_pending",
+   "merge_allowed": false
+  },
+  {
+   "calculator_id": "anova_oneway",
+   "authored": "P7b",
+   "merged_in_release": false,
+   "stage1_formula_documented": true,
+   "stage1_assumptions_documented": true,
+   "stage2_edge_cases": [
+    {
+     "case": "identical groups (F=0)",
+     "expect": "F=0",
+     "executed": true,
+     "pass": true
+    },
+    {
+     "case": "two groups only (df_between=1)",
+     "expect": "df_between=1, df_within=4",
+     "executed": true,
+     "pass": true
+    }
+   ],
+   "stage3_reference_recomputation": {
+    "method": "independent reimplementation in this generator (no platform calculator code reused)",
+    "tolerance": "exact rel 1e-9, else match at the recorded decimal precision (expected values are recorded rounded)",
+    "comparisons": [
+     {
+      "output": "ss_between",
+      "kind": "numeric",
+      "expected": 54,
+      "computed": 54,
+      "match": true
+     },
+     {
+      "output": "ss_within",
+      "kind": "numeric",
+      "expected": 6,
+      "computed": 6,
+      "match": true
+     },
+     {
+      "output": "ms_between",
+      "kind": "numeric",
+      "expected": 27,
+      "computed": 27,
+      "match": true
+     },
+     {
+      "output": "ms_within",
+      "kind": "numeric",
+      "expected": 1,
+      "computed": 1,
+      "match": true
+     },
+     {
+      "output": "F",
+      "kind": "numeric",
+      "expected": 27,
+      "computed": 27,
+      "match": true
+     },
+     {
+      "output": "df_between",
+      "kind": "numeric",
+      "expected": 2,
+      "computed": 2,
+      "match": true
+     },
+     {
+      "output": "df_within",
+      "kind": "numeric",
+      "expected": 6,
+      "computed": 6,
+      "match": true
+     }
+    ],
+    "pass": true
+   },
+   "findings": [],
+   "stage4_5_6_status": "not_executed_acceptance_signoff_and_independent_specialist_review_and_merge_pending",
+   "merge_allowed": false
+  }
+ ],
+ "governance": "No merge, no registry change, no accreditation status change. Merge remains gated on stages 4-6 (acceptance criteria sign-off + >=2 independent specialist reviewers)."
+}
