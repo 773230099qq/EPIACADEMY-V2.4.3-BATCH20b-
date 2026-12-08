@@ -1,0 +1,1412 @@
+{
+ "schema": "epiacademy.depth-audit/1",
+ "batch": "BATCH27",
+ "generated_by": "tools/gen_depth_audit_p27.js",
+ "deterministic": true,
+ "date_constant": "2026-12-08",
+ "status": "derived_depth_audit_data_layer_only_no_content_modified_by_this_generator",
+ "governance": {
+  "units_json_read_only_here": true,
+  "units_json_prestate_pinned": "c2e8718eb3e62cdd93a3c5129a9b30a0046e0c12dd7e9b1836cf7b6f2939f5e4",
+  "no_unit_identity_change": true,
+  "no_content_edited_by_this_generator": true,
+  "learner_ui_untouched": true,
+  "no_retroactive_edit": true,
+  "developed_tranche_merge": "separate append-only generator tools/gen_units_depth_p27.js runs after this audit"
+ },
+ "metric": {
+  "name": "scientific-expansion region normalization",
+  "definition_en": "SE region = content from the first occurrence of 'Scientific Expansion' up to the next <h4 tag; normalize by stripping HTML tags, collapsing whitespace, removing the unit title EN and AR halves, and re-collapsing whitespace; then count distinct normalized strings.",
+  "definition_ar": "منطقة التوسع العلمي = المحتوى من أول ورود 'Scientific Expansion' حتى وسم <h4 التالي؛ تُطبَّع بإزالة وسوم HTML ودمج المسافات وحذف نصفي عنوان الوحدة (EN وAR) ثم إعادة دمج المسافات؛ ثم تُحصى السلاسل المطبَّعة المختلفة.",
+  "baseline_note": "normalized strings are exact-equality grouped (no cosine); this is a stricter, fully deterministic criterion than the p26 duplication metric"
+ },
+ "summary": {
+  "units_total": 99,
+  "units_with_se_region": 99,
+  "distinct_normalized_se_strings": 7,
+  "substantive_units": 35,
+  "generic_units": 64,
+  "generic_skeletons": 2,
+  "generic_intermediate_units": 32,
+  "generic_advanced_units": 32,
+  "substantive_group_sizes": [
+   8,
+   8,
+   7,
+   6,
+   6
+  ],
+  "substantive_groups": 5,
+  "developed_tranche_batch27": 12,
+  "developed_tranche_generic_units": 7,
+  "developed_tranche_substantive_enhanced_units": 5,
+  "remaining_generic_pending_authoring": 57
+ },
+ "generic_skeletons": [
+  {
+   "label": "generic_intermediate_skeleton",
+   "level": "Intermediate",
+   "units": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "unit_count": 32,
+   "embedded_worked_example": "Lahj cholera outbreak (AR 209.1 per 100,000, RR 1.56, CFR 0.87%) repeated verbatim in all 32 units regardless of topic (T-test, ANOVA, sensitivity/specificity, incidence/prevalence, surveillance...)",
+   "embedded_example_markers": [
+    {
+     "marker": "209.1",
+     "present": true
+    },
+    {
+     "marker": "1.56",
+     "present": true
+    },
+    {
+     "marker": "0.87",
+     "present": true
+    },
+    {
+     "marker": "Lahj",
+     "present": true
+    }
+   ],
+   "depth_policy_verdict": "fails_intermediate_policy"
+  },
+  {
+   "label": "generic_advanced_skeleton",
+   "level": "Advanced",
+   "units": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    41,
+    42,
+    43,
+    44,
+    45,
+    60,
+    61,
+    62,
+    63,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    95,
+    96,
+    97,
+    98,
+    99
+   ],
+   "unit_count": 32,
+   "embedded_worked_example": "Lahj-setting decision/policy variant (same governorate, different figures: lab Culture 879 = 13.7% capacity gap; GRADE/NNT/cost-effectiveness framing) repeated in all 32 units regardless of topic (logistic regression, survival analysis, RERI, confounding...) — notably the Intermediate skeleton's cholera numbers (AR 209.1 / RR 1.56 / CFR 0.87%) are ABSENT here, confirming two distinct templates",
+   "embedded_example_markers": [
+    {
+     "marker": "209.1",
+     "present": false
+    },
+    {
+     "marker": "1.56",
+     "present": false
+    },
+    {
+     "marker": "0.87",
+     "present": false
+    },
+    {
+     "marker": "Lahj",
+     "present": true
+    }
+   ],
+   "depth_policy_verdict": "fails_advanced_policy"
+  }
+ ],
+ "substantive_groups": [
+  {
+   "label": "public_health_basic",
+   "level": "Basic",
+   "units": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "unit_count": 8,
+   "category": "Public Health - 27",
+   "verdict": "meets_basic_policy_via_category_level_examples"
+  },
+  {
+   "label": "surveillance_outbreak_basic",
+   "level": "Basic",
+   "units": [
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "unit_count": 8,
+   "category": "Surveillance & Outbreak - 18",
+   "verdict": "meets_basic_policy_via_category_level_examples"
+  },
+  {
+   "label": "research_methodology_basic",
+   "level": "Basic",
+   "units": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "unit_count": 7,
+   "category": "Research Methodology - 18",
+   "verdict": "meets_basic_policy_via_category_level_examples"
+  },
+  {
+   "label": "biostatistics_basic",
+   "level": "Basic",
+   "units": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+   ],
+   "unit_count": 6,
+   "category": "Biostatistics - 18",
+   "verdict": "meets_basic_policy_via_category_level_examples"
+  },
+  {
+   "label": "epidemiology_basic",
+   "level": "Basic",
+   "units": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69
+   ],
+   "unit_count": 6,
+   "category": "Epidemiology - 18",
+   "verdict": "meets_basic_policy_via_category_level_examples"
+  }
+ ],
+ "misalignment_exemplar": {
+  "unit_id": 52,
+  "title": "T-test - Paired Independent / اختبار T",
+  "level": "Intermediate",
+  "finding_en": "U52 is a T-test unit, yet its entire scientific-expansion region works the Lahj CHOLERA OUTBREAK example (RR 1.56) — a topic-misaligned templated example, not T-test mathematics. The same example appears in 32 Intermediate units spanning biostatistics, epidemiology, public health, research methodology and surveillance topics.",
+  "finding_ar": "U52 وحدة اختبار T، ومع ذلك تعمل منطقة توسعها العلمية بأكملها على مثال فاشية الكوليرا في لحج (RR 1.56) — مثال قالبية غير متوافق مع الموضوع وليس رياضيات اختبار T. ويتكرر المثال نفسه في 32 وحدة وسيطة تغطي الإحياء الإحصائي والوبائيات والصحة العامة ومناهج البحث والترصد.",
+  "evidence": {
+   "in_generic_intermediate_group": true,
+   "lahl_example_in_se_region": true,
+   "lahj_mentioned": true,
+   "rr_1_56_mentioned": true
+  }
+ },
+ "depth_policy": {
+  "Basic": {
+   "requirement_en": "Concept definition plus at least one contextual example; a category-level worked example is acceptable at this tier.",
+   "requirement_ar": "تعريف المفهوم مع مثال سياقي واحد على الأقل؛ يُقبل مثال عمل على مستوى الفئة في هذا المستوى.",
+   "substantive_group_verdict": "meets_basic_policy_via_category_level_examples"
+  },
+  "Intermediate": {
+   "requirement_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "requirement_ar": "مثال عمل خاص بموضوع الوحدة بأرقام تنتمي إلى موضوعها (وحدة اختبار T يجب أن تعرض مثال اختبار T لا مثال فاشية كوليرا).",
+   "generic_group_verdict": "fails_intermediate_policy"
+  },
+  "Advanced": {
+   "requirement_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "requirement_ar": "مثال عمل خاص بالموضوع مع نقد منهجي وافتراضات وحدود وتطبيق متقدم (مثل تعديل الأثر وتحليل الحساسية).",
+   "generic_group_verdict": "fails_advanced_policy"
+  }
+ },
+ "developed_tranche": {
+  "source_file": "data/units-depth-content-p27.json",
+  "source_file_sha256": "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5",
+  "units": [
+   64,
+   65,
+   66,
+   67,
+   68,
+   70,
+   71,
+   72,
+   73,
+   74,
+   76,
+   78
+  ],
+  "unit_count": 12,
+  "composition": {
+   "generic_intermediate": [
+    70,
+    71,
+    72,
+    73,
+    74
+   ],
+   "generic_advanced": [
+    76,
+    78
+   ],
+   "substantive_basic_enhanced": [
+    64,
+    65,
+    66,
+    67,
+    68
+   ]
+  },
+  "status": "authored_topic_specific_bilingual_depth_blocks_pending_append_only_merge_into_units_json",
+  "note_en": "Each block is a genuine topic-specific worked example with numerically verified calculations in EN+AR, authored to the level-appropriate depth policy. Composition: 7 generic-skeleton units (5 Intermediate + 2 Advanced) whose deficit is remediated, plus 5 Basic units (64-68) that already carry substantive category-level blocks and receive an additional topic-specific depth enhancement. Merged append-only (existing content preserved, nothing deleted or replaced).",
+  "note_ar": "كل كتلة مثال عمل خاص بموضوع الوحدة بحسابات متحقق رقميًا بلغتين EN+AR، كُتبت وفق سياسة العمق المناسبة للمستوى. التركيبة: 7 وحدات بهياكل قالبية (5 وسطى + 2 متقدمة) يُعالَج عجزها، و5 وحدات أساسية (64-68) تحمل أصلًا كتلًا جوهرية على مستوى الفئة وتتلقى تعميقًا إضافيًا خاصًا بالموضوع. تُدمج إلحاقًا فقط (يُحتفظ بالمحتوى القائم دون حذف أو استبدال)."
+ },
+ "remaining_pending_authoring": {
+  "units": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   35,
+   36,
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63,
+   75,
+   77,
+   79,
+   80,
+   81,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99
+  ],
+  "unit_count": 57,
+  "status": "depth_deficit_documented_pending_owner_authorized_authoring_in_future_tranches",
+  "note_en": "57 generic-skeleton units remain pending topic-specific depth authoring (tranche 1 covered 7 of the 64 generic units; the other 5 tranche units were substantive-Basic enhancements); no filler text added to inflate size.",
+  "note_ar": "تبقى 57 وحدة بهياكل قالبية في انتظار تأليف عمق خاص بالموضوع (غطّت الدفعة الأولى 7 من أصل 64 وحدة قالبية؛ الوحدات الخمس الأخرى في الدفعة كانت تعميقًا لوحدات أساسية جوهرية)؛ لم تُضف نصوص شكلية لزيادة الحجم."
+ },
+ "per_unit_audit": [
+  {
+   "id": 1,
+   "title": "Evolution of Public Health / تطور الصحة العامة",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 2,
+   "title": "Determinants - Dahlgren Whitehead / محددات الصحة",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 3,
+   "title": "Prevention & Ottawa Charter / الوقاية وأوتاوا",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 4,
+   "title": "Measurement - DALY QALY / القياس - DALY QALY",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 5,
+   "title": "Health Systems WHO 6 / النظم الصحية WHO 6",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 6,
+   "title": "PHC & UHC - Alma-Ata Astana / الرعاية الأولية والشاملة",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 7,
+   "title": "Health Policy - Triangle & Stages / السياسات الصحية",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 8,
+   "title": "Planning & Management Cycle / التخطيط ودورة الإدارة",
+   "level": "Basic",
+   "category": "Public Health - 27",
+   "se_group": "public_health_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 9,
+   "title": "Environmental & Occupational Health / صحة البيئة والمهنية",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 10,
+   "title": "Global Health, IHR 2005, SDGs / الصحة العالمية",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 11,
+   "title": "Emergencies & Disaster / الطوارئ والكوارث",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 12,
+   "title": "MNCH - Maternal Newborn Child / صحة الأم والطفل",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 13,
+   "title": "Nutrition - Malnutrition / التغذية",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 14,
+   "title": "NCDs - Non-Communicable Diseases / الأمراض غير السارية",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 15,
+   "title": "Mental Health - Community, Stepped Care, PFA / الصحة النفسية",
+   "level": "Intermediate",
+   "category": "Public Health - 27",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 16,
+   "title": "Communicable Diseases & Surveillance / الأمراض السارية والترصد",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 17,
+   "title": "Health Promotion & Education / تعزيز الصحة والتثقيف",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 18,
+   "title": "Health Equity & Social Justice / العدالة الصحية",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 19,
+   "title": "Epidemiology for Public Health / الوبائيات للصحة العامة",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 20,
+   "title": "Research & Evidence-Based PH / البحث والصحة المبنية على دليل",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 21,
+   "title": "Leadership & Future of PH / القيادة ومستقبل الصحة العامة",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 22,
+   "title": "Health Economics - Cost-Effectiveness / اقتصاديات الصحة",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 23,
+   "title": "Quality & Patient Safety / الجودة وسلامة المريض",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 24,
+   "title": "Health Information System HIS / نظام المعلومات الصحية",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 25,
+   "title": "Community Health & CHWs / صحة المجتمع والعاملون المجتمعون",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 26,
+   "title": "Climate Change & Health / تغير المناخ والصحة",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 27,
+   "title": "One Health & AMR / صحة واحدة ومقاومة مضادات",
+   "level": "Advanced",
+   "category": "Public Health - 27",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 28,
+   "title": "Research Question - PICO FINER / سؤال البحث - PICO FINER",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 29,
+   "title": "Literature Review & PRISMA / مراجعة الأدب و PRISMA",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 30,
+   "title": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 31,
+   "title": "Sampling - Random Stratified Cluster Systematic / العينات",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 32,
+   "title": "Sample Size - n=Z²pq/d² - 384 / حجم العينة",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 33,
+   "title": "Variables - Validity Reliability / المتغيرات - الصدق والثبات",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 34,
+   "title": "Data Collection Tools - Questionnaire Interview FGD / أدوات جمع البيانات",
+   "level": "Basic",
+   "category": "Research Methodology - 18",
+   "se_group": "research_methodology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 35,
+   "title": "Qualitative Methods - Thematic Analysis / المناهج النوعية",
+   "level": "Intermediate",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 36,
+   "title": "Mixed Methods - Triangulation / المناهج المختلطة",
+   "level": "Intermediate",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 37,
+   "title": "Ethics - IRB Informed Consent / أخلاقيات البحث",
+   "level": "Intermediate",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 38,
+   "title": "Proposal Writing - 8 Sections / كتابة مقترح بحثي",
+   "level": "Intermediate",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 39,
+   "title": "Data Management & Quality / إدارة البيانات والجودة",
+   "level": "Intermediate",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 40,
+   "title": "Analysis Plan - Descriptive Inferential / خطة التحليل",
+   "level": "Intermediate",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 41,
+   "title": "RCTs - CONSORT / التجارب العشوائية",
+   "level": "Advanced",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 42,
+   "title": "Observational Studies - STROBE / دراسات رصدية",
+   "level": "Advanced",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 43,
+   "title": "EQUATOR - Reporting Checklists / EQUATOR - قوائم إبلاغ",
+   "level": "Advanced",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 44,
+   "title": "Publication & Dissemination / النشر والنشر العلمي",
+   "level": "Advanced",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 45,
+   "title": "Critical Appraisal & Proposal Defense / التقييم النقدي والدفاع",
+   "level": "Advanced",
+   "category": "Research Methodology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 46,
+   "title": "Mean Median Mode / المتوسط الوسيط المنوال",
+   "level": "Basic",
+   "category": "Biostatistics - 18",
+   "se_group": "biostatistics_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 47,
+   "title": "Variance SD Range IQR / التباين والانحراف المعياري",
+   "level": "Basic",
+   "category": "Biostatistics - 18",
+   "se_group": "biostatistics_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 48,
+   "title": "Probability - Bayes / الاحتمالات - بايز",
+   "level": "Basic",
+   "category": "Biostatistics - 18",
+   "se_group": "biostatistics_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 49,
+   "title": "Normal Distribution - Z Score / التوزيع الطبيعي - Z",
+   "level": "Basic",
+   "category": "Biostatistics - 18",
+   "se_group": "biostatistics_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 50,
+   "title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+   "level": "Basic",
+   "category": "Biostatistics - 18",
+   "se_group": "biostatistics_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 51,
+   "title": "P-value & Hypothesis Testing / قيمة P واختبار الفرضية",
+   "level": "Basic",
+   "category": "Biostatistics - 18",
+   "se_group": "biostatistics_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 52,
+   "title": "T-test - Paired Independent / اختبار T",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 53,
+   "title": "Chi-Square & Fisher / اختبار مربع كاي",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 54,
+   "title": "ANOVA - One-way Two-way / تحليل التباين ANOVA",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 55,
+   "title": "Correlation - Pearson Spearman / الارتباط",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 56,
+   "title": "Regression - Linear Logistic / الانحدار",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 57,
+   "title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 58,
+   "title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 59,
+   "title": "Sample Size - Power / حجم العينة - القوة",
+   "level": "Intermediate",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 60,
+   "title": "Non-parametric Tests / اختبارات لا معلمية",
+   "level": "Advanced",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 61,
+   "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+   "level": "Advanced",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 62,
+   "title": "Advanced Regression - Logistic Multiple / انحدار متقدم",
+   "level": "Advanced",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 63,
+   "title": "Critical Appraisal & Interpretation - Common Pitfalls / تقييم نقدي وتفسير - أخطاء شائعة",
+   "level": "Advanced",
+   "category": "Biostatistics - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 64,
+   "title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+   "level": "Basic",
+   "category": "Epidemiology - 18",
+   "se_group": "epidemiology_basic",
+   "depth_status": "substantive_category_level_block_topic_specific_depth_enhancement_authored_batch27_pending_merge",
+   "depth_deficit_en": null,
+   "developed_in_batch27": true
+  },
+  {
+   "id": 65,
+   "title": "Bias - Selection Information / التحيز - اختيار معلومات",
+   "level": "Basic",
+   "category": "Epidemiology - 18",
+   "se_group": "epidemiology_basic",
+   "depth_status": "substantive_category_level_block_topic_specific_depth_enhancement_authored_batch27_pending_merge",
+   "depth_deficit_en": null,
+   "developed_in_batch27": true
+  },
+  {
+   "id": 66,
+   "title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+   "level": "Basic",
+   "category": "Epidemiology - 18",
+   "se_group": "epidemiology_basic",
+   "depth_status": "substantive_category_level_block_topic_specific_depth_enhancement_authored_batch27_pending_merge",
+   "depth_deficit_en": null,
+   "developed_in_batch27": true
+  },
+  {
+   "id": 67,
+   "title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+   "level": "Basic",
+   "category": "Epidemiology - 18",
+   "se_group": "epidemiology_basic",
+   "depth_status": "substantive_category_level_block_topic_specific_depth_enhancement_authored_batch27_pending_merge",
+   "depth_deficit_en": null,
+   "developed_in_batch27": true
+  },
+  {
+   "id": 68,
+   "title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+   "level": "Basic",
+   "category": "Epidemiology - 18",
+   "se_group": "epidemiology_basic",
+   "depth_status": "substantive_category_level_block_topic_specific_depth_enhancement_authored_batch27_pending_merge",
+   "depth_deficit_en": null,
+   "developed_in_batch27": true
+  },
+  {
+   "id": 69,
+   "title": "Study Designs Overview / نظرة عامة على التصاميم",
+   "level": "Basic",
+   "category": "Epidemiology - 18",
+   "se_group": "epidemiology_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 70,
+   "title": "Cohort Studies / الدراسات الأترابية",
+   "level": "Intermediate",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 71,
+   "title": "Case-Control Studies / دراسات حالات شواهد",
+   "level": "Intermediate",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 72,
+   "title": "Cross-Sectional Studies / دراسات مقطعية",
+   "level": "Intermediate",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 73,
+   "title": "Incidence Prevalence / الحدوث والانتشار",
+   "level": "Intermediate",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 74,
+   "title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+   "level": "Intermediate",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 75,
+   "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+   "level": "Intermediate",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 76,
+   "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+   "level": "Advanced",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 77,
+   "title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+   "level": "Advanced",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 78,
+   "title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+   "level": "Advanced",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_topic_specific_depth_authored_batch27_pending_merge",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": true
+  },
+  {
+   "id": 79,
+   "title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+   "level": "Advanced",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 80,
+   "title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+   "level": "Advanced",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 81,
+   "title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+   "level": "Advanced",
+   "category": "Epidemiology - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 82,
+   "title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 83,
+   "title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 84,
+   "title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 85,
+   "title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 86,
+   "title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 87,
+   "title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 88,
+   "title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 89,
+   "title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+   "level": "Basic",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "surveillance_outbreak_basic",
+   "depth_status": "substantive_category_level_block_meets_basic_policy",
+   "depth_deficit_en": null,
+   "developed_in_batch27": false
+  },
+  {
+   "id": 90,
+   "title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+   "level": "Intermediate",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 91,
+   "title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+   "level": "Intermediate",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 92,
+   "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+   "level": "Intermediate",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 93,
+   "title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+   "level": "Intermediate",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 94,
+   "title": "SitRep & RCCE / تقرير الوضع والتواصل",
+   "level": "Intermediate",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_intermediate_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "A topic-specific worked example with numbers belonging to the unit's own subject (e.g. a T-test unit must work a T-test example, not a cholera outbreak example).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 95,
+   "title": "AAR - After Action Review / مراجعة بعد العمل",
+   "level": "Advanced",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 96,
+   "title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+   "level": "Advanced",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 97,
+   "title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+   "level": "Advanced",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 98,
+   "title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+   "level": "Advanced",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  },
+  {
+   "id": 99,
+   "title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+   "level": "Advanced",
+   "category": "Surveillance & Outbreak - 18",
+   "se_group": "generic_advanced_skeleton",
+   "depth_status": "generic_templated_block_depth_deficit_documented_pending_authoring",
+   "depth_deficit_en": "Topic-specific worked example plus method critique, assumptions, limitations, and an advanced application (e.g. effect modification, sensitivity analysis).",
+   "developed_in_batch27": false
+  }
+ ],
+ "discrepancy_disclosures": [
+  {
+   "id": "D-P27-1",
+   "topic_en": "p26 report counted 34 substantive / 65 generic; live recount with the documented metric yields 35 / 64.",
+   "topic_ar": "سجّل تقرير p26 عدد 34 وحدة ذات توسع علمي و65 وبدونه؛ إعادة العد الحية بالمقياس الموثّق تعطي 35 / 64.",
+   "resolution": "live_recount_authoritative_35_64",
+   "note_en": "The p26 figure came from an ad-hoc count before the SE-region metric was frozen. This audit is the authoritative derived record: 35 substantive (category-level Basic groups) / 64 generic (2 level-skeletons).",
+   "note_ar": "جاء رقم p26 من عدٍّ غير مقنن قبل تثبيت مقياس منطقة التوسع العلمي. هذا التدقيق هو السجل الاشتقاقي المعتمد: 35 وحدة جوهرية (مجموعات أساسية على مستوى الفئة) / 64 وحدة قالبية (هيكلان حسب المستوى)."
+  },
+  {
+   "id": "D-P27-2",
+   "topic_en": "Earlier BATCH27 working note recorded the 35 substantive units as 6 groups (8/8/6/6/6/1) with U32 fully unique; the documented title-half-strip metric yields 5 groups (8/8/7/6/6) with U32 collapsing into the {28..34} Research-Methodology-Basic skeleton.",
+   "topic_ar": "سجّلت مذكرة عمل سابقة في BATCH27 أن الوحدات الـ35 تشكّل 6 مجموعات (8/8/6/6/6/1) وأن U32 فريدة تمامًا؛ المقياس الموثّق (إزالة نصفي العنوان) يعطي 5 مجموعات (8/8/7/6/6) حيث تنضوي U32 ضمن هيكل مناهج البحث الأساسي {28..34}.",
+   "resolution": "documented_metric_live_recount_authoritative_5_groups",
+   "note_en": "Verified live: after stripping the unit title halves and normalizing, U32's SE region is byte-identical to U28's (length 1297 chars). U32 (Sample Size) therefore shares the category-level worked example of units 28-31/33/34 rather than being fully unique. No audit conclusion changes: the substantive blocks remain category-level skeletons appropriate to Basic level, and U52 remains the topic-misalignment exemplar.",
+   "note_ar": "تحقّق حي: بعد إزالة نصفي عنوان الوحدة والتطبيع، منطقة التوسع في U32 مطابقة بايت-بايت لمنطقة U28 (بطول 1297 حرفًا). وبذلك تتشارك U32 (حجم العينة) مثال العمل على مستوى الفئة مع الوحدات 28-31/33/34 بدل أن تكون فريدة تمامًا. لا تتغير أي نتيجة جوهرية: تبقى الكتل الجوهرية هياكل على مستوى الفئة مناسبة للمستوى الأساسي، وتبقى U52 نموذج عدم التوافق الموضوعي."
+  },
+  {
+   "id": "D-P27-3",
+   "topic_en": "Earlier BATCH27 working note assumed all 12 tranche units belong to the 64 generic set and projected 52 remaining pending units; live classification shows 7 generic (70-74 Intermediate, 76/78 Advanced) + 5 substantive-Basic enhancements (64-68), leaving 57 generic units pending.",
+   "topic_ar": "افترضت مذكرة عمل سابقة في BATCH27 أن وحدات الدفعة الاثنتي عشرة كلها ضمن المجموعة القالبية الـ64 وأسقطت أن المتبقي 52؛ التصنيف الحي يُظهر 7 قالبية (70-74 وسطى، 76/78 متقدمة) + 5 تعميق لوحدات أساسية جوهرية (64-68)، فيتبقى 57 وحدة قالبية.",
+   "resolution": "live_classification_authoritative_57_remaining",
+   "note_en": "No content or governance impact: the same 12 blocks are authored either way; only the deficit accounting is corrected. 57 generic-skeleton units remain documented for future owner-authorized tranches.",
+   "note_ar": "لا أثر على المحتوى أو الحاكمية: الكتل الاثنتا عشرة نفسها مؤلَّفة في الحالتين؛ التصحيح يمس محاسبة العجز فقط. تبقى 57 وحدة قالبية موثقة لدفعات مستقبلية بإذن المالك."
+  }
+ ],
+ "prev_links": {
+  "units_json_prestate_sha256": "c2e8718eb3e62cdd93a3c5129a9b30a0046e0c12dd7e9b1836cf7b6f2939f5e4",
+  "academic_review_p26": "data/academic-review-p26.json",
+  "course_unit_map_p27": "data/course-unit-map-p27.json",
+  "new_units_development_p27": "data/new-units-development-p27.json"
+ },
+ "sha_records": {
+  "units_json_prestate_sha256": "c2e8718eb3e62cdd93a3c5129a9b30a0046e0c12dd7e9b1836cf7b6f2939f5e4",
+  "units_depth_content_p27_sha256": "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5"
+ }
+}
