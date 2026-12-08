@@ -1123,7 +1123,7 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     const dc = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p27.json"), "utf8"));
     const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
     const marked = us.filter(u => u.content.indexOf("Topic Depth") >= 0);
-    if (marked.length !== 24 || us.length !== 99) return false; // 12 p27 + 12 p28 after tranche 2
+    if (marked.length !== 69 || us.length !== 99) return false; // 12 p27 + 12 p28 + 45 p29 after tranche 3
     const rawUnits = fs.readFileSync(path.join(DATA, "units.json"), "utf8");
     return dc.units.every(t => {
       const u = us.find(v => v.id === t.id);
@@ -1152,13 +1152,13 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
   })());
 
   // ---- BATCH28: depth tranche 2 ----
-  check("p28: tranche-2 merge append-only + exactly 24 Topic Depth markers", (() => {
+  check("p28: tranche-2 merge append-only + Topic Depth markers at full-series count (69)", (() => {
     const dc = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p28.json"), "utf8"));
     const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
     const rawUnits = fs.readFileSync(path.join(DATA, "units.json"), "utf8");
     if (us.length !== 99 || dc.batch !== "BATCH28" || dc.units.length !== 12) return false;
     const marked = us.filter(u => u.content.indexOf("Topic Depth") >= 0);
-    if (marked.length !== 24) return false;
+    if (marked.length !== 69) return false; // 12 p27 + 12 p28 + 45 p29 after tranche 3
     return dc.units.every(t => {
       const u = us.find(v => v.id === t.id);
       const at = u.content.lastIndexOf(t.block_html);
@@ -1179,6 +1179,37 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
     const c27 = fs.readFileSync(path.join(DATA, "units-depth-content-p27.json"));
     const ok27 = require("crypto").createHash("sha256").update(c27).digest("hex") === "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5";
     return rel.indexOf("V2.6.4-BATCH28") !== -1 && rel.indexOf("Topic Depth") !== -1 && ok27;
+  })());
+  // ---- BATCH29: depth tranche 3 (completes generic coverage) ----
+  check("p29: tranche-3 merge append-only + exactly 69 Topic Depth markers (12 p27 + 12 p28 + 45 p29)", (() => {
+    const dc = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p29.json"), "utf8"));
+    const us = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+    const rawUnits = fs.readFileSync(path.join(DATA, "units.json"), "utf8");
+    if (us.length !== 99 || dc.batch !== "BATCH29" || dc.units.length !== 45) return false;
+    const marked = us.filter(u => u.content.indexOf("Topic Depth") >= 0);
+    if (marked.length !== 69) return false;
+    return dc.units.every(t => {
+      const u = us.find(v => v.id === t.id);
+      const at = u.content.lastIndexOf(t.block_html);
+      return u.content.endsWith(t.block_html) && at === u.content.length - t.block_html.length && u.content[at - 1] === " ";
+    }) && rawUnits.indexOf("\\\\") === -1;
+  })());
+  check("p29: depth-progress record consistency (69 markers, 0 remaining generic, tranche-3 composition 20 I + 25 A)", (() => {
+    const pr = JSON.parse(fs.readFileSync(path.join(DATA, "depth-progress-p29.json"), "utf8"));
+    const s3 = pr.summary;
+    return pr.schema === "epiacademy.depth-progress/1" && s3.units_with_topic_depth_marker === 69 &&
+      s3.remaining_generic_pending_authoring === 0 && s3.remaining_generic_unit_ids.length === 0 &&
+      s3.tranche3_units.length === 45 && s3.tranche3_composition.intermediate.length === 20 &&
+      s3.tranche3_composition.advanced.length === 25 && s3.tranches_completed === 3 &&
+      s3.cumulative_generic_covered === 64;
+  })());
+  check("p29: release V2.6.5 embeds Topic Depth + p28/p27 content files untouched", (() => {
+    const relPath = path.join(siteDir, "releases", "EPIACADEMY-V2.6.5-BATCH29.html");
+    const rel = fs.existsSync(relPath) ? fs.readFileSync(relPath, "utf8") : "";
+    const sha = f => require("crypto").createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+    const ok28 = sha(path.join(DATA, "units-depth-content-p28.json")) === "bb6891f3e0a15f55c6c183d0c0ed1b84fd655061993fc27f669d0106b3871112";
+    const ok27 = sha(path.join(DATA, "units-depth-content-p27.json")) === "1608e8f00bee69397da77aa497a572dc9e87897da1c9de7c7e528ab7167590f5";
+    return rel.indexOf("V2.6.5-BATCH29") !== -1 && rel.indexOf("Topic Depth") !== -1 && ok28 && ok27;
   })());
 
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);

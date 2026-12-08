@@ -97,12 +97,15 @@ const PINNED = {
   76: ["Survival Analysis - Kaplan-Meier / تحليل البقاء", "Advanced"],
   78: ["Interaction & Effect Modification / التفاعل وتعديل التأثير", "Advanced"]
 };
-check("p27 units: 99 units, marker set === tranche-1 set + BATCH28 tranche-2 set (24 total)", (() => {
-  // BATCH28 (owner-authorized continuation) appended 12 further blocks to disjoint units;
+check("p27 units: 99 units, marker set === tranche-1 + tranche-2 + tranche-3 union (69 total)", (() => {
+  // BATCH28 appended 12 and BATCH29 appended 45 further blocks to disjoint units;
   // the p27 tranche set remains fully marked and pure-appended.
   const T2 = [14, 52, 53, 57, 61, 62, 92, 93, 94, 95, 96, 97];
+  const c29 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p29.json"), "utf8"));
+  if (c29.batch !== "BATCH29" || !Array.isArray(c29.units) || c29.units.length !== 45) return false;
+  const T3 = c29.units.map(u => u.id);
   const marked = units.filter(u => u.content.indexOf("Topic Depth") >= 0).map(u => u.id).sort((a,b)=>a-b);
-  return units.length === 99 && JSON.stringify(marked) === JSON.stringify(TRANCHE_IDS.concat(T2).sort((a,b)=>a-b));
+  return units.length === 99 && JSON.stringify(marked) === JSON.stringify(TRANCHE_IDS.concat(T2).concat(T3).sort((a,b)=>a-b));
 })());
 check("p27 units: pure-append proof - for each tranche unit content ends with ' ' + block and block appears exactly once", (() => {
   return TRANCHE_IDS.every(id => {
@@ -154,15 +157,27 @@ check("p27 PU: development layer extends proposal p26 (all 6 ids present in prop
 
 // ---- master integration file ----
 check("p27 master: schema/batch/status + summary consistency", master.schema === "epiacademy.academic-integration/1" && master.batch === "BATCH27" && master.status.indexOf("awaiting_specialist_review") !== -1 && master.summary.units_total === 99 && master.summary.edges_total === 186);
-check("p27 master: sha_records match recomputed file digests (units poststate reconstructed by stripping tranche-2 appends)", (() => {
-  // BATCH28 appended 12 blocks to disjoint units (pure append), so the BATCH27 poststate is
-  // reconstructed byte-exactly by stripping those suffixes; the frozen master record is unchanged.
+check("p27 master: sha_records match recomputed file digests (units poststate reconstructed by two-level suffix stripping)", (() => {
+  // BATCH28 appended 12 and BATCH29 appended 45 blocks to disjoint units (pure append), so the
+  // BATCH27 poststate is reconstructed byte-exactly by stripping tranche-3 suffixes (proving the
+  // BATCH28 poststate ba50427d...) and then the tranche-2 suffixes; the frozen master record is unchanged.
+  const c29 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p29.json"), "utf8"));
   const c28 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p28.json"), "utf8"));
   const recon = JSON.parse(JSON.stringify(units));
   for (const u of recon){
-    const t = c28.units.find(v => v.id === u.id);
-    if (!t) continue;
-    const suffix = " " + t.block_html;
+    const t3 = c29.units.find(v => v.id === u.id);
+    if (t3){
+      const suffix = " " + t3.block_html;
+      if (!u.content.endsWith(suffix)) return false;
+      u.content = u.content.slice(0, u.content.length - suffix.length);
+    }
+  }
+  const unitsPost28 = crypto.createHash("sha256").update(Buffer.from(JSON.stringify(recon, null, 1), "utf8")).digest("hex");
+  if (unitsPost28 !== "ba50427d6959b0a0fd2c2be050b9bb3a6bacfc3c4b2526af229170dbfd05b230") return false;
+  for (const u of recon){
+    const t2 = c28.units.find(v => v.id === u.id);
+    if (!t2) continue;
+    const suffix = " " + t2.block_html;
     if (!u.content.endsWith(suffix)) return false;
     u.content = u.content.slice(0, u.content.length - suffix.length);
   }

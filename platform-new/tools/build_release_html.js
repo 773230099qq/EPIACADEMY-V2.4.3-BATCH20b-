@@ -22,7 +22,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
-const VERSION = "V2.6.4-BATCH28";
+const VERSION = "V2.6.5-BATCH29";
 const BUILD_STAMP = process.env.EPI_BUILD_STAMP || "platform-integration-1.0";
 const OUT = path.join(ROOT, "site", "releases", "EPIACADEMY-" + VERSION + ".html");
 
