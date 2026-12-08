@@ -1381,5 +1381,35 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
       .every(v => fs.existsSync(path.join(siteDir, "releases", "EPIACADEMY-" + v + ".html"))));
 })();
 
+// ---- BATCH33: standards-based ratification register ----
+(function(){
+  const shaF = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+  const refs = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-design-references.json"), "utf8"));
+  const sr = JSON.parse(fs.readFileSync(path.join(DATA, "standards-ratification-p33.json"), "utf8"));
+  check("p33: ratification basis intact — 10/10 verified international references, registry pinned 94965d51...",
+    refs.references.length === 10 && refs.references.every(r => r.verified === true) &&
+    shaF(path.join(DATA, "assessment-design-references.json")) === "94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a");
+  check("p33: ratification register pinned dcd4de30... — status standards_based_ratification_active, deterministic, prev-linked",
+    shaF(path.join(DATA, "standards-ratification-p33.json")) === "dcd4de30bc4e6da1d287bd21e4060e4b0c483ec439fac500d93c9ad4f05c9a54" &&
+    sr.schema === "epiacademy.standards-ratification/1" && sr.batch === "BATCH33" &&
+    sr.status === "standards_based_ratification_active" && sr.deterministic === true &&
+    sr.prev_links["data/assessment-design-references.json"] === "94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a");
+  check("p33: standards mappings complete — PC-1..PC-6, 6 draft tasks (5 refs each), 3 draft labs (4 refs each), 5 levels",
+    sr.mappings.competencies.length === 6 && sr.mappings.draft_tasks.length === 6 &&
+    sr.mappings.draft_tasks.every(m => m.references.length === 5) &&
+    sr.mappings.draft_labs.length === 3 && sr.mappings.draft_labs.every(m => m.references.length === 4) &&
+    sr.mappings.levels.length === 5);
+  check("p33: ratification is evidence-grounded — 6 executed evidence bases with live on-disk shas, kappa in Landis & Koch almost-perfect band",
+    sr.evidence_bases.length === 6 &&
+    sr.evidence_bases.every(e => { const p = path.join(DATA, path.basename(e.artifact));
+      return fs.existsSync(p) && shaF(p) === e.sha256; }) &&
+    sr.reliability.landis_koch_band === "almost_perfect");
+  check("p33: no registry merges, published 0, drafts byte-untouched, 9 status transitions to standards_ratified_pending_publication_decision, prohibited-claims rule present",
+    sr.governance.registry_merges === 0 && sr.governance.published === 0 &&
+    sr.status_transitions.length === 9 &&
+    sr.status_transitions.every(t => t.new_status === "standards_ratified_pending_publication_decision") &&
+    sr.prohibited_claims.list_en.indexOf("WHO-accredited") !== -1);
+})();
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
