@@ -977,6 +977,55 @@ check("p23 release V2.6.0-BATCH23 exists and embeds the assignment manifest (63 
       (r.match(/data\/lessons\/u\d+\.html/g) || []).length >= 63 &&
       r.replace(/\s+$/, "").endsWith("</html>");
   })());
+check("p24 corrected spec v2: original preserved byte-identical, supersedes sha256 live-verified",
+  fs.existsSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json")) && (() => {
+    const v2 = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json"), "utf8"));
+    const origRaw = fs.readFileSync(path.join(DATA, "calculators-p7b-additions.json"), "utf8");
+    const orig = JSON.parse(origRaw);
+    const crypto = require("crypto");
+    const sha = crypto.createHash("sha256").update(origRaw, "utf8").digest("hex");
+    return v2.schema === "epiacademy.calculators-p7b-additions/1.1" &&
+      v2.meta.status === "corrected_prev_linked_pending_specialist_review" &&
+      v2.meta.batch === "BATCH24" &&
+      orig.calculators.find(c => c.id === "correlation").worked_example.expected.spearman_rho === 0.75 &&
+      v2.meta.supersedes.sha256 === sha;
+  })());
+check("p24 corrected spearman_rho exact 0.7378647873726218 (4dp 0.7379); 0.75 kept only as rejected no-ties shortcut",
+  fs.existsSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json")) && (() => {
+    const v2 = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json"), "utf8"));
+    const e = v2.calculators.find(c => c.id === "correlation").worked_example.expected;
+    return e.spearman_rho === 0.7378647873726218 && e.spearman_rho_display_4dp === 0.7379 &&
+      e.spearman_no_ties_shortcut_value === 0.75 &&
+      e.spearman_no_ties_shortcut_status === "rejected_as_exact_value_applicable_only_without_ties" &&
+      e.spearman_method === "exact_spearman_pearson_on_midranks_ties_aware";
+  })());
+check("p24 v2 cross-linked to the BATCH22 spearman_rho finding; other 4 calculators verbatim",
+  fs.existsSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json")) && (() => {
+    const v2 = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json"), "utf8"));
+    const stages = JSON.parse(fs.readFileSync(path.join(DATA, "calculator-verification-stages-p22.json"), "utf8"));
+    const orig = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7b-additions.json"), "utf8"));
+    const f = ((stages.calculators.find(c => c.calculator_id === "correlation") || {}).findings || [])
+      .find(f => f.output === "spearman_rho");
+    const unchanged = v2.summary.calculators_unchanged_verbatim || [];
+    return f && f.exact_midrank_pearson === 0.7378647873726218 &&
+      v2.meta.supersedes.evidence_ref === "data/calculator-verification-stages-p22.json" &&
+      unchanged.length === 4 &&
+      unchanged.every(id => JSON.stringify(orig.calculators.find(c => c.id === id)) ===
+        JSON.stringify(v2.calculators.find(c => c.id === id)));
+  })());
+check("p24 governance: no merge (calculators.json stays 12), v2 spec absent from learner UI and release",
+  fs.existsSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json")) && (() => {
+    const v2 = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-p7b-additions-v2-spearman.json"), "utf8"));
+    const cjson = JSON.parse(fs.readFileSync(path.join(DATA, "calculators.json"), "utf8"));
+    const n = Array.isArray(cjson) ? cjson.length : (cjson.calculators ? cjson.calculators.length : cjson.count);
+    const v2Name = "calculators-p7b-additions-v2-spearman.json";
+    const calcSite = fs.readFileSync(path.join(siteDir, "calculators.js"), "utf8");
+    const core = fs.readFileSync(path.join(siteDir, "core.js"), "utf8");
+    const rel = fs.readFileSync(path.join(siteDir, "releases", "EPIACADEMY-V2.6.0-BATCH23.html"), "utf8");
+    return n === 12 && v2.summary.merged_into_calculators_json === false &&
+      v2.summary.learner_ui_exposure === false &&
+      calcSite.indexOf(v2Name) === -1 && core.indexOf(v2Name) === -1 && rel.indexOf(v2Name) === -1;
+  })());
 
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
