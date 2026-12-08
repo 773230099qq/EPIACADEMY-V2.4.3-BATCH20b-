@@ -20,7 +20,7 @@ const path = require("path");
 const vm = require("vm");
 
 const ROOT = path.resolve(__dirname, "..");
-const RELEASE = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.9.0-BATCH36.html");
+const RELEASE = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.9.1-BATCH37.html");
 
 let failures = 0;
 function check(name, cond) {

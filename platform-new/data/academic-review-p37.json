@@ -1,0 +1,384 @@
+{
+  "schema": "epiacademy.academic-review/1",
+  "batch_internal": "p37",
+  "generated_by": "tools/gen_academic_review_p37.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "independent_review_executed_fixes_applied",
+  "owner_authorization": {
+    "directive_ar": "أوجّهك إلى إجراء مراجعة أكاديمية مستقلة للوحدات الأربع PU-36-1..4 ... توثيق النواقص، ثم إصلاحها ... الأولوية هي التحقق من الجودة الأكاديمية للوحدات المنجزة",
+    "directive_date": "2026-12-08",
+    "scope_ar": "التحقق من الدقة العلمية والوبائية، ومراجعة المراجع ومطابقتها للمحتوى، وعمق الشرح والمنهجية، والأمثلة المحسوبة والتطبيقات، ومخرجات التعلم والكفاءات، والتقييمات ومعايير التصحيح والتحقق من صحة النتائج."
+  },
+  "review_scope": {
+    "registry": "data/units-professional-track-p36.json",
+    "registry_sha256_at_review": "700c3f406e601350493ef5014452af078f2fd44f8b468070fe62c186142f3308",
+    "units": [
+      "PU-36-1",
+      "PU-36-2",
+      "PU-36-3",
+      "PU-36-4"
+    ],
+    "courses": [
+      "P-401",
+      "P-403",
+      "P-404"
+    ]
+  },
+  "evidence": {
+    "numeric_verification": {
+      "method_en": "Fresh independent recomputation from the given values only (no reuse of the p36 generator code); every published literal compared within tolerance via any-number matching.",
+      "method_ar": "إعادة حساب مستقلة جديدة من المعطيات وحدها (بدون إعادة استخدام كود مولّد p36)؛ ومطابقة كل قيمة منشورة ضمن السماحية بمطابقة أي رقم في النص.",
+      "checks_total": 10,
+      "checks_passed": 10,
+      "result": "zero_numeric_drift",
+      "checks": [
+        {
+          "unit": "PU-36-1",
+          "metric": "AR_wardA",
+          "computed": 6,
+          "published": "6.0%",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-1",
+          "metric": "AR_wardB_4dp",
+          "computed": 16.6667,
+          "published": "16.7% (16.6667% to 4dp)",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-1",
+          "metric": "RR",
+          "computed": 2.7778,
+          "published": "2.7778",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-2",
+          "metric": "Se_parallel",
+          "computed": 0.98,
+          "published": "0.98",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-2",
+          "metric": "Sp_parallel",
+          "computed": 0.855,
+          "published": "0.855",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-3",
+          "metric": "lnRR_pooled",
+          "computed": -0.4216,
+          "published": "-0.4216",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-3",
+          "metric": "RR_pooled",
+          "computed": 0.656,
+          "published": "0.6560",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-4",
+          "metric": "prevented_fraction",
+          "computed": 0.765,
+          "published": "0.765 (76.5%)",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-4",
+          "metric": "cases_averted_per_1000",
+          "computed": 38.25,
+          "published": "38.25",
+          "tolerance": 0.001
+        },
+        {
+          "unit": "PU-36-4",
+          "metric": "cost_per_case",
+          "computed": 1307.1895,
+          "published": "1307.19",
+          "tolerance": 0.01
+        }
+      ]
+    },
+    "bilingual_parity": {
+      "PU-36-1": {
+        "content_chars": 2929,
+        "en_chars": 1544,
+        "ar_chars": 1245,
+        "ar_en_ratio": 0.81,
+        "objectives": 3,
+        "blueprint_items": 2,
+        "scientific_expansion_sections": 1
+      },
+      "PU-36-2": {
+        "content_chars": 3112,
+        "en_chars": 1599,
+        "ar_chars": 1373,
+        "ar_en_ratio": 0.86,
+        "objectives": 3,
+        "blueprint_items": 2,
+        "scientific_expansion_sections": 1
+      },
+      "PU-36-3": {
+        "content_chars": 3093,
+        "en_chars": 1583,
+        "ar_chars": 1370,
+        "ar_en_ratio": 0.87,
+        "objectives": 3,
+        "blueprint_items": 2,
+        "scientific_expansion_sections": 1
+      },
+      "PU-36-4": {
+        "content_chars": 3210,
+        "en_chars": 1658,
+        "ar_chars": 1412,
+        "ar_en_ratio": 0.85,
+        "objectives": 3,
+        "blueprint_items": 2,
+        "scientific_expansion_sections": 1
+      }
+    },
+    "outcomes_alignment": {
+      "objectives_total": 12,
+      "objectives_bilingual": 12,
+      "blueprint_items_total": 8,
+      "blueprint_types_correct": 8,
+      "prerequisites_resolved": {
+        "requested": [
+          [
+            73,
+            92
+          ],
+          [
+            64,
+            92
+          ],
+          [
+            63,
+            64
+          ],
+          [
+            27,
+            73
+          ]
+        ],
+        "all_exist_in_frozen_units_json": true
+      },
+      "result": "aligned"
+    },
+    "content_review": {
+      "verdicts": {
+        "PU-36-1": {
+          "scientific_accuracy": "pass",
+          "methodology_depth": "pass (decision-oriented leadership content, not summary)",
+          "level_appropriateness": "pass for Professional",
+          "notes": "escalation threshold RR>2 explicitly named with review date; artifact reasoning (detection improvement) professionally sound"
+        },
+        "PU-36-2": {
+          "scientific_accuracy": "pass",
+          "methodology_depth": "pass (budget framing: missed cases vs false isolations)",
+          "level_appropriateness": "pass for Professional",
+          "notes": "parallel/serial arithmetic exact; two-budget framing is professionally correct"
+        },
+        "PU-36-3": {
+          "scientific_accuracy": "pass",
+          "methodology_depth": "pass (log-scale symmetry argued, not asserted; heterogeneity first question)",
+          "level_appropriateness": "pass for Professional",
+          "notes": "pooled 0.6560 < raw 0.675 correctly demonstrates direction of raw-scale bias"
+        },
+        "PU-36-4": {
+          "scientific_accuracy": "pass (after F2 clarification)",
+          "methodology_depth": "pass (auditable chain, double-counting and affordability named)",
+          "level_appropriateness": "pass for Professional",
+          "notes": "conservative lower-bound statement under excluded herd effects is professionally correct"
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "finding_en": "All four units' standards_refs pointed only to the assessment-design references registry (methodology standards); the scientific content had no domain-science references — most severely PU-36-3 (evidence synthesis) and PU-36-4 (health economics).",
+      "finding_ar": "أشارت مراجع المعايير للوحدات الأربع إلى سجل مراجع منهجية التقييم فقط؛ وافتقر المحتوى العلمي إلى مراجع مجالية — وبشدة في وحدتَي التوليف الدليلي واقتصاديات الصحة.",
+      "resolution": "fixed_in_batch",
+      "fix_record": "COR-P37-1 + data/domain-references-p37.json"
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "finding_en": "PU-36-4 worked example divided 50,000 USD by cases averted per 1,000 without stating the population denominator the cost applies to (arithmetic correct under the implicit assumption).",
+      "finding_ar": "قسّم المثال المحسوب 50,000 دولار على الحالات المتوقَّاة لكل 1,000 دون تصريح بمجتمع المرجع الذي تخصه الكلفة (والحساب صحيح تحت الفرضية الضمنية).",
+      "resolution": "fixed_in_batch",
+      "fix_record": "COR-P37-2 (additive assumptions fields in v2)"
+    },
+    {
+      "id": "F3",
+      "severity": "note",
+      "finding_en": "The p36 ratification is methodology-standards-based; under the multi-evidence model, specialist human review remains an open evidence stream, not a gate (BATCH33 model, reaffirmed by owner).",
+      "finding_ar": "اعتماد p36 قائم على معايير المنهجية؛ وضمن منظومة الأدلة المتعددة تبقى المراجعة البشرية المتخصصة تيار أدلة مفتوحًا لا بوابة (نموذج BATCH33، مؤكَّد من المالك).",
+      "resolution": "documented_open_evidence_stream",
+      "fix_record": "recorded in review register; no gate change"
+    },
+    {
+      "id": "F4",
+      "severity": "governance",
+      "finding_en": "Owner governance decision: the currently active accredited levels are Foundation, Intermediate, and Advanced; Professional and Expert outputs are preserved without deletion and are NOT counted as active-level expansion until the governance settlement.",
+      "finding_ar": "قرار حوكمة المالك: المستويات النشطة المعتمدة حاليًا هي التأسيسي والمتوسط والمتقدم؛ ومخرجات المسارين المهني والخبير محفوظة دون حذف ولا تُعد توسعًا في المستويات النشطة قبل تسوية قرار الحوكمة.",
+      "resolution": "governance_recorded",
+      "fix_record": "governance_active_levels block below"
+    },
+    {
+      "id": "F5",
+      "severity": "positive",
+      "finding_en": "Zero numeric drift across all 10 published values; bilingual parity 0.81–0.86; all 12 objectives and 8 blueprint items present and aligned.",
+      "finding_ar": "صفر انحراف عددي في القيم العشر المنشورة؛ وتوازن ثنائي اللغة 0.81–0.86؛ وكل الأهداف الاثنا عشر وبنود المخطط الثمانية موجودة ومترابطة.",
+      "resolution": "confirmed",
+      "fix_record": null
+    }
+  ],
+  "domain_refs_ratification": [
+    {
+      "unit_id": "PU-36-1",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_domain_refs_active",
+      "registry": "data/domain-references-p37.json",
+      "standards_refs": {
+        "registry": "data/domain-references-p37.json",
+        "reference_ids": [
+          "DOM-01",
+          "DOM-02"
+        ]
+      },
+      "reference_justifications": {
+        "DOM-01": "The unit's attack-rate comparison and escalation logic follow the manual's standard outbreak fieldwork: rates by place with their own denominators, localization of the driver, and prioritized control measures / يتبع منطق الوحدة مقارنات معدلات الهجوم حسب المكان بقوامها الخاصة وتحديد موقع الدافع وترتيب إجراء الضبط وفق المعيار القياسي في دليل الأمراض الانتقالية.",
+        "DOM-02": "CDC's applied-epidemiology text defines attack rate and risk-ratio arithmetic exactly as computed in the worked example (12/200 vs 30/180, RR 2.7778) / يعرّف كتاب الوبائيات التطبيقية حساب معدل الهجوم ونسبته تمامًا كما في المثال المحسوب (12/200 مقابل 30/180، النسبة 2.7778)."
+      },
+      "note_ar": "اعتماد معياري مجالي يكمّل اعتماد p36 (منهجية التقييم) ضمن منظومة تحقق متعددة الأدلة؛ ولا يغني عن بقاء المراجعة البشرية المتخصصة تيار أدلة مفتوحًا وفق نموذج BATCH33."
+    },
+    {
+      "unit_id": "PU-36-2",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_domain_refs_active",
+      "registry": "data/domain-references-p37.json",
+      "standards_refs": {
+        "registry": "data/domain-references-p37.json",
+        "reference_ids": [
+          "DOM-01",
+          "DOM-02"
+        ]
+      },
+      "reference_justifications": {
+        "DOM-01": "The food-handler screening scenario, two-tier case finding, and isolation-capacity budget mirror the manual's guidance on control measures in point-source outbreaks / يعكس سيناريو فرز العاملين في الأغذية وخطتا الكشف وميزانية طاقة العزلة الإرشادات القياسية لإجراءات الضبط في فاشيات المنبع النقطي.",
+        "DOM-02": "The combined parallel/serial formulas (Se = Se1 + Se2 − Se1×Se2; Sp = Sp1 × Sp2) are the exact screening-test arithmetic taught in CDC's standard text / صيغا الجمع المتوازي والمتسلسل (ح = ح1 + ح2 − ح1×ح2؛ ن = ن1 × ن2) هي الحساب المعياري لخصائص الفحص في الكتاب المرجعي."
+      },
+      "note_ar": "اعتماد معياري مجالي يكمّل اعتماد p36 (منهجية التقييم) ضمن منظومة تحقق متعددة الأدلة؛ ولا يغني عن بقاء المراجعة البشرية المتخصصة تيار أدلة مفتوحًا وفق نموذج BATCH33."
+    },
+    {
+      "unit_id": "PU-36-3",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_domain_refs_active",
+      "registry": "data/domain-references-p37.json",
+      "standards_refs": {
+        "registry": "data/domain-references-p37.json",
+        "reference_ids": [
+          "DOM-03"
+        ]
+      },
+      "reference_justifications": {
+        "DOM-03": "Pooling RR on the log scale with explicit weights, presenting heterogeneity as the first question, and refusing to pool when studies disagree are all Cochrane Handbook doctrine / تجميع نسبة المخاطر على المقياس اللوغاريتمي بأوزان صريحة واعتبار التباين السؤال الأول ورفض التجميع عند الاختلاف كلها مذهب دليل كوكرين."
+      },
+      "note_ar": "اعتماد معياري مجالي يكمّل اعتماد p36 (منهجية التقييم) ضمن منظومة تحقق متعددة الأدلة؛ ولا يغني عن بقاء المراجعة البشرية المتخصصة تيار أدلة مفتوحًا وفق نموذج BATCH33."
+    },
+    {
+      "unit_id": "PU-36-4",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_domain_refs_active",
+      "registry": "data/domain-references-p37.json",
+      "standards_refs": {
+        "registry": "data/domain-references-p37.json",
+        "reference_ids": [
+          "DOM-02",
+          "DOM-04",
+          "DOM-05"
+        ]
+      },
+      "reference_justifications": {
+        "DOM-02": "The prevented-fraction chain (coverage × efficacy applied to baseline risk) matches CDC's definition of prevented fraction in the population / تطابق سلسلة الكسر المتوقَّى (التغطية × الفاعلية مطبقة على الخطر القاعدي) تعريف الكسر المتوقَّى في المجتمع في المرجع المعياري.",
+        "DOM-04": "The efficiency-versus-affordability distinction and explicit assumption-naming follow the standard economic-evaluation methodology / تمييز الكفاءة عن القدرة على الإنفاق وتسمية الافتراضات صراحة يتبعان منهجية التقييم الاقتصادي المعيارية.",
+        "DOM-05": "The extension from cost per case averted to cost per DALY with reference thresholds follows WHO's official cost-effectiveness guidance / امتداد الحساب من تكلفة الحالة المتوقَّاة إلى تكلفة سنوات العمر المصححة بجودة الإعاقة مع عتبات مرجعية يتبع الإرشاد الرسمي لمنظمة الصحة العالمية."
+      },
+      "note_ar": "اعتماد معياري مجالي يكمّل اعتماد p36 (منهجية التقييم) ضمن منظومة تحقق متعددة الأدلة؛ ولا يغني عن بقاء المراجعة البشرية المتخصصة تيار أدلة مفتوحًا وفق نموذج BATCH33."
+    }
+  ],
+  "fixes_applied": {
+    "corrected_registry": "data/units-professional-track-p36-v2.json",
+    "corrected_registry_prev_sha256": "700c3f406e601350493ef5014452af078f2fd44f8b468070fe62c186142f3308",
+    "learner_ui_now_serves": "units-professional-track-p36-v2.json",
+    "historical_registry_untouched": "data/units-professional-track-p36.json",
+    "release_after_fixes": "EPIACADEMY-V2.9.1-BATCH37.html"
+  },
+  "governance_active_levels": {
+    "active_accredited_levels": [
+      "Foundation",
+      "Intermediate",
+      "Advanced"
+    ],
+    "professional_expert_status": "outputs_preserved_governance_settlement_pending",
+    "note_en": "Per owner governance decision (BATCH37 directive): Professional and Expert track outputs remain published and preserved; they are not counted as expansion of the active levels until the owner settles level governance.",
+    "note_ar": "وفق قرار حوكمة المالك (توجيه BATCH37): تبقى مخرجات المسارين المهني والخبير منشورة ومحفوظة، ولا تُحتسب توسعًا في المستويات النشطة حتى تسوية المالك لقرار الحوكمة.",
+    "active_levels_registry_source": "data/courses.json (curriculum_map_levels)"
+  },
+  "measurable_indicators": [
+    {
+      "indicator": "numeric_accuracy",
+      "target": "10/10 within tolerance",
+      "measured": "10/10",
+      "pass": true
+    },
+    {
+      "indicator": "bilingual_parity_ratio",
+      "target": ">= 0.75 per unit",
+      "measured": "0.81, 0.86, 0.87, 0.85",
+      "pass": true
+    },
+    {
+      "indicator": "objectives_coverage",
+      "target": "12/12 bilingual",
+      "measured": "12/12",
+      "pass": true
+    },
+    {
+      "indicator": "assessment_alignment",
+      "target": "8/8 items (1 calculation + 1 decision per unit)",
+      "measured": "8/8",
+      "pass": true
+    },
+    {
+      "indicator": "domain_references_coverage",
+      "target": "every unit has >=1 verified domain-science reference",
+      "measured": "PU-36-1:2, PU-36-2:2, PU-36-3:1, PU-36-4:3",
+      "pass": true
+    },
+    {
+      "indicator": "retestability",
+      "target": "all evidence recomputable by tests/test_academic_review_p37.js",
+      "measured": "yes",
+      "pass": true
+    }
+  ],
+  "sha_records": {
+    "v1_track_registry_sha256": "700c3f406e601350493ef5014452af078f2fd44f8b468070fe62c186142f3308",
+    "v2_track_registry_sha256": "40c3789ac2a78200244e2453b32ee3cf27ba51920bb93276deaa10bdba5b600c",
+    "p36_ratification_sha256": "1330b9715db5a99115583e784bc39803241dde74b5fcfd44f4d3de3dc42efb8f",
+    "assessment_design_references_sha256": "94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a",
+    "domain_references_p37_sha256": "e2fd62c96a643cd00f9e5902f7331798e377e98c70b09678dfb50aebcccdc09a",
+    "units_json_frozen_sha256": "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e",
+    "expert_track_p35_sha256": "d4a6e3845010717d81db068bcada71c3676644ee9e77d23d549379f2fda7bbb1"
+  }
+}

@@ -637,7 +637,7 @@
     var root = $("#view-professional");
     root.innerHTML = "";
     root.appendChild(el("h2", null, "المسار المهني — القيادة الميدانية والممارسة التطبيقية ومن الدليل إلى العمل"));
-    fetchData("units-professional-track-p36.json").then(function (doc) {
+    fetchData("units-professional-track-p36-v2.json").then(function (doc) {
       state.professionalTrack = doc;
       if (root.children.length > 2) return;
       if (doc.track && doc.track.prerequisite_chain_note_ar) {
