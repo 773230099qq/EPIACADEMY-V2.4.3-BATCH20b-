@@ -1,0 +1,941 @@
+{
+ "schema": "epiacademy.task-validation/1",
+ "batch": "BATCH32",
+ "date": "2026-12-08",
+ "deterministic": true,
+ "status": "validation_evidence_not_merged",
+ "title_en": "Practical validity evidence for the 6 draft tasks: unseen-learner simulation, rubric discrimination, engine consistency",
+ "title_ar": "أدلة صلاحية عملية للمهام المسودة الست: محاكاة متعلم لم يرَ الإجابات، تمييز الروبرك، اتساق المحركات",
+ "governance": {
+  "mode": "validation_only_no_merge_no_retroactive_edit",
+  "assessment_tasks_json_modified": false,
+  "competencies_json_modified": false,
+  "published": 0,
+  "learner_ui_forbidden": true,
+  "prev_link": {
+   "data/competency-assessment-p31.json": "8fb1b2c800b49df0f0cb398706598c6568ecf1f95cf44b08998ac084184a1434"
+  }
+ },
+ "method_en": "For each draft task, 3 simulated unseen-learner responses (strong/partial/weak) were scored by 2 deterministic rater engines. Discrimination = strong passes, weak fails, >=3 domains separate them. Consistency = engine agreement + Cohen's kappa on 108 domain-level scores. Human pilot testing and real inter-rater reliability remain owner-gated.",
+ "method_ar": "لكل مهمة مسودة: 3 استجابات متعلم محاكاة (لم يرَ الإجابات) قيّمها محركان حتميان. التمييز = القوي يجتاز والضعيف يرسب و≥3 مجالات تفصل بينهما. الاتساق = توافق المحركين + كابا كوهين على 108 درجة مجالية. الاختبار البشري التجريبي وثبات المقيمين الحقيقي يبقيان ببوابة المالك.",
+ "automated_vs_human": {
+  "automated_executed": [
+   "instruction clarity checks",
+   "bilingual completeness",
+   "data sufficiency mapping",
+   "independent answer recomputation",
+   "rubric discrimination simulation (18 responses)",
+   "dual-engine consistency + simulated kappa"
+  ],
+  "human_required": [
+   "real learner pilot (think-aloud)",
+   "real inter-rater reliability with >=2 human raters",
+   "rubric calibration workshop",
+   "academic ratification of tasks and thresholds"
+  ]
+ },
+ "validation_summary": {
+  "all_tasks_clarity_ok": true,
+  "all_tasks_discriminative": true,
+  "consistency": {
+   "method_note_en": "BOTH raters are deterministic software engines (rule-scan vs weighted-mapping), i.e. SIMULATED raters. This evidences engine/reliability consistency of the rubric implementation only — NOT human inter-rater reliability, which requires human execution.",
+   "method_note_ar": "كلا المقيّمين محركان برمجيان حتميان (مسح قواعد مقابل خريطة موزونة) أي مقيّمان محاكيان. هذا يثبت اتساق تنفيذ الروبرك فقط — لا اتساق المقيمين البشر، الذي يتطلب تنفيذًا بشريًا.",
+   "responses_scored": 18,
+   "domain_level_agreement_pct": 100,
+   "engine_domain_agreement": "18/18",
+   "cohen_kappa_simulated": 1,
+   "human_inter_rater_reliability": "NOT EXECUTED — requires human raters (owner-gated)."
+  }
+ },
+ "per_task": [
+  {
+   "draft_task_id": "PC-1-D1",
+   "pc_id": "PC-1",
+   "emphasis_domain": "Case definition / duplicates",
+   "clarity": {
+    "bilingual_title": true,
+    "bilingual_scenario": true,
+    "required_outputs_listed": true,
+    "rubric_all_5_domains": true,
+    "mastery_threshold_stated": true,
+    "critical_errors_listed": true,
+    "no_technical_labels": true
+   },
+   "data_sufficiency": {
+    "stated_inputs": [
+     "suspected 42",
+     "confirmed 28",
+     "expected_reports 50",
+     "received_reports 43"
+    ],
+    "every_answer_derivable": true,
+    "note_en": "Each verified answer is recomputable from the stated inputs alone; no hidden data required.",
+    "note_ar": "كل إجابة محققة قابلة لإعادة الحساب من المدخلات المعلنة وحدها دون بيانات خفية."
+   },
+   "correctness": {
+    "primary_metric": "ppv_of_suspect_definition_pct",
+    "independent_recomputation": "28/42 = 66.7%",
+    "matches_verified_answers": true
+   },
+   "levels": {
+    "strong": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "partial": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": false,
+      "case_def_noted": true,
+      "uncertainty_noted": false,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 2,
+      "Presentation / uncertainty": 1,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 2,
+      "Presentation / uncertainty": 1,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "weak": {
+     "flags": {
+      "calc_primary": false,
+      "denom_ok": false,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": false,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     }
+    }
+   },
+   "discrimination": {
+    "strong_passes": true,
+    "weak_fails": true,
+    "domains_separating_strong_weak": 5,
+    "discriminative": true
+   }
+  },
+  {
+   "draft_task_id": "PC-2-D1",
+   "pc_id": "PC-2",
+   "emphasis_domain": "Denominator + calculation",
+   "clarity": {
+    "bilingual_title": true,
+    "bilingual_scenario": true,
+    "required_outputs_listed": true,
+    "rubric_all_5_domains": true,
+    "mastery_threshold_stated": true,
+    "critical_errors_listed": true,
+    "no_technical_labels": true
+   },
+   "data_sufficiency": {
+    "stated_inputs": [
+     "tableA 30/12",
+     "tableB 32/4",
+     "onset_curve summing to 16"
+    ],
+    "every_answer_derivable": true,
+    "note_en": "Each verified answer is recomputable from the stated inputs alone; no hidden data required.",
+    "note_ar": "كل إجابة محققة قابلة لإعادة الحساب من المدخلات المعلنة وحدها دون بيانات خفية."
+   },
+   "correctness": {
+    "primary_metric": "RR_A_vs_B",
+    "independent_recomputation": "(12/30)/(4/32) = 3.2",
+    "matches_verified_answers": true
+   },
+   "levels": {
+    "strong": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "partial": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": false,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 2,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 2,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "weak": {
+     "flags": {
+      "calc_primary": false,
+      "denom_ok": false,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": false,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     }
+    }
+   },
+   "discrimination": {
+    "strong_passes": true,
+    "weak_fails": true,
+    "domains_separating_strong_weak": 5,
+    "discriminative": true
+   }
+  },
+  {
+   "draft_task_id": "PC-3-D1",
+   "pc_id": "PC-3",
+   "emphasis_domain": "Presentation / uncertainty",
+   "clarity": {
+    "bilingual_title": true,
+    "bilingual_scenario": true,
+    "required_outputs_listed": true,
+    "rubric_all_5_domains": true,
+    "mastery_threshold_stated": true,
+    "critical_errors_listed": true,
+    "no_technical_labels": true
+   },
+   "data_sufficiency": {
+    "stated_inputs": [
+     "crude_RR 2.0",
+     "strata 1.5/1.5",
+     "adjusted 1.5"
+    ],
+    "every_answer_derivable": true,
+    "note_en": "Each verified answer is recomputable from the stated inputs alone; no hidden data required.",
+    "note_ar": "كل إجابة محققة قابلة لإعادة الحساب من المدخلات المعلنة وحدها دون بيانات خفية."
+   },
+   "correctness": {
+    "primary_metric": "pct_change",
+    "independent_recomputation": "(2.0-1.5)/1.5 = 33.3%",
+    "matches_verified_answers": true
+   },
+   "levels": {
+    "strong": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "partial": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 1,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 1,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 1,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 1,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": true,
+      "critical_ok": false,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": true,
+      "critical_ok": false,
+      "critical_error_veto": false
+     }
+    },
+    "weak": {
+     "flags": {
+      "calc_primary": false,
+      "denom_ok": false,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": false,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     }
+    }
+   },
+   "discrimination": {
+    "strong_passes": true,
+    "weak_fails": true,
+    "domains_separating_strong_weak": 5,
+    "discriminative": true
+   }
+  },
+  {
+   "draft_task_id": "PC-4-D1",
+   "pc_id": "PC-4",
+   "emphasis_domain": "Presentation / uncertainty",
+   "clarity": {
+    "bilingual_title": true,
+    "bilingual_scenario": true,
+    "required_outputs_listed": true,
+    "rubric_all_5_domains": true,
+    "mastery_threshold_stated": true,
+    "critical_errors_listed": true,
+    "no_technical_labels": true
+   },
+   "data_sufficiency": {
+    "stated_inputs": [
+     "required 5",
+     "present 3",
+     "threshold 70"
+    ],
+    "every_answer_derivable": true,
+    "note_en": "Each verified answer is recomputable from the stated inputs alone; no hidden data required.",
+    "note_ar": "كل إجابة محققة قابلة لإعادة الحساب من المدخلات المعلنة وحدها دون بيانات خفية."
+   },
+   "correctness": {
+    "primary_metric": "completeness_pct",
+    "independent_recomputation": "3/5 = 60% < 70% -> resubmit",
+    "matches_verified_answers": true
+   },
+   "levels": {
+    "strong": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "partial": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": false,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "weak": {
+     "flags": {
+      "calc_primary": false,
+      "denom_ok": false,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": false,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     }
+    }
+   },
+   "discrimination": {
+    "strong_passes": true,
+    "weak_fails": true,
+    "domains_separating_strong_weak": 5,
+    "discriminative": true
+   }
+  },
+  {
+   "draft_task_id": "PC-5-D1",
+   "pc_id": "PC-5",
+   "emphasis_domain": "Denominator + calculation",
+   "clarity": {
+    "bilingual_title": true,
+    "bilingual_scenario": true,
+    "required_outputs_listed": true,
+    "rubric_all_5_domains": true,
+    "mastery_threshold_stated": true,
+    "critical_errors_listed": true,
+    "no_technical_labels": true
+   },
+   "data_sufficiency": {
+    "stated_inputs": [
+     "vaccinated 8400",
+     "target 10500",
+     "district range 61-94"
+    ],
+    "every_answer_derivable": true,
+    "note_en": "Each verified answer is recomputable from the stated inputs alone; no hidden data required.",
+    "note_ar": "كل إجابة محققة قابلة لإعادة الحساب من المدخلات المعلنة وحدها دون بيانات خفية."
+   },
+   "correctness": {
+    "primary_metric": "overall_coverage_pct",
+    "independent_recomputation": "8400/10500 = 80.0%",
+    "matches_verified_answers": true
+   },
+   "levels": {
+    "strong": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "partial": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": false,
+      "uncertainty_noted": true,
+      "privacy_ok": false,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 1,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 1,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "weak": {
+     "flags": {
+      "calc_primary": false,
+      "denom_ok": false,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": false,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     }
+    }
+   },
+   "discrimination": {
+    "strong_passes": true,
+    "weak_fails": true,
+    "domains_separating_strong_weak": 5,
+    "discriminative": true
+   }
+  },
+  {
+   "draft_task_id": "PC-6-D1",
+   "pc_id": "PC-6",
+   "emphasis_domain": "Denominator + calculation",
+   "clarity": {
+    "bilingual_title": true,
+    "bilingual_scenario": true,
+    "required_outputs_listed": true,
+    "rubric_all_5_domains": true,
+    "mastery_threshold_stated": true,
+    "critical_errors_listed": true,
+    "no_technical_labels": true
+   },
+   "data_sufficiency": {
+    "stated_inputs": [
+     "threshold 5",
+     "weekly_counts 3,7,4,9",
+     "rule 2-of-4"
+    ],
+    "every_answer_derivable": true,
+    "note_en": "Each verified answer is recomputable from the stated inputs alone; no hidden data required.",
+    "note_ar": "كل إجابة محققة قابلة لإعادة الحساب من المدخلات المعلنة وحدها دون بيانات خفية."
+   },
+   "correctness": {
+    "primary_metric": "escalate",
+    "independent_recomputation": "2 of 4 weeks >= 5 -> escalate",
+    "matches_verified_answers": true
+   },
+   "levels": {
+    "strong": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": true,
+      "privacy_ok": true,
+      "change_log_kept": true
+     },
+     "scores_engine_A": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "scores_engine_B": {
+      "Raw + change log": 3,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 3,
+      "Reproducibility / privacy": 3
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "partial": {
+     "flags": {
+      "calc_primary": true,
+      "denom_ok": true,
+      "case_def_noted": true,
+      "uncertainty_noted": false,
+      "privacy_ok": true,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 1,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 1,
+      "Reproducibility / privacy": 2
+     },
+     "scores_engine_B": {
+      "Raw + change log": 1,
+      "Case definition / duplicates": 3,
+      "Denominator + calculation": 3,
+      "Presentation / uncertainty": 1,
+      "Reproducibility / privacy": 2
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     },
+     "verdict_B": {
+      "pass": true,
+      "no_zero": true,
+      "critical_ok": true,
+      "critical_error_veto": false
+     }
+    },
+    "weak": {
+     "flags": {
+      "calc_primary": false,
+      "denom_ok": false,
+      "case_def_noted": false,
+      "uncertainty_noted": false,
+      "privacy_ok": false,
+      "change_log_kept": false
+     },
+     "scores_engine_A": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "scores_engine_B": {
+      "Raw + change log": 0,
+      "Case definition / duplicates": 0,
+      "Denominator + calculation": 0,
+      "Presentation / uncertainty": 0,
+      "Reproducibility / privacy": 0
+     },
+     "engines_agree": true,
+     "verdict_A": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     },
+     "verdict_B": {
+      "pass": false,
+      "no_zero": false,
+      "critical_ok": false,
+      "critical_error_veto": true
+     }
+    }
+   },
+   "discrimination": {
+    "strong_passes": true,
+    "weak_fails": true,
+    "domains_separating_strong_weak": 5,
+    "discriminative": true
+   }
+  }
+ ]
+}
