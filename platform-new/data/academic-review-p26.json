@@ -1,0 +1,292 @@
+{
+ "schema": "epiacademy.academic-review/1",
+ "batch": "BATCH26",
+ "generated": "2026-12-08",
+ "deterministic": true,
+ "status": "review_with_mechanical_repairs_and_owner_proposals",
+ "prev_links": [
+  "data-quality-audit-p25.json",
+  "lesson-assignment-p23.json (D-B23-1, not reversed)"
+ ],
+ "sha_records": {
+  "dictionary_pre_b26": "af7d214862b09b2fc479f81684cfb733ba5174698176d08afe96dcdd7ea298bb",
+  "dictionary_post_b26": "1f6de150991bdb24ef4aa832301bdcc79e15622fd1f0e3495c3562beb8319c4f",
+  "units_pre_b26": "1861a6a5bd494c108bf6801e3dabf71ec0dd4ac553476bbf6f50c897412d44d3",
+  "units_post_b26": "c2e8718eb3e62cdd93a3c5129a9b30a0046e0c12dd7e9b1836cf7b6f2939f5e4"
+ },
+ "near_duplicate_pairs": [
+  {
+   "finding": "F3",
+   "unit_a": 75,
+   "unit_b": 92,
+   "title_a": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+   "title_b": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+   "category_a": "Epidemiology - 18",
+   "category_b": "Surveillance & Outbreak - 18",
+   "full_content_similarity": 0.984932,
+   "unit_specific_similarity": 0.900911,
+   "status": "owner_flagged_unedited",
+   "analysis": "identical title/objective; U92 strict enrichment (adds RDT 2681/Culture 879, OR 9.3, chlorination, hygiene promotion, daily updates, AAR questions); flagged in BATCH25",
+   "remediation_options": [
+    "differentiate: keep one as canonical deep version, rewrite the other at a shallower/introductory depth with distinct objectives (owner-approved authoring)",
+    "merge: retire the weaker unit and redirect its course slot (content deletion - requires owner ratification)",
+    "keep both with explicit cross-referencing note in course syllabi (no content change, interim option)"
+   ]
+  },
+  {
+   "finding": "F7",
+   "unit_a": 61,
+   "unit_b": 76,
+   "title_a": "Survival Analysis - Kaplan-Meier / تحليل البقاء - كابلان-ماير",
+   "title_b": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+   "category_a": "Biostatistics - 18",
+   "category_b": "Epidemiology - 18",
+   "full_content_similarity": 0.992202,
+   "unit_specific_similarity": 0.927884,
+   "status": "owner_flagged_unedited",
+   "analysis": "same Kaplan-Meier topic across Biostatistics/Epidemiology; U61 richer EN (outcomes list, censoring detail), U76 richer AR (explicit AR sentences for KM/Log-rank/Cox); objectives differ (Interpret Kaplan-Meier vs Interpret survival)",
+   "remediation_options": [
+    "differentiate: keep one as canonical deep version, rewrite the other at a shallower/introductory depth with distinct objectives (owner-approved authoring)",
+    "merge: retire the weaker unit and redirect its course slot (content deletion - requires owner ratification)",
+    "keep both with explicit cross-referencing note in course syllabi (no content change, interim option)"
+   ]
+  },
+  {
+   "finding": "F8",
+   "unit_a": 30,
+   "unit_b": 69,
+   "title_a": "Study Designs - Descriptive Analytical Experimental / تصاميم الدراسة",
+   "title_b": "Study Designs Overview / نظرة عامة على التصاميم",
+   "category_a": "Research Methodology - 18",
+   "category_b": "Epidemiology - 18",
+   "full_content_similarity": 0.979731,
+   "unit_specific_similarity": 0.917706,
+   "status": "owner_flagged_unedited",
+   "analysis": "study-designs topic across Research Methodology/Epidemiology; U30 superset (adds purpose mapping Describes what/Tests association/Tests causation, Expert opinion in hierarchy); objectives differ by one word",
+   "remediation_options": [
+    "differentiate: keep one as canonical deep version, rewrite the other at a shallower/introductory depth with distinct objectives (owner-approved authoring)",
+    "merge: retire the weaker unit and redirect its course slot (content deletion - requires owner ratification)",
+    "keep both with explicit cross-referencing note in course syllabi (no content change, interim option)"
+   ]
+  }
+ ],
+ "withheld_lessons_closure": [
+  {
+   "lesson_file": "lessons/u46.html",
+   "fv23_card_title_en": "R0 & Re",
+   "d_b23_1_reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+   "top_unit_matches": [
+    {
+     "unit_id": 71,
+     "unit_title": "Case-Control Studies / دراسات حالات شواهد",
+     "cosine": 0.2336
+    },
+    {
+     "unit_id": 73,
+     "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+     "cosine": 0.2001
+    },
+    {
+     "unit_id": 91,
+     "unit_title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+     "cosine": 0.1759
+    }
+   ],
+   "verdict": "none_topic_correct_reproduced_batch26",
+   "false_pairing_trap": "top matches are topic-incorrect (cosine 0.2336) - re-pairing would repeat the pre-D-B23-1 defect class",
+   "closure_path": "new unit PU-26-1 proposed in new-units-proposal-p26.json (draft, awaiting owner ratification)"
+  },
+  {
+   "lesson_file": "lessons/u47.html",
+   "fv23_card_title_en": "Generation interval",
+   "d_b23_1_reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+   "top_unit_matches": [
+    {
+     "unit_id": 50,
+     "unit_title": "Confidence Interval & Standard Error / فترة الثقة والخطأ المعياري",
+     "cosine": 0.1614
+    },
+    {
+     "unit_id": 71,
+     "unit_title": "Case-Control Studies / دراسات حالات شواهد",
+     "cosine": 0.0904
+    },
+    {
+     "unit_id": 46,
+     "unit_title": "Mean Median Mode / المتوسط الوسيط المنوال",
+     "cosine": 0.0859
+    }
+   ],
+   "verdict": "none_topic_correct_reproduced_batch26",
+   "false_pairing_trap": "top matches are topic-incorrect (cosine 0.1614) - re-pairing would repeat the pre-D-B23-1 defect class",
+   "closure_path": "new unit PU-26-2 proposed in new-units-proposal-p26.json (draft, awaiting owner ratification)"
+  },
+  {
+   "lesson_file": "lessons/u48.html",
+   "fv23_card_title_en": "Herd effects",
+   "d_b23_1_reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+   "top_unit_matches": [
+    {
+     "unit_id": 57,
+     "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+     "cosine": 0.2015
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "cosine": 0.1478
+    },
+    {
+     "unit_id": 73,
+     "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+     "cosine": 0.1337
+    }
+   ],
+   "verdict": "none_topic_correct_reproduced_batch26",
+   "false_pairing_trap": "top matches are topic-incorrect (cosine 0.2015) - re-pairing would repeat the pre-D-B23-1 defect class",
+   "closure_path": "new unit PU-26-3 proposed in new-units-proposal-p26.json (draft, awaiting owner ratification)"
+  },
+  {
+   "lesson_file": "lessons/u49.html",
+   "fv23_card_title_en": "Vaccine efficacy vs effectiveness",
+   "d_b23_1_reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+   "top_unit_matches": [
+    {
+     "unit_id": 73,
+     "unit_title": "Incidence Prevalence / الحدوث والانتشار",
+     "cosine": 0.2083
+    },
+    {
+     "unit_id": 57,
+     "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+     "cosine": 0.2049
+    },
+    {
+     "unit_id": 64,
+     "unit_title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+     "cosine": 0.1736
+    }
+   ],
+   "verdict": "none_topic_correct_reproduced_batch26",
+   "false_pairing_trap": "top matches are topic-incorrect (cosine 0.2083) - re-pairing would repeat the pre-D-B23-1 defect class",
+   "closure_path": "new unit PU-26-4 proposed in new-units-proposal-p26.json (draft, awaiting owner ratification)"
+  },
+  {
+   "lesson_file": "lessons/u59.html",
+   "fv23_card_title_en": "Outbreak modelling concepts",
+   "d_b23_1_reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+   "top_unit_matches": [
+    {
+     "unit_id": 39,
+     "unit_title": "Data Management & Quality / إدارة البيانات والجودة",
+     "cosine": 0.1411
+    },
+    {
+     "unit_id": 47,
+     "unit_title": "Variance SD Range IQR / التباين والانحراف المعياري",
+     "cosine": 0.1274
+    },
+    {
+     "unit_id": 87,
+     "unit_title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+     "cosine": 0.1224
+    }
+   ],
+   "verdict": "none_topic_correct_reproduced_batch26",
+   "false_pairing_trap": "top matches are topic-incorrect (cosine 0.1411) - re-pairing would repeat the pre-D-B23-1 defect class",
+   "closure_path": "new unit PU-26-5 proposed in new-units-proposal-p26.json (draft, awaiting owner ratification)"
+  },
+  {
+   "lesson_file": "lessons/u60.html",
+   "fv23_card_title_en": "Scenario & sensitivity",
+   "d_b23_1_reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+   "top_unit_matches": [
+    {
+     "unit_id": 58,
+     "unit_title": "Sensitivity Specificity PPV NPV / الحساسية والنوعية",
+     "cosine": 0.291
+    },
+    {
+     "unit_id": 74,
+     "unit_title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+     "cosine": 0.2595
+    },
+    {
+     "unit_id": 57,
+     "unit_title": "RR OR RD AF - Effect Measures / RR OR RD AF",
+     "cosine": 0.1679
+    }
+   ],
+   "verdict": "none_topic_correct_reproduced_batch26",
+   "false_pairing_trap": "best cosine match U58/U74 is diagnostic-test sensitivity - same word, different science; pairing would mislead learners",
+   "closure_path": "new unit PU-26-6 proposed in new-units-proposal-p26.json (draft, awaiting owner ratification)"
+  }
+ ],
+ "curriculum_coverage": {
+  "courses_total": 31,
+  "courses_referencing_unit_ids": 0,
+  "course_unit_linkage_gap": "no course object in courses.json references any unit id; course<->unit mapping exists only implicitly through the level tier in curriculum_map_levels - a structural linkage gap",
+  "unit_level_distribution": {
+   "Basic": 35,
+   "Intermediate": 32,
+   "Advanced": 32
+  },
+  "course_level_distribution": {
+   "Foundation": 8,
+   "Intermediate": 9,
+   "Advanced": 7,
+   "Professional": 3,
+   "Expert": 4
+  },
+  "level_tier_gap": "units use 3 tiers (Basic/Intermediate/Advanced) while courses declare 5 tiers (Foundation/Intermediate/Advanced/Professional/Expert); no unit is tagged Professional or Expert",
+  "hours_total": 1135,
+  "open_conflicts_carried": [
+   "MIYAR_ASSIGN lists I-205 as 'Applied Biostatistics: Tests and Intervals' while Pack 13 defines I-205 as 'Association & Impact' — different courses sharing one code; conflict remains open for user decision."
+  ]
+ },
+ "pron_accuracy": {
+  "corrections_total": 19,
+  "classes": {
+   "consistency": 10,
+   "accuracy": 9
+  },
+  "dictionary_post_sha256": "1f6de150991bdb24ef4aa832301bdcc79e15622fd1f0e3495c3562beb8319c4f",
+  "correction_ids": [
+   30,
+   33,
+   46,
+   49,
+   96,
+   101,
+   188,
+   225,
+   423,
+   428,
+   441,
+   849,
+   850,
+   869,
+   835,
+   836,
+   837,
+   838,
+   883
+  ],
+  "pre_existing_terms_corrected": 11
+ },
+ "new_units_proposal_ref": {
+  "file": "data/new-units-proposal-p26.json",
+  "proposals_total": 6,
+  "status": "draft_prepared_not_executed_awaiting_owner_ratification",
+  "merged_into_units_json": false
+ },
+ "summary": {
+  "near_duplicate_pairs_owner_flagged": 3,
+  "withheld_lessons_analyzed": 6,
+  "withheld_lessons_still_in_ui": 0,
+  "pron_corrections_applied": 19,
+  "units_mechanically_repaired": 5,
+  "academic_content_units_added": 0,
+  "reason_no_units_added": "unit creation changes course/unit identity space - owner escalation trigger; 6 full draft units delivered as ratification-ready proposals instead"
+ }
+}
