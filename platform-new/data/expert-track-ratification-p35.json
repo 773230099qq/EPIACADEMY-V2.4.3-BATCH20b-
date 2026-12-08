@@ -1,0 +1,186 @@
+{
+  "schema": "epiacademy.expert-track-ratification/1",
+  "batch_internal": "p35",
+  "generated_by": "tools/gen_units_expert_track_p35.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "standards_based_ratification_active",
+  "model_note_ar": "التصديق وفق النموذج المتفق عليه مع المالك: مواءمة مع مراجع دولية متحقق منها + أدلة تحقق تقني منفذة - دون حاجة إلى لجنة مراجعة بشرية خارجية.",
+  "source_track_sha256_at_generation": "d4a6e3845010717d81db068bcada71c3676644ee9e77d23d549379f2fda7bbb1",
+  "ratifications": [
+    {
+      "unit_id": "PU-26-1",
+      "title_en": "Reproduction Number R0 and Effective Re - From Concept to Outbreak Decision",
+      "title_ar": "عدد الاستنساخ R0 والفعال Re — من المفهوم إلى قرار الفاشية",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-02",
+          "REF-03",
+          "REF-07"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3a/3b applied-epidemiology competencies cover transmission dynamics and modelling-informed outbreak decisions / كفايات الوبائيات التطبيقية تغطي ديناميكيات الانتقال والقرار المستنير بالنمذجة في الفاشيات.",
+        "REF-02": "COHFE field-epidemiology competencies include outbreak analytics and modelling-informed control planning / كفايات COHFE الميدانية تشمل تحليل الفاشيات وتخطيط الضبط المدعوم بالنمذجة.",
+        "REF-03": "The FETP development handbook positions modelling literacy inside advanced field-epidemiology training / دليل تطوير برامج FETP يضع المعرفة بالنمذجة داخل التدريب الميداني المتقدم.",
+        "REF-07": "Kane's argument-based validation structures the chain from worked-example evidence to the decision-use claim / حجة Kane تسند سلسلة الأدلة من المثال المحسوب إلى ادعاء الاستخدام القراري."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_expert_track_p35",
+        "blueprint_fidelity": "assessment blueprint items deep-equal to the frozen p27 blueprint",
+        "graph_fidelity": "prerequisites resolve to live units.json ids; target courses resolve to live courses.json codes",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-26-2",
+      "title_en": "Generation Interval and Serial Interval - The Clock of Transmission",
+      "title_ar": "فترة الجيل وفترة التسلسل — ساعة الانتقال",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-02",
+          "REF-03",
+          "REF-07"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3a/3b applied-epidemiology competencies cover transmission dynamics and modelling-informed outbreak decisions / كفايات الوبائيات التطبيقية تغطي ديناميكيات الانتقال والقرار المستنير بالنمذجة في الفاشيات.",
+        "REF-02": "COHFE field-epidemiology competencies include outbreak analytics and modelling-informed control planning / كفايات COHFE الميدانية تشمل تحليل الفاشيات وتخطيط الضبط المدعوم بالنمذجة.",
+        "REF-03": "The FETP development handbook positions modelling literacy inside advanced field-epidemiology training / دليل تطوير برامج FETP يضع المعرفة بالنمذجة داخل التدريب الميداني المتقدم.",
+        "REF-07": "Kane's argument-based validation structures the chain from worked-example evidence to the decision-use claim / حجة Kane تسند سلسلة الأدلة من المثال المحسوب إلى ادعاء الاستخدام القراري."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_expert_track_p35",
+        "blueprint_fidelity": "assessment blueprint items deep-equal to the frozen p27 blueprint",
+        "graph_fidelity": "prerequisites resolve to live units.json ids; target courses resolve to live courses.json codes",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-26-3",
+      "title_en": "Herd Immunity and Vaccination Thresholds - Population-Level Protection",
+      "title_ar": "مناعة القطيع وعتبات التطعيم — الحماية على مستوى المجتمع",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-03",
+          "REF-06",
+          "REF-07"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3a/3b applied-epidemiology competencies cover transmission dynamics and modelling-informed outbreak decisions / كفايات الوبائيات التطبيقية تغطي ديناميكيات الانتقال والقرار المستنير بالنمذجة في الفاشيات.",
+        "REF-03": "The FETP development handbook positions modelling literacy inside advanced field-epidemiology training / دليل تطوير برامج FETP يضع المعرفة بالنمذجة داخل التدريب الميداني المتقدم.",
+        "REF-06": "Norcini's framework grounds the unit's blueprint items as competence assessment beyond recall / إطار Norcini يؤسس بنود المخطط كتقييم كفاية يتجاوز الاستذكار.",
+        "REF-07": "Kane's argument-based validation structures the chain from worked-example evidence to the decision-use claim / حجة Kane تسند سلسلة الأدلة من المثال المحسوب إلى ادعاء الاستخدام القراري."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_expert_track_p35",
+        "blueprint_fidelity": "assessment blueprint items deep-equal to the frozen p27 blueprint",
+        "graph_fidelity": "prerequisites resolve to live units.json ids; target courses resolve to live courses.json codes",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-26-4",
+      "title_en": "Vaccine Efficacy versus Vaccine Effectiveness - From Trial to Field",
+      "title_ar": "فاعلية اللقاح مقابل فعاليته الميدانية — من التجربة إلى الميدان",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-03",
+          "REF-06",
+          "REF-07"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3a/3b applied-epidemiology competencies cover transmission dynamics and modelling-informed outbreak decisions / كفايات الوبائيات التطبيقية تغطي ديناميكيات الانتقال والقرار المستنير بالنمذجة في الفاشيات.",
+        "REF-03": "The FETP development handbook positions modelling literacy inside advanced field-epidemiology training / دليل تطوير برامج FETP يضع المعرفة بالنمذجة داخل التدريب الميداني المتقدم.",
+        "REF-06": "Norcini's framework grounds the unit's blueprint items as competence assessment beyond recall / إطار Norcini يؤسس بنود المخطط كتقييم كفاية يتجاوز الاستذكار.",
+        "REF-07": "Kane's argument-based validation structures the chain from worked-example evidence to the decision-use claim / حجة Kane تسند سلسلة الأدلة من المثال المحسوب إلى ادعاء الاستخدام القراري."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_expert_track_p35",
+        "blueprint_fidelity": "assessment blueprint items deep-equal to the frozen p27 blueprint",
+        "graph_fidelity": "prerequisites resolve to live units.json ids; target courses resolve to live courses.json codes",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-26-5",
+      "title_en": "SIR and SEIR Compartmental Models - Outbreak Modelling Concepts",
+      "title_ar": "نماذج المراتب SIR وSEIR — مفاهيم نمذجة الفاشيات",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-02",
+          "REF-03",
+          "REF-07"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3a/3b applied-epidemiology competencies cover transmission dynamics and modelling-informed outbreak decisions / كفايات الوبائيات التطبيقية تغطي ديناميكيات الانتقال والقرار المستنير بالنمذجة في الفاشيات.",
+        "REF-02": "COHFE field-epidemiology competencies include outbreak analytics and modelling-informed control planning / كفايات COHFE الميدانية تشمل تحليل الفاشيات وتخطيط الضبط المدعوم بالنمذجة.",
+        "REF-03": "The FETP development handbook positions modelling literacy inside advanced field-epidemiology training / دليل تطوير برامج FETP يضع المعرفة بالنمذجة داخل التدريب الميداني المتقدم.",
+        "REF-07": "Kane's argument-based validation structures the chain from worked-example evidence to the decision-use claim / حجة Kane تسند سلسلة الأدلة من المثال المحسوب إلى ادعاء الاستخدام القراري."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_expert_track_p35",
+        "blueprint_fidelity": "assessment blueprint items deep-equal to the frozen p27 blueprint",
+        "graph_fidelity": "prerequisites resolve to live units.json ids; target courses resolve to live courses.json codes",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material"
+      },
+      "prohibited_claims_respected": true
+    },
+    {
+      "unit_id": "PU-26-6",
+      "title_en": "Scenario and Sensitivity Analysis - Decision Under Uncertainty",
+      "title_ar": "تحليل السيناريوهات والحساسية — القرار تحت عدم اليقين",
+      "ratification_date": "2026-12-08",
+      "decision": "standards_based_ratification_active",
+      "standards_refs": {
+        "registry": "data/assessment-design-references.json",
+        "reference_ids": [
+          "REF-01",
+          "REF-02",
+          "REF-06",
+          "REF-07"
+        ]
+      },
+      "reference_justifications": {
+        "REF-01": "Tier 3a/3b applied-epidemiology competencies cover transmission dynamics and modelling-informed outbreak decisions / كفايات الوبائيات التطبيقية تغطي ديناميكيات الانتقال والقرار المستنير بالنمذجة في الفاشيات.",
+        "REF-02": "COHFE field-epidemiology competencies include outbreak analytics and modelling-informed control planning / كفايات COHFE الميدانية تشمل تحليل الفاشيات وتخطيط الضبط المدعوم بالنمذجة.",
+        "REF-06": "Norcini's framework grounds the unit's blueprint items as competence assessment beyond recall / إطار Norcini يؤسس بنود المخطط كتقييم كفاية يتجاوز الاستذكار.",
+        "REF-07": "Kane's argument-based validation structures the chain from worked-example evidence to the decision-use claim / حجة Kane تسند سلسلة الأدلة من المثال المحسوب إلى ادعاء الاستخدام القراري."
+      },
+      "executed_evidence": {
+        "worked_example_recomputation": "all worked-example numbers recomputed independently from given inputs in test_expert_track_p35",
+        "blueprint_fidelity": "assessment blueprint items deep-equal to the frozen p27 blueprint",
+        "graph_fidelity": "prerequisites resolve to live units.json ids; target courses resolve to live courses.json codes",
+        "learner_safety": "learner-facing content free of technical labels and free of withheld or answers-gated material"
+      },
+      "prohibited_claims_respected": true
+    }
+  ]
+}

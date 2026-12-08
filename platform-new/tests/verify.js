@@ -1488,5 +1488,61 @@ check("p25 audit + release: audit file with owner flags and 573 pron completions
           !/BATCH|SHA-256|Internally Accredited|Under Review/.test(JSON.stringify(t.task_ar) + JSON.stringify(t.required_outputs_ar))); })());
 })();
 
+
+/* ---------- p35: Expert Track (six fully-developed PU-26 units, standards ratification, learner publication) ---------- */
+(() => {
+  const crypto35 = require("crypto");
+  const sha35 = (p) => crypto35.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+  const trk = JSON.parse(fs.readFileSync(path.join(DATA, "units-expert-track-p35.json"), "utf8"));
+  const rt35 = JSON.parse(fs.readFileSync(path.join(DATA, "expert-track-ratification-p35.json"), "utf8"));
+  const p27v = JSON.parse(fs.readFileSync(path.join(DATA, "new-units-development-p27.json"), "utf8"));
+  const p27By = {}; p27v.units.forEach(u => { p27By[u.proposal_id] = u; });
+  const refs35 = JSON.parse(fs.readFileSync(path.join(DATA, "assessment-design-references.json"), "utf8"));
+  const unitsF = JSON.parse(fs.readFileSync(path.join(DATA, "units.json"), "utf8"));
+  const lbl35 = /BATCH|SHA-256|Internally Accredited|Under Review/;
+
+  check("p35: expert track registry - 6 developed PU-26 units (4 Expert + 2 Advanced), standards_ratified_published_owner_authorized, blueprints preserved verbatim",
+    trk.schema === "epiacademy.units-expert-track/1" && trk.units.length === 6 &&
+    trk.units.filter(u => u.level === "Expert").length === 4 &&
+    trk.units.filter(u => u.level === "Advanced").length === 2 &&
+    trk.units.every(u => JSON.stringify(u.assessment_blueprint) === JSON.stringify(p27By[u.unit_id].assessment_blueprint)) &&
+    trk.units.every(u => u.content.length >= 2500 && u.objectives.length === 3 &&
+      u.prerequisites_unit_ids.every(pid => unitsF.some(x => x.id === pid))));
+
+  check("p35: worked examples carry verified numbers (independent spot recomputation: final size 0.9402 via bisection, required reduction 44.4%)",
+    (() => { let lo = 0, hi = 1; for (let i = 0; i < 300; i++) { const m = (lo + hi) / 2; if (m > 1 - Math.exp(-3 * m)) hi = m; else lo = m; }
+      const fs5 = parseFloat(trk.units.find(u => u.unit_id === "PU-26-5").worked_example.results.final_size_fraction);
+      const red1 = parseFloat(trk.units.find(u => u.unit_id === "PU-26-1").worked_example.results.transmission_reduction_needed);
+      return Math.abs(fs5 - (lo + hi) / 2) < 0.001 && Math.abs(red1 - (1 - 1 / 1.8) * 100) < 0.05; })());
+
+  check("p35: ratification register active - 6 entries x 4 verified international references with bilingual justifications",
+    rt35.status === "standards_based_ratification_active" && rt35.ratifications.length === 6 &&
+    rt35.ratifications.every(x => x.standards_refs.reference_ids.length === 4 &&
+      x.standards_refs.reference_ids.every(rid => refs35.references.some(r => r.id === rid)) &&
+      Object.values(x.reference_justifications).every(j => j.length >= 40)) &&
+    rt35.source_track_sha256_at_generation === sha35(path.join(DATA, "units-expert-track-p35.json")));
+
+  check("p35: learner expert view wired and safe - renderer + nav + view present, zero technical labels, no answer leakage",
+    (() => { const core = fs.readFileSync(path.join(ROOT, "site", "core.js"), "utf8");
+      const idx = fs.readFileSync(path.join(ROOT, "site", "index.html"), "utf8");
+      const payload = JSON.stringify(trk.units.map(u => u.content + u.worked_example.interpretation_ar + JSON.stringify(u.objectives)));
+      return core.indexOf("function renderExpertTrack()") !== -1 && idx.indexOf('data-view="expert"') !== -1 &&
+        core.indexOf("verified_answers") === -1 && !lbl35.test(core) && !lbl35.test(payload); })());
+
+  check("p35: frozen registries byte-untouched - units 705d859c..., p27 blueprint ad09958d..., references 94965d51...",
+    sha35(path.join(DATA, "units.json")) === "705d859c42cacacbe5dffdc1f999aad64ea9750e19d0bd1bec608974c18d5d2e" &&
+    sha35(path.join(DATA, "new-units-development-p27.json")) === "ad09958dd0e6b6bf0028ed5905e46fb926bce94dffcd90a5b33429bb89601e3d" &&
+    sha35(path.join(DATA, "assessment-design-references.json")) === "94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a");
+
+  check("p35: release V2.8.0 embeds the 6-unit expert track and preserves the prior V2.7.0 release",
+    (() => { const rel = path.join(ROOT, "site", "releases", "EPIACADEMY-V2.8.0-BATCH35.html");
+      if (!fs.existsSync(rel)) return false;
+      const r = fs.readFileSync(rel, "utf8");
+      return r.indexOf("units-expert-track-p35.json") !== -1 &&
+        ["PU-26-1", "PU-26-2", "PU-26-3", "PU-26-4", "PU-26-5", "PU-26-6"].every(pid => r.indexOf(pid) !== -1) &&
+        fs.existsSync(path.join(ROOT, "site", "releases", "EPIACADEMY-V2.7.0-BATCH34.html")); })());
+})();
+
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

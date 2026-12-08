@@ -558,6 +558,81 @@
     });
   }
 
+  function renderExpertTrack() {
+    var root = $("#view-expert");
+    root.innerHTML = "";
+    root.appendChild(el("h2", null, "مسار الخبير — ديناميكيات الانتقال ونمذجة الفاشيات"));
+    fetchData("units-expert-track-p35.json").then(function (doc) {
+      state.expertTrack = doc;
+      if (root.children.length > 2) return;
+      if (doc.track && doc.track.prerequisite_chain_note_ar) {
+        root.appendChild(el("p", "empty-note", doc.track.prerequisite_chain_note_ar));
+      }
+      var grid = el("div", "grid");
+      (doc.units || []).forEach(function (u) {
+        var card = el("div", "card task-card expert-unit-card");
+        card.appendChild(el("span", "level-badge",
+          (u.level === "Expert" ? "المستوى الخبير" : "المستوى المتقدم") + " · " + (u.category || "")));
+        card.appendChild(el("h3", null, u.title_ar || u.title_en || u.unit_id));
+        if (u.title_en) card.appendChild(el("p", "expert-title-en", u.title_en));
+        if (u.objectives && u.objectives.length) {
+          var objWrap = el("div", "expert-objectives");
+          objWrap.appendChild(el("p", "expert-heading", "أهداف التعلم"));
+          var ul = el("ul", "task-outputs");
+          u.objectives.forEach(function (o) { ul.appendChild(el("li", null, o)); });
+          objWrap.appendChild(ul);
+          card.appendChild(objWrap);
+        }
+        if (u.content) {
+          var body = el("div", "expert-content");
+          body.innerHTML = u.content;
+          card.appendChild(body);
+        }
+        var we = u.worked_example;
+        if (we) {
+          var weBox = el("div", "expert-worked");
+          weBox.appendChild(el("p", "expert-heading", "مثال محسوب — " + (we.title_ar || we.title_en || "")));
+          if (we.given && Object.keys(we.given).length) {
+            weBox.appendChild(el("p", "task-given", "المعطيات: " +
+              Object.keys(we.given).map(function (k) { return k + " = " + we.given[k]; }).join("؛ ")));
+          }
+          if (we.steps_ar && we.steps_ar.length) {
+            var ol = el("ol", "expert-steps");
+            we.steps_ar.forEach(function (s) { ol.appendChild(el("li", null, s)); });
+            weBox.appendChild(ol);
+          }
+          if (we.results && Object.keys(we.results).length) {
+            weBox.appendChild(el("p", "expert-results", "النتائج: " +
+              Object.keys(we.results).map(function (k) { return k + " = " + we.results[k]; }).join("؛ ")));
+          }
+          if (we.interpretation_ar) weBox.appendChild(el("p", "expert-interp", we.interpretation_ar));
+          card.appendChild(weBox);
+        }
+        if (u.assessment_blueprint && u.assessment_blueprint.length) {
+          var bp = el("div", "expert-blueprint");
+          bp.appendChild(el("p", "expert-heading", "تدريب أداء — بنود التقييم"));
+          u.assessment_blueprint.forEach(function (it) {
+            bp.appendChild(el("p", "expert-blueprint-item", (it.type === "decision" ? "قرار: " : "حساب: ") + (it.item_ar || it.item_en || "")));
+          });
+          card.appendChild(bp);
+        }
+        if (u.standards_refs && u.standards_refs.reference_ids) {
+          card.appendChild(el("p", "expert-standards",
+            "مواءمة معيارية: " + u.standards_refs.reference_ids.join(" · ") +
+            " (مراجع دولية متحقق منها)"));
+        }
+        if (u.prerequisites_unit_ids && u.prerequisites_unit_ids.length) {
+          card.appendChild(el("p", "expert-prereq",
+            "الوحدات التمهيدية: U" + u.prerequisites_unit_ids.join("، U")));
+        }
+        grid.appendChild(card);
+      });
+      root.appendChild(grid);
+    }).catch(function (e) {
+      root.appendChild(el("p", "empty-note", "تعذّر تحميل بيانات مسار الخبير."));
+    });
+  }
+
   function renderProgress() {
     var root = $("#view-progress");
     root.innerHTML = "";
@@ -612,6 +687,7 @@
       else if (v === "quiz") renderQuiz();
       else if (v === "labs") renderLabs();
       else if (v === "assessments") renderAssessments();
+      else if (v === "expert") renderExpertTrack();
       else show(v);
     });
 

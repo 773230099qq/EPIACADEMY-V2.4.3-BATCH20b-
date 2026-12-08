@@ -167,8 +167,8 @@ check("p34t: assessments view renders tasks + given + outputs + threshold + crit
   coreSrc.indexOf("verified_answers") === -1);
 
 /* ---------- 6. builder + release ---------- */
-check("p34t: builder is V2.7.0-BATCH34 and embeds the learner dataset",
-  builderSrc.includes('"V2.7.0-BATCH34"') && builderSrc.includes('"assessment-tasks-learner-p34.json"'));
+check("p34t: builder is V2.8.0-BATCH35 (current) and embeds the learner dataset",
+  builderSrc.includes('"V2.8.0-BATCH35"') && builderSrc.includes('"assessment-tasks-learner-p34.json"'));
 
 check("p34t: release V2.7.0-BATCH34 exists, self-identifies, embeds 16 labs + learner tasks + the 6 merged tasks",
   (() => {
