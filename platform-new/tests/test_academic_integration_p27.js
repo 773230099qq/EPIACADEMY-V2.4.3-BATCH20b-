@@ -97,9 +97,12 @@ const PINNED = {
   76: ["Survival Analysis - Kaplan-Meier / تحليل البقاء", "Advanced"],
   78: ["Interaction & Effect Modification / التفاعل وتعديل التأثير", "Advanced"]
 };
-check("p27 units: 99 units, exactly 12 contain the Topic Depth marker, marker set === tranche set", (() => {
+check("p27 units: 99 units, marker set === tranche-1 set + BATCH28 tranche-2 set (24 total)", (() => {
+  // BATCH28 (owner-authorized continuation) appended 12 further blocks to disjoint units;
+  // the p27 tranche set remains fully marked and pure-appended.
+  const T2 = [14, 52, 53, 57, 61, 62, 92, 93, 94, 95, 96, 97];
   const marked = units.filter(u => u.content.indexOf("Topic Depth") >= 0).map(u => u.id).sort((a,b)=>a-b);
-  return units.length === 99 && JSON.stringify(marked) === JSON.stringify(TRANCHE_IDS);
+  return units.length === 99 && JSON.stringify(marked) === JSON.stringify(TRANCHE_IDS.concat(T2).sort((a,b)=>a-b));
 })());
 check("p27 units: pure-append proof - for each tranche unit content ends with ' ' + block and block appears exactly once", (() => {
   return TRANCHE_IDS.every(id => {
@@ -151,8 +154,20 @@ check("p27 PU: development layer extends proposal p26 (all 6 ids present in prop
 
 // ---- master integration file ----
 check("p27 master: schema/batch/status + summary consistency", master.schema === "epiacademy.academic-integration/1" && master.batch === "BATCH27" && master.status.indexOf("awaiting_specialist_review") !== -1 && master.summary.units_total === 99 && master.summary.edges_total === 186);
-check("p27 master: sha_records match recomputed file digests", (() => {
-  return master.sha_records.units_json_poststate_sha256 === sha256File(path.join(DATA, "units.json")) &&
+check("p27 master: sha_records match recomputed file digests (units poststate reconstructed by stripping tranche-2 appends)", (() => {
+  // BATCH28 appended 12 blocks to disjoint units (pure append), so the BATCH27 poststate is
+  // reconstructed byte-exactly by stripping those suffixes; the frozen master record is unchanged.
+  const c28 = JSON.parse(fs.readFileSync(path.join(DATA, "units-depth-content-p28.json"), "utf8"));
+  const recon = JSON.parse(JSON.stringify(units));
+  for (const u of recon){
+    const t = c28.units.find(v => v.id === u.id);
+    if (!t) continue;
+    const suffix = " " + t.block_html;
+    if (!u.content.endsWith(suffix)) return false;
+    u.content = u.content.slice(0, u.content.length - suffix.length);
+  }
+  const unitsPost27 = crypto.createHash("sha256").update(Buffer.from(JSON.stringify(recon, null, 1), "utf8")).digest("hex");
+  return master.sha_records.units_json_poststate_sha256 === unitsPost27 &&
     master.sha_records.course_unit_map_p27_sha256 === sha256File(path.join(DATA, "course-unit-map-p27.json")) &&
     master.sha_records.depth_audit_p27_sha256 === sha256File(path.join(DATA, "depth-audit-p27.json")) &&
     master.sha_records.units_depth_content_p27_sha256 === sha256File(path.join(DATA, "units-depth-content-p27.json")) &&
