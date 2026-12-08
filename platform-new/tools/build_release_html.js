@@ -4,7 +4,8 @@
  * Produces ONE self-contained HTML file from the current live platform:
  *   - site/index.html structure (byte-faithful structure, link/script inlined)
  *   - site/core.css, site/core.js, site/calculators.js inlined verbatim
- *   - all core datasets + all 63 full lessons embedded under
+ *   - all core datasets (incl. the BATCH23 lesson assignment manifest) +
+ *     all 63 full lessons embedded under
  *     window.EPIACADEMY_EMBED, keyed by the same candidate paths core.js uses
  *     ("data/units.json", "data/lessons/u1.html", ...), so the learner shell
  *     runs from file:// with zero network access and zero content loss.
@@ -21,7 +22,7 @@ const path = require("path");
 const crypto = require("crypto");
 
 const ROOT = path.resolve(__dirname, "..");
-const VERSION = "V2.5.0-BATCH21a";
+const VERSION = "V2.6.0-BATCH23";
 const BUILD_STAMP = process.env.EPI_BUILD_STAMP || "platform-integration-1.0";
 const OUT = path.join(ROOT, "site", "releases", "EPIACADEMY-" + VERSION + ".html");
 
@@ -32,7 +33,8 @@ const DATASETS = [
   "calculators.json",
   "quizzes.json",
   "labs.json",
-  "competencies.json"
+  "competencies.json",
+  "lesson-assignment-p23.json"
 ];
 const LESSON_COUNT = 63;
 

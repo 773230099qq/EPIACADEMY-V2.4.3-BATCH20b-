@@ -1,0 +1,715 @@
+{
+  "schema": "epiacademy.lesson-assignment/1",
+  "batch": "BATCH23",
+  "generated_by": "tools/gen_lesson_pairing_p23.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "provisional_pending_specialist_review",
+  "decision": "D-B23-1",
+  "supersedes": "identity pairing (unit N opens lessons/uN.html) — recorded as superseded evidence in data/fv23-numbering-audit-p23.json; 62/63 identity pairings were topic-incorrect",
+  "purpose": "Learner-facing lesson availability per platform unit, derived ONLY from the curated topic map (high/medium confidence). Units with no verified topic match show no full-lesson button rather than a mismatched lesson.",
+  "summary": {
+    "units_with_lessons": 44,
+    "lessons_in_learner_ui": 57,
+    "lessons_total": 63,
+    "lessons_withheld": 6,
+    "withheld_files": [
+      "lessons/u46.html",
+      "lessons/u47.html",
+      "lessons/u48.html",
+      "lessons/u49.html",
+      "lessons/u59.html",
+      "lessons/u60.html"
+    ]
+  },
+  "assignments": {
+    "u19": {
+      "lesson_files": [
+        "lessons/u1.html"
+      ],
+      "fv23_sources": [
+        1
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U1 (What is epidemiology?) → What is epidemiology? = Epidemiology for Public Health"
+      ],
+      "primary": "lessons/u1.html"
+    },
+    "u87": {
+      "lesson_files": [
+        "lessons/u2.html",
+        "lessons/u8.html"
+      ],
+      "fv23_sources": [
+        2,
+        8
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U2 (Person, place, time) → Person, place, time + epi curve = Epi Curve / Spot Map / Person Analysis",
+        "FV23 U8 (Epi curve) → Epi curve = Epidemic Curve"
+      ],
+      "primary": "lessons/u2.html"
+    },
+    "u88": {
+      "lesson_files": [
+        "lessons/u2.html",
+        "lessons/u20.html"
+      ],
+      "fv23_sources": [
+        2,
+        20
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U2 (Person, place, time) → Person, place, time + epi curve = Epi Curve / Spot Map / Person Analysis",
+        "FV23 U20 (Descriptive tables & graphs) → Descriptive tables & graphs (person/place/time presentation)"
+      ],
+      "primary": "lessons/u2.html"
+    },
+    "u89": {
+      "lesson_files": [
+        "lessons/u2.html",
+        "lessons/u20.html"
+      ],
+      "fv23_sources": [
+        2,
+        20
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U2 (Person, place, time) → Person, place, time + epi curve = Epi Curve / Spot Map / Person Analysis",
+        "FV23 U20 (Descriptive tables & graphs) → Descriptive tables & graphs (person/place/time presentation)"
+      ],
+      "primary": "lessons/u2.html"
+    },
+    "u73": {
+      "lesson_files": [
+        "lessons/u3.html",
+        "lessons/u4.html",
+        "lessons/u19.html",
+        "lessons/u23.html"
+      ],
+      "fv23_sources": [
+        3,
+        4,
+        19,
+        23
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U3 (Incidence) → Incidence = Incidence Prevalence",
+        "FV23 U4 (Prevalence) → Prevalence = Incidence Prevalence",
+        "FV23 U19 (Denominators) → Denominators (rate basis of Incidence Prevalence)",
+        "FV23 U23 (Person-time) → Person-time = cohort analysis / incidence rates"
+      ],
+      "primary": "lessons/u3.html"
+    },
+    "u4": {
+      "lesson_files": [
+        "lessons/u5.html"
+      ],
+      "fv23_sources": [
+        5
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U5 (Mortality measures) → Mortality measures overlaps Measurement DALY QALY (mortality side only)"
+      ],
+      "primary": "lessons/u5.html"
+    },
+    "u6": {
+      "lesson_files": [
+        "lessons/u6.html"
+      ],
+      "fv23_sources": [
+        6
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U6 (PHC & UHC) → PHC & UHC = PHC & UHC Alma-Ata Astana (the ONLY identity-correct pairing)"
+      ],
+      "primary": "lessons/u6.html"
+    },
+    "u75": {
+      "lesson_files": [
+        "lessons/u7.html",
+        "lessons/u9.html",
+        "lessons/u33.html",
+        "lessons/u34.html",
+        "lessons/u43.html"
+      ],
+      "fv23_sources": [
+        7,
+        9,
+        33,
+        34,
+        43
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U7 (Attack rate & CFR) → Attack rate & CFR are outbreak field measures (Outbreak Investigation 10 Steps)",
+        "FV23 U9 (Line list) → Line list = outbreak investigation tool",
+        "FV23 U33 (Outbreak steps 1-6) → Outbreak steps 1-6 = Outbreak Investigation 10 Steps",
+        "FV23 U34 (Outbreak steps 7-13) → Outbreak steps 7-13 = Outbreak Investigation 10 Steps",
+        "FV23 U43 (Case investigation form) → Case investigation form (outbreak investigation tool)"
+      ],
+      "primary": "lessons/u7.html"
+    },
+    "u92": {
+      "lesson_files": [
+        "lessons/u7.html",
+        "lessons/u9.html",
+        "lessons/u33.html",
+        "lessons/u34.html",
+        "lessons/u43.html"
+      ],
+      "fv23_sources": [
+        7,
+        9,
+        33,
+        34,
+        43
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U7 (Attack rate & CFR) → Attack rate & CFR are outbreak field measures (Outbreak Investigation 10 Steps)",
+        "FV23 U9 (Line list) → Line list = outbreak investigation tool",
+        "FV23 U33 (Outbreak steps 1-6) → Outbreak steps 1-6 = Outbreak Investigation 10 Steps",
+        "FV23 U34 (Outbreak steps 7-13) → Outbreak steps 7-13 = Outbreak Investigation 10 Steps",
+        "FV23 U43 (Case investigation form) → Case investigation form (outbreak investigation tool)"
+      ],
+      "primary": "lessons/u7.html"
+    },
+    "u86": {
+      "lesson_files": [
+        "lessons/u10.html"
+      ],
+      "fv23_sources": [
+        10
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U10 (Case definition) → Case definition = Case Definitions Suspected Probable Confirmed"
+      ],
+      "primary": "lessons/u10.html"
+    },
+    "u82": {
+      "lesson_files": [
+        "lessons/u11.html",
+        "lessons/u40.html",
+        "lessons/u41.html"
+      ],
+      "fv23_sources": [
+        11,
+        40,
+        41
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U11 (Surveillance: purpose) → Surveillance purpose = Surveillance Definition Types",
+        "FV23 U40 (Surveillance evaluation) → Surveillance evaluation",
+        "FV23 U41 (Indicator vs event-based) → Indicator vs event-based surveillance types"
+      ],
+      "primary": "lessons/u11.html"
+    },
+    "u9": {
+      "lesson_files": [
+        "lessons/u12.html"
+      ],
+      "fv23_sources": [
+        12
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U12 (Environmental epidemiology) → Environmental epidemiology (partial: environmental side of Environmental & Occupational Health)"
+      ],
+      "primary": "lessons/u12.html"
+    },
+    "u12": {
+      "lesson_files": [
+        "lessons/u13.html"
+      ],
+      "fv23_sources": [
+        13
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U13 (MCH epidemiology) → MCH epidemiology (epidemiological angle of MNCH)"
+      ],
+      "primary": "lessons/u13.html"
+    },
+    "u13": {
+      "lesson_files": [
+        "lessons/u14.html"
+      ],
+      "fv23_sources": [
+        14
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U14 (Nutrition epidemiology) → Nutrition epidemiology = Nutrition Malnutrition"
+      ],
+      "primary": "lessons/u14.html"
+    },
+    "u15": {
+      "lesson_files": [
+        "lessons/u15.html"
+      ],
+      "fv23_sources": [
+        15
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U15 (Mental-health epidemiology) → Mental-health epidemiology = Mental Health"
+      ],
+      "primary": "lessons/u15.html"
+    },
+    "u83": {
+      "lesson_files": [
+        "lessons/u16.html",
+        "lessons/u17.html"
+      ],
+      "fv23_sources": [
+        16,
+        17
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U16 (Data completeness) → Data completeness = Completeness Timeliness / Data Quality",
+        "FV23 U17 (Timeliness) → Timeliness = Completeness Timeliness / Data Quality"
+      ],
+      "primary": "lessons/u16.html"
+    },
+    "u97": {
+      "lesson_files": [
+        "lessons/u16.html",
+        "lessons/u17.html"
+      ],
+      "fv23_sources": [
+        16,
+        17
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U16 (Data completeness) → Data completeness = Completeness Timeliness / Data Quality",
+        "FV23 U17 (Timeliness) → Timeliness = Completeness Timeliness / Data Quality"
+      ],
+      "primary": "lessons/u16.html"
+    },
+    "u33": {
+      "lesson_files": [
+        "lessons/u18.html"
+      ],
+      "fv23_sources": [
+        18
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U18 (Validity & verification) → Validity & verification (data-validity angle of Variables Validity Reliability)"
+      ],
+      "primary": "lessons/u18.html"
+    },
+    "u70": {
+      "lesson_files": [
+        "lessons/u21.html",
+        "lessons/u23.html"
+      ],
+      "fv23_sources": [
+        21,
+        23
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U21 (Cohort design) → Cohort design = Cohort Studies",
+        "FV23 U23 (Person-time) → Person-time = cohort analysis / incidence rates"
+      ],
+      "primary": "lessons/u21.html"
+    },
+    "u64": {
+      "lesson_files": [
+        "lessons/u22.html",
+        "lessons/u24.html",
+        "lessons/u26.html"
+      ],
+      "fv23_sources": [
+        22,
+        24,
+        26
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U22 (Risk ratio) → Risk ratio = Association Measures RR OR RD AF",
+        "FV23 U24 (Attributable risk) → Attributable risk = AF within Association Measures",
+        "FV23 U26 (Odds ratio) → Odds ratio = Association Measures RR OR RD AF"
+      ],
+      "primary": "lessons/u22.html"
+    },
+    "u71": {
+      "lesson_files": [
+        "lessons/u25.html"
+      ],
+      "fv23_sources": [
+        25
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U25 (Case-control design) → Case-control design = Case-Control Studies"
+      ],
+      "primary": "lessons/u25.html"
+    },
+    "u65": {
+      "lesson_files": [
+        "lessons/u27.html",
+        "lessons/u28.html"
+      ],
+      "fv23_sources": [
+        27,
+        28
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U27 (Selection bias) → Selection bias = Bias Selection Information",
+        "FV23 U28 (Information bias) → Information bias = Bias Selection Information"
+      ],
+      "primary": "lessons/u27.html"
+    },
+    "u66": {
+      "lesson_files": [
+        "lessons/u29.html",
+        "lessons/u30.html",
+        "lessons/u31.html"
+      ],
+      "fv23_sources": [
+        29,
+        30,
+        31
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U29 (Confounding) → Confounding = Confounding Control Methods",
+        "FV23 U30 (Stratification) → Stratification = confounding control method",
+        "FV23 U31 (Standardisation) → Standardisation (confounding control method)"
+      ],
+      "primary": "lessons/u29.html"
+    },
+    "u67": {
+      "lesson_files": [
+        "lessons/u32.html"
+      ],
+      "fv23_sources": [
+        32
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U32 (DAGs) → DAGs (partial: causal inference; Bradford Hill itself absent from FV23)"
+      ],
+      "primary": "lessons/u32.html"
+    },
+    "u51": {
+      "lesson_files": [
+        "lessons/u35.html"
+      ],
+      "fv23_sources": [
+        35
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U35 (Hypothesis testing concepts) → Hypothesis testing concepts = P-value & Hypothesis Testing"
+      ],
+      "primary": "lessons/u35.html"
+    },
+    "u50": {
+      "lesson_files": [
+        "lessons/u36.html"
+      ],
+      "fv23_sources": [
+        36
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U36 (Confidence intervals) → Confidence intervals = Confidence Interval & Standard Error"
+      ],
+      "primary": "lessons/u36.html"
+    },
+    "u59": {
+      "lesson_files": [
+        "lessons/u37.html"
+      ],
+      "fv23_sources": [
+        37
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U37 (Power & sample size) → Power & sample size = Sample Size Power / basic Sample Size 384"
+      ],
+      "primary": "lessons/u37.html"
+    },
+    "u32": {
+      "lesson_files": [
+        "lessons/u37.html"
+      ],
+      "fv23_sources": [
+        37
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U37 (Power & sample size) → Power & sample size = Sample Size Power / basic Sample Size 384"
+      ],
+      "primary": "lessons/u37.html"
+    },
+    "u39": {
+      "lesson_files": [
+        "lessons/u38.html"
+      ],
+      "fv23_sources": [
+        38
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U38 (R: data cleaning) → R: data cleaning (data-management angle; tool differs)"
+      ],
+      "primary": "lessons/u38.html"
+    },
+    "u40": {
+      "lesson_files": [
+        "lessons/u39.html"
+      ],
+      "fv23_sources": [
+        39
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U39 (R: descriptive analysis) → R: descriptive analysis (analysis-plan angle)"
+      ],
+      "primary": "lessons/u39.html"
+    },
+    "u91": {
+      "lesson_files": [
+        "lessons/u42.html"
+      ],
+      "fv23_sources": [
+        42
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U42 (Alert thresholds) → Alert thresholds = Outbreak Detection Thresholds / EWARS"
+      ],
+      "primary": "lessons/u42.html"
+    },
+    "u84": {
+      "lesson_files": [
+        "lessons/u42.html"
+      ],
+      "fv23_sources": [
+        42
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U42 (Alert thresholds) → Alert thresholds = Outbreak Detection Thresholds / EWARS"
+      ],
+      "primary": "lessons/u42.html"
+    },
+    "u93": {
+      "lesson_files": [
+        "lessons/u44.html",
+        "lessons/u45.html"
+      ],
+      "fv23_sources": [
+        44,
+        45
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U44 (Contact tracing concepts) → Contact tracing concepts (control measures)",
+        "FV23 U45 (Infection prevention basics) → Infection prevention basics (control measures WASH RRT ORS)"
+      ],
+      "primary": "lessons/u44.html"
+    },
+    "u58": {
+      "lesson_files": [
+        "lessons/u50.html"
+      ],
+      "fv23_sources": [
+        50
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U50 (Diagnostic accuracy) → Diagnostic accuracy = Sensitivity Specificity PPV NPV"
+      ],
+      "primary": "lessons/u50.html"
+    },
+    "u74": {
+      "lesson_files": [
+        "lessons/u51.html"
+      ],
+      "fv23_sources": [
+        51
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U51 (Screening) → Screening = Screening Sensitivity Specificity"
+      ],
+      "primary": "lessons/u51.html"
+    },
+    "u29": {
+      "lesson_files": [
+        "lessons/u52.html"
+      ],
+      "fv23_sources": [
+        52
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U52 (Systematic review steps) → Systematic review steps (PRISMA angle of Literature Review)"
+      ],
+      "primary": "lessons/u52.html"
+    },
+    "u81": {
+      "lesson_files": [
+        "lessons/u53.html"
+      ],
+      "fv23_sources": [
+        53
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U53 (Risk of bias appraisal) → Risk of bias appraisal (critical-appraisal angle; CASP itself absent from FV23)"
+      ],
+      "primary": "lessons/u53.html"
+    },
+    "u80": {
+      "lesson_files": [
+        "lessons/u54.html"
+      ],
+      "fv23_sources": [
+        54
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U54 (Meta-analysis concepts) → Meta-analysis concepts = Meta-Analysis Forest Plot"
+      ],
+      "primary": "lessons/u54.html"
+    },
+    "u79": {
+      "lesson_files": [
+        "lessons/u55.html"
+      ],
+      "fv23_sources": [
+        55
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U55 (GRADE concepts) → GRADE concepts (evidence-hierarchy angle of Evidence Pyramid)"
+      ],
+      "primary": "lessons/u55.html"
+    },
+    "u8": {
+      "lesson_files": [
+        "lessons/u56.html"
+      ],
+      "fv23_sources": [
+        56
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U56 (Program logic model) → Program logic model (planning angle of Planning & Management Cycle)"
+      ],
+      "primary": "lessons/u56.html"
+    },
+    "u18": {
+      "lesson_files": [
+        "lessons/u57.html"
+      ],
+      "fv23_sources": [
+        57
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U57 (Coverage & equity) → Coverage & equity (health-equity angle)"
+      ],
+      "primary": "lessons/u57.html"
+    },
+    "u5": {
+      "lesson_files": [
+        "lessons/u58.html"
+      ],
+      "fv23_sources": [
+        58
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U58 (Health systems building blocks) → Health systems building blocks = Health Systems WHO 6"
+      ],
+      "primary": "lessons/u58.html"
+    },
+    "u77": {
+      "lesson_files": [
+        "lessons/u61.html"
+      ],
+      "fv23_sources": [
+        61
+      ],
+      "confidence": "medium",
+      "evidence": [
+        "FV23 U61 (Quantitative bias analysis) → Quantitative bias analysis (advanced-bias angle)"
+      ],
+      "primary": "lessons/u61.html"
+    },
+    "u78": {
+      "lesson_files": [
+        "lessons/u62.html",
+        "lessons/u63.html"
+      ],
+      "fv23_sources": [
+        62,
+        63
+      ],
+      "confidence": "high",
+      "evidence": [
+        "FV23 U62 (Effect modification) → Effect modification = Interaction & Effect Modification",
+        "FV23 U63 (Interaction) → Interaction = Interaction & Effect Modification"
+      ],
+      "primary": "lessons/u62.html"
+    }
+  },
+  "unassigned_lessons": {
+    "lessons/u46.html": {
+      "fv23_card_title_en": "R0 & Re",
+      "reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+      "candidate_action": "owner decision: add platform units for these FV23 topics, or keep as supplementary corpus"
+    },
+    "lessons/u47.html": {
+      "fv23_card_title_en": "Generation interval",
+      "reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+      "candidate_action": "owner decision: add platform units for these FV23 topics, or keep as supplementary corpus"
+    },
+    "lessons/u48.html": {
+      "fv23_card_title_en": "Herd effects",
+      "reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+      "candidate_action": "owner decision: add platform units for these FV23 topics, or keep as supplementary corpus"
+    },
+    "lessons/u49.html": {
+      "fv23_card_title_en": "Vaccine efficacy vs effectiveness",
+      "reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+      "candidate_action": "owner decision: add platform units for these FV23 topics, or keep as supplementary corpus"
+    },
+    "lessons/u59.html": {
+      "fv23_card_title_en": "Outbreak modelling concepts",
+      "reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+      "candidate_action": "owner decision: add platform units for these FV23 topics, or keep as supplementary corpus"
+    },
+    "lessons/u60.html": {
+      "fv23_card_title_en": "Scenario & sensitivity",
+      "reason": "No platform unit teaches this topic (platform units.json has no matching unit); lesson kept as preserved source material, not shown in learner UI under a mismatched unit.",
+      "candidate_action": "owner decision: add platform units for these FV23 topics, or keep as supplementary corpus"
+    }
+  },
+  "governance": {
+    "lesson_files_modified": false,
+    "learner_content_unchanged": "only the unit-to-lesson association changes; lesson content bytes are untouched",
+    "no_invented_content": "no new lesson composed from FV23 tranche U64-99 in this batch: p22 verbatim extracts remain verbatim_extraction_source_material_draft (learner-UI forbidden pending specialist review)",
+    "prev_link": "data/fv23-numbering-audit-p23.json"
+  }
+}

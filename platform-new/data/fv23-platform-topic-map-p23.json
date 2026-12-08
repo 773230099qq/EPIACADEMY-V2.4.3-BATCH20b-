@@ -1,0 +1,679 @@
+{
+  "schema": "epiacademy.fv23-platform-topic-map/1",
+  "batch": "BATCH23",
+  "generated_by": "tools/gen_lesson_pairing_p23.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "curated_evidence_based_provisional_pending_specialist_review",
+  "purpose": "Curated topic mapping from FV23 local unit numbering (cards 1..99) to platform units.json numbering. Every edge is an explicitly recorded academic judgment with evidence; confidence low/none is recorded, never assigned.",
+  "method": "Curated pairs validated against committed FV23 card titles (data/fv23-source-index-p23.json) and platform unit titles (data/units.json). Confidence: high = same teaching topic; medium = partial/overlapping; edges with confidence low or none_found are excluded from assignment.",
+  "summary": {
+    "edges": 78,
+    "cards_with_target": 78,
+    "cards_none_found": 21,
+    "none_found_ids": [
+      46,
+      47,
+      48,
+      49,
+      59,
+      60,
+      69,
+      80,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      91,
+      92,
+      93,
+      96,
+      98
+    ],
+    "identity_correct_pairs": 2
+  },
+  "edges": [
+    {
+      "fv23_card": 1,
+      "platform_units": [
+        19
+      ],
+      "confidence": "high",
+      "evidence": "What is epidemiology? = Epidemiology for Public Health"
+    },
+    {
+      "fv23_card": 2,
+      "platform_units": [
+        87,
+        88,
+        89
+      ],
+      "confidence": "high",
+      "evidence": "Person, place, time + epi curve = Epi Curve / Spot Map / Person Analysis"
+    },
+    {
+      "fv23_card": 3,
+      "platform_units": [
+        73
+      ],
+      "confidence": "high",
+      "evidence": "Incidence = Incidence Prevalence"
+    },
+    {
+      "fv23_card": 4,
+      "platform_units": [
+        73
+      ],
+      "confidence": "high",
+      "evidence": "Prevalence = Incidence Prevalence"
+    },
+    {
+      "fv23_card": 5,
+      "platform_units": [
+        4
+      ],
+      "confidence": "medium",
+      "evidence": "Mortality measures overlaps Measurement DALY QALY (mortality side only)"
+    },
+    {
+      "fv23_card": 6,
+      "platform_units": [
+        6
+      ],
+      "confidence": "high",
+      "evidence": "PHC & UHC = PHC & UHC Alma-Ata Astana (the ONLY identity-correct pairing)"
+    },
+    {
+      "fv23_card": 7,
+      "platform_units": [
+        75,
+        92
+      ],
+      "confidence": "medium",
+      "evidence": "Attack rate & CFR are outbreak field measures (Outbreak Investigation 10 Steps)"
+    },
+    {
+      "fv23_card": 8,
+      "platform_units": [
+        87
+      ],
+      "confidence": "high",
+      "evidence": "Epi curve = Epidemic Curve"
+    },
+    {
+      "fv23_card": 9,
+      "platform_units": [
+        75,
+        92
+      ],
+      "confidence": "medium",
+      "evidence": "Line list = outbreak investigation tool"
+    },
+    {
+      "fv23_card": 10,
+      "platform_units": [
+        86
+      ],
+      "confidence": "high",
+      "evidence": "Case definition = Case Definitions Suspected Probable Confirmed"
+    },
+    {
+      "fv23_card": 11,
+      "platform_units": [
+        82
+      ],
+      "confidence": "high",
+      "evidence": "Surveillance purpose = Surveillance Definition Types"
+    },
+    {
+      "fv23_card": 12,
+      "platform_units": [
+        9
+      ],
+      "confidence": "medium",
+      "evidence": "Environmental epidemiology (partial: environmental side of Environmental & Occupational Health)"
+    },
+    {
+      "fv23_card": 13,
+      "platform_units": [
+        12
+      ],
+      "confidence": "medium",
+      "evidence": "MCH epidemiology (epidemiological angle of MNCH)"
+    },
+    {
+      "fv23_card": 14,
+      "platform_units": [
+        13
+      ],
+      "confidence": "high",
+      "evidence": "Nutrition epidemiology = Nutrition Malnutrition"
+    },
+    {
+      "fv23_card": 15,
+      "platform_units": [
+        15
+      ],
+      "confidence": "high",
+      "evidence": "Mental-health epidemiology = Mental Health"
+    },
+    {
+      "fv23_card": 16,
+      "platform_units": [
+        83,
+        97
+      ],
+      "confidence": "high",
+      "evidence": "Data completeness = Completeness Timeliness / Data Quality"
+    },
+    {
+      "fv23_card": 17,
+      "platform_units": [
+        83,
+        97
+      ],
+      "confidence": "high",
+      "evidence": "Timeliness = Completeness Timeliness / Data Quality"
+    },
+    {
+      "fv23_card": 18,
+      "platform_units": [
+        33
+      ],
+      "confidence": "medium",
+      "evidence": "Validity & verification (data-validity angle of Variables Validity Reliability)"
+    },
+    {
+      "fv23_card": 19,
+      "platform_units": [
+        73
+      ],
+      "confidence": "medium",
+      "evidence": "Denominators (rate basis of Incidence Prevalence)"
+    },
+    {
+      "fv23_card": 20,
+      "platform_units": [
+        88,
+        89
+      ],
+      "confidence": "medium",
+      "evidence": "Descriptive tables & graphs (person/place/time presentation)"
+    },
+    {
+      "fv23_card": 21,
+      "platform_units": [
+        70
+      ],
+      "confidence": "high",
+      "evidence": "Cohort design = Cohort Studies"
+    },
+    {
+      "fv23_card": 22,
+      "platform_units": [
+        64
+      ],
+      "confidence": "high",
+      "evidence": "Risk ratio = Association Measures RR OR RD AF"
+    },
+    {
+      "fv23_card": 23,
+      "platform_units": [
+        70,
+        73
+      ],
+      "confidence": "high",
+      "evidence": "Person-time = cohort analysis / incidence rates"
+    },
+    {
+      "fv23_card": 24,
+      "platform_units": [
+        64
+      ],
+      "confidence": "high",
+      "evidence": "Attributable risk = AF within Association Measures"
+    },
+    {
+      "fv23_card": 25,
+      "platform_units": [
+        71
+      ],
+      "confidence": "high",
+      "evidence": "Case-control design = Case-Control Studies"
+    },
+    {
+      "fv23_card": 26,
+      "platform_units": [
+        64
+      ],
+      "confidence": "high",
+      "evidence": "Odds ratio = Association Measures RR OR RD AF"
+    },
+    {
+      "fv23_card": 27,
+      "platform_units": [
+        65
+      ],
+      "confidence": "high",
+      "evidence": "Selection bias = Bias Selection Information"
+    },
+    {
+      "fv23_card": 28,
+      "platform_units": [
+        65
+      ],
+      "confidence": "high",
+      "evidence": "Information bias = Bias Selection Information"
+    },
+    {
+      "fv23_card": 29,
+      "platform_units": [
+        66
+      ],
+      "confidence": "high",
+      "evidence": "Confounding = Confounding Control Methods"
+    },
+    {
+      "fv23_card": 30,
+      "platform_units": [
+        66
+      ],
+      "confidence": "high",
+      "evidence": "Stratification = confounding control method"
+    },
+    {
+      "fv23_card": 31,
+      "platform_units": [
+        66
+      ],
+      "confidence": "medium",
+      "evidence": "Standardisation (confounding control method)"
+    },
+    {
+      "fv23_card": 32,
+      "platform_units": [
+        67
+      ],
+      "confidence": "medium",
+      "evidence": "DAGs (partial: causal inference; Bradford Hill itself absent from FV23)"
+    },
+    {
+      "fv23_card": 33,
+      "platform_units": [
+        75,
+        92
+      ],
+      "confidence": "high",
+      "evidence": "Outbreak steps 1-6 = Outbreak Investigation 10 Steps"
+    },
+    {
+      "fv23_card": 34,
+      "platform_units": [
+        75,
+        92
+      ],
+      "confidence": "high",
+      "evidence": "Outbreak steps 7-13 = Outbreak Investigation 10 Steps"
+    },
+    {
+      "fv23_card": 35,
+      "platform_units": [
+        51
+      ],
+      "confidence": "high",
+      "evidence": "Hypothesis testing concepts = P-value & Hypothesis Testing"
+    },
+    {
+      "fv23_card": 36,
+      "platform_units": [
+        50
+      ],
+      "confidence": "high",
+      "evidence": "Confidence intervals = Confidence Interval & Standard Error"
+    },
+    {
+      "fv23_card": 37,
+      "platform_units": [
+        59,
+        32
+      ],
+      "confidence": "high",
+      "evidence": "Power & sample size = Sample Size Power / basic Sample Size 384"
+    },
+    {
+      "fv23_card": 38,
+      "platform_units": [
+        39
+      ],
+      "confidence": "medium",
+      "evidence": "R: data cleaning (data-management angle; tool differs)"
+    },
+    {
+      "fv23_card": 39,
+      "platform_units": [
+        40
+      ],
+      "confidence": "medium",
+      "evidence": "R: descriptive analysis (analysis-plan angle)"
+    },
+    {
+      "fv23_card": 40,
+      "platform_units": [
+        82
+      ],
+      "confidence": "medium",
+      "evidence": "Surveillance evaluation"
+    },
+    {
+      "fv23_card": 41,
+      "platform_units": [
+        82
+      ],
+      "confidence": "medium",
+      "evidence": "Indicator vs event-based surveillance types"
+    },
+    {
+      "fv23_card": 42,
+      "platform_units": [
+        91,
+        84
+      ],
+      "confidence": "high",
+      "evidence": "Alert thresholds = Outbreak Detection Thresholds / EWARS"
+    },
+    {
+      "fv23_card": 43,
+      "platform_units": [
+        75,
+        92
+      ],
+      "confidence": "medium",
+      "evidence": "Case investigation form (outbreak investigation tool)"
+    },
+    {
+      "fv23_card": 44,
+      "platform_units": [
+        93
+      ],
+      "confidence": "medium",
+      "evidence": "Contact tracing concepts (control measures)"
+    },
+    {
+      "fv23_card": 45,
+      "platform_units": [
+        93
+      ],
+      "confidence": "medium",
+      "evidence": "Infection prevention basics (control measures WASH RRT ORS)"
+    },
+    {
+      "fv23_card": 50,
+      "platform_units": [
+        58
+      ],
+      "confidence": "high",
+      "evidence": "Diagnostic accuracy = Sensitivity Specificity PPV NPV"
+    },
+    {
+      "fv23_card": 51,
+      "platform_units": [
+        74
+      ],
+      "confidence": "high",
+      "evidence": "Screening = Screening Sensitivity Specificity"
+    },
+    {
+      "fv23_card": 52,
+      "platform_units": [
+        29
+      ],
+      "confidence": "medium",
+      "evidence": "Systematic review steps (PRISMA angle of Literature Review)"
+    },
+    {
+      "fv23_card": 53,
+      "platform_units": [
+        81
+      ],
+      "confidence": "medium",
+      "evidence": "Risk of bias appraisal (critical-appraisal angle; CASP itself absent from FV23)"
+    },
+    {
+      "fv23_card": 54,
+      "platform_units": [
+        80
+      ],
+      "confidence": "high",
+      "evidence": "Meta-analysis concepts = Meta-Analysis Forest Plot"
+    },
+    {
+      "fv23_card": 55,
+      "platform_units": [
+        79
+      ],
+      "confidence": "medium",
+      "evidence": "GRADE concepts (evidence-hierarchy angle of Evidence Pyramid)"
+    },
+    {
+      "fv23_card": 56,
+      "platform_units": [
+        8
+      ],
+      "confidence": "medium",
+      "evidence": "Program logic model (planning angle of Planning & Management Cycle)"
+    },
+    {
+      "fv23_card": 57,
+      "platform_units": [
+        18
+      ],
+      "confidence": "medium",
+      "evidence": "Coverage & equity (health-equity angle)"
+    },
+    {
+      "fv23_card": 58,
+      "platform_units": [
+        5
+      ],
+      "confidence": "high",
+      "evidence": "Health systems building blocks = Health Systems WHO 6"
+    },
+    {
+      "fv23_card": 61,
+      "platform_units": [
+        77
+      ],
+      "confidence": "medium",
+      "evidence": "Quantitative bias analysis (advanced-bias angle)"
+    },
+    {
+      "fv23_card": 62,
+      "platform_units": [
+        78
+      ],
+      "confidence": "high",
+      "evidence": "Effect modification = Interaction & Effect Modification"
+    },
+    {
+      "fv23_card": 63,
+      "platform_units": [
+        78
+      ],
+      "confidence": "high",
+      "evidence": "Interaction = Interaction & Effect Modification"
+    },
+    {
+      "fv23_card": 64,
+      "platform_units": [
+        39
+      ],
+      "confidence": "medium",
+      "evidence": "Missing data methods (data-quality angle; no lesson exists for this card)"
+    },
+    {
+      "fv23_card": 65,
+      "platform_units": [
+        31
+      ],
+      "confidence": "high",
+      "evidence": "Sampling = Sampling Random Stratified Cluster Systematic (no lesson exists)"
+    },
+    {
+      "fv23_card": 66,
+      "platform_units": [
+        31
+      ],
+      "confidence": "medium",
+      "evidence": "Cluster surveys (sampling angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 67,
+      "platform_units": [
+        35
+      ],
+      "confidence": "high",
+      "evidence": "Qualitative methods = Qualitative Methods Thematic Analysis (no lesson exists)"
+    },
+    {
+      "fv23_card": 68,
+      "platform_units": [
+        37
+      ],
+      "confidence": "medium",
+      "evidence": "Ethics consent & confidentiality (no lesson exists)"
+    },
+    {
+      "fv23_card": 70,
+      "platform_units": [
+        94
+      ],
+      "confidence": "medium",
+      "evidence": "SitRep writing (no lesson exists)"
+    },
+    {
+      "fv23_card": 71,
+      "platform_units": [
+        94
+      ],
+      "confidence": "medium",
+      "evidence": "Risk communication (no lesson exists)"
+    },
+    {
+      "fv23_card": 72,
+      "platform_units": [
+        25
+      ],
+      "confidence": "medium",
+      "evidence": "Community engagement (community-health angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 73,
+      "platform_units": [
+        21
+      ],
+      "confidence": "medium",
+      "evidence": "Supervision & feedback (leadership angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 74,
+      "platform_units": [
+        21
+      ],
+      "confidence": "medium",
+      "evidence": "Leadership in response (no lesson exists)"
+    },
+    {
+      "fv23_card": 75,
+      "platform_units": [
+        20
+      ],
+      "confidence": "medium",
+      "evidence": "Evidence to policy (evidence-based PH angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 76,
+      "platform_units": [
+        22
+      ],
+      "confidence": "medium",
+      "evidence": "Health economics basics (no lesson exists)"
+    },
+    {
+      "fv23_card": 77,
+      "platform_units": [
+        27
+      ],
+      "confidence": "high",
+      "evidence": "One Health concepts = One Health & AMR (no lesson exists)"
+    },
+    {
+      "fv23_card": 78,
+      "platform_units": [
+        26
+      ],
+      "confidence": "high",
+      "evidence": "Climate & health = Climate Change & Health (no lesson exists)"
+    },
+    {
+      "fv23_card": 79,
+      "platform_units": [
+        14
+      ],
+      "confidence": "medium",
+      "evidence": "NCD surveillance (no lesson exists)"
+    },
+    {
+      "fv23_card": 81,
+      "platform_units": [
+        9
+      ],
+      "confidence": "medium",
+      "evidence": "Occupational epidemiology (occupational side; no lesson exists)"
+    },
+    {
+      "fv23_card": 90,
+      "platform_units": [
+        44
+      ],
+      "confidence": "medium",
+      "evidence": "Open science & reproducibility (publication angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 94,
+      "platform_units": [
+        95
+      ],
+      "confidence": "medium",
+      "evidence": "Integration: from evidence to action (AAR angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 95,
+      "platform_units": [
+        36
+      ],
+      "confidence": "medium",
+      "evidence": "Advanced synthesis: triangulation (mixed-methods angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 97,
+      "platform_units": [
+        84,
+        11
+      ],
+      "confidence": "medium",
+      "evidence": "Health emergency preparedness (EWARS / Emergencies angle; no lesson exists)"
+    },
+    {
+      "fv23_card": 99,
+      "platform_units": [
+        95
+      ],
+      "confidence": "medium",
+      "evidence": "Final integration: evidence to action (AAR angle; no lesson exists)"
+    }
+  ]
+}

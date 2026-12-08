@@ -1,0 +1,2099 @@
+{
+  "schema": "epiacademy.fv23-source-index/1",
+  "batch": "BATCH23",
+  "generated_by": "tools/gen_fv23_source_index_p23.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "verbatim_source_index_evidence",
+  "purpose": "Committed CI-safe evidence base for the BATCH23 numbering-divergence finding: FV23 unit numbering (cards + h3 blocks) is FV23-local and diverges from the platform units.json numbering. The 63 committed full lessons follow FV23 numbering, not platform numbering.",
+  "source": {
+    "path": "/mnt/vibefs/uploads/d1ec51f3-78ce-4226-91d6-d85b2db35def/9kRSOEw7-EPIACADEMY-FV23-A302-BATCH07-MASTER.html",
+    "sha256": "399750b352f56f8b29c3137daf1723eba591052d092a98a88038fcf2fa9cd0f5",
+    "bytes": 5251240,
+    "chars_utf16": 4389378,
+    "external_dependency": "not available in CI; generator CI-excluded, output committed"
+  },
+  "summary": {
+    "h3_occurrences": 96,
+    "h3_unique_units": 95,
+    "h3_missing_units_le63": [
+      8,
+      34,
+      35,
+      36
+    ],
+    "h3_duplicated_units": [
+      9
+    ],
+    "h3_internal_inconsistency_u9": "FV23 h3 U9 appears twice with different titles: library 'Surveillance: Purpose' (pos ~482k) and REV-03 deep block 'Line List' (pos ~1052k); FV23 card U9 = 'Line list' — the lessons follow the card/deep-block numbering, not the library h3 numbering.",
+    "unit_cards": 99,
+    "cards_cover_all_1_99": true
+  },
+  "extraction_rules": [
+    "S1_all_h3_headings_verbatim",
+    "S2_all_unit_cards_verbatim",
+    "S3_utf16_spans_live_exact_rebuild",
+    "S4_runtime_digest_check_fatal_on_mismatch",
+    "deterministic_ci_excluded"
+  ],
+  "h3_headings": [
+    {
+      "fv23_unit": 3,
+      "occurrence": 1,
+      "title_raw": "Incidence — الحدوث",
+      "span_utf16": [
+        436098,
+        436130
+      ],
+      "verbatim": "<h3>U3 — Incidence — الحدوث</h3>",
+      "sha256": "243c94fe2cd7746f9dd11e121df0ae661a9a56fe82118c3bde56d399e98df0dc"
+    },
+    {
+      "fv23_unit": 4,
+      "occurrence": 1,
+      "title_raw": "Prevalence — الانتشار",
+      "span_utf16": [
+        438344,
+        438379
+      ],
+      "verbatim": "<h3>U4 — Prevalence — الانتشار</h3>",
+      "sha256": "9efbc1e74e39845f014f06500cdda56e969e8f291f34a9152b43c8d536a68546"
+    },
+    {
+      "fv23_unit": 7,
+      "occurrence": 1,
+      "title_raw": "Attack Rate & CFR — معدل الهجوم وإماتة الحالات",
+      "span_utf16": [
+        440269,
+        440333
+      ],
+      "verbatim": "<h3>U7 — Attack Rate &amp; CFR — معدل الهجوم وإماتة الحالات</h3>",
+      "sha256": "8e92020cd2f2ea5e6426299d331ab4ec9b5fca8f6489542a45273f27071ff81c"
+    },
+    {
+      "fv23_unit": 22,
+      "occurrence": 1,
+      "title_raw": "Risk Ratio — نسبة الخطر",
+      "span_utf16": [
+        441861,
+        441899
+      ],
+      "verbatim": "<h3>U22 — Risk Ratio — نسبة الخطر</h3>",
+      "sha256": "c83208c502278685d34356a9d8f416fd6820842cc0ed31c3eab1511e120d639c"
+    },
+    {
+      "fv23_unit": 26,
+      "occurrence": 1,
+      "title_raw": "Odds Ratio — نسبة الأرجحية",
+      "span_utf16": [
+        443544,
+        443585
+      ],
+      "verbatim": "<h3>U26 — Odds Ratio — نسبة الأرجحية</h3>",
+      "sha256": "53618a136264864db5b7f399b6f0feb9e0ee6dde34acb06823b136a203d1bf2e"
+    },
+    {
+      "fv23_unit": 29,
+      "occurrence": 1,
+      "title_raw": "Confounding — الإرباك",
+      "span_utf16": [
+        445227,
+        445263
+      ],
+      "verbatim": "<h3>U29 — Confounding — الإرباك</h3>",
+      "sha256": "1938158ed852c557e0016df46bab76f27dc9e2296518717d42b593cde78684bf"
+    },
+    {
+      "fv23_unit": 31,
+      "occurrence": 1,
+      "title_raw": "Standardisation — التوحيد",
+      "span_utf16": [
+        447416,
+        447456
+      ],
+      "verbatim": "<h3>U31 — Standardisation — التوحيد</h3>",
+      "sha256": "0405086f4b3b573fc6696343f5900f8e0b18c134a134c7e7032e8f91bc8f3ccd"
+    },
+    {
+      "fv23_unit": 41,
+      "occurrence": 1,
+      "title_raw": "Diagnostic Accuracy — دقة التشخيص",
+      "span_utf16": [
+        451832,
+        451880
+      ],
+      "verbatim": "<h3>U41 — Diagnostic Accuracy — دقة التشخيص</h3>",
+      "sha256": "4c9b2161f52a94c0639fe8bb74fa32605fcbf19df1130ea0528c1a58334abbd0"
+    },
+    {
+      "fv23_unit": 33,
+      "occurrence": 1,
+      "title_raw": "U34 — Outbreak Steps — خطوات الفاشية",
+      "span_utf16": [
+        453357,
+        453406
+      ],
+      "verbatim": "<h3>U33-U34 — Outbreak Steps — خطوات الفاشية</h3>",
+      "sha256": "d6034583351ccfe2ebec2520e57cc6ec8475d70490df77e51f33407dbe221992"
+    },
+    {
+      "fv23_unit": 2,
+      "occurrence": 1,
+      "title_raw": "Person, Place, Time + U8 Epi Curve — الشخص والمكان والزمان + المنحنى الوبائي",
+      "span_utf16": [
+        456347,
+        456437
+      ],
+      "verbatim": "<h3>U2 — Person, Place, Time + U8 Epi Curve — الشخص والمكان والزمان + المنحنى الوبائي</h3>",
+      "sha256": "4fa9b09afab2f9bc797721813806f3d21447968c022611af607210c2f57f928f"
+    },
+    {
+      "fv23_unit": 1,
+      "occurrence": 1,
+      "title_raw": "What Is Epidemiology? — ما علم الوبائيات؟",
+      "span_utf16": [
+        473314,
+        473369
+      ],
+      "verbatim": "<h3>U1 — What Is Epidemiology? — ما علم الوبائيات؟</h3>",
+      "sha256": "9adaa5d35940f161871c4d526e9138971e0276961dd718e96ab21d9dee59287a"
+    },
+    {
+      "fv23_unit": 5,
+      "occurrence": 1,
+      "title_raw": "Mortality Measures — مقاييس الوفيات",
+      "span_utf16": [
+        476566,
+        476615
+      ],
+      "verbatim": "<h3>U5 — Mortality Measures — مقاييس الوفيات</h3>",
+      "sha256": "a33a03eb24bb49bdb179497e8db8e0ffdab9fd76c1e76b92db35577bca0a815f"
+    },
+    {
+      "fv23_unit": 6,
+      "occurrence": 1,
+      "title_raw": "PHC & UHC — Library-Only — الرعاية الأولية والشاملة — مكتبة فقط",
+      "span_utf16": [
+        479515,
+        479596
+      ],
+      "verbatim": "<h3>U6 — PHC &amp; UHC — Library-Only — الرعاية الأولية والشاملة — مكتبة فقط</h3>",
+      "sha256": "d09088883f789060aceec74eb98c9c5643cb1286f78f57b3137f707bcd17c2c9"
+    },
+    {
+      "fv23_unit": 9,
+      "occurrence": 1,
+      "title_raw": "Surveillance: Purpose — الترصد: الغرض",
+      "span_utf16": [
+        482142,
+        482193
+      ],
+      "verbatim": "<h3>U9 — Surveillance: Purpose — الترصد: الغرض</h3>",
+      "sha256": "9fa6df4643e9c0f7787acb7dd895b7f2fcd010b28771de82189ef0ea8faef868"
+    },
+    {
+      "fv23_unit": 10,
+      "occurrence": 1,
+      "title_raw": "Case Definition — تعريف الحالة",
+      "span_utf16": [
+        486349,
+        486394
+      ],
+      "verbatim": "<h3>U10 — Case Definition — تعريف الحالة</h3>",
+      "sha256": "24e5d8c2ba17006403d606cc0a208ce00289a676d3df2c09b14f530ad08ccd99"
+    },
+    {
+      "fv23_unit": 21,
+      "occurrence": 1,
+      "title_raw": "Cohort Design — تصميم الأتراب",
+      "span_utf16": [
+        489627,
+        489671
+      ],
+      "verbatim": "<h3>U21 — Cohort Design — تصميم الأتراب</h3>",
+      "sha256": "68529a4111dba6a939df3ac51a6d56cd3db019287c972e2571e1f788643ba77f"
+    },
+    {
+      "fv23_unit": 23,
+      "occurrence": 1,
+      "title_raw": "Person-Time — زمن الأشخاص",
+      "span_utf16": [
+        492678,
+        492718
+      ],
+      "verbatim": "<h3>U23 — Person-Time — زمن الأشخاص</h3>",
+      "sha256": "6689f4d13d10fd3664e9089c1131e50a90c43a4291411790322fd2619cd61e5a"
+    },
+    {
+      "fv23_unit": 24,
+      "occurrence": 1,
+      "title_raw": "Attributable Risk — الخطر المنسوب",
+      "span_utf16": [
+        494836,
+        494884
+      ],
+      "verbatim": "<h3>U24 — Attributable Risk — الخطر المنسوب</h3>",
+      "sha256": "921f13e8c5e768995cca5d7c3393c5cc5f66e7b051d06ea55b5a5e6e8a90789d"
+    },
+    {
+      "fv23_unit": 25,
+      "occurrence": 1,
+      "title_raw": "Case-Control Design — تصميم الحالات والشواهد",
+      "span_utf16": [
+        497497,
+        497556
+      ],
+      "verbatim": "<h3>U25 — Case-Control Design — تصميم الحالات والشواهد</h3>",
+      "sha256": "426e7ddd46e1965bd2f129d7232f869d500f08efb53cd7b8ea778408f039f599"
+    },
+    {
+      "fv23_unit": 27,
+      "occurrence": 1,
+      "title_raw": "Selection Bias — تحيز الاختيار",
+      "span_utf16": [
+        500064,
+        500109
+      ],
+      "verbatim": "<h3>U27 — Selection Bias — تحيز الاختيار</h3>",
+      "sha256": "e7b79c9d308c4116443e1f874ec258f018d5c5f54ea6441def516bfd875efa18"
+    },
+    {
+      "fv23_unit": 28,
+      "occurrence": 1,
+      "title_raw": "Information Bias — تحيز المعلومات",
+      "span_utf16": [
+        502742,
+        502790
+      ],
+      "verbatim": "<h3>U28 — Information Bias — تحيز المعلومات</h3>",
+      "sha256": "53ba2a566fb7d7ccd94bf8be5f6a62f95b8d38a6ffa648a8084e2ca626eac79c"
+    },
+    {
+      "fv23_unit": 30,
+      "occurrence": 1,
+      "title_raw": "Stratification — التقسيم الطبقي",
+      "span_utf16": [
+        505407,
+        505453
+      ],
+      "verbatim": "<h3>U30 — Stratification — التقسيم الطبقي</h3>",
+      "sha256": "ad953082ea6ab513ad12d4b6e80345039ab1717afe6f2602d2c6fa95e8e71b08"
+    },
+    {
+      "fv23_unit": 11,
+      "occurrence": 1,
+      "title_raw": "Surveillance: Purpose — الترصد: الغرض — Deep",
+      "span_utf16": [
+        531654,
+        531713
+      ],
+      "verbatim": "<h3>U11 — Surveillance: Purpose — الترصد: الغرض — Deep</h3>",
+      "sha256": "7eeb5cd491de1088e827ab2fed504b94b22f921c7bb735e31e3353692f291d90"
+    },
+    {
+      "fv23_unit": 12,
+      "occurrence": 1,
+      "title_raw": "Environmental Epidemiology — وبائيات البيئة",
+      "span_utf16": [
+        533668,
+        533726
+      ],
+      "verbatim": "<h3>U12 — Environmental Epidemiology — وبائيات البيئة</h3>",
+      "sha256": "d01ef406d175fa5195d5d33963e61f8f9cceb6b521bab7a00238bee943875fe9"
+    },
+    {
+      "fv23_unit": 13,
+      "occurrence": 1,
+      "title_raw": "MCH Epidemiology — وبائيات صحة الأم والطفل",
+      "span_utf16": [
+        537490,
+        537547
+      ],
+      "verbatim": "<h3>U13 — MCH Epidemiology — وبائيات صحة الأم والطفل</h3>",
+      "sha256": "2f6ea3a2754734e45e567e2ee640c7026f18ab366619f851b75fa00f9c658bb7"
+    },
+    {
+      "fv23_unit": 14,
+      "occurrence": 1,
+      "title_raw": "Nutrition Epidemiology — وبائيات التغذية",
+      "span_utf16": [
+        539751,
+        539806
+      ],
+      "verbatim": "<h3>U14 — Nutrition Epidemiology — وبائيات التغذية</h3>",
+      "sha256": "f76e047ee98b1814f09653d6ab100f273b810075599d32d65cd530fafa2f7f73"
+    },
+    {
+      "fv23_unit": 15,
+      "occurrence": 1,
+      "title_raw": "Mental-Health Epidemiology — وبائيات الصحة النفسية",
+      "span_utf16": [
+        543701,
+        543766
+      ],
+      "verbatim": "<h3>U15 — Mental-Health Epidemiology — وبائيات الصحة النفسية</h3>",
+      "sha256": "ed517720330353f621a1b33c7ce0eb033e4ac5f74b8d37d081cd68c0e338e0dd"
+    },
+    {
+      "fv23_unit": 16,
+      "occurrence": 1,
+      "title_raw": "Data Completeness — اكتمال البيانات",
+      "span_utf16": [
+        546505,
+        546555
+      ],
+      "verbatim": "<h3>U16 — Data Completeness — اكتمال البيانات</h3>",
+      "sha256": "1bb72afea268758801989cd27bb26c3fa64e52c4b8457778f4a8e226c954fb14"
+    },
+    {
+      "fv23_unit": 17,
+      "occurrence": 1,
+      "title_raw": "Timeliness — حسن التوقيت",
+      "span_utf16": [
+        549002,
+        549041
+      ],
+      "verbatim": "<h3>U17 — Timeliness — حسن التوقيت</h3>",
+      "sha256": "04868382f19f19f96d23cb0bcfcca3e9f731f3ea0e3ebd12d4daf1eb308f1d81"
+    },
+    {
+      "fv23_unit": 18,
+      "occurrence": 1,
+      "title_raw": "Validity & Verification — الصلاحية والتحقق",
+      "span_utf16": [
+        550706,
+        550767
+      ],
+      "verbatim": "<h3>U18 — Validity &amp; Verification — الصلاحية والتحقق</h3>",
+      "sha256": "16b76b49c5aea13d4bee43163327f965f6ce4fdfa708aa127f34a69fef3d5222"
+    },
+    {
+      "fv23_unit": 19,
+      "occurrence": 1,
+      "title_raw": "Denominators — المقامات",
+      "span_utf16": [
+        554563,
+        554601
+      ],
+      "verbatim": "<h3>U19 — Denominators — المقامات</h3>",
+      "sha256": "700d1c9f47a784b079f9bd5f68091d992be61340db72168e250aac8b1539c307"
+    },
+    {
+      "fv23_unit": 20,
+      "occurrence": 1,
+      "title_raw": "Descriptive Tables & Graphs — الجداول والرسوم الوصفية",
+      "span_utf16": [
+        556470,
+        556542
+      ],
+      "verbatim": "<h3>U20 — Descriptive Tables &amp; Graphs — الجداول والرسوم الوصفية</h3>",
+      "sha256": "1a16330fcd1d6bfe53dea3c497bbcd0d43da8f95c2f9bda1a51b395122a92bb5"
+    },
+    {
+      "fv23_unit": 32,
+      "occurrence": 1,
+      "title_raw": "DAGs — مخططات DAG — Deep",
+      "span_utf16": [
+        559606,
+        559645
+      ],
+      "verbatim": "<h3>U32 — DAGs — مخططات DAG — Deep</h3>",
+      "sha256": "3758cd524574e39a35a292177df0a45d6cea5b9b2d1b207a286c3996ab0f2a75"
+    },
+    {
+      "fv23_unit": 38,
+      "occurrence": 1,
+      "title_raw": "R: Data Cleaning — R: تنظيف البيانات",
+      "span_utf16": [
+        561981,
+        562032
+      ],
+      "verbatim": "<h3>U38 — R: Data Cleaning — R: تنظيف البيانات</h3>",
+      "sha256": "2f7c9bc2826690b29f033f94841e3aea2c6ab213ab43e27ce00e94e3a16adef0"
+    },
+    {
+      "fv23_unit": 39,
+      "occurrence": 1,
+      "title_raw": "R: Descriptive Analysis — R: التحليل الوصفي",
+      "span_utf16": [
+        586059,
+        586117
+      ],
+      "verbatim": "<h3>U39 — R: Descriptive Analysis — R: التحليل الوصفي</h3>",
+      "sha256": "c367b947ebc081bc762b886beb2109088a6ce1a5fb9ad1633d4e7d8b32f21b87"
+    },
+    {
+      "fv23_unit": 40,
+      "occurrence": 1,
+      "title_raw": "Surveillance Evaluation — تقييم الترصد",
+      "span_utf16": [
+        589656,
+        589709
+      ],
+      "verbatim": "<h3>U40 — Surveillance Evaluation — تقييم الترصد</h3>",
+      "sha256": "3a1e8446868b5910995870bd6db91bead1a8b0f5783ca40fcc5ac4d259b8dc01"
+    },
+    {
+      "fv23_unit": 42,
+      "occurrence": 1,
+      "title_raw": "Alert Thresholds — عتبات التنبيه",
+      "span_utf16": [
+        592367,
+        592414
+      ],
+      "verbatim": "<h3>U42 — Alert Thresholds — عتبات التنبيه</h3>",
+      "sha256": "fc2eb4bee8756cc0aea09689219f5166877811d05688ee0bbb7e4d642e457590"
+    },
+    {
+      "fv23_unit": 43,
+      "occurrence": 1,
+      "title_raw": "Case Investigation Form — استمارة تقصي الحالة",
+      "span_utf16": [
+        594022,
+        594082
+      ],
+      "verbatim": "<h3>U43 — Case Investigation Form — استمارة تقصي الحالة</h3>",
+      "sha256": "ec625601ed5b18f9791f0a1be164db193cd492182c5e941c741f53f947d0b342"
+    },
+    {
+      "fv23_unit": 44,
+      "occurrence": 1,
+      "title_raw": "Contact Tracing Concepts — مفاهيم تتبع المخالطين",
+      "span_utf16": [
+        597995,
+        598058
+      ],
+      "verbatim": "<h3>U44 — Contact Tracing Concepts — مفاهيم تتبع المخالطين</h3>",
+      "sha256": "0486f2200d68def6ee5b1493666df2166f0b4c20a61a0c8b70454e88661624c4"
+    },
+    {
+      "fv23_unit": 45,
+      "occurrence": 1,
+      "title_raw": "Infection Prevention Basics — أساسيات الوقاية من العدوى",
+      "span_utf16": [
+        601524,
+        601594
+      ],
+      "verbatim": "<h3>U45 — Infection Prevention Basics — أساسيات الوقاية من العدوى</h3>",
+      "sha256": "772c5544d5a59c100c199e646e46a62260134fdfe81740a82f386aaa0ef37c9a"
+    },
+    {
+      "fv23_unit": 46,
+      "occurrence": 1,
+      "title_raw": "R0 & Re — R0 و Re",
+      "span_utf16": [
+        604699,
+        604735
+      ],
+      "verbatim": "<h3>U46 — R0 &amp; Re — R0 و Re</h3>",
+      "sha256": "71f72748c3bb413b182c74f8d3aa71d5d2ccdf21150b6c47be4bb96593cb28ee"
+    },
+    {
+      "fv23_unit": 47,
+      "occurrence": 1,
+      "title_raw": "Generation Interval — فترة الجيل",
+      "span_utf16": [
+        606513,
+        606560
+      ],
+      "verbatim": "<h3>U47 — Generation Interval — فترة الجيل</h3>",
+      "sha256": "393217dd022bf746eb56dfed76f2b878e334199966ce4bb424f557ad0235869c"
+    },
+    {
+      "fv23_unit": 48,
+      "occurrence": 1,
+      "title_raw": "Herd Effects — تأثيرات مناعة القطيع",
+      "span_utf16": [
+        608183,
+        608233
+      ],
+      "verbatim": "<h3>U48 — Herd Effects — تأثيرات مناعة القطيع</h3>",
+      "sha256": "fd44bf2a48f56759f7e4cf7eaa7e7aa264038958e3a1db3fc398a1b8a89c3c56"
+    },
+    {
+      "fv23_unit": 49,
+      "occurrence": 1,
+      "title_raw": "Vaccine Efficacy vs Effectiveness — فعالية اللقاح مقابل فعاليته الميدانية",
+      "span_utf16": [
+        611024,
+        611112
+      ],
+      "verbatim": "<h3>U49 — Vaccine Efficacy vs Effectiveness — فعالية اللقاح مقابل فعاليته الميدانية</h3>",
+      "sha256": "02384abc626569d70cebadf08530946c560614d0b32770c4e737975a630a7967"
+    },
+    {
+      "fv23_unit": 50,
+      "occurrence": 1,
+      "title_raw": "Diagnostic Accuracy — دقة التشخيص — Deep (U41 was screening, U50 is diagnostic)",
+      "span_utf16": [
+        612876,
+        612970
+      ],
+      "verbatim": "<h3>U50 — Diagnostic Accuracy — دقة التشخيص — Deep (U41 was screening, U50 is diagnostic)</h3>",
+      "sha256": "25bcf53cb29c6827b7587da6705719f06cbec2d66a71c8dca76a5734019eb79d"
+    },
+    {
+      "fv23_unit": 51,
+      "occurrence": 1,
+      "title_raw": "Screening — الفحص",
+      "span_utf16": [
+        615704,
+        615736
+      ],
+      "verbatim": "<h3>U51 — Screening — الفحص</h3>",
+      "sha256": "446c2361be399e3e3c5b29a314c6a7b894fd74085676172577b77b0f6f56a2df"
+    },
+    {
+      "fv23_unit": 52,
+      "occurrence": 1,
+      "title_raw": "Systematic Review Steps — خطوات المراجعة المنهجية",
+      "span_utf16": [
+        633617,
+        633681
+      ],
+      "verbatim": "<h3>U52 — Systematic Review Steps — خطوات المراجعة المنهجية</h3>",
+      "sha256": "b9e1573a64cf82c8932c75b2570aa1b161d82090579b65f646cff9e5fa4675d3"
+    },
+    {
+      "fv23_unit": 53,
+      "occurrence": 1,
+      "title_raw": "Risk of Bias Appraisal — تقييم خطر التحيز",
+      "span_utf16": [
+        635399,
+        635455
+      ],
+      "verbatim": "<h3>U53 — Risk of Bias Appraisal — تقييم خطر التحيز</h3>",
+      "sha256": "2b6208bd3d2d2dccb4eaca8eb118586b7b9cb1f3f4a1a746ced7416727c8fabb"
+    },
+    {
+      "fv23_unit": 54,
+      "occurrence": 1,
+      "title_raw": "Meta-Analysis Concepts — مفاهيم التحليل التلوي",
+      "span_utf16": [
+        638311,
+        638372
+      ],
+      "verbatim": "<h3>U54 — Meta-Analysis Concepts — مفاهيم التحليل التلوي</h3>",
+      "sha256": "50b978132f9c91077d3d5f1b4e40e59542bd55860b90f238363e5c926f1a0319"
+    },
+    {
+      "fv23_unit": 55,
+      "occurrence": 1,
+      "title_raw": "GRADE Concepts — مفاهيم GRADE",
+      "span_utf16": [
+        641427,
+        641471
+      ],
+      "verbatim": "<h3>U55 — GRADE Concepts — مفاهيم GRADE</h3>",
+      "sha256": "e6f1e87d2e005063efed31b94c85016292e5481d89c1c35c777e47691f32387c"
+    },
+    {
+      "fv23_unit": 56,
+      "occurrence": 1,
+      "title_raw": "Program Logic Model — النموذج المنطقي للبرنامج",
+      "span_utf16": [
+        644444,
+        644505
+      ],
+      "verbatim": "<h3>U56 — Program Logic Model — النموذج المنطقي للبرنامج</h3>",
+      "sha256": "78277afd29669a62e02837ddb50d54bb7302938babd9b4e917b7bec185347470"
+    },
+    {
+      "fv23_unit": 57,
+      "occurrence": 1,
+      "title_raw": "Coverage & Equity — التغطية والعدالة",
+      "span_utf16": [
+        646914,
+        646969
+      ],
+      "verbatim": "<h3>U57 — Coverage &amp; Equity — التغطية والعدالة</h3>",
+      "sha256": "d7093392d740c76e12bdf595057e1edf7ec585f0b6e0b83afc2c48d653b6937c"
+    },
+    {
+      "fv23_unit": 58,
+      "occurrence": 1,
+      "title_raw": "Health Systems Building Blocks — لبنات النظم الصحية",
+      "span_utf16": [
+        648961,
+        649027
+      ],
+      "verbatim": "<h3>U58 — Health Systems Building Blocks — لبنات النظم الصحية</h3>",
+      "sha256": "451d876e15779a32f8b487eda0c8c20a70c5521d257be4732879b90dcb14dde4"
+    },
+    {
+      "fv23_unit": 59,
+      "occurrence": 1,
+      "title_raw": "Outbreak Modelling Concepts — مفاهيم نمذجة الفاشيات",
+      "span_utf16": [
+        650480,
+        650546
+      ],
+      "verbatim": "<h3>U59 — Outbreak Modelling Concepts — مفاهيم نمذجة الفاشيات</h3>",
+      "sha256": "5889766579f31da5d25d33f12aead02888f7259501ab98f724d4f1008c67f022"
+    },
+    {
+      "fv23_unit": 60,
+      "occurrence": 1,
+      "title_raw": "Scenario & Sensitivity — السيناريوهات والحساسية",
+      "span_utf16": [
+        651963,
+        652029
+      ],
+      "verbatim": "<h3>U60 — Scenario &amp; Sensitivity — السيناريوهات والحساسية</h3>",
+      "sha256": "0a73565bfe4c102e6f34c095974e93451cbafbb644beea0650b5f05106010e79"
+    },
+    {
+      "fv23_unit": 61,
+      "occurrence": 1,
+      "title_raw": "Quantitative Bias Analysis — تحليل التحيز الكمي",
+      "span_utf16": [
+        654383,
+        654445
+      ],
+      "verbatim": "<h3>U61 — Quantitative Bias Analysis — تحليل التحيز الكمي</h3>",
+      "sha256": "08cf382f13f02ba84e1992528bcbcdf0c805b5543dd815aa4cc6d83f6a4e6f3f"
+    },
+    {
+      "fv23_unit": 62,
+      "occurrence": 1,
+      "title_raw": "Effect Modification — تعديل التأثير",
+      "span_utf16": [
+        657295,
+        657345
+      ],
+      "verbatim": "<h3>U62 — Effect Modification — تعديل التأثير</h3>",
+      "sha256": "32349894176c125570243e31e88b7c4b989e615a347b0e812945e4e1931881fd"
+    },
+    {
+      "fv23_unit": 63,
+      "occurrence": 1,
+      "title_raw": "Interaction — التفاعل",
+      "span_utf16": [
+        658825,
+        658861
+      ],
+      "verbatim": "<h3>U63 — Interaction — التفاعل</h3>",
+      "sha256": "9769c592e59b576651cecbfc356cb703c59e66da9c5c12dd9580ed395b43d7e5"
+    },
+    {
+      "fv23_unit": 64,
+      "occurrence": 1,
+      "title_raw": "Missing Data Methods — طرق البيانات المفقودة",
+      "span_utf16": [
+        668974,
+        669033
+      ],
+      "verbatim": "<h3>U64 — Missing Data Methods — طرق البيانات المفقودة</h3>",
+      "sha256": "f10bc66fb9f716e56eb444e7513680256ae35dc947b818ac8be7de3e1c13dc37"
+    },
+    {
+      "fv23_unit": 65,
+      "occurrence": 1,
+      "title_raw": "Sampling — المعاينة",
+      "span_utf16": [
+        672194,
+        672228
+      ],
+      "verbatim": "<h3>U65 — Sampling — المعاينة</h3>",
+      "sha256": "1bfb791a56f360a0fa9bafd9648484eb0532a5aaf4b003cf106005a8c82e2261"
+    },
+    {
+      "fv23_unit": 66,
+      "occurrence": 1,
+      "title_raw": "Cluster Surveys — مسوحات عنقودية",
+      "span_utf16": [
+        674507,
+        674554
+      ],
+      "verbatim": "<h3>U66 — Cluster Surveys — مسوحات عنقودية</h3>",
+      "sha256": "46aa07024900203d94f3486f5239a80ccb6b5f2b196db16f796c36b88bae66bd"
+    },
+    {
+      "fv23_unit": 67,
+      "occurrence": 1,
+      "title_raw": "Qualitative Methods — الطرق النوعية",
+      "span_utf16": [
+        684817,
+        684867
+      ],
+      "verbatim": "<h3>U67 — Qualitative Methods — الطرق النوعية</h3>",
+      "sha256": "d4aaf93a905f6d1e479bed03e630b7fcf377d307df26dd65cb8771401b2e2a50"
+    },
+    {
+      "fv23_unit": 68,
+      "occurrence": 1,
+      "title_raw": "Ethics: Consent & Confidentiality — الأخلاقيات: الموافقة والسرية",
+      "span_utf16": [
+        694906,
+        694989
+      ],
+      "verbatim": "<h3>U68 — Ethics: Consent &amp; Confidentiality — الأخلاقيات: الموافقة والسرية</h3>",
+      "sha256": "0bc47f249ac44eccc37d9978b861e0045960b7c2f759c5387016d2d3d3080658"
+    },
+    {
+      "fv23_unit": 69,
+      "occurrence": 1,
+      "title_raw": "Field Safety — السلامة الميدانية",
+      "span_utf16": [
+        704338,
+        704385
+      ],
+      "verbatim": "<h3>U69 — Field Safety — السلامة الميدانية</h3>",
+      "sha256": "a1acef85b2bc52757916c08f97663d333b55286e59008fa41795d68231a0bbe1"
+    },
+    {
+      "fv23_unit": 70,
+      "occurrence": 1,
+      "title_raw": "SitRep Writing — كتابة تقرير الوضع",
+      "span_utf16": [
+        712429,
+        712478
+      ],
+      "verbatim": "<h3>U70 — SitRep Writing — كتابة تقرير الوضع</h3>",
+      "sha256": "a761243336f5efdb2efabeb61612b95d931fedc5e5569667c8325a7be2c5529e"
+    },
+    {
+      "fv23_unit": 71,
+      "occurrence": 1,
+      "title_raw": "Risk Communication — تواصل المخاطر",
+      "span_utf16": [
+        720302,
+        720351
+      ],
+      "verbatim": "<h3>U71 — Risk Communication — تواصل المخاطر</h3>",
+      "sha256": "810acadf1f08ee72b79f36947d9ef74ad8b5625cf8cf66309ffae0353152797d"
+    },
+    {
+      "fv23_unit": 72,
+      "occurrence": 1,
+      "title_raw": "Community Engagement — إشراك المجتمع",
+      "span_utf16": [
+        728126,
+        728177
+      ],
+      "verbatim": "<h3>U72 — Community Engagement — إشراك المجتمع</h3>",
+      "sha256": "34e64ee7b6937c5bf3d11bf1a15d6cb235a86ee0a81e98dc826b927d40341c94"
+    },
+    {
+      "fv23_unit": 73,
+      "occurrence": 1,
+      "title_raw": "Supervision & Feedback — الإشراف والتغذية الراجعة",
+      "span_utf16": [
+        736323,
+        736391
+      ],
+      "verbatim": "<h3>U73 — Supervision &amp; Feedback — الإشراف والتغذية الراجعة</h3>",
+      "sha256": "6ae584db579bc701d634b06cf6811b0ead87a4f211ff9084a5b8f3712140c407"
+    },
+    {
+      "fv23_unit": 74,
+      "occurrence": 1,
+      "title_raw": "Leadership in Response — القيادة في الاستجابة",
+      "span_utf16": [
+        744155,
+        744215
+      ],
+      "verbatim": "<h3>U74 — Leadership in Response — القيادة في الاستجابة</h3>",
+      "sha256": "a5c25dbbedc434710538d4f3e7b89e51662a5efd3ee69f1a134782cefd7abae3"
+    },
+    {
+      "fv23_unit": 75,
+      "occurrence": 1,
+      "title_raw": "Evidence to Policy — من الدليل إلى السياسة",
+      "span_utf16": [
+        745674,
+        745731
+      ],
+      "verbatim": "<h3>U75 — Evidence to Policy — من الدليل إلى السياسة</h3>",
+      "sha256": "32e88b849ad919561752d20f9a04593ca4f2f0f5d3c92be1de11b628c12a5ead"
+    },
+    {
+      "fv23_unit": 76,
+      "occurrence": 1,
+      "title_raw": "Health Economics Basics — أساسيات اقتصاديات الصحة",
+      "span_utf16": [
+        776577,
+        776641
+      ],
+      "verbatim": "<h3>U76 — Health Economics Basics — أساسيات اقتصاديات الصحة</h3>",
+      "sha256": "bcaebc83e250ee97b76bbd992bb75d8bdf97d222d1dfd8f1e59b88d7e552c8e1"
+    },
+    {
+      "fv23_unit": 77,
+      "occurrence": 1,
+      "title_raw": "One Health Concepts — مفاهيم الصحة الواحدة",
+      "span_utf16": [
+        780718,
+        780775
+      ],
+      "verbatim": "<h3>U77 — One Health Concepts — مفاهيم الصحة الواحدة</h3>",
+      "sha256": "60c91391aa611ee164e93594bbe6877273e7e4ab69ce3ed07fd47f3812be9f50"
+    },
+    {
+      "fv23_unit": 78,
+      "occurrence": 1,
+      "title_raw": "Climate & Health — المناخ والصحة",
+      "span_utf16": [
+        782169,
+        782220
+      ],
+      "verbatim": "<h3>U78 — Climate &amp; Health — المناخ والصحة</h3>",
+      "sha256": "fcb686244c1eb2b329fd3e1ae127d66fdb8477b53626d4b06f76233359675a94"
+    },
+    {
+      "fv23_unit": 79,
+      "occurrence": 1,
+      "title_raw": "NCD Surveillance — ترصد الأمراض غير المعدية",
+      "span_utf16": [
+        785031,
+        785089
+      ],
+      "verbatim": "<h3>U79 — NCD Surveillance — ترصد الأمراض غير المعدية</h3>",
+      "sha256": "0608afd703e1e530cd139846d152e442eb9d40072dde6869b43f6c826a3b7d23"
+    },
+    {
+      "fv23_unit": 80,
+      "occurrence": 1,
+      "title_raw": "Injury Epidemiology — وبائيات الإصابات",
+      "span_utf16": [
+        788055,
+        788108
+      ],
+      "verbatim": "<h3>U80 — Injury Epidemiology — وبائيات الإصابات</h3>",
+      "sha256": "6e6603514fb4d26d50922fffef4ea746638abf88a6f88adb998047b9a325bf23"
+    },
+    {
+      "fv23_unit": 81,
+      "occurrence": 1,
+      "title_raw": "Occupational Epidemiology — وبائيات الصحة المهنية",
+      "span_utf16": [
+        790691,
+        790755
+      ],
+      "verbatim": "<h3>U81 — Occupational Epidemiology — وبائيات الصحة المهنية</h3>",
+      "sha256": "91a50624f7f65618671dc516285956bab8a8094a8c207fb2261997322ae4854e"
+    },
+    {
+      "fv23_unit": 82,
+      "occurrence": 1,
+      "title_raw": "Genetic Epidemiology Concepts — مفاهيم الوبائيات الوراثية",
+      "span_utf16": [
+        793555,
+        793627
+      ],
+      "verbatim": "<h3>U82 — Genetic Epidemiology Concepts — مفاهيم الوبائيات الوراثية</h3>",
+      "sha256": "001f7b6bf367e31be04add54652e6cac6e108726bf879a3738726054952b60ea"
+    },
+    {
+      "fv23_unit": 83,
+      "occurrence": 1,
+      "title_raw": "Spatial Epidemiology — الوبائيات المكانية",
+      "span_utf16": [
+        797010,
+        797066
+      ],
+      "verbatim": "<h3>U83 — Spatial Epidemiology — الوبائيات المكانية</h3>",
+      "sha256": "d7bd57937d1cc10c6436b6d3e0500f647957cef783f8b47351563a0bdc614c28"
+    },
+    {
+      "fv23_unit": 84,
+      "occurrence": 1,
+      "title_raw": "Time-Series Concepts — مفاهيم السلاسل الزمنية",
+      "span_utf16": [
+        800181,
+        800241
+      ],
+      "verbatim": "<h3>U84 — Time-Series Concepts — مفاهيم السلاسل الزمنية</h3>",
+      "sha256": "9f49775578b5480fd06a2f4e291327c9b9a55e0784874465be88cbcee378e7ce"
+    },
+    {
+      "fv23_unit": 85,
+      "occurrence": 1,
+      "title_raw": "Forecasting vs Nowcasting — التنبؤ والتقدير الآني",
+      "span_utf16": [
+        802913,
+        802977
+      ],
+      "verbatim": "<h3>U85 — Forecasting vs Nowcasting — التنبؤ والتقدير الآني</h3>",
+      "sha256": "4651035b8a9acf1b50d30719db98bf37158dd511ba645f74874cc7d04b3b5ed2"
+    },
+    {
+      "fv23_unit": 86,
+      "occurrence": 1,
+      "title_raw": "Capstone: Protocol — كابستون: البروتوكول",
+      "span_utf16": [
+        807570,
+        807625
+      ],
+      "verbatim": "<h3>U86 — Capstone: Protocol — كابستون: البروتوكول</h3>",
+      "sha256": "4acfef271d2baa3e4a8e742dfaadfcfe7a997d12f11081af83be5787cc5f3929"
+    },
+    {
+      "fv23_unit": 87,
+      "occurrence": 1,
+      "title_raw": "Capstone: Analysis — كابستون: التحليل",
+      "span_utf16": [
+        810800,
+        810852
+      ],
+      "verbatim": "<h3>U87 — Capstone: Analysis — كابستون: التحليل</h3>",
+      "sha256": "596673e8355268a2d27505e670b4d73b0688537b2d3bcff1b6767747b49f9546"
+    },
+    {
+      "fv23_unit": 37,
+      "occurrence": 1,
+      "title_raw": "Power & Sample Size — القوة وحجم العينة",
+      "span_utf16": [
+        824167,
+        824225
+      ],
+      "verbatim": "<h3>U37 — Power &amp; Sample Size — القوة وحجم العينة</h3>",
+      "sha256": "ce798d5f0ee44bc1bc55f49707e51083925d5cfe4dd937623f5481082ebfa0b4"
+    },
+    {
+      "fv23_unit": 88,
+      "occurrence": 1,
+      "title_raw": "Capstone: Report & Defence — كابستون: التقرير والمناقشة",
+      "span_utf16": [
+        825871,
+        825945
+      ],
+      "verbatim": "<h3>U88 — Capstone: Report &amp; Defence — كابستون: التقرير والمناقشة</h3>",
+      "sha256": "4a19187008e56044368fceca0da5186a1414d1912a76886160b80399abd361cf"
+    },
+    {
+      "fv23_unit": 89,
+      "occurrence": 1,
+      "title_raw": "Research Integrity — نزاهة البحث",
+      "span_utf16": [
+        828281,
+        828328
+      ],
+      "verbatim": "<h3>U89 — Research Integrity — نزاهة البحث</h3>",
+      "sha256": "ff9629c59c72e2c01939d34eb51d3ae028135ab2ea9e96e65e0e31050582482c"
+    },
+    {
+      "fv23_unit": 90,
+      "occurrence": 1,
+      "title_raw": "Open Science & Reproducibility — العلم المفتوح وقابلية الإعادة",
+      "span_utf16": [
+        829572,
+        829653
+      ],
+      "verbatim": "<h3>U90 — Open Science &amp; Reproducibility — العلم المفتوح وقابلية الإعادة</h3>",
+      "sha256": "e2fc424b5c23925ba11ea3f5ac8faa2d91525e4321db8e28ebe6875ab6e64636"
+    },
+    {
+      "fv23_unit": 91,
+      "occurrence": 1,
+      "title_raw": "Teaching & Mentoring — التدريس والإرشاد",
+      "span_utf16": [
+        830991,
+        831049
+      ],
+      "verbatim": "<h3>U91 — Teaching &amp; Mentoring — التدريس والإرشاد</h3>",
+      "sha256": "511c7e89dad007b3eb61b8f790fc689405d085f76f865e7bf83ec7b8ddc46992"
+    },
+    {
+      "fv23_unit": 92,
+      "occurrence": 1,
+      "title_raw": "Professional Portfolio — ملف الإنجاز المهني",
+      "span_utf16": [
+        833386,
+        833444
+      ],
+      "verbatim": "<h3>U92 — Professional Portfolio — ملف الإنجاز المهني</h3>",
+      "sha256": "6847e301ebfbc34ed2f792d7132044117f218c574570c51694ffb16c12b51305"
+    },
+    {
+      "fv23_unit": 93,
+      "occurrence": 1,
+      "title_raw": "Future Learning Plan — خطة التعلم المستقبلية",
+      "span_utf16": [
+        834892,
+        834951
+      ],
+      "verbatim": "<h3>U93 — Future Learning Plan — خطة التعلم المستقبلية</h3>",
+      "sha256": "dac2816b153cdae12d76dd31469275547d3a1fb34124c40bd64116c878665d4e"
+    },
+    {
+      "fv23_unit": 94,
+      "occurrence": 1,
+      "title_raw": "Integration: From Evidence to Action — التكامل: من الدليل إلى الفعل",
+      "span_utf16": [
+        836274,
+        836356
+      ],
+      "verbatim": "<h3>U94 — Integration: From Evidence to Action — التكامل: من الدليل إلى الفعل</h3>",
+      "sha256": "ef4307e5ea0e7e556141eadc97315bc5f8e3753009303ee5c523b823f15b9f6d"
+    },
+    {
+      "fv23_unit": 95,
+      "occurrence": 1,
+      "title_raw": "Advanced Synthesis: Triangulation — التجميع المتقدم: التثليث",
+      "span_utf16": [
+        838717,
+        838792
+      ],
+      "verbatim": "<h3>U95 — Advanced Synthesis: Triangulation — التجميع المتقدم: التثليث</h3>",
+      "sha256": "48e280a2f06d9e4447a67abef41fa401a1bb4c057931475bc312c5172bca013a"
+    },
+    {
+      "fv23_unit": 96,
+      "occurrence": 1,
+      "title_raw": "Implementation Science Basics — أساسيات علم التنفيذ",
+      "span_utf16": [
+        840122,
+        840188
+      ],
+      "verbatim": "<h3>U96 — Implementation Science Basics — أساسيات علم التنفيذ</h3>",
+      "sha256": "f4fe6e5662feba3e7becb7d549adda9da3dc1517bfbcf9c232b853ec4da34914"
+    },
+    {
+      "fv23_unit": 97,
+      "occurrence": 1,
+      "title_raw": "Health Emergency Preparedness — الاستعداد للطوارئ الصحية",
+      "span_utf16": [
+        842732,
+        842803
+      ],
+      "verbatim": "<h3>U97 — Health Emergency Preparedness — الاستعداد للطوارئ الصحية</h3>",
+      "sha256": "f62c7d4a6430cfddc47618f3a34a833264d3b7da6b759fe107587f998666b096"
+    },
+    {
+      "fv23_unit": 98,
+      "occurrence": 1,
+      "title_raw": "Research Communication & Publication — تواصل البحث والنشر",
+      "span_utf16": [
+        844107,
+        844183
+      ],
+      "verbatim": "<h3>U98 — Research Communication &amp; Publication — تواصل البحث والنشر</h3>",
+      "sha256": "e4d67e49b0fcbd892b10b513c6f52af4834cbac25c28e2201d3e5bbe70238e55"
+    },
+    {
+      "fv23_unit": 99,
+      "occurrence": 1,
+      "title_raw": "Final Integration: Evidence to Action — التكامل النهائي: من الدليل إلى الفعل",
+      "span_utf16": [
+        846590,
+        846681
+      ],
+      "verbatim": "<h3>U99 — Final Integration: Evidence to Action — التكامل النهائي: من الدليل إلى الفعل</h3>",
+      "sha256": "c3f3a21a1fc8b04809801d3c4b8c291cdd332ffa7cfd0217960edb3bd9265d85"
+    },
+    {
+      "fv23_unit": 9,
+      "occurrence": 2,
+      "title_raw": "Line List — قائمة الحالات [REV-03 Deep Block — كتلة معمقة REV-03]",
+      "span_utf16": [
+        1052328,
+        1052407
+      ],
+      "verbatim": "<h3>U9 — Line List — قائمة الحالات [REV-03 Deep Block — كتلة معمقة REV-03]</h3>",
+      "sha256": "c015cd651de1064add9c84c6932d8fbfafe69fc1fe19a1ec2704888717e1b3b8"
+    }
+  ],
+  "cards": [
+    {
+      "fv23_unit": 1,
+      "title_en": "What is epidemiology?",
+      "title_ar": null,
+      "span_utf16": [
+        210103,
+        210153
+      ],
+      "sha256": "4e30345ca4f675d6f7bad775f114a3db069fef87e5e7428faaa370705b15cf0b"
+    },
+    {
+      "fv23_unit": 2,
+      "title_en": "Person, place, time",
+      "title_ar": null,
+      "span_utf16": [
+        211365,
+        211413
+      ],
+      "sha256": "f0675c38ea4d327daaa1aae253fdfcdbf1e4ef3778be8ba2c8a172d739803279"
+    },
+    {
+      "fv23_unit": 3,
+      "title_en": "Incidence",
+      "title_ar": null,
+      "span_utf16": [
+        212596,
+        212634
+      ],
+      "sha256": "0ae6acf4d9e4ca4d68806d75ebdb9550b2a053264d962fbb69b4c9906ab78d8a"
+    },
+    {
+      "fv23_unit": 4,
+      "title_en": "Prevalence",
+      "title_ar": null,
+      "span_utf16": [
+        213791,
+        213830
+      ],
+      "sha256": "ec23ad5442a85f26a892ba5fd0177bd5f0dd8ac2010b20198d0131944243a713"
+    },
+    {
+      "fv23_unit": 5,
+      "title_en": "Mortality measures",
+      "title_ar": null,
+      "span_utf16": [
+        214997,
+        215044
+      ],
+      "sha256": "1456c55af3ccdb6837715a79eda094a9deb8434f7ea01ad5b1e19543eedee92e"
+    },
+    {
+      "fv23_unit": 6,
+      "title_en": "PHC & UHC",
+      "title_ar": "Library-only",
+      "span_utf16": [
+        216275,
+        216332
+      ],
+      "sha256": "d0300f9ec42518626ee6afaf0cca8cdc8cb89a6610752f547020986146de3259"
+    },
+    {
+      "fv23_unit": 7,
+      "title_en": "Attack rate & CFR",
+      "title_ar": null,
+      "span_utf16": [
+        217781,
+        217831
+      ],
+      "sha256": "9a3cd2f77c06cf2af4b9019c781437912f5dc7a05d114b9e91fddda0b6c7a0b5"
+    },
+    {
+      "fv23_unit": 8,
+      "title_en": "Epi curve",
+      "title_ar": null,
+      "span_utf16": [
+        219036,
+        219074
+      ],
+      "sha256": "198015e13ccda9e3580ceb9c81c010f4ec37ba6a5847d5e43f0fc75928cca1a6"
+    },
+    {
+      "fv23_unit": 9,
+      "title_en": "Line list",
+      "title_ar": null,
+      "span_utf16": [
+        220268,
+        220306
+      ],
+      "sha256": "28bafbb8d45e39e9ebd1db249d2fc7569b5dc004804a4042d911d66c2ab21b2b"
+    },
+    {
+      "fv23_unit": 10,
+      "title_en": "Case definition",
+      "title_ar": null,
+      "span_utf16": [
+        221481,
+        221527
+      ],
+      "sha256": "f63b1a588321ee0212d1171d94970e79cebd4e90e001107ddd8e5be1e561aaac"
+    },
+    {
+      "fv23_unit": 11,
+      "title_en": "Surveillance: purpose",
+      "title_ar": null,
+      "span_utf16": [
+        222722,
+        222774
+      ],
+      "sha256": "f25a526b240732c5e0548b023165ecdfed537b4a83ba36cd2d127fecb4061714"
+    },
+    {
+      "fv23_unit": 12,
+      "title_en": "Environmental epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        223964,
+        224021
+      ],
+      "sha256": "371590771e9c5b63d2bb07118e94a565d04202421eb24b86bd9a36485cd862cb"
+    },
+    {
+      "fv23_unit": 13,
+      "title_en": "MCH epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        225223,
+        225270
+      ],
+      "sha256": "44dcea73a845b447c087c1e91d9a84b2e2d0b1aea13ee54643361d1de32637cb"
+    },
+    {
+      "fv23_unit": 14,
+      "title_en": "Nutrition epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        226457,
+        226510
+      ],
+      "sha256": "32be938ab68113edc4c6405da1f3e12fb73ca49010a2519ec882017c2af58717"
+    },
+    {
+      "fv23_unit": 15,
+      "title_en": "Mental-health epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        227701,
+        227758
+      ],
+      "sha256": "6d8115c6a35017d543166784cfbe3cbcddb1cf8a8280e1cc8141ab576816c418"
+    },
+    {
+      "fv23_unit": 16,
+      "title_en": "Data completeness",
+      "title_ar": null,
+      "span_utf16": [
+        228940,
+        228988
+      ],
+      "sha256": "c23982ca7a47cd29557dfdd4931f6a0c84903b19190e85b8f3a707b37e54969c"
+    },
+    {
+      "fv23_unit": 17,
+      "title_en": "Timeliness",
+      "title_ar": null,
+      "span_utf16": [
+        230155,
+        230196
+      ],
+      "sha256": "7804a4c72f4e9fe5ab3587a69d5c2534cfa342e4f834aa654168875fe7a94aad"
+    },
+    {
+      "fv23_unit": 18,
+      "title_en": "Validity & verification",
+      "title_ar": null,
+      "span_utf16": [
+        231393,
+        231451
+      ],
+      "sha256": "ad61e18b6635a4556c6a4b156c3774fcc63e607d244cc70e9b1c6b2997a3b12b"
+    },
+    {
+      "fv23_unit": 19,
+      "title_en": "Denominators",
+      "title_ar": null,
+      "span_utf16": [
+        232640,
+        232683
+      ],
+      "sha256": "a51c8d6d50452a28f70c6572b16fb9815ec87b8f148ba7888ec31c8076e5f4ef"
+    },
+    {
+      "fv23_unit": 20,
+      "title_en": "Descriptive tables & graphs",
+      "title_ar": null,
+      "span_utf16": [
+        233886,
+        233948
+      ],
+      "sha256": "2db5fffe41ee1b8a89097efc28bd5b10bb1ceef3ca1b6cd2d47318f82324393b"
+    },
+    {
+      "fv23_unit": 21,
+      "title_en": "Cohort design",
+      "title_ar": null,
+      "span_utf16": [
+        235132,
+        235176
+      ],
+      "sha256": "7221a735626d70ec75adda15d5c707555efe6656bf6f21dc175a790600043248"
+    },
+    {
+      "fv23_unit": 22,
+      "title_en": "Risk ratio",
+      "title_ar": null,
+      "span_utf16": [
+        236350,
+        236391
+      ],
+      "sha256": "e152837305cd34be0efcd878c34092929d2377830753947a558b2e37a126d1c6"
+    },
+    {
+      "fv23_unit": 23,
+      "title_en": "Person-time",
+      "title_ar": null,
+      "span_utf16": [
+        237558,
+        237600
+      ],
+      "sha256": "644930ba9f31c5b8f7fd96679e99b80ba39853a6af58e2a98c0992e4135e05ae"
+    },
+    {
+      "fv23_unit": 24,
+      "title_en": "Attributable risk",
+      "title_ar": null,
+      "span_utf16": [
+        238790,
+        238838
+      ],
+      "sha256": "addc88afd8a9d801b43c9b729d540cf6d26f0a292091bc909da483d142fba207"
+    },
+    {
+      "fv23_unit": 25,
+      "title_en": "Case-control design",
+      "title_ar": null,
+      "span_utf16": [
+        240041,
+        240091
+      ],
+      "sha256": "b2fa621d45538dcde7e047da09207f5dc014414776b4fb60056339b6901f0e0d"
+    },
+    {
+      "fv23_unit": 26,
+      "title_en": "Odds ratio",
+      "title_ar": null,
+      "span_utf16": [
+        241285,
+        241326
+      ],
+      "sha256": "686230b57a1a3ca5c6b3b558a750d9697ee3b9ff5cd149d925364668d89a0ecf"
+    },
+    {
+      "fv23_unit": 27,
+      "title_en": "Selection bias",
+      "title_ar": null,
+      "span_utf16": [
+        242503,
+        242548
+      ],
+      "sha256": "4b0891ba1d9e7b0c5a2011a3e2646acfba0136fde554efd3c44f3be7f3f94ec1"
+    },
+    {
+      "fv23_unit": 28,
+      "title_en": "Information bias",
+      "title_ar": null,
+      "span_utf16": [
+        243718,
+        243765
+      ],
+      "sha256": "811be1537f2447b54225d17b2306e3b5872f11678cd95a7ac2716c3ebbbd9f08"
+    },
+    {
+      "fv23_unit": 29,
+      "title_en": "Confounding",
+      "title_ar": null,
+      "span_utf16": [
+        244932,
+        244974
+      ],
+      "sha256": "bb02d577fcf24cb747de03d5de4fe2d3daf861d0ed8ed55f24482a9a8fb11ee1"
+    },
+    {
+      "fv23_unit": 30,
+      "title_en": "Stratification",
+      "title_ar": null,
+      "span_utf16": [
+        246158,
+        246203
+      ],
+      "sha256": "03b5a325a6b456a1a55ff8b9d85d5b554cc4d75cfd996760de2b6b64ad74e625"
+    },
+    {
+      "fv23_unit": 31,
+      "title_en": "Standardisation",
+      "title_ar": null,
+      "span_utf16": [
+        247400,
+        247446
+      ],
+      "sha256": "e79f69743053a1b242713aeccd9ef52eff877717bba646e65dd3de26cd78d6ec"
+    },
+    {
+      "fv23_unit": 32,
+      "title_en": "DAGs",
+      "title_ar": null,
+      "span_utf16": [
+        248632,
+        248667
+      ],
+      "sha256": "3364bcda76fc8bc66638dfb870cb8b6a5916aab6fb005ad5269ce13f27d81f0e"
+    },
+    {
+      "fv23_unit": 33,
+      "title_en": "Outbreak steps 1-6",
+      "title_ar": null,
+      "span_utf16": [
+        249857,
+        249906
+      ],
+      "sha256": "5920289424737ad58e6c76a0a90d6577e5f8e34d6eaee3243776e70eb70ebad7"
+    },
+    {
+      "fv23_unit": 34,
+      "title_en": "Outbreak steps 7-13",
+      "title_ar": null,
+      "span_utf16": [
+        251115,
+        251165
+      ],
+      "sha256": "80111f534e636c332cea7e581626e4487c4e525d1dbad5ac29f54ead350bc605"
+    },
+    {
+      "fv23_unit": 35,
+      "title_en": "Hypothesis testing concepts",
+      "title_ar": null,
+      "span_utf16": [
+        252381,
+        252439
+      ],
+      "sha256": "0bd7023a4e077cb93b229fee444c7b8945577f7eae503e7c764736d208b92e6a"
+    },
+    {
+      "fv23_unit": 36,
+      "title_en": "Confidence intervals",
+      "title_ar": null,
+      "span_utf16": [
+        253649,
+        253700
+      ],
+      "sha256": "bf90abd8d8c657cc85c85017a5d29bbffe3c1ab9a7187e03b08f578a7a2fa92a"
+    },
+    {
+      "fv23_unit": 37,
+      "title_en": "Power & sample size",
+      "title_ar": null,
+      "span_utf16": [
+        254878,
+        254932
+      ],
+      "sha256": "494d43c1ba66d41e0f5c9dda35b544f07b232622148833ea1cf4397adb2ba552"
+    },
+    {
+      "fv23_unit": 38,
+      "title_en": "R: data cleaning",
+      "title_ar": null,
+      "span_utf16": [
+        256125,
+        256172
+      ],
+      "sha256": "5f6d4255060670a9d9e116fe8188873c31715ea868a3a5405bb8ff6032393318"
+    },
+    {
+      "fv23_unit": 39,
+      "title_en": "R: descriptive analysis",
+      "title_ar": null,
+      "span_utf16": [
+        257384,
+        257438
+      ],
+      "sha256": "2b6bf85633dd544e46d63215c312a694ae898c2b0f168e98aa83c4975e9ae9d5"
+    },
+    {
+      "fv23_unit": 40,
+      "title_en": "Surveillance evaluation",
+      "title_ar": null,
+      "span_utf16": [
+        258629,
+        258683
+      ],
+      "sha256": "40aa248305cd86dc639f84416d0df2169cc9e71f16bc40acada907391d337623"
+    },
+    {
+      "fv23_unit": 41,
+      "title_en": "Indicator vs event-based",
+      "title_ar": null,
+      "span_utf16": [
+        259915,
+        259970
+      ],
+      "sha256": "240173ee2ce0d772b41c1c9fc5e9a1c037a8629f124541449df126bb8e7eb931"
+    },
+    {
+      "fv23_unit": 42,
+      "title_en": "Alert thresholds",
+      "title_ar": null,
+      "span_utf16": [
+        261171,
+        261218
+      ],
+      "sha256": "95b8ef54dde3af4185c5921988dfbaefba9246efd6490cf911708a2c5df3e41b"
+    },
+    {
+      "fv23_unit": 43,
+      "title_en": "Case investigation form",
+      "title_ar": null,
+      "span_utf16": [
+        262388,
+        262442
+      ],
+      "sha256": "e4f0ae983d6db5aef8807fac4b1f3115a254a8b54d8ade07e88310a601a3e3dc"
+    },
+    {
+      "fv23_unit": 44,
+      "title_en": "Contact tracing concepts",
+      "title_ar": null,
+      "span_utf16": [
+        263645,
+        263700
+      ],
+      "sha256": "52d247cfc8e71183147338cde7f2ee9faee2ae6cb6e2816fc2fbcf281792ef42"
+    },
+    {
+      "fv23_unit": 45,
+      "title_en": "Infection prevention basics",
+      "title_ar": null,
+      "span_utf16": [
+        264912,
+        264970
+      ],
+      "sha256": "9be82f772ff957d1ba119a1546b3ad837e6b9acdfaf9e300ca8bcd632ebdcca2"
+    },
+    {
+      "fv23_unit": 46,
+      "title_en": "R0 & Re",
+      "title_ar": null,
+      "span_utf16": [
+        266156,
+        266198
+      ],
+      "sha256": "68b7ea0a591d582de23b4757279963b064956b6ad17c315a8c826af2ce96d68d"
+    },
+    {
+      "fv23_unit": 47,
+      "title_en": "Generation interval",
+      "title_ar": null,
+      "span_utf16": [
+        267369,
+        267419
+      ],
+      "sha256": "98cdc6e6b3abf7da655b670af28e73d9b2dce80c8ad813b2c668b5f4638aa160"
+    },
+    {
+      "fv23_unit": 48,
+      "title_en": "Herd effects",
+      "title_ar": null,
+      "span_utf16": [
+        268580,
+        268623
+      ],
+      "sha256": "0cba3f13b9fa7c46e81ace365e6e877a4ef221e2ec9a10eed8bf64d3a7ae534f"
+    },
+    {
+      "fv23_unit": 49,
+      "title_en": "Vaccine efficacy vs effectiveness",
+      "title_ar": null,
+      "span_utf16": [
+        269886,
+        269950
+      ],
+      "sha256": "b5dcf68517002baf8353d3392443bca705dcba7aa8cb46277f84289b63972936"
+    },
+    {
+      "fv23_unit": 50,
+      "title_en": "Diagnostic accuracy",
+      "title_ar": null,
+      "span_utf16": [
+        271148,
+        271198
+      ],
+      "sha256": "0d7a7023df1b56745d2e0da937627b0f868162f05d94270628bf48864070ec7e"
+    },
+    {
+      "fv23_unit": 51,
+      "title_en": "Screening",
+      "title_ar": null,
+      "span_utf16": [
+        272366,
+        272406
+      ],
+      "sha256": "57d330a9253d9547f66cdce316fbb11fea9a803fe898bfe5a1edd3e3d77a3657"
+    },
+    {
+      "fv23_unit": 52,
+      "title_en": "Systematic review steps",
+      "title_ar": null,
+      "span_utf16": [
+        273604,
+        273658
+      ],
+      "sha256": "feae1e9e1af45d5fb60c338933a5c26f86e0e8a7187b9a3ca273222ad188bad5"
+    },
+    {
+      "fv23_unit": 53,
+      "title_en": "Risk of bias appraisal",
+      "title_ar": null,
+      "span_utf16": [
+        274866,
+        274919
+      ],
+      "sha256": "93aee39a3f0bb880d750857e548c8136887509f6c863634d33a3fe1a2ed2a331"
+    },
+    {
+      "fv23_unit": 54,
+      "title_en": "Meta-analysis concepts",
+      "title_ar": null,
+      "span_utf16": [
+        276129,
+        276182
+      ],
+      "sha256": "3c8210e287131ded1fe9505bca206742dfb73ef71fc7e8bbc98939e2ca234d95"
+    },
+    {
+      "fv23_unit": 55,
+      "title_en": "GRADE concepts",
+      "title_ar": null,
+      "span_utf16": [
+        277380,
+        277425
+      ],
+      "sha256": "fbb656f694f2917758fefe513fdab736ef15ed9f9cf7fe910e10d0f621c0c2e8"
+    },
+    {
+      "fv23_unit": 56,
+      "title_en": "Program logic model",
+      "title_ar": null,
+      "span_utf16": [
+        278643,
+        278693
+      ],
+      "sha256": "10570fbaa33e10e28b9b6300e52cb65cbe971ad08d746907be6307509f2e1dd7"
+    },
+    {
+      "fv23_unit": 57,
+      "title_en": "Coverage & equity",
+      "title_ar": null,
+      "span_utf16": [
+        279899,
+        279951
+      ],
+      "sha256": "722c538d124f2b16e89eed7430bbe0a03d1cb95b1cc4f1fed58594932dc3d30e"
+    },
+    {
+      "fv23_unit": 58,
+      "title_en": "Health systems building blocks",
+      "title_ar": null,
+      "span_utf16": [
+        281156,
+        281217
+      ],
+      "sha256": "ef437420f686b0589124d5075cab767df4f957c49a799d60807d684da5830462"
+    },
+    {
+      "fv23_unit": 59,
+      "title_en": "Outbreak modelling concepts",
+      "title_ar": null,
+      "span_utf16": [
+        282450,
+        282508
+      ],
+      "sha256": "baab92327f074983717dc58a4b43e24f0abfe5113876431b2369e8b333b78fd5"
+    },
+    {
+      "fv23_unit": 60,
+      "title_en": "Scenario & sensitivity",
+      "title_ar": null,
+      "span_utf16": [
+        283740,
+        283797
+      ],
+      "sha256": "2950d4d8862fdaf2ce8f639948554e1177dffa62aede61a90b4ed47f5d86b659"
+    },
+    {
+      "fv23_unit": 61,
+      "title_en": "Quantitative bias analysis",
+      "title_ar": null,
+      "span_utf16": [
+        284992,
+        285049
+      ],
+      "sha256": "c3a3b97fc7a01cfe8757b8b999e5c47e24232b3d7ebc235f0e7cf3965ce7240d"
+    },
+    {
+      "fv23_unit": 62,
+      "title_en": "Effect modification",
+      "title_ar": null,
+      "span_utf16": [
+        286230,
+        286280
+      ],
+      "sha256": "40dc912534a6e5d97cc3e575faae177a3157a6b2a3e92dda7cfc67e3052e734a"
+    },
+    {
+      "fv23_unit": 63,
+      "title_en": "Interaction",
+      "title_ar": null,
+      "span_utf16": [
+        287488,
+        287530
+      ],
+      "sha256": "6cecbd95b00cb8b441c80b8c4924ed8b43cc1d873f2d06aacedd56a2c6efb93f"
+    },
+    {
+      "fv23_unit": 64,
+      "title_en": "Missing data methods",
+      "title_ar": null,
+      "span_utf16": [
+        288709,
+        288760
+      ],
+      "sha256": "d98241f0ab3816cd3cdeb2780a5290c35b3590702d4e0c25c2eb5bfec7d756e6"
+    },
+    {
+      "fv23_unit": 65,
+      "title_en": "Sampling",
+      "title_ar": null,
+      "span_utf16": [
+        289938,
+        289977
+      ],
+      "sha256": "9e8940b8649be7b79147c0dccffa473ad5399410f84254cdd6fc1f9a7d04c34d"
+    },
+    {
+      "fv23_unit": 66,
+      "title_en": "Cluster surveys",
+      "title_ar": null,
+      "span_utf16": [
+        291153,
+        291199
+      ],
+      "sha256": "fc9673d348ea0b5af7a28f703f24fd909680166db557abd1685adacf9d077408"
+    },
+    {
+      "fv23_unit": 67,
+      "title_en": "Qualitative methods",
+      "title_ar": null,
+      "span_utf16": [
+        292362,
+        292412
+      ],
+      "sha256": "84fda20a4a42c1404f2ac62c933d5aabe718d5dac47dc1a04e2f0dc2ed625de6"
+    },
+    {
+      "fv23_unit": 68,
+      "title_en": "Ethics: consent & confidentiality",
+      "title_ar": null,
+      "span_utf16": [
+        293617,
+        293685
+      ],
+      "sha256": "ee1cbc578c18887c876d4d42db99a5be7d8da7397ce057ecc9eb98048cae8850"
+    },
+    {
+      "fv23_unit": 69,
+      "title_en": "Field safety",
+      "title_ar": null,
+      "span_utf16": [
+        294887,
+        294930
+      ],
+      "sha256": "e065face10da0d3f71c14e0ee88b8bdf723e9200c0dbe2be8f2775c9e3af0d0b"
+    },
+    {
+      "fv23_unit": 70,
+      "title_en": "SitRep writing",
+      "title_ar": null,
+      "span_utf16": [
+        296131,
+        296176
+      ],
+      "sha256": "7dc3722b4deafe98a4a719e145d880ce6c40443f6cead62883722b9fd5bcdd6a"
+    },
+    {
+      "fv23_unit": 71,
+      "title_en": "Risk communication",
+      "title_ar": null,
+      "span_utf16": [
+        297376,
+        297425
+      ],
+      "sha256": "228d9331d4e85fb4d3ce5b3e023dc1eedf731ec8481dfaeec4cc844f0416b101"
+    },
+    {
+      "fv23_unit": 72,
+      "title_en": "Community engagement",
+      "title_ar": null,
+      "span_utf16": [
+        298610,
+        298661
+      ],
+      "sha256": "dd05bb0984edc94b464bbfc907d79b35ea8bdfc49ec130788998fc8fedcfc318"
+    },
+    {
+      "fv23_unit": 73,
+      "title_en": "Supervision & feedback",
+      "title_ar": null,
+      "span_utf16": [
+        299845,
+        299902
+      ],
+      "sha256": "50561cde2c906aeca20faecaf90e9ae03ea83b90718470ddb1d66820288d489c"
+    },
+    {
+      "fv23_unit": 74,
+      "title_en": "Leadership in response",
+      "title_ar": null,
+      "span_utf16": [
+        301096,
+        301149
+      ],
+      "sha256": "63a136870aa2bf32265216c34d875fdea95ae833ef5d61fa0561e782c9e50cac"
+    },
+    {
+      "fv23_unit": 75,
+      "title_en": "Evidence to policy",
+      "title_ar": null,
+      "span_utf16": [
+        302349,
+        302398
+      ],
+      "sha256": "4c948f608357d39177d9465dde7bfdba4ba5226870fe94f54a589068a59543c7"
+    },
+    {
+      "fv23_unit": 76,
+      "title_en": "Health economics basics",
+      "title_ar": null,
+      "span_utf16": [
+        303626,
+        303680
+      ],
+      "sha256": "144e1b423d4695c7894e18dae176b1e594de931375122bea27d07d4fe357245b"
+    },
+    {
+      "fv23_unit": 77,
+      "title_en": "One Health concepts",
+      "title_ar": null,
+      "span_utf16": [
+        305097,
+        305147
+      ],
+      "sha256": "a4dd0e9505d5906c0516525791a98b8bada72c03fd602a9890a2e009d77661ae"
+    },
+    {
+      "fv23_unit": 78,
+      "title_en": "Climate & health",
+      "title_ar": null,
+      "span_utf16": [
+        309890,
+        309941
+      ],
+      "sha256": "c547aeb956942f3f75b43003b8d864be6ef1d74dc2eb22325b52d30bc6139976"
+    },
+    {
+      "fv23_unit": 79,
+      "title_en": "NCD surveillance",
+      "title_ar": null,
+      "span_utf16": [
+        311114,
+        311161
+      ],
+      "sha256": "6dce7bd247cb859a595a4d96fa1c96e8c1a701fba3415e54126f4578050cfd5e"
+    },
+    {
+      "fv23_unit": 80,
+      "title_en": "Injury epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        312389,
+        312439
+      ],
+      "sha256": "a77b526d765879ef5dbe528a8bd24675355525f6561ff013ecadb664f5912b8b"
+    },
+    {
+      "fv23_unit": 81,
+      "title_en": "Occupational epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        313645,
+        313701
+      ],
+      "sha256": "a7e929425aaec9c14781c1d8eb39fd9b36b54f08d700d3bf3f836d3b904b38a6"
+    },
+    {
+      "fv23_unit": 82,
+      "title_en": "Genetic epidemiology concepts",
+      "title_ar": null,
+      "span_utf16": [
+        314963,
+        315023
+      ],
+      "sha256": "8d71ac0e60f4a37880076e9699af5648ee1f2d579bbf3d4a22aac37cf45c03e6"
+    },
+    {
+      "fv23_unit": 83,
+      "title_en": "Spatial epidemiology",
+      "title_ar": null,
+      "span_utf16": [
+        316280,
+        316331
+      ],
+      "sha256": "368bfdc7b8f5232d548e3bcbb69c98084eee696b16d7731ac1c06cff61f06d71"
+    },
+    {
+      "fv23_unit": 84,
+      "title_en": "Time-series concepts",
+      "title_ar": null,
+      "span_utf16": [
+        317628,
+        317679
+      ],
+      "sha256": "47899cc238967141e073d1e9a63571a8ca6da2d681546ed1add1737d91f1ccf2"
+    },
+    {
+      "fv23_unit": 85,
+      "title_en": "Forecasting vs nowcasting",
+      "title_ar": null,
+      "span_utf16": [
+        318903,
+        318959
+      ],
+      "sha256": "116fcb7a6b36e2a44f2b11de0011b8af1399c8d8f0ece308af566139610a869a"
+    },
+    {
+      "fv23_unit": 86,
+      "title_en": "Capstone: protocol",
+      "title_ar": null,
+      "span_utf16": [
+        320145,
+        320194
+      ],
+      "sha256": "501a7ab1123b4d2e3ef7ffcc8e30982f883ae35a3e09dd1eb715388b6fc5a7a3"
+    },
+    {
+      "fv23_unit": 87,
+      "title_en": "Capstone: analysis",
+      "title_ar": null,
+      "span_utf16": [
+        321371,
+        321420
+      ],
+      "sha256": "cdec8404c0d6b22875bd2cb5821e79195172bd5f0cd84f5e36dc47e09be3064f"
+    },
+    {
+      "fv23_unit": 88,
+      "title_en": "Capstone: report & defence",
+      "title_ar": null,
+      "span_utf16": [
+        322645,
+        322706
+      ],
+      "sha256": "4d2790020f6652665265f97eec387574599ec12947dafad2791d33bcfe9b2bcf"
+    },
+    {
+      "fv23_unit": 89,
+      "title_en": "Research integrity",
+      "title_ar": null,
+      "span_utf16": [
+        324044,
+        324093
+      ],
+      "sha256": "dc3264ba1c647ba1d9987c4c5f566c93518d5ccf510d42dea6b76e0af8b9c704"
+    },
+    {
+      "fv23_unit": 90,
+      "title_en": "Open science & reproducibility",
+      "title_ar": null,
+      "span_utf16": [
+        328912,
+        328977
+      ],
+      "sha256": "5e4b03c435974c9b48c550ae457a3769e132743c66eb9a43066fd3129b62fa2a"
+    },
+    {
+      "fv23_unit": 91,
+      "title_en": "Teaching & mentoring",
+      "title_ar": null,
+      "span_utf16": [
+        333794,
+        333849
+      ],
+      "sha256": "adeabbab2e30162a54eff808ce1e8eaf58f66efec7def48110a0dede132ab6cd"
+    },
+    {
+      "fv23_unit": 92,
+      "title_en": "Professional portfolio",
+      "title_ar": null,
+      "span_utf16": [
+        338441,
+        338494
+      ],
+      "sha256": "673d36864910b5b710b0e179e6a1f2c8cab9e0e8cfb9aaac8893aae7dc0f7c7d"
+    },
+    {
+      "fv23_unit": 93,
+      "title_en": "Future learning plan",
+      "title_ar": null,
+      "span_utf16": [
+        342935,
+        342986
+      ],
+      "sha256": "ddf73fc3dea5f82e0c81b8067e8470a75a5aca47126e77904f51a2486702e551"
+    },
+    {
+      "fv23_unit": 94,
+      "title_en": "Integration: from evidence to action",
+      "title_ar": null,
+      "span_utf16": [
+        347347,
+        347414
+      ],
+      "sha256": "a9aceca19d8697ab017541c967221c53e9c6c5d2d779bb2ca0995bffefa16b7f"
+    },
+    {
+      "fv23_unit": 95,
+      "title_en": "Advanced Synthesis: Triangulation",
+      "title_ar": null,
+      "span_utf16": [
+        352157,
+        352221
+      ],
+      "sha256": "25af73f3574232466db20686ed2d975442e86da29c6814688c49966390ef3e0c"
+    },
+    {
+      "fv23_unit": 96,
+      "title_en": "Implementation Science Basics",
+      "title_ar": null,
+      "span_utf16": [
+        356780,
+        356840
+      ],
+      "sha256": "b05eecea7a09cdfea76dc6bf492850db24817bd34bed1c376fd504dbeb65038e"
+    },
+    {
+      "fv23_unit": 97,
+      "title_en": "Health Emergency Preparedness",
+      "title_ar": null,
+      "span_utf16": [
+        361472,
+        361532
+      ],
+      "sha256": "d24308d1369f48195a83798c205e3deb4a2fede380e12b5ab1644b7d2ddc9800"
+    },
+    {
+      "fv23_unit": 98,
+      "title_en": "Research Communication & Publication",
+      "title_ar": null,
+      "span_utf16": [
+        366204,
+        366275
+      ],
+      "sha256": "fd1f0df1f56bf34171e1779fe933ecdb22f6db236d82d3b59d95f225eb205c33"
+    },
+    {
+      "fv23_unit": 99,
+      "title_en": "Final Integration: Evidence to Action",
+      "title_ar": null,
+      "span_utf16": [
+        370990,
+        371058
+      ],
+      "sha256": "bf47e9020dabce0c534905857949e6efce2a3ae1d539774dcde4f3b75630d801"
+    }
+  ],
+  "verification": {
+    "h3_live_rebuild_all_exact": true,
+    "cards_live_rebuild_all_exact": true,
+    "runtime_digest_verified": true
+  },
+  "governance": {
+    "frozen_registries_touched": false,
+    "learner_ui_touched_by_this_artifact": false,
+    "prev_link": "extends data/fv23-unit-extracts-u64-99.json (BATCH22, tranche U64-U99 only) to the complete FV23 heading/card inventory"
+  }
+}
