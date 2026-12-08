@@ -833,5 +833,60 @@ check("final audit: coverage honest — 0 unit->course links (M4 open), 63/99 fu
   finAudit.coverage_map.provisional === true &&
   finAudit.competencies.historical_status === "GAP-C67 — open");
 
+/* ---------- BATCH21b gap-closure: evidence + M4 linkage + completion plan ---------- */
+const histEvPath = path.join(DATA, "historical-evidence-fv23-docx.json");
+check("p21b evidence: FV23 arithmetic 33 = 31 + P-402(1 locked) + E-506(1 planned @0h), hours 1185/1145/40",
+  fs.existsSync(histEvPath) && (() => {
+    const e = JSON.parse(fs.readFileSync(histEvPath, "utf8"));
+    const d = e.course_count_arithmetic && e.course_count_arithmetic.decomposition;
+    return e.schema === "epiacademy.historical-evidence/1.0" && d &&
+      d.records_total === 33 && d.available_positive_hour === 31 &&
+      d.locked_positive_hour === 1 && d.locked_course === "P-402" &&
+      d.planned_zero_hour === 1 && d.planned_zero_hour_course === "E-506" &&
+      d.nominal_hours === 1185 && d.available_hours === 1145 && d.locked_hours === 40 &&
+      (31 + 1 + 1) === d.records_total;
+  })());
+check("p21b evidence: no historical unit-to-course table + 15 documented excerpts",
+  (() => {
+    const e = JSON.parse(fs.readFileSync(histEvPath, "utf8"));
+    return e.unit_course_mapping_status.status === "no_historical_mapping_table_exists" &&
+      Object.keys(e.excerpts).length === 15;
+  })());
+const gap67Path = path.join(DATA, "competencies-recovered-evidence.json");
+check("p21b GAP-C67: stays open, no verbatim source for 67, 4 assets held evidence-only, competencies.json still 6 PC",
+  fs.existsSync(gap67Path) && (() => {
+    const g = JSON.parse(fs.readFileSync(gap67Path, "utf8"));
+    const comps = JSON.parse(fs.readFileSync(path.join(DATA, "competencies.json"), "utf8"));
+    return g.status === "open_no_verbatim_source_for_67" &&
+      Array.isArray(g.search_log) && g.search_log.length === 6 &&
+      Array.isArray(g.recovered_assets) && g.recovered_assets.length === 4 &&
+      g.recovered_assets.every(a => /merged|no merge|replacement/.test(a.disposition)) &&
+      comps.length === 6 && comps.every((c, i) => c.id === "PC-" + (i + 1));
+  })());
+const m4Path = path.join(DATA, "course-unit-linkage-m4.json");
+check("p21b M4: provisional status, 99 rows, 6 linked + 93 unlinked, 7 links, documented match rules",
+  fs.existsSync(m4Path) && (() => {
+    const m = JSON.parse(fs.readFileSync(m4Path, "utf8"));
+    const linked = m.rows.filter(r => r.linkage_status === "provisional_keyword_overlap").length;
+    const unlinked = m.rows.filter(r => r.linkage_status === "unlinked").length;
+    const total = m.rows.reduce((n, r) => n + r.links.length, 0);
+    return m.status === "provisional_pending_specialist_review" &&
+      m.rows.length === 99 && linked === m.summary.units_with_provisional_links &&
+      unlinked === m.summary.units_unlinked && linked + unlinked === 99 &&
+      total === m.summary.total_links &&
+      m.rows.every(r => r.links.every(l =>
+        l.match_rule === "D3_min_two_tokens" || l.match_rule === "D7_distinctive_token_df_le_2"));
+  })());
+const planPath = path.join(DATA, "units-64-99-completion-plan.json");
+check("p21b plan: 36/36 units without full lesson, all planned_not_authored with documented FV source",
+  fs.existsSync(planPath) && (() => {
+    const p = JSON.parse(fs.readFileSync(planPath, "utf8"));
+    return p.entries.length === 36 && p.summary.units_without_full_lesson === 36 &&
+      p.entries.every(e => e.has_full_lesson === false && e.status === "planned_not_authored" &&
+        e.historical_source_material && e.historical_source_material.fv_batch);
+  })());
+check("p21b: calculators.json still 12 (5 postponed calculators NOT merged this batch)",
+  JSON.parse(fs.readFileSync(path.join(DATA, "calculators.json"), "utf8")).length === 12);
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

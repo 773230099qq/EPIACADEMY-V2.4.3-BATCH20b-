@@ -1,0 +1,1138 @@
+{
+  "schema": "epiacademy.units-completion-plan/1.0",
+  "batch": "BATCH21b",
+  "generated_by": "tools/gen_units_64_99_plan.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "status": "plan_only_no_content_authored",
+  "summary": {
+    "units_analysed": 36,
+    "units_with_full_lesson": 0,
+    "units_without_full_lesson": 36,
+    "units_with_documented_fv_source": 36
+  },
+  "governance": {
+    "no_learner_ui_additions": true,
+    "no_content_authored_in_this_batch": true,
+    "extraction_requires_academic_review": true,
+    "accreditation_status_unchanged": true
+  },
+  "entries": [
+    {
+      "unit_id": 64,
+      "title": "Association Measures - RR OR RD AF / قياسات الارتباط",
+      "level": "Basic",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Calculate RR OR RD AF / حساب RR OR RD AF"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 65,
+      "title": "Bias - Selection Information / التحيز - اختيار معلومات",
+      "level": "Basic",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Identify bias / تحديد تحيز"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 66,
+      "title": "Confounding - Control Methods / الإرباك - طرق التحكم",
+      "level": "Basic",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Control confounding / تحكم بالإرباك"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 67,
+      "title": "Causal Inference - Bradford Hill / الاستدلال السببي - برادفورد هيل",
+      "level": "Basic",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Apply Bradford Hill / تطبيق برادفورد هيل"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 68,
+      "title": "Interpretation - Statistical vs Clinical / التفسير - إحصائي مقابل سريري",
+      "level": "Basic",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Interpret correctly / تفسير صحيح"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 69,
+      "title": "Study Designs Overview / نظرة عامة على التصاميم",
+      "level": "Basic",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Choose design / اختيار تصميم"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 70,
+      "title": "Cohort Studies / الدراسات الأترابية",
+      "level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Design cohort / تصميم أترابية"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 71,
+      "title": "Case-Control Studies / دراسات حالات شواهد",
+      "level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Design case-control / تصميم حالات شواهد"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 72,
+      "title": "Cross-Sectional Studies / دراسات مقطعية",
+      "level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Design cross-sectional / تصميم مقطعية"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 73,
+      "title": "Incidence Prevalence / الحدوث والانتشار",
+      "level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Calculate incidence prevalence / حساب حدوث انتشار"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 74,
+      "title": "Screening - Sensitivity Specificity / الفرز - حساسية نوعية",
+      "level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Calculate screening / حساب فرز"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 75,
+      "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "level": "Intermediate",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Apply 10 steps / تطبيق 10 خطوات"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-09",
+        "unit_range": "U64-U75",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "FV23 also carries 12 scenario-based formative items for U64-U75 with keys/rationales; their own scope-limits text states they cover only those twelve items and close nothing else. Extraction requires academic review; no merge into platform assessment banks in this batch."
+    },
+    {
+      "unit_id": 76,
+      "title": "Survival Analysis - Kaplan-Meier / تحليل البقاء",
+      "level": "Advanced",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Interpret survival / تفسير بقاء"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 77,
+      "title": "Advanced Bias - Lead Time Length Time / تحيز متقدم",
+      "level": "Advanced",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Identify advanced bias / تحديد تحيز متقدم"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 78,
+      "title": "Interaction & Effect Modification / التفاعل وتعديل التأثير",
+      "level": "Advanced",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Distinguish interaction vs confounding / تمييز تفاعل مقابل إرباك"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 79,
+      "title": "Evidence Pyramid & Hierarchy / هرم الدليل",
+      "level": "Advanced",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Use evidence pyramid / استخدام هرم دليل"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 80,
+      "title": "Meta-Analysis - Forest Plot / تحليل تلوي - مخطط غابة",
+      "level": "Advanced",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Interpret forest plot / تفسير مخطط غابة"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 81,
+      "title": "Critical Appraisal - CASP / التقييم النقدي - CASP",
+      "level": "Advanced",
+      "category": "Epidemiology - 18",
+      "objectives": [
+        "Appraise studies / تقييم دراسات"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 82,
+      "title": "Surveillance - Definition Types / الترصد - التعريف والأنواع",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Define surveillance types / تعريف أنواع الترصد"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 83,
+      "title": "Completeness Timeliness / الاكتمال والالتزام بالوقت",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Calculate completeness timeliness / حساب اكتمال التزام وقت"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 84,
+      "title": "EWARS - Early Warning Alert Response / EWARS - الإنذار المبكر",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Use EWARS / استخدام EWARS"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 85,
+      "title": "IDSR - Integrated Disease Surveillance Response / IDSR - الترصد المتكامل",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Apply IDSR / تطبيق IDSR"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 86,
+      "title": "Case Definitions - Suspected Probable Confirmed / تعاريف الحالات - مشتبه محتمل مؤكد",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Apply case definitions / تطبيق تعاريف حالات"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 87,
+      "title": "Epidemic Curve - Epi Curve / المنحنى الوبائي",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Interpret epi curve / تفسير منحنى وبائي"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-10",
+        "unit_range": "U76-U87",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 88,
+      "title": "Spot Map - Place Analysis / خريطة بقعية - تحليل مكان",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Create spot map / إنشاء خريطة بقعية"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 89,
+      "title": "Person Analysis - Time Place Person / تحليل شخص - زمن مكان شخص",
+      "level": "Basic",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Describe by person / وصف حسب شخص"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 90,
+      "title": "Lab - RDT Culture PCR / المختبر - RDT Culture PCR",
+      "level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Interpret lab / تفسير مختبر"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 91,
+      "title": "Outbreak Detection - Thresholds / كشف فاشية - عتبات",
+      "level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Apply thresholds / تطبيق عتبات"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 92,
+      "title": "Outbreak Investigation - 10 Steps / تحقيق فاشية - 10 خطوات",
+      "level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Apply 10 steps / تطبيق 10 خطوات"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 93,
+      "title": "Control Measures - WASH RRT ORS / إجراءات المكافحة",
+      "level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Apply control / تطبيق مكافحة"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 94,
+      "title": "SitRep & RCCE / تقرير الوضع والتواصل",
+      "level": "Intermediate",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Write SitRep / كتابة SitRep"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 95,
+      "title": "AAR - After Action Review / مراجعة بعد العمل",
+      "level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Conduct AAR / إجراء مراجعة"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 96,
+      "title": "One Health - Human Animal Environment / صحة واحدة - إنسان حيوان بيئة",
+      "level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Apply One Health / تطبيق صحة واحدة"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 97,
+      "title": "Data Quality - Completeness Timeliness Accuracy / جودة البيانات",
+      "level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Assess data quality / تقييم جودة بيانات"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 98,
+      "title": "Digital Surveillance - eDEWS Kobo / الترصد الرقمي",
+      "level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Use digital tools / استخدام أدوات رقمية"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    },
+    {
+      "unit_id": 99,
+      "title": "Sustainability & IHR / الاستدامة واللوائح الصحية الدولية",
+      "level": "Advanced",
+      "category": "Surveillance & Outbreak - 18",
+      "objectives": [
+        "Ensure sustainability / ضمان استدامة"
+      ],
+      "has_full_lesson": false,
+      "historical_source_material": {
+        "fv_batch": "FV-11 FINAL",
+        "unit_range": "U88-U99 + U37",
+        "standard_claim": "FV23 progress log states full deep treatment per unit (English sufficient for independent learning, operational definition, equation/tool, solved example, field case, practice application, exercise + answer, mapped reference). Verified presence in FV23 is documented via excerpt offsets; verbatim extraction per unit is a later, reviewed step.",
+        "evidence_file": "data/historical-evidence-fv23-docx.json",
+        "evidence_excerpts": [
+          "fv23_fv_progress_log",
+          "fv23_u64_75_items_header",
+          "fv23_u64_75_scoring",
+          "fv23_u64_75_scope_limits"
+        ]
+      },
+      "planned_deliverables": [
+        "full bilingual lesson (EN scientific language, precise Arabic support) built from verified source material",
+        "measurable learning objectives with observable verbs, conditions and performance standards",
+        "formative assessment item(s) with keys and rationales",
+        "performance-evidence task linked to the unit objectives (not a generic activity)",
+        "mapped primary references with source checks"
+      ],
+      "status": "planned_not_authored",
+      "note": "No unit-specific formative items documented beyond the FV deep-treatment standard; source extraction is the first planned step."
+    }
+  ]
+}

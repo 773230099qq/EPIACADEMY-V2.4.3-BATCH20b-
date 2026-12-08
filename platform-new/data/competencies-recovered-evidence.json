@@ -1,0 +1,230 @@
+{
+  "schema": "epiacademy.gap-c67-evidence/1.0",
+  "batch": "BATCH21b",
+  "generated_by": "tools/gen_historical_evidence_p21b.js",
+  "deterministic": true,
+  "date_constant": "2026-12-08",
+  "gap_id": "GAP-C67",
+  "status": "open_no_verbatim_source_for_67",
+  "claim_under_audit": {
+    "claim": "A historical register of 67 competencies exists (recorded in P1 gap register 03-gap-register.md).",
+    "audit_result": "Exhaustive search across all surviving sources (see search_log) found no list of 67 competencies in any file. The number 67 itself is untraceable: every occurrence of the token 67 near a competency term is a false positive (the U67 unit-review heading \"competency check - 67\", and the statistic OR 2.67).",
+    "conclusion": "GAP-C67 remains open. No replacement list is created and no count is claimed. Closing the gap requires the owner to supply the original register (or its hosting document)."
+  },
+  "search_log": [
+    {
+      "source": "FV23-MASTER",
+      "sha256": "399750b352f56f8b29c3137daf1723eba591052d092a98a88038fcf2fa9cd0f5",
+      "bytes": 5251240,
+      "token_67_occurrences": 204,
+      "occurrences_near_competency_term": 2
+    },
+    {
+      "source": "CUMULATIVE-BATCH20-2026-12-06",
+      "sha256": "065af15a8742de49919bcebc30a813a39f8cea2e6f5cdf79675e2fdbcdf4f05f",
+      "bytes": 4802418,
+      "token_67_occurrences": 128,
+      "occurrences_near_competency_term": 1
+    },
+    {
+      "source": "fixed-v6",
+      "sha256": "71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183",
+      "bytes": 744918,
+      "token_67_occurrences": 51,
+      "occurrences_near_competency_term": 0
+    },
+    {
+      "source": "recovery-20a",
+      "sha256": "8cd00da65461a9825204f5ddcd4d6e9bf4ce68e4621ae78d1b4cd67b5fae42a1",
+      "bytes": 4802963,
+      "token_67_occurrences": 128,
+      "occurrences_near_competency_term": 1
+    },
+    {
+      "source": "recovery-20b",
+      "sha256": "b74ab54aebc24ecc6bd8c1f0ca2f9279c1a508747d6c9df6f15e93e166644c89",
+      "bytes": 4649232,
+      "token_67_occurrences": 127,
+      "occurrences_near_competency_term": 1
+    },
+    {
+      "source": "recovery-20c",
+      "sha256": "13da6774db7c3da158c0e613915af9d63a9e06336339ed2314682a083ed3f73d",
+      "bytes": 4653437,
+      "token_67_occurrences": 127,
+      "occurrences_near_competency_term": 1
+    }
+  ],
+  "false_positives": [
+    {
+      "source": "FV23-A302-BATCH07-MASTER",
+      "context": "section heading \"Academic review and competency check - 67\" is the U67 unit review, not a count of competencies"
+    },
+    {
+      "source": "CUMULATIVE/recovery BATCH20",
+      "context": "\"OR 2.67 CI 1.09-6.52\" is an odds-ratio statistic adjacent to Arabic competency wording, not a count"
+    }
+  ],
+  "recovered_assets": [
+    {
+      "asset_id": "REC-V5-COMPETENCIES-01-04",
+      "class": "competency_definitions_verbatim",
+      "source": "EPIACADEMY-Platform-Fixed-v6.html",
+      "source_sha256": "71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183",
+      "items": [
+        {
+          "id": "COMP-01",
+          "name": "Case definition and line-list verification",
+          "outcome": "Applies the full case definition, removes duplicates and out-of-definition cases, and logs every correction without overwriting the original.",
+          "task": "OUTB-101 — Clean the line list and build the curve",
+          "domain": "Surveillance and outbreak investigation",
+          "ar": "تعريف الحالة والتحقق من قائمة الحالات."
+        },
+        {
+          "id": "COMP-02",
+          "name": "Measures with stated denominators",
+          "outcome": "Calculates attack rate, risk ratio, risk difference, case-fatality rate, completeness, and timeliness with population, period, source, and missing-data handling stated.",
+          "task": "OUTB-102 / SURV-102 — Calculate AR, RR, RD, CFR, and reporting indicators",
+          "domain": "Data analysis and interpretation",
+          "ar": "القياس بمقامات معلنة ومصدر موثّق."
+        },
+        {
+          "id": "COMP-03",
+          "name": "Interpretation under uncertainty",
+          "outcome": "Separates description from causation, states bias and confounding with likely direction, and separates Known / Likely / Unknown.",
+          "task": "EPI-102 — Appraise denominator sources, bias, and confounding",
+          "domain": "Epidemiologic study design",
+          "ar": "التفسير في ظل عدم اليقين."
+        },
+        {
+          "id": "COMP-04",
+          "name": "Evidence-based decision and communication",
+          "outcome": "Links a decision to evidence and its limits, applies control criteria without declaring control from a decline alone, and documents the decision for review.",
+          "task": "DEC-102 — Build the decision file",
+          "domain": "Communication and decision memo",
+          "ar": "القرار والتواصل المبني على الأدلة."
+        }
+      ],
+      "status": "recovered_verbatim_pending_academic_ratification",
+      "disposition": "Held in this evidence file only. NOT merged into data/competencies.json (PC-1..PC-6 remain the six ratified practical competencies). Merging requires independent academic review."
+    },
+    {
+      "asset_id": "REC-V5-RUBRIC-C1-C6",
+      "class": "scoring_rubric_verbatim",
+      "source": "EPIACADEMY-Platform-Fixed-v6.html",
+      "source_sha256": "71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183",
+      "items": [
+        {
+          "code": "C1",
+          "name": "Case Definition",
+          "weight": 20,
+          "desc": "Applies the full definition: symptoms, period, and the same conditions for resident and visitor."
+        },
+        {
+          "code": "C2",
+          "name": "Data Cleaning & Verification",
+          "weight": 20,
+          "desc": "Removes duplicates and out-of-definition cases; handles missing and contradictory data without guessing."
+        },
+        {
+          "code": "C3",
+          "name": "Interpretation & Reasoning",
+          "weight": 20,
+          "desc": "Separates description from causation; explains uncertainty, bias, and confounding."
+        },
+        {
+          "code": "C4",
+          "name": "Decision & Communication",
+          "weight": 15,
+          "desc": "Links the decision to evidence and distinguishes Known, Likely, and Unknown."
+        },
+        {
+          "code": "C5",
+          "name": "Calculations & Denominators",
+          "weight": 15,
+          "desc": "Correct calculations with documented denominators and precise indicator labels."
+        },
+        {
+          "code": "C6",
+          "name": "Documentation, Provenance & Ethics",
+          "weight": 10,
+          "desc": "Preserves the original, records every change, protects confidentiality. Non-compensatory: a fail in C6 means fail overall."
+        }
+      ],
+      "notes": "Weights sum to 100; criterion C6 (Documentation, Provenance & Ethics) is explicitly non-compensatory in the source. This aligns with the platform critical-error rule but is a separate historical rubric, not the P5/P6 rubric system.",
+      "status": "recovered_verbatim_pending_academic_ratification",
+      "disposition": "Evidence only; no merge, no status change."
+    },
+    {
+      "asset_id": "REC-DOCX-LO-1-10",
+      "class": "program_learning_outcomes_verbatim",
+      "source": "EPIACADEMY_Academic_Architecture_and_Competency_Framework_Draft_01.docx",
+      "source_sha256": "26d6afb44f0b9f41aaa385e3f8f6e955b530ed61863c1644cc991136b4925798",
+      "items": [
+        "LO-1 Detect and describe a public-health signal using a defined population, place, period and source.",
+        "LO-2 Verify an alert and apply a documented case/event definition consistently.",
+        "LO-3 Assess surveillance data quality, including completeness, timeliness, representativeness and provenance.",
+        "LO-4 Construct and validate a line list while preserving source values and recording every transformation.",
+        "LO-5 Select, calculate and label epidemiological measures using a justified numerator, denominator, population and time period.",
+        "LO-6 Interpret patterns and associations while distinguishing description, inference and causal claims; identify uncertainty, bias and confounding.",
+        "LO-7 Recommend a proportionate response linked to evidence, authority, feasibility and explicit decision thresholds.",
+        "LO-8 Monitor operational resources using appropriate supply indicators without confusing them with epidemiological measures.",
+        "LO-9 Communicate findings and limitations in a traceable decision dossier and defend the recommendation.",
+        "LO-10 Reproduce the analysis from source data and an auditable transformation log."
+      ],
+      "status": "recovered_verbatim_design_draft",
+      "disposition": "Per owner directive these are NOT a replacement for GAP-C67 and are not treated as the historical competency register. Retained as program-level learning-outcome source material for curriculum work. The DOCX itself declares: Working design - not academic approval."
+    },
+    {
+      "asset_id": "REC-FV23-U64-U75-FORMATIVE-12",
+      "class": "formative_assessment_source_material",
+      "source": "FV23-A302-BATCH07-MASTER",
+      "source_sha256": "399750b352f56f8b29c3137daf1723eba591052d092a98a88038fcf2fa9cd0f5",
+      "items_count": 12,
+      "pointer": "FV23 sections: U64-U75 Applied Assessment Review (Batch 2) and U64-U75 Competency Alignment & Analytic Scoring (Batch 17); see data/historical-evidence-fv23-docx.json excerpt offsets.",
+      "status": "documented_pointer_not_extracted",
+      "disposition": "Source material for the units-64-99 completion plan; not merged into platform assessment banks."
+    }
+  ],
+  "additional_context": {
+    "docx_status": {
+      "line": 4,
+      "text": "6 December 2026 | Status: Working design — not academic approval"
+    },
+    "docx_governance": {
+      "line": 9,
+      "text": "Governance rule: English is the authoritative academic language; Arabic is concise supporting explanation. No claim of execution, learner testing, pilot validation, accreditation or approval is made in this document."
+    },
+    "docx_v5_rev0313_conflict": {
+      "line": 8,
+      "text": "V5 source defines five different tracks (OUTB, SURV, SYST, EPI, DEC), a seven-criterion rubric scored 0–3 with a stated pass threshold of 15/21 and core/supporting minima, ten critical errors, and ten gates. This is a source-level conflict with Rev-03.13, not a cosmetic variation."
+    },
+    "docx_competency_levels": {
+      "line": 66,
+      "text": "These are performance levels, not course grades. Level 2 is the proposed minimum for core competencies. The descriptors must be contextualized for each criterion and task before operational use."
+    },
+    "docx_critical_error_rule": {
+      "line": 207,
+      "text": "A critical error triggers “Not Yet Competent” for the affected task regardless of the numeric total, followed by documented feedback and reassessment. The exact severity taxonomy and remediation rules require expert review before pilot use."
+    },
+    "fixed_v6_states": {
+      "offset": 574512,
+      "text": "Four states only: Not Assessed, In Progress, Not Yet Competent, Competent. No Evidence, No Competency Claim. Competent is never granted automatically from completing a lesson or a test.\",glossary:\"English terms first, wi"
+    },
+    "fixed_v6_no_evidence_no_competency": {
+      "offset": 574436,
+      "text": "Competency Achievement is proven with evidence, not with lesson completion. Four states only: Not Assessed, In Progress, Not Yet Competent, Competent. No Evidence, No Competency Cl"
+    }
+  },
+  "recovery_requirements": [
+    "Owner supplies the original document that listed the 67 competencies (or an archival copy), OR authorises declaring the register permanently unrecoverable.",
+    "Until then GAP-C67 stays an independent declared gap; no count claims, no substitute framework, no retroactive attribution."
+  ],
+  "governance": {
+    "pc_1_to_pc_6_unchanged": true,
+    "no_invented_competencies": true,
+    "no_retroactive_edit": true,
+    "accreditation_status_unchanged": true,
+    "learner_ui_untouched": true
+  }
+}
