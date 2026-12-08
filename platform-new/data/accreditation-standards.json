@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "phase": "P8",
+    "created": "2026-01-05",
+    "title_en": "EPIACADEMY Scientific & Academic Accreditation and Quality Assurance Standards Framework",
+    "title_ar": "إطار معايير الاعتماد العلمي والأكاديمي وضمان الجودة",
+    "purpose_ar": "معايير قابلة للقياس والتحقق يعمل بها محرك الاعتماد الداخلي بدل انتظار المصادقات اليدوية الروتينية. الاعتماد الداخلي الآلي ليس اعتماداً حكومياً أو دولياً، ولا يُمنح لمجرد اجتياز اختبارات برمجية — كل معيار إلزامي يربط بنوع دليل كافٍ، وأي حالة استثنائية تُحال لمراجعة مستقلة.",
+    "classification_legend": "[M] أدبيات قياس / [P] توصية مهنية / [D] قرار تصميمي. كل معيار: نوعه، دليله المطلوب، طريقة تحقق (automated/manual/independent_review)، وإلزاميته.",
+    "decision_rule_ar": "قرار آلي: كل الإلزامية متحققة + درجة الجودة ≥ عتبة المجال + لا أعلام استثناء → Internally Accredited. أي علم استثناء (مصادقة مالك معلقة، حاجة تجربة ميدانية، فجوة حرجة مفتوحة تمس المكون، مصادر متعارضة) → Conditional أو Under Review مع إحالة. فشل إلزامي بلا مسار إصلاح → Rejected. اعتماد سابق فشل في إعادة تقييم → Suspended.",
+    "accreditation_ceiling_concept_ar": "لكل مجال سقف اعتماد: المكونات التي تتطلب أدلة ميدانية بشرية (أدوات التقييم مثلاً) لا تتجاوز Validated مهما اجتازت الفحوص التقنية، حتى تنفذ التجربة الميدانية — هذا يمنح معنى حقيقياً لعبارة 'الاختبار البرمجي ليس اعتماداً'.",
+    "status_lifecycle": ["Draft", "Under Review", "Validated", "Internally Accredited", "Conditional", "Rejected", "Suspended"],
+    "status_meanings_ar": {
+      "Draft": "مؤلَّف ولم يُقيَّم بعد",
+      "Under Review": "قيد التقييم أو محال لمراجعة مستقلة",
+      "Validated": "المعايير العلمية/التصميمية متحققة — الأدلة الميدانية أو التشغيلية غير متوفرة بعد",
+      "Internally Accredited": "كل الإلزامية متحققة + الجودة ≥ العتبة + لا استثناءات — قرار آلي داخلي موثق",
+      "Conditional": "الإلزامية متحققة مع شروط موثقة (مصادقة معلقة، دمج منتظر، تجربة مطلوبة)",
+      "Rejected": "فشل إلزامي بلا مسار إصلاح معلن",
+      "Suspended": "اعتماد سابق سقط في إعادة تقييم أو تقادم أدلة"
+    },
+    "status": "authored_p8_pending_owner_acknowledgement"
+  },
+  "quality_thresholds": { "default": 0.75, "D5_assessment_instruments": 0.8, "note_ar": "العتبات قرارات تصميمية [D] معلنة وقابلة للمعايرة لاحقاً بعد أول دورة اعتماد كاملة — ليست معايير دولية ملزمة." },
+  "domains": [
+    {
+      "id": "D1",
+      "name_ar": "اعتماد المحتوى العلمي",
+      "accreditation_ceiling": "Internally Accredited",
+      "criteria": [
+        { "id": "D1-M1", "mandatory": true, "text_ar": "كل وحدة تحمل أهداف تعلم ومحتوى فعلياً (لا قوالب فارغة)", "evidence": "units.json: objectives non-empty + content length", "verification": "automated" },
+        { "id": "D1-M2", "mandatory": true, "text_ar": "كل معادلة إحصائية معروضة مُتحقق منها بأمثلة مشتقة يدوياً لا بتطابق ذاتي", "evidence": "tests مع قيم حرفية يدوية (test_stats_p7d, test_engines_p7c, calc_equivalence)", "verification": "automated" },
+        { "id": "D1-M3", "mandatory": true, "text_ar": "لا ادعاء مرجعي لمنظمة دولية دون مصدر أصلي متحقق منه", "evidence": "سجلات التحقق المرجعي (P7 مرحلة 1، P7b)", "verification": "manual" },
+        { "id": "D1-Q1", "mandatory": false, "text_ar": "حداثة المراجع وتوثيق قيود كل طريقة إحصائية", "evidence": "LIMITATIONS dictionaries + مراجع مؤرخة", "verification": "automated" },
+        { "id": "D1-Q2", "mandatory": false, "text_ar": "أمثلة محسوبة بتفسير علمي وليس نتيجة رقمية فقط", "evidence": "interpretation_ar في كل worked_example", "verification": "automated" }
+      ]
+    },
+    {
+      "id": "D2",
+      "name_ar": "اعتماد المناهج والخريطة الأكاديمية",
+      "accreditation_ceiling": "Internally Accredited",
+      "criteria": [
+        { "id": "D2-M1", "mandatory": true, "text_ar": "هيكل المستويات الخمسة موثق ومنفصل عن مسارات الدخول والتخصص", "evidence": "مستندات الخريطة الأكاديمية P1-P2", "verification": "automated" },
+        { "id": "D2-M2", "mandatory": true, "text_ar": "كل الوحدات مربوطة بمستوى ومصنفة provisional أو معتمدة", "evidence": "units.provisional_level + curriculum matrix 99 صفاً", "verification": "automated" },
+        { "id": "D2-M3", "mandatory": true, "text_ar": "مصفوفة الربط قابلة لإعادة التوليد ببرنامج موثق (قابلية إعادة الإنتاج)", "evidence": "tests/gen_curriculum_matrix_p7b.js", "verification": "automated" },
+        { "id": "D2-M4", "mandatory": true, "text_ar": "لا رابط وحدة-كفاءة دون الأدلة الثلاثية (هدف+محتوى+دليل)", "evidence": "unit-links-decisions-p7b + p7d-pc7-review", "verification": "manual" },
+        { "id": "D2-Q1", "mandatory": false, "text_ar": "توازن توزيع الكفاءات عبر المصفوفة وعدد الوحدات غير المرتبطة", "evidence": "matrix_counts (9 بلا ربط معلنة)", "verification": "automated" }
+      ]
+    },
+    {
+      "id": "D3",
+      "name_ar": "اعتماد المقررات والوحدات",
+      "accreditation_ceiling": "Internally Accredited",
+      "criteria": [
+        { "id": "D3-M1", "mandatory": true, "text_ar": "المحافظة على النواة: 99 وحدة و1000 مصطلح بلا فقدان", "evidence": "verify.js counts", "verification": "automated" },
+        { "id": "D3-M2", "mandatory": true, "text_ar": "كل وحدة بأهداف قابلة للقياس (أفعال Bloom مكتشفة)", "evidence": "linkage_review.axis1", "verification": "automated" },
+        { "id": "D3-M3", "mandatory": true, "text_ar": "كل وحدة بدليل أداء مرسّاً بهدفها نفسها (99/99 بعد P6)", "evidence": "unit-evidence entries + traceability", "verification": "manual" },
+        { "id": "D3-Q1", "mandatory": false, "text_ar": "عمق المحتوى: مختبرات وحالات ميدانية ومراجع لكل وحدة", "evidence": "labs.json + lessons", "verification": "manual" }
+      ]
+    },
+    {
+      "id": "D4",
+      "name_ar": "اعتماد الكفاءات المهنية",
+      "accreditation_ceiling": "Internally Accredited",
+      "criteria": [
+        { "id": "D4-M1", "mandatory": true, "text_ar": "لكل كفاءة مخرجات أداء وروبريك ودليل أداء معرف", "evidence": "assessment-framework + rubrics", "verification": "automated" },
+        { "id": "D4-M2", "mandatory": true, "text_ar": "مبرر استقلالية موثق لكل كفاءة (نتيجة/نشاط/دليل مختلفة) + قواعد حدود قابلة للاختبار", "evidence": "pc7-validation-p7c لـPC-7؛ إطار P4 للست", "verification": "manual" },
+        { "id": "D4-M3", "mandatory": true, "text_ar": "ربط بالممارسة الفعلية عبر EPAs من أنشطة حقيقية ببنية AMEE-140 كاملة", "evidence": "epa-definitions.json (7) + epa-08-p7c.json", "verification": "manual" },
+        { "id": "D4-E1", "mandatory": true, "exception": true, "text_ar": "استثناء: كفاءة مقترحة غير مصادق عليها من المالك (PC-7) تُحال لمراجعة مستقلة ولا تُعتمد آلياً مهما اكتملت مبرراتها", "evidence": "owner_decision في p7d-pc7-review.json", "verification": "independent_review" },
+        { "id": "D4-Q1", "mandatory": false, "text_ar": "مراجعة تغطية/تداخل عبر كل الوحدات بلا احتساب مزدوج", "evidence": "coverage_review + anti_double_counting", "verification": "manual" }
+      ]
+    },
+    {
+      "id": "D5",
+      "name_ar": "اعتماد أدوات التقييم",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "صدق وثبات أدوات التقييم يتطلبان أدلة ميدانية (معايرة مقيمين، تجريب مع متعلمين) — غير متوفرة في البيئة الحالية. لذلك سقف المجال Validated: صلاحية تصميمية مثبتة دون صلاحية تشغيلية. لا استثناء.",
+      "criteria": [
+        { "id": "D5-M1", "mandatory": true, "text_ar": "مفاتيح إجابة محسوبة ومدققة برمجياً بأخطاء حرجة غير قابلة للتعويض", "evidence": "assessment-answer-keys + critical_errors في كل مهمة", "verification": "automated" },
+        { "id": "D5-M2", "mandatory": true, "text_ar": "روبريك بمراسيات سلوكية مستوياتها قابلة للملاحظة (BARS D1-D7)", "evidence": "rubrics-behavioral-p7b + rubric-legacy محفوظ", "verification": "manual" },
+        { "id": "D5-M3", "mandatory": true, "text_ar": "إعداد المعايير حسب نوع أداة البيانات (لا κ للمفاتيح الحتمية، ICC بحد الثقة الأدنى)", "evidence": "p7b decision 5 + agreement-engine LIMITATIONS", "verification": "automated" },
+        { "id": "D5-E1", "mandatory": true, "exception": true, "text_ar": "استثناء: أي أداة تقييم بلا جلسة معايرة ميدانية منفذة لا تتجاوز Validated — مهما بلغ نجاح فحوصها", "evidence": "calibration protocol status = protocol_only_not_executed", "verification": "independent_review" },
+        { "id": "D5-Q1", "mandatory": false, "text_ar": "تغطية blueprint للمهام عبر الكفاءات والمستويات دون تكرار", "evidence": "traceability + level-assessment-plan", "verification": "automated" }
+      ]
+    },
+    {
+      "id": "D6",
+      "name_ar": "اعتماد جودة التدريب",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "التوازن الفعلي بين المعرفة والتطبيق يتطلب بيانات تشغيل من مقررات منفذة مع متعلمين — التصميم متحقق، التشغيل غير منفذ.",
+      "criteria": [
+        { "id": "D6-M1", "mandatory": true, "text_ar": "فصل واضح بين مهام التدريب الموجه (T1) والأداء المستقل (T2) وإعدادات S1/S2/S3", "evidence": "assessment-tasks + portfolio settings", "verification": "automated" },
+        { "id": "D6-M2", "mandatory": true, "text_ar": "مختبرات عملية منتجة لمهارات قابلة للتقييم (لا نشاط شكلي)، المحظور منها معلن", "evidence": "labs-review (10 معتمدة، المحظور معلن)", "verification": "manual" },
+        { "id": "D6-Q1", "mandatory": false, "text_ar": "نسبة الوحدات التطبيقية مقابل المعرفية موثقة ومعلنة", "evidence": "no-domain-units-review (15 تطبيقية/10 معرفية)", "verification": "automated" }
+      ]
+    },
+    {
+      "id": "D7",
+      "name_ar": "ضمان الجودة والتحسين المستمر",
+      "accreditation_ceiling": "Internally Accredited",
+      "criteria": [
+        { "id": "D7-M1", "mandatory": true, "text_ar": "سجل فجوات حي: كل فجوة معلنة بمالك ومسار إغلاق (GAP-C67، I-205، فجوة تقييم أنظمة الترصد...)", "evidence": "docs/gap-c67-closure-requirements + i205-conflict + تقارير المراحل", "verification": "manual" },
+        { "id": "D7-M2", "mandatory": true, "text_ar": "سلامة ملفات مُتحقق منها ببصمات SHA-256 كاملة و0 اختلافات عند كل تسليم", "evidence": "SHA256SUMS + verify", "verification": "automated" },
+        { "id": "D7-M3", "mandatory": true, "text_ar": "سجل قرارات append-only ببصمات وإصدارات ونسخ استرداد قبل كل مجموعة تعديلات", "evidence": "recovery/*.tar.gz + approval-status.md", "verification": "automated" },
+        { "id": "D7-M4", "mandatory": true, "text_ar": "دورة إعادة تقييم معلنة: إعادة اعتماد كل مكون عند أي تعديل مؤثر أو كل 6 أشهر أيهما أقرب", "evidence": "هذا الإطار (قرار تصميمي)", "verification": "automated" },
+        { "id": "D7-Q1", "mandatory": false, "text_ar": "تقادم الفجوات المفتوحة متابَع بعمرها الزمني في لوحة الجودة", "evidence": "accreditation dashboard aging", "verification": "automated" }
+      ]
+    }
+  ],
+  "exception_flags_registry": [
+    "owner_ratification_pending",
+    "independent_review_required",
+    "field_testing_required",
+    "open_critical_gap_touching_component",
+    "conflicting_sources",
+    "evidence_stale"
+  ],
+  "change_log": [
+    { "date": "2026-01-05", "change_ar": "إنشاء الإطار: 7 مجالات، 26 معياراً (19 إلزامياً منها 2 استثناء، 7 جودة)، سقوف اعتماد لكل مجال، عتبات جودة مصنفة [D]، دورة حياة الحالات السبع.", "classification": "D" }
+  ]
+}

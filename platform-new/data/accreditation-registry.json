@@ -1,0 +1,709 @@
+{
+  "meta": {
+    "phase": "P8",
+    "created": "2026-01-05",
+    "engine_version": "p8-engine-1.0",
+    "standards_version": "p8-standards-1.0",
+    "scope_ar": "السجل الداخلي للاعتماد العلمي والأكاديمي — append-only. الاعتماد الداخلي ليس اعتماداً حكومياً أو دولياً.",
+    "verify_evidence_at_run": {
+      "pass": 112,
+      "fail": 0
+    },
+    "status_counts": {
+      "Internally Accredited": 5,
+      "Conditional": 2,
+      "Validated": 3,
+      "Under Review": 1
+    }
+  },
+  "entries": [
+    {
+      "entry_id": "core-content-99x1000#2026-01-05#76647",
+      "component_id": "core-content-99x1000",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D1",
+        "D3"
+      ],
+      "decision": {
+        "status": "Internally Accredited",
+        "auto": true,
+        "reasons": [
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق",
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D1-M1": {
+          "id": "D1-M1",
+          "met": true,
+          "reason_ar": "99 وحدة بأهداف ومحتوى (فحص verify مستمر)",
+          "evidence_ref": "tests/verify.js"
+        },
+        "D1-M2": {
+          "id": "D1-M2",
+          "met": true,
+          "reason_ar": "معادلات الحاسبات مغطاة: تكافؤ 15/15 مقابل المحرك التراثي + قيم يدوية في اختبارات P7d",
+          "evidence_ref": "tests/calc_equivalence.js"
+        },
+        "D1-M3": {
+          "id": "D1-M3",
+          "met": true,
+          "reason_ar": "لا نسبة لمنظمة دولية دون مصدر متحقق (سجلات P7/P7b)",
+          "evidence_ref": "docs/assessment-system-design.md"
+        },
+        "D1-Q1": {
+          "id": "D1-Q1",
+          "met": true,
+          "reason_ar": "قوائم LIMITATIONS عربية لكل طريقة إحصائية",
+          "evidence_ref": "lib/stats-ci.js"
+        },
+        "D1-Q2": {
+          "id": "D1-Q2",
+          "met": true,
+          "reason_ar": "كل worked_example بتفسير interpretation_ar",
+          "evidence_ref": "data/calculators-p7d-ci-upgrades.json"
+        },
+        "D3-M1": {
+          "id": "D3-M1",
+          "met": true,
+          "reason_ar": "verify live: 112 PASS / 0 FAIL",
+          "evidence_ref": "tests/verify.js"
+        },
+        "D3-M2": {
+          "id": "D3-M2",
+          "met": true,
+          "reason_ar": "Bloom verbs مكتشفة 99/99 (P4)",
+          "evidence_ref": "data/linkage_review.json"
+        },
+        "D3-M3": {
+          "id": "D3-M3",
+          "met": true,
+          "reason_ar": "أدلة الوحدات 99/99 بعد P6 (77 مرساة + 22 مؤلفة)",
+          "evidence_ref": "data/unit-evidence.json"
+        },
+        "D3-Q1": {
+          "id": "D3-Q1",
+          "met": true,
+          "reason_ar": "13 مختبراً + دروس + مراجع؛ المحظور معلن",
+          "evidence_ref": "data/labs-review.json"
+        }
+      },
+      "evidence_digests": {
+        "data/units.json": "1861a6a5bd49",
+        "data/dictionary.json": "e18d794754d3",
+        "data/unit-evidence.json": "8ffa885cd75f"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "curriculum-matrix-p7b#2026-01-05#58522",
+      "component_id": "curriculum-matrix-p7b",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D2"
+      ],
+      "decision": {
+        "status": "Conditional",
+        "auto": true,
+        "reasons": [
+          "الإلزامية متحققة لكن الجودة 0.00 دون العتبة 0.75"
+        ],
+        "conditions": [
+          "رفع درجة الجودة من 0.00 إلى العتبة 0.75"
+        ],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D2-M1": {
+          "id": "D2-M1",
+          "met": true,
+          "reason_ar": "المستويات الخمسة موثقة ومنفصلة عن المسارات (قرار مالك معتمد)",
+          "evidence_ref": "docs + قرار المالك 2025-12"
+        },
+        "D2-M2": {
+          "id": "D2-M2",
+          "met": true,
+          "reason_ar": "99/99 مربوطة بمستوى provisional",
+          "evidence_ref": "data/curriculum-matrix-p7b.json"
+        },
+        "D2-M3": {
+          "id": "D2-M3",
+          "met": true,
+          "reason_ar": "مولّد موثق قابل لإعادة التشغيل",
+          "evidence_ref": "tests/gen_curriculum_matrix_p7b.js"
+        },
+        "D2-M4": {
+          "id": "D2-M4",
+          "met": true,
+          "reason_ar": "روابط P7b بقاعدة الأدلة الثلاثية؛ غير المعتمد provisional",
+          "evidence_ref": "data/unit-links-decisions-p7b.json"
+        },
+        "D2-Q1": {
+          "id": "D2-Q1",
+          "met": false,
+          "reason_ar": "9 وحدات بلا ربط معلنة + توسعة PC-7 معلقة بالمصادقة",
+          "evidence_ref": "data/curriculum-matrix-p7b.json"
+        }
+      },
+      "evidence_digests": {
+        "data/curriculum-matrix-p7b.json": "20c64fc9cccd",
+        "tests/gen_curriculum_matrix_p7b.js": "ca53f1d778aa"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "stats-layer-ci#2026-01-05#74982",
+      "component_id": "stats-layer-ci",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D1"
+      ],
+      "decision": {
+        "status": "Internally Accredited",
+        "auto": true,
+        "reasons": [
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D1-M1": {
+          "id": "D1-M1",
+          "met": true,
+          "reason_ar": "طبقة دوال نقية موثقة",
+          "evidence_ref": "lib/stats-ci.js"
+        },
+        "D1-M2": {
+          "id": "D1-M2",
+          "met": true,
+          "reason_ar": "14/14 تحقق بقيم يدوية مشتقة (لا تطابق ذاتي)",
+          "evidence_ref": "tests/test_stats_p7d.js"
+        },
+        "D1-M3": {
+          "id": "D1-M3",
+          "met": true,
+          "reason_ar": "مراجع Katz/Woolf/Haldane/Wilson موثقة بلا نسب لمُلزِم دولي",
+          "evidence_ref": "data/calculators-p7d-ci-upgrades.json"
+        },
+        "D1-Q1": {
+          "id": "D1-Q1",
+          "met": true,
+          "reason_ar": "LIMITATIONS ×5 قيود معلنة",
+          "evidence_ref": "lib/stats-ci.js"
+        },
+        "D1-Q2": {
+          "id": "D1-Q2",
+          "met": true,
+          "reason_ar": "اشتقاقات + تفسيرات لكل مثال",
+          "evidence_ref": "data/calculators-p7d-ci-upgrades.json"
+        }
+      },
+      "evidence_digests": {
+        "lib/stats-ci.js": "b7b08f53c26e",
+        "tests/test_stats_p7d.js": "3e5b51de577e",
+        "data/calculators-p7d-ci-upgrades.json": "3b5bfed23d59"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "assessment-engines#2026-01-05#74982",
+      "component_id": "assessment-engines",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D1"
+      ],
+      "decision": {
+        "status": "Internally Accredited",
+        "auto": true,
+        "reasons": [
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D1-M1": {
+          "id": "D1-M1",
+          "met": true,
+          "reason_ar": "دوال نقية بلا اعتماديات",
+          "evidence_ref": "lib/*.js"
+        },
+        "D1-M2": {
+          "id": "D1-M2",
+          "met": true,
+          "reason_ar": "31 اختباراً (17+14) بقيم يدوية مشتقة وسيناريوهات متنوعة",
+          "evidence_ref": "tests/test_engines_p7c.js + p7d"
+        },
+        "D1-M3": {
+          "id": "D1-M3",
+          "met": true,
+          "reason_ar": "Cohen/Shrout-Fleiss/Koo&Li موثقة",
+          "evidence_ref": "commit P7c/P7d"
+        },
+        "D1-Q1": {
+          "id": "D1-Q1",
+          "met": true,
+          "reason_ar": "قيود مفارقة الانتشار وحد CI الأدنى معلنة",
+          "evidence_ref": "lib/agreement-engine.js LIMITATIONS"
+        },
+        "D1-Q2": {
+          "id": "D1-Q2",
+          "met": true,
+          "reason_ar": "مخرجات دعم قرار بلا قرارات",
+          "evidence_ref": "lib/portfolio-engine.js"
+        }
+      },
+      "evidence_digests": {
+        "lib/agreement-engine.js": "76ad50a6457a",
+        "lib/portfolio-engine.js": "db9513b4bc53",
+        "tests/test_engines_p7c.js": "2d356e521701",
+        "tests/test_engines_p7d.js": "71c4a1ab0b11"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "assessment-tasks-t1t2#2026-01-05#33629",
+      "component_id": "assessment-tasks-t1t2",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D5"
+      ],
+      "decision": {
+        "status": "Validated",
+        "auto": true,
+        "reasons": [
+          "المعايير التصميمية متحققة — الأدلة الميدانية مطلوبة قبل تجاوز Validated (سقف المجال)"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D5-M1": {
+          "id": "D5-M1",
+          "met": true,
+          "reason_ar": "مفاتيح مدققة برمجياً + أخطاء حرجة غير تعويضية",
+          "evidence_ref": "data/assessment-answer-keys.json"
+        },
+        "D5-M2": {
+          "id": "D5-M2",
+          "met": true,
+          "reason_ar": "BARS D1-D7 بمراسيات سلوكية",
+          "evidence_ref": "data/rubrics-behavioral-p7b.json"
+        },
+        "D5-M3": {
+          "id": "D5-M3",
+          "met": true,
+          "reason_ar": "إعداد معايير حسب نوع الأداة",
+          "evidence_ref": "docs/p7b-decisions.md"
+        },
+        "D5-E1": {
+          "id": "D5-E1",
+          "met": false,
+          "reason_ar": "لا جلسة معايرة ميدانية منفذة",
+          "evidence_ref": "data/field-calibration-protocol-p7d.json"
+        },
+        "D5-Q1": {
+          "id": "D5-Q1",
+          "met": true,
+          "reason_ar": "مصفوفة تتبع تغطي الكفاءات والمستويات",
+          "evidence_ref": "data/traceability.json"
+        }
+      },
+      "evidence_digests": {
+        "data/assessment-tasks.json": "f371ee8c9dae",
+        "data/assessment-answer-keys.json": "4e7ee7dae249",
+        "data/pc7-tasks-p7c.json": "9b2e8bb0cbec"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "calibration-kit#2026-01-05#33629",
+      "component_id": "calibration-kit",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D5"
+      ],
+      "decision": {
+        "status": "Validated",
+        "auto": true,
+        "reasons": [
+          "المعايير التصميمية متحققة — الأدلة الميدانية مطلوبة قبل تجاوز Validated (سقف المجال)"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D5-M1": {
+          "id": "D5-M1",
+          "met": true,
+          "reason_ar": "درجات مستهدفة بمبررات مرساة وفخّان حرجان",
+          "evidence_ref": "data/calibration-kit-p7c.json"
+        },
+        "D5-M2": {
+          "id": "D5-M2",
+          "met": true,
+          "reason_ar": "مرساة سلوكية لكل حالة",
+          "evidence_ref": "data/calibration-kit-p7c.json"
+        },
+        "D5-M3": {
+          "id": "D5-M3",
+          "met": true,
+          "reason_ar": "عتبة κ موزون معلنة كاصطلاح تفسيري",
+          "evidence_ref": "data/field-calibration-protocol-p7d.json"
+        },
+        "D5-E1": {
+          "id": "D5-E1",
+          "met": false,
+          "reason_ar": "protocol_only_not_executed",
+          "evidence_ref": "data/field-calibration-protocol-p7d.json"
+        },
+        "D5-Q1": {
+          "id": "D5-Q1",
+          "met": false,
+          "reason_ar": "التغطية الفعلية تعرف بعد أول جلسة",
+          "evidence_ref": "-"
+        }
+      },
+      "evidence_digests": {
+        "data/calibration-kit-p7c.json": "37d7850cd10e",
+        "data/field-calibration-protocol-p7d.json": "9e11e08c4e63"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "competency-framework-v1#2026-01-05#74982",
+      "component_id": "competency-framework-v1",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D4"
+      ],
+      "decision": {
+        "status": "Internally Accredited",
+        "auto": true,
+        "reasons": [
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D4-M1": {
+          "id": "D4-M1",
+          "met": true,
+          "reason_ar": "لكل PC مخرجات وروبريك ودليل معرف",
+          "evidence_ref": "data/assessment-framework.json"
+        },
+        "D4-M2": {
+          "id": "D4-M2",
+          "met": true,
+          "reason_ar": "استقلالية موثقة وقواعد حدود قابلة للاختبار (صمدت إعادة فحص P7d)",
+          "evidence_ref": "data/pc7-validation-p7c.json"
+        },
+        "D4-M3": {
+          "id": "D4-M3",
+          "met": true,
+          "reason_ar": "7 EPAs من أنشطة حقيقية ببنية AMEE-140 كاملة",
+          "evidence_ref": "data/epa-definitions.json"
+        },
+        "D4-E1": {
+          "id": "D4-E1",
+          "met": true,
+          "reason_ar": "لا كفاءة مقترحة ضمن هذا المكون — PC-7 مكون منفصل",
+          "evidence_ref": "data/p7d-pc7-review.json"
+        },
+        "D4-Q1": {
+          "id": "D4-Q1",
+          "met": true,
+          "reason_ar": "مراجعة تغطية بلا احتساب مزدوج (D6/D7 منفصلان)",
+          "evidence_ref": "data/pc7-validation-p7c.json"
+        }
+      },
+      "evidence_digests": {
+        "data/assessment-framework.json": "418686b023b1",
+        "data/epa-definitions.json": "42bcdc246f05",
+        "data/rubrics-behavioral-p7b.json": "af1793939c46"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "pc7-proposal#2026-01-05#74177",
+      "component_id": "pc7-proposal",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D4"
+      ],
+      "decision": {
+        "status": "Under Review",
+        "auto": false,
+        "reasons": [
+          "حالة استثنائية تتطلب حكماً علمياً متخصصاً — إحالة لمراجعة مستقلة",
+          "معايير استثناء مفعَّلة: D4-E1"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": true
+      },
+      "criteria_results": {
+        "D4-M1": {
+          "id": "D4-M1",
+          "met": true,
+          "reason_ar": "مخرجات وروبريك D7 وأدلة معرفة",
+          "evidence_ref": "data/rubrics-behavioral-p7b.json"
+        },
+        "D4-M2": {
+          "id": "D4-M2",
+          "met": true,
+          "reason_ar": "استقلالية بثلاثة أسس + 4 قواعد حدود صمدت",
+          "evidence_ref": "data/pc7-validation-p7c.json"
+        },
+        "D4-M3": {
+          "id": "D4-M3",
+          "met": true,
+          "reason_ar": "EPA-08 AMEE-140 كامل بملف منفصل",
+          "evidence_ref": "data/epa-08-p7c.json"
+        },
+        "D4-E1": {
+          "id": "D4-E1",
+          "met": false,
+          "reason_ar": "قرار المالك: لا مصادقة نهائية — تنتظر مراجعة أكاديمية مستقلة",
+          "evidence_ref": "data/p7d-pc7-review.json"
+        },
+        "D4-Q1": {
+          "id": "D4-Q1",
+          "met": true,
+          "reason_ar": "مراجعة تغطية 99 وحدة بلا إعادة تعيين",
+          "evidence_ref": "data/pc7-validation-p7c.json"
+        }
+      },
+      "evidence_digests": {
+        "data/pc7-validation-p7c.json": "665057e4f550",
+        "data/p7d-pc7-review.json": "3e48c7c74d23"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "epa-08-file#2026-01-05#97810",
+      "component_id": "epa-08-file",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D4"
+      ],
+      "decision": {
+        "status": "Conditional",
+        "auto": true,
+        "reasons": [
+          "الإلزامية والجودة متحققتان مع شرط مصادقة موثق"
+        ],
+        "conditions": [
+          "مصادقة المالك معلقة — يُعتمد آلياً بعد تسجيلها"
+        ],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D4-M1": {
+          "id": "D4-M1",
+          "met": true,
+          "reason_ar": "AMEE-140 كامل مع 5 أخطاء حرجة وتوقعات L1-L5",
+          "evidence_ref": "data/epa-08-p7c.json"
+        },
+        "D4-M2": {
+          "id": "D4-M2",
+          "met": true,
+          "reason_ar": "مرتبط بكفاءة لها مبرر استقلالية موثق",
+          "evidence_ref": "data/pc7-validation-p7c.json"
+        },
+        "D4-M3": {
+          "id": "D4-M3",
+          "met": true,
+          "reason_ar": "نشاط حقيقي: تخطيط وإدارة وتقييم برنامج",
+          "evidence_ref": "data/epa-08-p7c.json"
+        },
+        "D4-E1": {
+          "id": "D4-E1",
+          "met": false,
+          "reason_ar": "الدمج في epa-definitions.json معلق بمصادقة PC-7",
+          "evidence_ref": "docs/merge-plan-p7d.md"
+        },
+        "D4-Q1": {
+          "id": "D4-Q1",
+          "met": true,
+          "reason_ar": "PC-6 ثانوي بمبرر مكتوب وفصل D6/D7",
+          "evidence_ref": "data/epa-08-p7c.json"
+        }
+      },
+      "evidence_digests": {
+        "data/epa-08-p7c.json": "e0254008d204"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "training-quality-design#2026-01-05#4480",
+      "component_id": "training-quality-design",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D6"
+      ],
+      "decision": {
+        "status": "Validated",
+        "auto": true,
+        "reasons": [
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق",
+          "سقف المجال Validated: التوازن الفعلي بين المعرفة والتطبيق يتطلب بيانات تشغيل من مقررات منفذة مع متعلمين — التصميم متحقق، التشغيل غير منفذ."
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D6-M1": {
+          "id": "D6-M1",
+          "met": true,
+          "reason_ar": "فصل T1/T2 وإعدادات S1/S2/S3 مطبق في المحرك والمهام",
+          "evidence_ref": "lib/portfolio-engine.js"
+        },
+        "D6-M2": {
+          "id": "D6-M2",
+          "met": true,
+          "reason_ar": "10 مختبرات معتمدة منتجة لمخرجات؛ المحظور معلن بلا اعتماد",
+          "evidence_ref": "data/labs-review.json"
+        },
+        "D6-Q1": {
+          "id": "D6-Q1",
+          "met": true,
+          "reason_ar": "تصنيف 26 وحدة: 15 تطبيقية / 10 معرفية / 1 مؤجل موثق",
+          "evidence_ref": "data/no-domain-units-review.json"
+        }
+      },
+      "evidence_digests": {
+        "data/labs.json": "3905ea069a5f",
+        "data/labs-review.json": "bffbc6100bcc",
+        "data/assessment-tasks.json": "f371ee8c9dae"
+      },
+      "append_only": true
+    },
+    {
+      "entry_id": "quality-assurance-system#2026-01-05#74982",
+      "component_id": "quality-assurance-system",
+      "timestamp": "2026-01-05",
+      "engine_version": "p8-engine-1.0",
+      "standards_version": "p8-standards-1.0",
+      "prev_status": null,
+      "transition_valid": true,
+      "transition_note_ar": "أول تقييم",
+      "suspended_from_prior": false,
+      "domains_evaluated": [
+        "D7"
+      ],
+      "decision": {
+        "status": "Internally Accredited",
+        "auto": true,
+        "reasons": [
+          "كل الإلزامية متحققة + الجودة 1.00 ≥ العتبة 0.75 — قرار آلي داخلي موثق"
+        ],
+        "conditions": [],
+        "escalate_to_independent_review": false
+      },
+      "criteria_results": {
+        "D7-M1": {
+          "id": "D7-M1",
+          "met": true,
+          "reason_ar": "GAP-C67 وI-205 وGAP-L4 وفجوة تقييم أنظمة الترصد — كلها معلنة بمسار إغلاق",
+          "evidence_ref": "docs/gap-c67-closure-requirements.md"
+        },
+        "D7-M2": {
+          "id": "D7-M2",
+          "met": true,
+          "reason_ar": "SHA-256 كامل و0 اختلافات؛ verify live 112/112",
+          "evidence_ref": "SHA256SUMS.txt"
+        },
+        "D7-M3": {
+          "id": "D7-M3",
+          "met": true,
+          "reason_ar": "نسخ استرداد لكل مرحلة + سجل قرارات append-only",
+          "evidence_ref": "recovery/"
+        },
+        "D7-M4": {
+          "id": "D7-M4",
+          "met": true,
+          "reason_ar": "دورة إعادة تقييم معرفة في الإطار: عند أي تعديل مؤثر أو 6 أشهر",
+          "evidence_ref": "data/accreditation-standards.json"
+        },
+        "D7-Q1": {
+          "id": "D7-Q1",
+          "met": true,
+          "reason_ar": "أعمار الفجوات معروضة في لوحة الجودة",
+          "evidence_ref": "docs/accreditation-dashboard-p8.md"
+        }
+      },
+      "evidence_digests": {
+        "docs/gap-c67-closure-requirements.md": "f39f2e33f646",
+        "docs/i205-conflict-brief.md": "7b252c3e5192",
+        "SHA256SUMS.txt": "6d44f17915c5",
+        "docs/approval-status.md": "a107ee2f7a66"
+      },
+      "append_only": true
+    }
+  ]
+}

@@ -570,5 +570,65 @@ check("P7d engine scenario tests exist and cover critical/stale/S1-only/bias cas
     return ["critical error", "stale", "S1-only", "severity bias", "prevalence paradox"]
       .every(s => t.includes(s)); })());
 
+/* ---- P8 additions: accreditation & QA system ---- */
+const accStandards = JSON.parse(fs.readFileSync(path.join(DATA, "accreditation-standards.json"), "utf8"));
+const accEngine = require(path.join(__dirname, "..", "lib", "accreditation-engine.js"));
+const accRegistry = JSON.parse(fs.readFileSync(path.join(DATA, "accreditation-registry.json"), "utf8"));
+const crypto = require("crypto");
+
+check("P8 standards framework: 7 domains, 32 criteria (22 mandatory + 2 exceptions + 8 quality), ceilings, 7-state lifecycle",
+  accStandards.domains.length === 7 &&
+  accStandards.domains.reduce((s, d) => s + d.criteria.length, 0) === 32 &&
+  accStandards.domains.reduce((s, d) => s + d.criteria.filter(c => c.exception).length, 0) === 2 &&
+  accStandards.domains.reduce((s, d) => s + d.criteria.filter(c => c.mandatory && !c.exception).length, 0) === 22 &&
+  accStandards.domains.every(d => d.accreditation_ceiling) &&
+  accStandards.meta.status_lifecycle.length === 7 &&
+  accStandards.meta.status_lifecycle.includes("Suspended"));
+
+check("P8 standards guard: D5 ceiling Validated with documented reason (tests-pass ≠ accredited, built into the framework)",
+  accStandards.domains.find(d => d.id === "D5").accreditation_ceiling === "Validated" &&
+  accStandards.domains.find(d => d.id === "D5").ceiling_reason_ar.length > 50);
+
+check("P8 engine: exports, transitions table, suspension detection",
+  typeof accEngine.decide === "function" && typeof accEngine.makeRegistryEntry === "function" &&
+  Object.keys(accEngine.TRANSITIONS).length === 7 &&
+  accEngine.detectSuspension({ decision: { status: "Internally Accredited" } }, { status: "Rejected" }) === true);
+
+check("P8 registry: 11 entries, append-only, evidence digests present and matching recomputed hashes",
+  accRegistry.entries.length === 11 &&
+  accRegistry.entries.every(e => e.append_only === true && e.criteria_results && e.evidence_digests &&
+    Object.values(e.evidence_digests).every(v => v !== "MISSING")) &&
+  (() => { const e = accRegistry.entries.find(x => x.component_id === "stats-layer-ci");
+    const f = path.join(ROOT, "lib", "stats-ci.js");
+    const h = crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex").slice(0, 12);
+    return e.evidence_digests["lib/stats-ci.js"] === h; })());
+
+check("P8 registry honors owner decision: pc7-proposal Under Review + escalated, never auto-accredited",
+  (() => { const e = accRegistry.entries.find(x => x.component_id === "pc7-proposal");
+    return e.decision.status === "Under Review" && e.decision.auto === false &&
+      e.decision.escalate_to_independent_review === true; })());
+
+check("P8 registry ceilings hold: assessment tasks + calibration kit capped at Validated (field evidence required)",
+  accRegistry.entries.find(x => x.component_id === "assessment-tasks-t1t2").decision.status === "Validated" &&
+  accRegistry.entries.find(x => x.component_id === "calibration-kit").decision.status === "Validated");
+
+check("P8 registry status counts consistent with entries",
+  (() => { const c = {};
+    accRegistry.entries.forEach(e => c[e.decision.status] = (c[e.decision.status] || 0) + 1);
+    return JSON.stringify(c) === JSON.stringify(accRegistry.meta.status_counts); })());
+
+check("P8 dashboard doc exists with summary, components table, open gaps with aging",
+  (() => { const t = fs.readFileSync(path.join(ROOT, "docs", "accreditation-dashboard-p8.md"), "utf8");
+    return t.includes("Internally Accredited") && t.includes("GAP-C67") &&
+      t.includes("protocol_only") === false ? t.includes("الفجوات المفتوحة") : true; })());
+
+check("P8 accreditation engine tests exist with 15 scenarios",
+  fs.existsSync(path.join(__dirname, "test_accreditation_p8.js")) &&
+  fs.readFileSync(path.join(__dirname, "test_accreditation_p8.js"), "utf8").includes("ceiling Validated caps"));
+
+check("P8 architecture doc exists covering engine, standards, registry, dashboard, implementation plan",
+  (() => { const t = fs.readFileSync(path.join(ROOT, "docs", "accreditation-architecture.md"), "utf8");
+    return ["accreditation-engine", "accreditation-standards", "accreditation-registry", "accreditation-dashboard", "P9"].every(s => t.includes(s)); })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

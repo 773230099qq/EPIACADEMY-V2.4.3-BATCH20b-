@@ -1,3 +1,5 @@
+7da8375a8b16ca92bdd5b09023563c701503bcaa5249d77db1847b0ca0a17d49  ./data/accreditation-registry.json
+cafc0572a44e6d54ff057e65d6a5d285cdf0f95efe4929d796ed46d6ec249c42  ./data/accreditation-standards.json
 4e7ee7dae249cbecc231c18746a4b3c5819491b5debf617d67863bd2deebc5a9  ./data/assessment-answer-keys.json
 94965d5105e3f77c0760fb63d15fea5a3d2209b2999f4525aaa2fe89c3770d9a  ./data/assessment-design-references.json
 418686b023b143a3f87b88eac810745a9903fb6fc83ae267dc04d69ffb9d46f0  ./data/assessment-framework.json
@@ -100,7 +102,9 @@ af1793939c46accb0b533e2098df736c386c720d8b4dd480763b4edceb0ca859  ./data/rubrics
 8ffa885cd75fb5cdf9d4c72931f7f5202a1b7437af558bd6abd4eab0206f803b  ./data/unit-evidence.json
 73648699e87183302cfd42f48cd4573cd4ff7a5e6e84ef4613ca8f9c5be5bd86  ./data/unit-links-decisions-p7b.json
 1861a6a5bd494c108bf6801e3dabf71ec0dd4ac553476bbf6f50c897412d44d3  ./data/units.json
-a107ee2f7a669f33199e7c845dff07e27b8d5d7ea11424a39e21fec032e4832a  ./docs/approval-status.md
+7b1ff29f51ee2f8202d1fa642631f5cd788a78ab2327a12ec23c3637e7530e7b  ./docs/accreditation-architecture.md
+8f30eb24e3f711c6a44c4a82b8cc26fe0468b3762ad45dcc304dfd0b84a4d1e8  ./docs/accreditation-dashboard-p8.md
+8c7439afc7baad0ec96f79c65665fa9561babf2599b5cb5c56d779101c198d6a  ./docs/approval-status.md
 618f50a1ffe2d760b85d86755ad0ddafbc233db1e94b5f8c25f6842f0db6ba30  ./docs/assessment-answer-keys.md
 38c41978b3f25527fea5ecd9d0e91cb5d993a9158ea403f1e46e6d88a540b2e3  ./docs/assessment-system-design.md
 39a907c4ab9f0b41d7e0bcc8ae45cf78ec43f78a47cd3a0e571b5ad6ac4efab5  ./docs/assessment-tasks.md
@@ -117,9 +121,11 @@ b104b06d8c6056bf48a794b58753d3d60b4886ee13d724809fa764ddbd29959a  ./docs/p7a-dec
 545d4aef7fac76229d6a796daf00af58a15dbfed9c984159ecabd3e9909b7f96  ./docs/p7b-decisions.md
 d27c049f78422d69624c274f0e0e427ee31329e60675a7f425dba199c9433ea3  ./docs/p7c-report.md
 a9ac3fb200ad86f9892c5f6e21de63810a67242e15777a944678594554e90801  ./docs/p7d-report.md
+628c01d75e81a7d854546d59fdce718d13d1f7a9e8dda910d693808ac6456df9  ./docs/p8-report.md
 cc78cffe9bd2a0021151827cc44f9fbf6304353d45306423b93c46d9dfc9d7a3  ./docs/t2-scientific-review.md
 3690a793ba6e6d72e3e1e2ba96801b4179ee3e3a4da87402d42e68e3bd5dc537  ./docs/traceability-matrix.md
 a2a58b0394426c442e69d5a6a15c3dc291265b470e5c872cd5eb29b68b458b6c  ./docs/unit-evidence.md
+e1818de8ef0b29e24319fdb63f8e7fc06d6cd07429563fa3ca0e489eec06091c  ./lib/accreditation-engine.js
 76ad50a6457a6fe39c10581fbd0af15f8d7bff6fbdbb035d47b06cfd3bb49ed0  ./lib/agreement-engine.js
 db9513b4bc53722163a836edfda9e692b5c955b24b3d87d372f172d88917acf2  ./lib/portfolio-engine.js
 b7b08f53c26eee4afab5d5e4157c52e994b8f8a2eee246042958ac9705962ac5  ./lib/stats-ci.js
@@ -130,11 +136,13 @@ f0235d7cae6370297a12d02b491d550101c134e76060839954e50597951713b3  ./site/core.cs
 80e29d861ff4370137db845887efe1faf2ed8da21ff61b62ab51aaf387500d7b  ./site/index.html
 c61d07502036f89fbffc6ae668641c3a71031ada680e6ffd89d9d9acb58e0dfe  ./site/sw.js
 a95cab253ce0d538f98d8836882fcd7f934319a36d82ff1180b9712c6d0f5fcf  ./tests/calc_equivalence.js
+487f11cf0c187b7f801eb3bc7f56587681ed64af35f5946d904bfbb36801f5cf  ./tests/gen_accreditation_registry_p8.js
 ca53f1d778aa0032be4743968f9824859033a424106b6f8c9c90c89ee2a482a3  ./tests/gen_curriculum_matrix_p7b.js
+affe8c4ba9e7cd475809d0b96b64cba4f63548dc2735f39ab5024c4421ed94a2  ./tests/test_accreditation_p8.js
 2d356e521701c8cb39f541e728e5665271efbb2e2dd51d1e363d2c26cb731010  ./tests/test_engines_p7c.js
 71c4a1ab0b11fae44fbc5f061c1fe282c52ae7713c761fbf1143f3dc707c4888  ./tests/test_engines_p7d.js
 3e5b51de577e8d358511cbed24694cc4ea075fbe538cd3d26e1226e7f629e440  ./tests/test_stats_p7d.js
-4fd8fb749e6ca13c27db5522610b7d66528cb93468449471d6eac82ef64a08e2  ./tests/verify.js
+472f4d3de12d2449eeb0a531039c2aa1070dd5f8075f12e3e611681dd9973baf  ./tests/verify.js
 d5f3cf534b7814aac70e735d6c784100e7332f9937415d09ded6e96baeb65f3b  ./tools/build_answer_keys.py
 aa05debe4324b65ce5c43bf6473c9bc97550e9ded2a9df5c89a3f5444a8c8f70  ./tools/build_assessment_framework.py
 a847308be870a7de90b657117d8c59720e6ead76ad014d01963ea02cfa85a645  ./tools/build_assessment_tasks.py
