@@ -19,6 +19,7 @@
     calcs: null,
     labs: null,
     comps: null,
+    courses: null,
     done: JSON.parse(localStorage.getItem("epiacademy.done") || "{}")
   };
 
@@ -45,15 +46,32 @@
     window.scrollTo(0, 0);
   }
 
-  /* ---------- data loading (multi-base path resolution) ---------- */
+  /* ---------- data loading (embedded release, then multi-base fetch) ----------
+     The single-file release embeds all datasets under window.EPIACADEMY_EMBED
+     keyed by the same candidate paths used by the multi-file version, so the
+     release works from file:// with zero network access. */
   function dataCandidates(name) {
     return ["data/" + name, "../data/" + name];
   }
+  function embeddedValue(path) {
+    var emb = window.EPIACADEMY_EMBED;
+    if (!emb || !emb.data) return null;
+    return Object.prototype.hasOwnProperty.call(emb.data, path) ? emb.data[path] : null;
+  }
   function fetchJSON(url) {
+    var emb = embeddedValue(url);
+    if (emb !== null) return Promise.resolve(emb);
     return fetch(url).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
       return r.json();
     });
+  }
+  function fetchData(name) { return fetchFirst(dataCandidates(name)); }
+  function decodeEntities(s) {
+    if (!s) return s;
+    return String(s)
+      .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/>/g, ">")
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'");
   }
   function fetchFirst(candidates) {
     var idx = 0;
@@ -65,7 +83,6 @@
     }
     return attempt();
   }
-  function fetchData(name) { return fetchFirst(dataCandidates(name)); }
 
   /* ---------- Levels ---------- */
   function renderLevels() {
@@ -423,6 +440,54 @@
     show("labs");
   }
 
+  /* ---------- Courses (academic catalog) ---------- */
+  var COURSE_LEVELS = [
+    { key: "Foundation", ar: "التأسيسي" },
+    { key: "Intermediate", ar: "المتوسط" },
+    { key: "Advanced", ar: "المتقدم" },
+    { key: "Professional", ar: "المهني" },
+    { key: "Expert", ar: "الخبير" }
+  ];
+
+  function renderCourses() {
+    if (state.courses) { buildCourses(); return; }
+    fetchData("courses.json").then(function (data) {
+      state.courses = data;
+      buildCourses();
+    }).catch(function (e) {
+      show("courses");
+      $("#view-courses").appendChild(
+        el("p", "empty-note", "تعذر تحميل دليل المساقات: " + e.message));
+    });
+  }
+
+  function buildCourses() {
+    var root = $("#view-courses");
+    root.innerHTML = "";
+    root.appendChild(el("h2", null, "دليل المساقات الأكاديمية"));
+    var catalog = (state.courses && state.courses.courses) || [];
+    COURSE_LEVELS.forEach(function (lv) {
+      var items = catalog.filter(function (c) { return c.level === lv.key; });
+      if (!items.length) return;
+      root.appendChild(el("h3", "lab-family-title", "المستوى " + lv.ar + " — " + lv.key));
+      var grid = el("div", "grid");
+      items.forEach(function (c) {
+        var card = el("div", "card course-card");
+        card.appendChild(el("span", "level-badge", c.code));
+        card.appendChild(el("h3", null, c.title_en ? decodeEntities(c.title_en) : ""));
+        card.appendChild(el("p", "course-title-ar", c.title_ar ? decodeEntities(c.title_ar) : ""));
+        card.appendChild(el("p", "course-hours",
+          "الساعات المعتمدة: " + c.hours + " ساعة"));
+        grid.appendChild(card);
+      });
+      root.appendChild(grid);
+    });
+    var totalHours = catalog.reduce(function (s, c) { return s + (c.hours || 0); }, 0);
+    root.appendChild(el("p", "empty-note",
+      catalog.length + " مساقاً أكاديمياً · " + totalHours + " ساعة معتمدة إجمالاً."));
+    show("courses");
+  }
+
   /* ---------- Progress ---------- */
   function renderProgress() {
     var root = $("#view-progress");
@@ -461,7 +526,8 @@
       $("#view-levels").appendChild(
         el("p", "empty-note",
           "تعذر تحميل بيانات المنصة: " + e.message +
-          " — شغّل المنصة من جذر platform-new ثم افتح /site/ (أو من أي جذر يجعل data/ و site/ متجاورين)."));
+          " — للنسخة متعددة الملفات: شغّل المنصة من جذر platform-new ثم افتح /site/. " +
+          "للاستخدام دون اتصال مباشرة من file:// افتح ملف الإصدار الأحادي التراكمي من releases/."));
     });
 
     document.getElementById("mainNav").addEventListener("click", function (ev) {
@@ -470,6 +536,7 @@
       var v = btn.getAttribute("data-view");
       if (v === "progress") renderProgress();
       else if (v === "dictionary") renderDictionary();
+      else if (v === "courses") renderCourses();
       else if (v === "calculators") renderCalculators();
       else if (v === "quiz") renderQuiz();
       else if (v === "labs") renderLabs();

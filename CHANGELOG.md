@@ -1,5 +1,23 @@
 # EPIACADEMY — Cumulative Changelog
 
+## BATCH21a (P9c-integration) — Main platform update + single-file cumulative release (2026-01-05)
+Platform: `platform-new/` (new rebuild). Merge of PR #3 (P9c specialist-review package + CI hardening) into `main` via local merge `c148413` (CLI PR-merge blocked in environment); no accreditation registry, review-status, or learner-interface file touched by that merge.
+
+### Deliverables
+1. **Learner courses catalog**: nav item + independent courses view in `site/index.html` + `site/core.js` + `site/core.css` — 31 courses across the five academic levels (F8/I9/A7/P3/E4) with codes, bilingual titles, hours; zero technical/accreditation labels in the learner UI (enforced by a verify.js check).
+2. **Single-file cumulative release**: `platform-new/site/releases/EPIACADEMY-V2.5.0-BATCH21a.html` (2,464,557 bytes · 2.35 MB · SHA-256 788facf38f2931bd6723bd91529d67a153680d84d19d8652caf6e772e5acd5e3) built by `platform-new/tools/build_release_html.js` (deterministic, FATAL gates on any missing asset). Inlines core.css/core.js/calculators.js byte-verbatim and embeds all datasets + all 63 full lessons under `window.EPIACADEMY_EMBED` keyed by the same fetch paths — opens directly from file://, fully offline, zero content loss.
+3. **Offline shell**: `site/sw.js` cache bumped to `epiacademy-v4` with courses.json precache.
+4. **Recovery**: `recovery/platform-new-P9ct1-snapshot.tar.gz` (SHA-256 f259508bc5d174da66628831a1f01968d8230fa7629b85f49e4c2b05e3120eb7) taken before any modification.
+
+### Tests (executed)
+- New `platform-new/tests/test_platform_integration.js`: 36/36 PASS — runtime boot of the learner core on embedded data in a fake-DOM harness with networking disabled (levels 99 units 21/32/46, dictionary, lazy full-lesson load, courses catalog, progress).
+- `platform-new/tests/verify.js`: 155/155 PASS (5 new integration checks).
+- Full suite PASS: p9b 20, p9c 12, p8 15, p9 15, stats 14, engines p7d 14, engines p7c 17, equivalence 15.
+- Builder determinism: two consecutive runs produce identical SHA-256.
+
+### Not done / open
+No accreditation status changed anywhere; AP banks and the 64 flagged units remain excluded from the learner UI (P9c package stays prepared_not_executed); P10 admin interface still suspended; PC-7 unratified; GAP-C67 and I-205 unchanged; no field browser measurements claimed. Report: `platform-new/docs/platform-integration-report.md`.
+
 ## BATCH20d — Learner-UI polish (2026-12-06)
 File: `EPIACADEMY-V2.4.3-BATCH20c-OPTIMIZED.html` (same filename, updated content; 4,654,750 bytes · 4.44 MB)
 Recovery baseline: `recovery/EPIACADEMY-V2.4.3-BATCH20c-RECOVERY.html` (SHA-256 13da6774db7c3da158c0e613915af9d63a9e06336339ed2314682a083ed3f73d, identical to the delivered BATCH20c)
