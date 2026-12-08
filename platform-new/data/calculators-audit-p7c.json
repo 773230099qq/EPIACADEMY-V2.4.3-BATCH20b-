@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "phase": "P7c",
+    "created": "2026-01-03",
+    "purpose_ar": "تدقيق منهجي للحاسبات الـ12 المستخرجة + الخمس الجديدة: صحة المعادلات، الافتراضات المعلنة، جودة التفسير، الحالات الحدية — لا مجرد مطابقة النتائج.",
+    "method_ar": "فحص فعلي لصيغ site/calculators.js وparams في calculators.json وcalculators-p7b-additions.json؛ التحقق العددي (15/15 تكافؤ) يغطي النتائج فقط وهذا الملف يغطي ما وراءها.",
+    "status": "authored_p7c_pending_approval"
+  },
+  "legacy_calculators_findings": [
+    {"id": "risk_ratio", "verdict": "formula_correct_needs_ci", "formula_ar": "RR = risk_exposed/risk_unexposed — صحيحة", "strengths_ar": ["حماية نطاق 0-1", "تفسير hi/eq/lo ثنائي اللغة"], "findings_ar": ["بلا فترة ثقة — نقطة تقدير وحدها لا تكفي لمستوى تقييم أكاديمي يطلب CI من المتعلم (D2/D3 تشترط CI في المستوى 3)", "لا تحذير لاسبية في التفسير"], "fix_plan": "P7d: إضافة CI لوغاريتمي لـRR دون تعديل الروبريك"},
+    {"id": "odds_ratio", "verdict": "formula_correct_needs_ci", "formula_ar": "OR = ad/bc — صحيحة", "strengths_ar": ["تحذير الخلية الصفرية مع اقتراح 0.5 تصحيح استمرارية/طريقة دقيقة — ممتاز تعليميًا"], "findings_ar": ["بلا فترة ثقة", "لا تمييز بين OR كتقدير في دراسة حالة-شواهد مقابل تفسيره كتقدير لـRR في النتائج النادرة"], "fix_plan": "P7d: CI + ملاحظة rare-outcome"},
+    {"id": "proportion_ci", "verdict": "wald_with_known_limitation_documented", "formula_ar": "Wald: p ± 1.96·sqrt(p(1-p)/n) — منفذة صحيحة", "strengths_ar": ["تحذير صريح للـn الصغيرة وp القريبة من 0/1 باللجوء لـWilson/دقيقة"], "findings_ar": ["قصّ الحدود إلى [0,1] يسبب تركز كتلة عند الحافة — عيب معلوم لـWald", "لا يقدم Wilson نفسه رغم أنه يوصي به"], "fix_plan": "P7d: إضافة Wilson كخيار تلقائي عند الحالات الصغيرة"},
+    {"id": "sample_size_proportion", "verdict": "formula_correct_assumptions_need_expansion", "formula_ar": "n = z²p(1-p)/d² — صحيحة للعينة البسيطة", "strengths_ar": ["حماية نطاق p حصريًا 0<p<1", "d موجب"], "findings_ar": ["Z مثبت 1.96 (95% فقط) — معلن في tip لكنه قيد", "لا تأثير تصميم (DEFF) — ضروري في مسح عنقودي ميداني شائع في سياق الفاشيات", "لا تصحيح مجتمع محدود (FPC)", "d صغيرة جدًا تعطي أرقامًا غير واقعية بلا تحذير عملي"], "fix_plan": "P7d: خيار DEFF مع قيمة افتراضية 1.0 معلنة + تحذير عملي لحدود d"},
+    {"id": "diagnostic_accuracy", "verdict": "correct_with_good_tip", "formula_ar": "Sens=TP/(TP+FN), Spec=TN/(TN+FP), PPV=TP/(TP+FP), NPV=TN/(TN+FN) — صحيحة", "strengths_ar": ["تقسيم صفر محمي (—)", "tip صريح: PPV/NPV تعتمد على الانتشار"], "findings_ar": ["لا نسبات الاحتمال LR+/LR- (مفيدة تعليميًا لاحقًا)", "لا يعرض الانتشار المدخل لأنه لا يُدخل أصلًا — تفسير PPV يتوقف على المتعلم"], "fix_plan": "اختياري P7d: LR+/LR-"},
+    {"id": "incidence_density + rate_per_1000", "verdict": "duplicate_templates_documented_not_removed", "formula_ar": "نفس القالب ratio بمضاعف 1 و1000 — تكرار وظيفي", "findings_ar": ["ازدواجية: حاسبتان لنفس المعادلة — يوثق ولا يُحذف (قاعدة عدم حذف وظيفة سليمة)؛ يوحد في طبقة الواجهة لاحقًا"], "fix_plan": "P7d: توحيد عرض اختياري مع الحفاظ على الاثنين"},
+    {"id": "standardized_rate", "verdict": "correct_two_strata_limit", "formula_ar": "توجيه مباشر بمجموع (rate_i × pop_std_i) — صحيح لطبقتين", "strengths_ar": ["tip صحيح: نفس المجتمع المعياري للمقارنات", "حماية شرائح > 0"], "findings_ar": ["محدود بطبقتين فقط — الفئات العمرية الواقعية تتطلب أكثر", "لا تحقق أن مجموع أوزان المجتمع المعياري = 1 (تعليميًا يستحق إظهاره)"], "fix_plan": "P7d: توسعة شرائح متعددة"},
+    {"id": "vaccine_efficacy", "verdict": "correct_with_excellent_guards", "formula_ar": "VE = (1 - RR_vaccinated)×100 — صحيحة", "strengths_ar": ["neg_note: خطأ أعلى في المطعمين = تحقق لا 'فعالية سالبة' — حماية تفسيرية ممتازة", "pos_note: تمييز فعالية تجربة من ميدانية"], "findings_ar": ["لا CI — نفس ملاحظة RR"], "fix_plan": "P7d: مع CI عند إضافة CI لـRR"},
+    {"id": "cfr / attack_rate / prevalence", "verdict": "correct", "formula_ar": "نسب بسيطة صحيحة مع حمايات عدم تجاوز (وفيات≤حالات، حالات≤معرضين/سكان)", "strengths_ar": ["tip يفرق CFR (نسبة) عن معدل ويطلب فترة المتابعة", "حمايات فائقة الحد فعالة (اختُبرت في التكافؤ)"], "findings_ar": ["لا فترة ثقة للنسب — متاح عبر proportion_ci منفصلة؛ مقبول كفصل أدوات"], "fix_plan": "لا شيء إلزامي"}
+  ],
+  "p7b_calculators_findings": [
+    {"id": "correlation", "verdict": "correct_assumptions_added_p7c", "findings_ar": ["افتراضات بيرسون (خطية، شبه طبيعية) كانت ضمنية — أُضيفت صراحة أدناه", "لا تحذير قيم شاذة تفرط في تضخيم/إخماد r", "لا قيمة احتمالية (مقبول: الهدف تفسيري)"], "fix_plan": "تم: إضافة assumptions_ar في هذا الإصدار"},
+    {"id": "central_tendency", "verdict": "correct", "findings_ar": ["منوال فارغ عند غياب التكرار — صحيح", "skew_hint قاعدة بسيطة mean>median — كافية تعليميًا مع تقييد صريح أنها إرشادية"], "fix_plan": "لا شيء"},
+    {"id": "bayes_posterior", "verdict": "correct_assumptions_added_p7c", "findings_ar": ["افتراض ثبات الحساسية/النوعية عبر المجموعات كان ضمنيًا — أُضيف صراحة", "عرض الصيغة إلزامي — ممتاز"], "fix_plan": "تم"},
+    {"id": "z_score", "verdict": "correct", "findings_ar": ["افتراض الطبيعية معلن في params (جدول Z بلا معيارية التوزيع لا معنى)"], "fix_plan": "لا شيء"},
+    {"id": "anova_oneway", "verdict": "correct_assumptions_added_p7c", "findings_ar": ["F ودرجات الحرارة صحيحة؛ الاعتذار عن غياب p موثق (يؤجل لـR/Python)", "افتراضات ANOVA (استقلال، طبيعية، تجانس التباين) كانت غائبة — أُضيفت صراحة أدناه", "تحذير post-hoc موجود ✓"], "fix_plan": "تم"}
+  ],
+  "p7c_addendum_applied": {
+    "file": "data/calculators-p7b-additions.json",
+    "added_ar": "حقل assumptions_ar موحد للحاسبات الخمس: بيرسون (خطية/طبيعية/بلا قيم شاذة)، بيز (ثبات Sens/Spec عبر المجموعات، استقلال الفحوص)، ANOVA (استقلال، طبيعية داخل كل مجموعة، تجانس التباين)، Z (طبيعية، sd>0)، النزعة المركزية (إرشادية skew).",
+    "classification": "D"
+  },
+  "change_log": [
+    {"date": "2026-01-03", "change_ar": "تدقيق 17 حاسبة: 3 صيغ تحتاج CI (RR/OR/VE)، Wald يحتاج Wilson، حجم عينة يحتاج DEFF، ازدواجية معدلات موثقة، وافتراضات الحاسبات الجديدة صارت صريحة.", "classification": "D (نتائج التدقيق حقائق، خطة الإصلاح قرار)"}
+  ]
+}

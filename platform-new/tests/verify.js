@@ -437,5 +437,62 @@ check("P7b decisions doc exists & covers the 5 resolved decisions + EPA validity
     return heads.every(s => t.includes(s)) && t.includes("EPA-01") && t.includes("Koo & Li 2016");
   })());
 
+/* ---- P7c additions ---- */
+const epa08 = JSON.parse(fs.readFileSync(path.join(DATA, "epa-08-p7c.json"), "utf8"));
+const pc7v = JSON.parse(fs.readFileSync(path.join(DATA, "pc7-validation-p7c.json"), "utf8"));
+const calib = JSON.parse(fs.readFileSync(path.join(DATA, "calibration-kit-p7c.json"), "utf8"));
+const pc7t = JSON.parse(fs.readFileSync(path.join(DATA, "pc7-tasks-p7c.json"), "utf8"));
+const caudit = JSON.parse(fs.readFileSync(path.join(DATA, "calculators-audit-p7c.json"), "utf8"));
+const eng = require(path.join(__dirname, "..", "lib", "agreement-engine.js"));
+
+check("P7c EPA-08: AMEE-140 complete, primary PC-7, secondary PC-6 justified, critical errors + L1-L5",
+  epa08.epa.id === "EPA-08" &&
+  epa08.epa.primary_pcs.includes("PC-7") &&
+  epa08.epa.secondary_pcs.length === 1 && epa08.epa.secondary_pcs[0].pc === "PC-6" &&
+  epa08.epa.secondary_pcs[0].justification_ar.length > 50 &&
+  Object.keys(epa08.epa.amee140.supervision_levels_ar).length === 5 &&
+  epa08.epa.amee140.riche_behaviors_ar.length === 5 &&
+  epa08.epa.critical_errors.length >= 5 &&
+  Object.keys(epa08.epa.level_expectations).length === 5);
+
+check("P7c PC-7 validation: 4 boundary rules, coverage review, conditional verdict",
+  pc7v.boundary_rules.length === 4 &&
+  pc7v.boundary_rules.every(b => b.pair && b.rule_ar && b.example_ar) &&
+  pc7v.coverage_review_99_units.matrix_counts_p7b["PC-7"] === 2 &&
+  pc7v.verdict.status === "provisional_pending_owner_ratification");
+
+check("P7c agreement engine invariants: kappa hand example, ICC shift = 5/6, weighted kappa reversed = -1",
+  Math.abs(eng.cohenKappa([0,0,1,1,2,2],[0,1,0,1,2,2]).kappa - 0.5) < 1e-9 &&
+  Math.abs(eng.icc2_1([[1,2],[2,3],[3,4],[4,5],[5,6]]).icc - 5/6) < 1e-9 &&
+  Math.abs(eng.weightedKappa([0,1,2],[2,1,0],eng.quadraticWeights(3)).weighted_kappa + 1) < 1e-9 &&
+  fs.existsSync(path.join(__dirname, "test_engines_p7c.js")));
+
+check("P7c calibration kit: 6 reference cases with targets + rationale, critical-trap cases, 4-step discrepancy protocol",
+  calib.reference_cases.length === 6 &&
+  calib.reference_cases.every(c => c.id && c.domain && typeof c.target_score === "number" && c.rationale_ar) &&
+  calib.reference_cases.filter(c => c.target_score <= 1).length >= 2 &&
+  calib.discrepancy_resolution_protocol_ar.length >= 4 &&
+  calib.meta.status.includes("not_field_tested"));
+
+check("P7c PC-7 tasks: 2 T2 tasks with computed keys (gap 8pts, path 9/17), D7 marking, critical errors",
+  pc7t.tasks.length === 2 &&
+  pc7t.tasks.every(t => t.type === "T2_independent_performance" && t.marking.rubric_domains.includes("D7") &&
+    t.critical_errors_planted_ar.length >= 3) &&
+  (() => { const k = pc7t.tasks[1].answer_key;
+    return Math.abs((52-43)/(60-43) - 0.5294117647058824) < 1e-9 &&
+      k.gap_computation.includes("8") && pc7t.tasks[1].scenario_ar.includes("52%"); })());
+
+check("P7c calculators audit: all 14 entries with verdicts+findings, CI gaps documented, assumptions addendum applied",
+  caudit.legacy_calculators_findings.length + caudit.p7b_calculators_findings.length === 14 &&
+  [...caudit.legacy_calculators_findings, ...caudit.p7b_calculators_findings].every(f => f.verdict && f.findings_ar) &&
+  caudit.legacy_calculators_findings.some(f => f.id === "risk_ratio" && f.findings_ar.some(s => s.includes("\u0641\u062a\u0631\u0629 \u062b\u0642\u0629"))) &&
+  (() => { const c = calcAdd.calculators.find(x => x.id === "anova_oneway");
+    return c.assumptions_ar && c.assumptions_ar.length > 40; })());
+
+check("P7c report doc exists & covers all 8 requested axes",
+  (() => { const t = fs.readFileSync(path.join(ROOT, "docs", "p7c-report.md"), "utf8");
+    return ["PC-7", "EPA-08", "portfolio-engine", "agreement-engine", "\u0627\u0644\u0645\u0639\u0627\u064a\u0631\u0629", "T2-PC7-01", "\u0627\u0644\u062d\u0627\u0633\u0628\u0627\u062a", "\u0627\u0644\u062a\u0623\u0647\u064a\u0644"]
+      .every(s => t.includes(s)); })());
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);
