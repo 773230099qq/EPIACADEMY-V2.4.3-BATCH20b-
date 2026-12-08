@@ -1,0 +1,142 @@
+{
+ "schema": "epiacademy.specialist-review-package/1.0",
+ "batch": "BATCH22",
+ "generated_by": "tools/gen_competency_review_package_p22.js",
+ "deterministic": true,
+ "date_constant": "2026-12-08",
+ "status": "prepared_not_executed",
+ "scope": "Candidate framework additions for specialist review: the two V5-recovered assets (COMP-01..04 competency definitions and rubric criteria C1–C6 with weights) recovered verbatim from platform-fixed-v6 in BATCH21b. LO-1..10 and the FV23 formative items are included as context only per their BATCH21b dispositions.",
+ "protocol_ref": "Follows the P9c specialist-review protocol (independent reviewers >=2; reviewer fields remain empty until a real review is executed).",
+ "protocol_source": {
+  "file": "data/specialist-review-package-p9c.json",
+  "sha256": "3a0f12a6bc6d9b2f1c4deae6307550d8a63b91b2d5dbaa6315b3b2779bce34e5",
+  "sections": [
+   "meta",
+   "reviewer_instructions",
+   "sections",
+   "signoff"
+  ]
+ },
+ "current_ratiated_framework": {
+  "file": "data/competencies.json",
+  "sha256": "ac6192931511ce2fa76c571570714b262371f17aa9cbd66078629bdd259afb9d",
+  "competencies": [
+   "PC-1",
+   "PC-2",
+   "PC-3",
+   "PC-4",
+   "PC-5",
+   "PC-6"
+  ]
+ },
+ "candidate_assets": [
+  {
+   "asset_id": "REC-V5-COMPETENCIES-01-04",
+   "class": "competency_definitions_verbatim",
+   "source": "EPIACADEMY-Platform-Fixed-v6.html",
+   "source_sha256": "71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183",
+   "items_count": 4,
+   "items_verbatim": [
+    {
+     "id": "COMP-01",
+     "name": "Case definition and line-list verification",
+     "outcome": "Applies the full case definition, removes duplicates and out-of-definition cases, and logs every correction without overwriting the original.",
+     "task": "OUTB-101 — Clean the line list and build the curve",
+     "domain": "Surveillance and outbreak investigation",
+     "ar": "تعريف الحالة والتحقق من قائمة الحالات."
+    },
+    {
+     "id": "COMP-02",
+     "name": "Measures with stated denominators",
+     "outcome": "Calculates attack rate, risk ratio, risk difference, case-fatality rate, completeness, and timeliness with population, period, source, and missing-data handling stated.",
+     "task": "OUTB-102 / SURV-102 — Calculate AR, RR, RD, CFR, and reporting indicators",
+     "domain": "Data analysis and interpretation",
+     "ar": "القياس بمقامات معلنة ومصدر موثّق."
+    },
+    {
+     "id": "COMP-03",
+     "name": "Interpretation under uncertainty",
+     "outcome": "Separates description from causation, states bias and confounding with likely direction, and separates Known / Likely / Unknown.",
+     "task": "EPI-102 — Appraise denominator sources, bias, and confounding",
+     "domain": "Epidemiologic study design",
+     "ar": "التفسير في ظل عدم اليقين."
+    },
+    {
+     "id": "COMP-04",
+     "name": "Evidence-based decision and communication",
+     "outcome": "Links a decision to evidence and its limits, applies control criteria without declaring control from a decline alone, and documents the decision for review.",
+     "task": "DEC-102 — Build the decision file",
+     "domain": "Communication and decision memo",
+     "ar": "القرار والتواصل المبني على الأدلة."
+    }
+   ],
+   "notes": null,
+   "disposition_from_batch21b": "Held in this evidence file only. NOT merged into data/competencies.json (PC-1..PC-6 remain the six ratified practical competencies). Merging requires independent academic review."
+  },
+  {
+   "asset_id": "REC-V5-RUBRIC-C1-C6",
+   "class": "scoring_rubric_verbatim",
+   "source": "EPIACADEMY-Platform-Fixed-v6.html",
+   "source_sha256": "71228a9995c0f9044c1830b816d80b04ff9d70c6fe28b25975b14fff36405183",
+   "items_count": 6,
+   "items_verbatim": [
+    {
+     "code": "C1",
+     "name": "Case Definition",
+     "weight": 20,
+     "desc": "Applies the full definition: symptoms, period, and the same conditions for resident and visitor."
+    },
+    {
+     "code": "C2",
+     "name": "Data Cleaning & Verification",
+     "weight": 20,
+     "desc": "Removes duplicates and out-of-definition cases; handles missing and contradictory data without guessing."
+    },
+    {
+     "code": "C3",
+     "name": "Interpretation & Reasoning",
+     "weight": 20,
+     "desc": "Separates description from causation; explains uncertainty, bias, and confounding."
+    },
+    {
+     "code": "C4",
+     "name": "Decision & Communication",
+     "weight": 15,
+     "desc": "Links the decision to evidence and distinguishes Known, Likely, and Unknown."
+    },
+    {
+     "code": "C5",
+     "name": "Calculations & Denominators",
+     "weight": 15,
+     "desc": "Correct calculations with documented denominators and precise indicator labels."
+    },
+    {
+     "code": "C6",
+     "name": "Documentation, Provenance & Ethics",
+     "weight": 10,
+     "desc": "Preserves the original, records every change, protects confidentiality. Non-compensatory: a fail in C6 means fail overall."
+    }
+   ],
+   "notes": "Weights sum to 100; criterion C6 (Documentation, Provenance & Ethics) is explicitly non-compensatory in the source. This aligns with the platform critical-error rule but is a separate historical rubric, not the P5/P6 rubric system.",
+   "disposition_from_batch21b": "Evidence only; no merge, no status change."
+  }
+ ],
+ "review_questions": [
+  "Are COMP-01..04, recovered verbatim from the V5 platform, independent of PC-1..PC-6, and should any become candidate practical competencies or sub-competencies?",
+  "Do rubric criteria C1–C6 (weights 20/20/20/15/15/10, C6 non-compensatory) fit the P5/P6/P7 task-evaluation instruments without double counting?",
+  "Does adopting any candidate change the GAP-C67 audit status or require re-attribution of any asset?"
+ ],
+ "explicit_non_goals": [
+  "No merge into data/competencies.json (PC-1..PC-6 remain the six ratified practical competencies).",
+  "No GAP-C67 closure claim: this package does not assert that COMP-01..04 represent the historical 67-competency register.",
+  "No accreditation status change; signoff stays not_signed until real independent review."
+ ],
+ "signoff": {
+  "reviewer_1": null,
+  "reviewer_2": null,
+  "review_date": null,
+  "decision": null,
+  "signoff": "not_signed"
+ },
+ "governance": "Prepared package only. Executing the review is a separate, human, independent step."
+}

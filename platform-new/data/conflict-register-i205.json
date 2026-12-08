@@ -1,0 +1,49 @@
+{
+ "schema": "epiacademy.conflict-register/1.0",
+ "batch": "BATCH22",
+ "generated_by": "tools/gen_conflict_register_i205_p22.js",
+ "deterministic": true,
+ "date_constant": "2026-12-08",
+ "conflict_id": "I-205-DEFINITIONS",
+ "status": "recorded_resolution_reversible_owner_delegated",
+ "definitions_in_conflict": [
+  {
+   "variant": "platform_current",
+   "definition": "Outbreak Investigation",
+   "source": "data/courses.json (platform registry)",
+   "source_sha256": "f0115de4c15bcc3e82576b794ab66a69f96484991b40c22cf72b684fca96c639",
+   "role": "The identity actually used by the rebuilt platform and by every audit since P9."
+  },
+  {
+   "variant": "miyar",
+   "definition": "Applied Biostatistics",
+   "source": "MIYAR source (per BATCH21b decision report D4)",
+   "role": "Historical variant definition; not used by the platform."
+  },
+  {
+   "variant": "pack13",
+   "definition": "Association & Impact",
+   "source": "Pack-13 source (per BATCH21b decision report D4)",
+   "role": "Historical variant definition; materialized in the rebuilt platform as the distinct course I-209."
+  }
+ ],
+ "decision": {
+  "id": "D-I205-1",
+  "taken_by": "delegated_owner_authority_batch22",
+  "reversible": true,
+  "identity_change": false,
+  "statement": "I-205 keeps its platform identity (Outbreak Investigation). I-209 remains the distinct course carrying Association & Impact. The MIYAR and Pack-13 definitions are recorded in this register as historical variants; nothing is deleted from any historical source or registry. Revisit triggers: an owner decision, or independent specialist review recommending a different numbering.",
+  "escalation_rule": "Any change that would rename or re-identify I-205 or I-209 in courses.json requires explicit owner approval (course-identity decision)."
+ },
+ "references": {
+  "batch21b_decision_report": "docs/decision-report-p402-e505-e506-i205-p21b.md",
+  "batch21b_decision_report_sha256": "dc1b04167cde9f81e89c3bf25b6af66eab293f25cda891075433a4b6dc91976f",
+  "courses_snapshot_note": "courses.json is NOT modified by this register; both I-205 and I-209 verified present with unchanged fields."
+ },
+ "verification": {
+  "i205_present": true,
+  "i209_present": true,
+  "decision_report_contains_three_definitions": true
+ },
+ "governance": "This register documents a conflict and a reversible resolution. It grants no accreditation status and modifies no historical source."
+}
