@@ -1,0 +1,796 @@
+{
+  "generated_at": "2026-01-05T00:00:00Z",
+  "engine_version": "p9-engine-1.0",
+  "policy_ar": "إجراء مفتوح لكل بطاقة Conditional/Rejected/Suspended — لا إغلاق إلا بدليل معالجة وإعادة تقييم",
+  "suspension_policy_ar": "عند اكتشاف خطأ علمي جوهري في عنصر معتمد أو مُصادق عليه، يوصى آلياً بتعليق اعتماده (Suspended) وفتح إجراء تصحيحي قبل إعادة التقييم.",
+  "actions": [
+    {
+      "action_id": "CAP-P9-001",
+      "item_type": "unit",
+      "item_id": "U008",
+      "component_ref": "unit:U008",
+      "status": "Conditional",
+      "failed_criteria": [
+        "U-M4",
+        "U-E1",
+        "U-Q1"
+      ],
+      "remediation_ar": [
+        "مصادقة PC-7 بعد المراجعة الأكاديمية المستقلة (قرار المالك)",
+        "مصادقة PC-7 بعد المراجعة الأكاديمية المستقلة (قرار المالك)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-002",
+      "item_type": "unit",
+      "item_id": "U017",
+      "component_ref": "unit:U017",
+      "status": "Conditional",
+      "failed_criteria": [
+        "U-M4",
+        "U-E1"
+      ],
+      "remediation_ar": [
+        "مصادقة PC-7 بعد المراجعة الأكاديمية المستقلة (قرار المالك)",
+        "مصادقة PC-7 بعد المراجعة الأكاديمية المستقلة (قرار المالك)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-003",
+      "item_type": "unit",
+      "item_id": "U096",
+      "component_ref": "unit:U096",
+      "status": "Conditional",
+      "failed_criteria": [
+        "U-M4",
+        "U-E1",
+        "U-Q2"
+      ],
+      "remediation_ar": [
+        "حسم ربط الكفاءة (وحدة 96: إطار One Health مستقل — خيار COHFE)",
+        "حسم ربط الكفاءة (وحدة 96: إطار One Health مستقل — خيار COHFE)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-004",
+      "item_type": "course",
+      "item_id": "F-102",
+      "component_ref": "course:F-102",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-005",
+      "item_type": "course",
+      "item_id": "F-106",
+      "component_ref": "course:F-106",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-006",
+      "item_type": "course",
+      "item_id": "I-203",
+      "component_ref": "course:I-203",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-007",
+      "item_type": "course",
+      "item_id": "A-302",
+      "component_ref": "course:A-302",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-008",
+      "item_type": "course",
+      "item_id": "A-303",
+      "component_ref": "course:A-303",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-009",
+      "item_type": "course",
+      "item_id": "A-304",
+      "component_ref": "course:A-304",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-010",
+      "item_type": "course",
+      "item_id": "A-305",
+      "component_ref": "course:A-305",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-011",
+      "item_type": "course",
+      "item_id": "A-306",
+      "component_ref": "course:A-306",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-012",
+      "item_type": "course",
+      "item_id": "P-403",
+      "component_ref": "course:P-403",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-013",
+      "item_type": "course",
+      "item_id": "F-103",
+      "component_ref": "course:F-103",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-014",
+      "item_type": "course",
+      "item_id": "F-104",
+      "component_ref": "course:F-104",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-015",
+      "item_type": "course",
+      "item_id": "F-105",
+      "component_ref": "course:F-105",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-016",
+      "item_type": "course",
+      "item_id": "F-107",
+      "component_ref": "course:F-107",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-017",
+      "item_type": "course",
+      "item_id": "I-204",
+      "component_ref": "course:I-204",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-018",
+      "item_type": "course",
+      "item_id": "I-206",
+      "component_ref": "course:I-206",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-019",
+      "item_type": "course",
+      "item_id": "I-207",
+      "component_ref": "course:I-207",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-020",
+      "item_type": "course",
+      "item_id": "A-301",
+      "component_ref": "course:A-301",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-021",
+      "item_type": "course",
+      "item_id": "P-404",
+      "component_ref": "course:P-404",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-022",
+      "item_type": "course",
+      "item_id": "F-101",
+      "component_ref": "course:F-101",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-023",
+      "item_type": "course",
+      "item_id": "F-108",
+      "component_ref": "course:F-108",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-024",
+      "item_type": "course",
+      "item_id": "I-201",
+      "component_ref": "course:I-201",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-025",
+      "item_type": "course",
+      "item_id": "I-202",
+      "component_ref": "course:I-202",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-026",
+      "item_type": "course",
+      "item_id": "I-205",
+      "component_ref": "course:I-205",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q2"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-027",
+      "item_type": "course",
+      "item_id": "I-208",
+      "component_ref": "course:I-208",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-028",
+      "item_type": "course",
+      "item_id": "I-209",
+      "component_ref": "course:I-209",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-029",
+      "item_type": "course",
+      "item_id": "A-307",
+      "component_ref": "course:A-307",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-030",
+      "item_type": "course",
+      "item_id": "P-401",
+      "component_ref": "course:P-401",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "تأليف بنك اختبارات للمستوى مع مفاتيح وتغذية راجعة"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-031",
+      "item_type": "course",
+      "item_id": "E-501",
+      "component_ref": "course:E-501",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-032",
+      "item_type": "course",
+      "item_id": "E-502",
+      "component_ref": "course:E-502",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-033",
+      "item_type": "course",
+      "item_id": "E-503",
+      "component_ref": "course:E-503",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-034",
+      "item_type": "course",
+      "item_id": "E-504",
+      "component_ref": "course:E-504",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-E1",
+        "C-Q1"
+      ],
+      "remediation_ar": [
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)",
+        "بناء linkage-v2 الرسمي وحدة↔مقرر (M4 من خطة الدمج بعد المصادقات)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-035",
+      "item_type": "course",
+      "item_id": "I-205-CONFLICT",
+      "component_ref": "course:I-205-CONFLICT",
+      "status": "Conditional",
+      "failed_criteria": [
+        "C-M2",
+        "C-M3",
+        "C-E1",
+        "C-Q1",
+        "C-Q2"
+      ],
+      "remediation_ar": [
+        "قرار المالك المحجوز في I-205 (لا دمج صامت ولا إعادة تسمية)",
+        "قرار المالك المحجوز في I-205 (لا دمج صامت ولا إعادة تسمية)",
+        "تأليف التقييم بعد قرار المالك"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-036",
+      "item_type": "lab",
+      "item_id": "applied_b",
+      "component_ref": "lab:applied_b",
+      "status": "Conditional",
+      "failed_criteria": [
+        "L-M1",
+        "L-M2",
+        "L-M3",
+        "L-E1"
+      ],
+      "remediation_ar": [
+        "تأليف بيانات وخطوات ومخرجات نموذجية قبل الاعتماد",
+        "تأليف بيانات وخطوات ومخرجات نموذجية قبل الاعتماد",
+        "معالجة مشكلات الاكتمال العلمي الموثقة في المراجعة",
+        "معالجة الملاحظات العلمية ثم إعادة المراجعة (المحظور لا يُدرَّس)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-037",
+      "item_type": "lab",
+      "item_id": "applied_c",
+      "component_ref": "lab:applied_c",
+      "status": "Conditional",
+      "failed_criteria": [
+        "L-M3",
+        "L-E1"
+      ],
+      "remediation_ar": [
+        "معالجة الملاحظات العلمية ثم إعادة المراجعة (المحظور لا يُدرَّس)",
+        "معالجة الملاحظات العلمية ثم إعادة المراجعة (المحظور لا يُدرَّس)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-038",
+      "item_type": "lab",
+      "item_id": "labs_6_8",
+      "component_ref": "lab:labs_6_8",
+      "status": "Conditional",
+      "failed_criteria": [
+        "L-M1",
+        "L-M2",
+        "L-M3",
+        "L-E1"
+      ],
+      "remediation_ar": [
+        "تأليف بيانات وخطوات ومخرجات نموذجية قبل الاعتماد",
+        "تأليف بيانات وخطوات ومخرجات نموذجية قبل الاعتماد",
+        "معالجة مشكلات الاكتمال العلمي الموثقة في المراجعة",
+        "معالجة الملاحظات العلمية ثم إعادة المراجعة (المحظور لا يُدرَّس)"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-039",
+      "item_type": "assessment",
+      "item_id": "quiz-bank-F",
+      "component_ref": "assessment:quiz-bank-F",
+      "status": "Conditional",
+      "failed_criteria": [
+        "A-M3",
+        "A-E1",
+        "A-Q1"
+      ],
+      "remediation_ar": [
+        "توثيق قاعدة الاجتياز والأخطاء الحرجة على مستوى البنك",
+        "توثيق قاعدة الاجتياز والأخطاء الحرجة على مستوى البنك"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-040",
+      "item_type": "assessment",
+      "item_id": "quiz-bank-I",
+      "component_ref": "assessment:quiz-bank-I",
+      "status": "Conditional",
+      "failed_criteria": [
+        "A-M3",
+        "A-E1",
+        "A-Q1"
+      ],
+      "remediation_ar": [
+        "توثيق قاعدة الاجتياز والأخطاء الحرجة على مستوى البنك",
+        "توثيق قاعدة الاجتياز والأخطاء الحرجة على مستوى البنك"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    },
+    {
+      "action_id": "CAP-P9-041",
+      "item_type": "assessment",
+      "item_id": "quiz-bank-E",
+      "component_ref": "assessment:quiz-bank-E",
+      "status": "Conditional",
+      "failed_criteria": [
+        "A-M3",
+        "A-E1",
+        "A-Q1"
+      ],
+      "remediation_ar": [
+        "توثيق قاعدة الاجتياز والأخطاء الحرجة على مستوى البنك",
+        "توثيق قاعدة الاجتياز والأخطاء الحرجة على مستوى البنك"
+      ],
+      "fix_state": "open",
+      "source": "data/accreditation-items-p9.json",
+      "append_only": true
+    }
+  ]
+}

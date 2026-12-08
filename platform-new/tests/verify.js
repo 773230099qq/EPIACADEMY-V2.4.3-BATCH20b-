@@ -630,5 +630,65 @@ check("P8 architecture doc exists covering engine, standards, registry, dashboar
   (() => { const t = fs.readFileSync(path.join(ROOT, "docs", "accreditation-architecture.md"), "utf8");
     return ["accreditation-engine", "accreditation-standards", "accreditation-registry", "accreditation-dashboard", "P9"].every(s => t.includes(s)); })());
 
+/* ---- P9: item-level accreditation (courses / units / labs / instruments / calculators) ---- */
+
+const itemEng = require(path.join(ROOT, "lib", "accreditation-item-engine.js"));
+const p9Standards = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "accreditation-standards-p9.json"), "utf8"));
+const p9Items = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "accreditation-items-p9.json"), "utf8"));
+const p9Caps = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "corrective-actions-p9.json"), "utf8"));
+const p9Cal = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "threshold-calibration-p9.json"), "utf8"));
+
+check("P9 standards: 5 item-type domains, exception criteria mandatory+escalating, 7-state lifecycle",
+  p9Standards.domains.length === 5 &&
+  p9Standards.meta.status_lifecycle.length === 7 &&
+  p9Standards.domains.every(d => d.criteria.some(c => c.exception && c.mandatory === true)) &&
+  p9Standards.domains.every(d => d.accreditation_ceiling === "Validated"));
+
+check("P9 item engine: exports + critical-error suspension + calibration not claimed proven",
+  typeof itemEng.buildItemCard === "function" && typeof itemEng.planCorrectiveActions === "function" &&
+  typeof itemEng.calibrateThresholds === "function" &&
+  itemEng.criticalErrorSuspension(null, { status: "Rejected" }, true).suspend === true &&
+  /غير مثبتة/.test(itemEng.calibrateThresholds([1, 1, 1]).proven_ar));
+
+check("P9 registry: 163 cards (99 units + 32 courses + 13 labs + 5 instruments + 14 calculators), append-only, review dates",
+  p9Items.cards.length === 163 &&
+  [99, 32, 13, 5, 14].every((n, i) => p9Items.cards.filter(c => c.item_type === ["unit", "course", "lab", "assessment", "calculator"][i]).length === n) &&
+  p9Items.cards.every(c => c.append_only === true && c.review_due && Array.isArray(c.gaps) && c.criteria_results));
+
+check("P9 honest map: zero item-level Internally Accredited, statuses consistent with meta",
+  (() => { const c = {};
+    p9Items.cards.forEach(x => c[x.decision.status] = (c[x.decision.status] || 0) + 1);
+    return (c["Internally Accredited"] || 0) === 0 &&
+      Object.keys(p9Items.meta.status_counts).every(k => (c[k] || 0) === p9Items.meta.status_counts[k]); })());
+
+check("P9 accuracy escalation binds: every card carries its E1 exception unmet (no human scientific review yet)",
+  p9Items.cards.every(c => { const e = c.criteria_results["U-E1"] || c.criteria_results["C-E1"] || c.criteria_results["L-E1"] || c.criteria_results["A-E1"] || c.criteria_results["K-E1"];
+    return e && e.met === false; }) &&
+  p9Items.cards.every(c => c.decision.status !== "Internally Accredited"));
+
+check("P9 blocked labs stay non-accredited: applied_b, applied_c, labs_6_8 Conditional with documented gaps",
+  ["applied_b", "applied_c", "labs_6_8"].every(id => {
+    const c = p9Items.cards.find(x => x.item_type === "lab" && x.item_id === id);
+    return c.decision.status === "Conditional" && c.gaps.length >= 2; }));
+
+check("P9 course map gap recorded: all 32 courses Conditional on C-M2 (no formal unit<->course linkage until M4)",
+  p9Items.cards.filter(c => c.item_type === "course").length === 32 &&
+  p9Items.cards.filter(c => c.item_type === "course").every(c => c.gaps.some(g => g.criterion_id === "C-M2")));
+
+check("P9 corrective actions: open CAP for every Conditional card, covering its failed criteria",
+  p9Caps.actions.length === p9Items.meta.status_counts["Conditional"] &&
+  p9Caps.actions.every(a => a.fix_state === "open" && a.failed_criteria.length > 0 && a.append_only === true));
+
+check("P9 threshold calibration: observed distribution recorded as [D] proposal for next cycle only",
+  p9Cal.distribution.n === 163 && typeof p9Cal.proposed_threshold === "number" &&
+  /غير مثبتة/.test(p9Cal.proven_ar) && /التالية/.test(p9Cal.effective_ar));
+
+check("P9 dashboard + tests + I-205 conflict card exist",
+  (() => { const t = fs.readFileSync(path.join(ROOT, "docs", "accreditation-items-dashboard-p9.md"), "utf8");
+    return t.includes("الإجراءات التصحيحية") && t.includes("معايرة العتبات") && t.includes("P8"); })() &&
+  fs.existsSync(path.join(__dirname, "test_accreditation_p9.js")) &&
+  p9Items.cards.some(c => c.item_id === "I-205-CONFLICT" &&
+    c.decision.status === "Conditional" && p9Items.meta.p8_reconciliation_note_ar.length > 50));
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

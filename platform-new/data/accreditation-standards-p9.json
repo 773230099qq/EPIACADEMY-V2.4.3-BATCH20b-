@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "phase": "P9",
+    "status": "authored_p9_pending_owner_acknowledgement",
+    "version": "p9-standards-1.0",
+    "purpose_ar": "تقييم الاعتماد على مستوى العنصر التعليمي نفسه (مقرر/وحدة/مختبر/أداة تقييم/حاسبة) وليس على مستوى المكونات العامة فقط. كل عنصر يحصل على بطاقة اعتماد مستقلة تعرض المعايير والدرجات والأدلة والفجوات وقرار الاعتماد وتاريخ المراجعة.",
+    "relation_to_p8_ar": "P9 أدق تفصيلاً من P8 ولا يناقضه بصمت: اعتماد P8 المكوّني (مثل core-content-99x1000) استند إلى معايير المكوّن (تكافؤ الاستخراج وسلامة البيانات)، بينما تكشف بطاقات P9 أن المراجعة العلمية البشرية الفردية للمحتوى لم تُنفَّذ بعد — فجوة حقيقية يجب معالجتها وليست تعارضاً معياريّاً. ملاحظة مطابقة مسجلة في سجل الإجراءات التصحيحية.",
+    "evaluation_policy_ar": "القرار الآلي الداخلي يبقى معتمداً للحالات المستوفية لكل المعايير؛ أي حالة تتطلب حكماً علمياً متخصصاً (الدقة العلمية للمحتوى، الصدق السيكومتري) تُحال آلياً إلى مراجعة مستقلة ولا تُعتمد آلياً.",
+    "suspension_policy_ar": "عند اكتشاف خطأ علمي جوهري في عنصر معتمد أو مُصادق عليه، يوصى آلياً بتعليق اعتماده (Suspended) وفتح إجراء تصحيحي قبل إعادة التقييم.",
+    "thresholds_note_ar": "عتبات الجودة 0.75/0.80 قرارات تصميمية [D] غير مثبتة علمياً؛ تُعاير في data/threshold-calibration-p9.json من التوزيع الفعلي لنتائج هذا التقييم وتسري على دورة إعادة التقييم التالية فقط.",
+    "status_lifecycle": [
+      "Draft",
+      "Under Review",
+      "Validated",
+      "Internally Accredited",
+      "Conditional",
+      "Rejected",
+      "Suspended"
+    ],
+    "reevaluation_policy_ar": "إعادة تقييم دورية كل 6 أشهر أو عند أي تعديل مؤثر على العنصر (سياسة D7-M4).",
+    "change_log": [
+      {
+        "date": "2026-01-05",
+        "change_ar": "إنشاء معايير مستوى العنصر ضمن P9"
+      }
+    ]
+  },
+  "domains": [
+    {
+      "id": "IT-UNIT",
+      "name_ar": "الوحدة التعليمية — تقييم فردي",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "الدقة العلمية لكل وحدة تتطلب مراجعة بشرية متخصصة على حدة؛ لا يمكن منح اعتماد داخلي آلي على مستوى الوحدة قبلها",
+      "criteria": [
+        {
+          "id": "U-M1",
+          "mandatory": true,
+          "text_ar": "أهداف تعلم موجودة ومحددة",
+          "evidence": "data/units.json objectives",
+          "verification": "automated"
+        },
+        {
+          "id": "U-M2",
+          "mandatory": true,
+          "text_ar": "محتوى علمي جوهري ثنائي اللغة (EN/AR) وليس قالباً شكلياً",
+          "evidence": "data/units.json content",
+          "verification": "automated"
+        },
+        {
+          "id": "U-M3",
+          "mandatory": true,
+          "text_ar": "خطة دليل أداء موجودة للوحدة",
+          "evidence": "data/curriculum-matrix-p7b.json evidence_plan_present",
+          "verification": "automated"
+        },
+        {
+          "id": "U-M4",
+          "mandatory": true,
+          "text_ar": "قرار ربط الكفاءات محسوم (ربط موثق أو قرار عدم ربط موثق بمراجعة no-domain)",
+          "evidence": "data/curriculum-matrix-p7b.json pcs_final + data/no-domain-units-review.json",
+          "verification": "automated"
+        },
+        {
+          "id": "U-E1",
+          "mandatory": true,
+          "exception": true,
+          "text_ar": "الدقة العلمية للمحتوى مُتحقَّقة منها بمراجعة بشرية متخصصة",
+          "evidence": "لا يوجد بعد — لا مراجعة علمية بشرية فردية للوحدات",
+          "verification": "independent_review"
+        },
+        {
+          "id": "U-Q1",
+          "mandatory": false,
+          "text_ar": "مراجع علمية موثقة ومؤرخة ضمن محتوى الوحدة",
+          "evidence": "data/units.json content",
+          "verification": "automated"
+        },
+        {
+          "id": "U-Q2",
+          "mandatory": false,
+          "text_ar": "اتساق تدرج Bloom مع المستوى الأكاديمي للوحدة",
+          "evidence": "data/curriculum-matrix-p7b.json bloom_max",
+          "verification": "automated"
+        },
+        {
+          "id": "U-Q3",
+          "mandatory": false,
+          "text_ar": "قسم التوسيع العلمي الحاضر بمستوى مناسب",
+          "evidence": "data/units.json content",
+          "verification": "automated"
+        }
+      ]
+    },
+    {
+      "id": "IT-COURSE",
+      "name_ar": "المقرر — تقييم فردي",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "اكتمال المقرر علمياً يتطلب مراجعة بشرية لمحتواه الفعلي واتساقه الداخلي",
+      "criteria": [
+        {
+          "id": "C-M1",
+          "mandatory": true,
+          "text_ar": "تعريف المقرر مكتمل (رمز، عنوان EN/AR، مستوى، ساعات، مصدر)",
+          "evidence": "data/courses.json",
+          "verification": "automated"
+        },
+        {
+          "id": "C-M2",
+          "mandatory": true,
+          "text_ar": "وحدات مسندة صراحة إلى المقرر في خريطة رسمية",
+          "evidence": "غير متوفر بعد — انتظار linkage-v2 (M4)",
+          "verification": "automated"
+        },
+        {
+          "id": "C-M3",
+          "mandatory": true,
+          "text_ar": "أداة تقييم تغطي مستوى المقرر (بنك اختبارات F/I/E أو مهام أداء)",
+          "evidence": "data/quizzes.json + data/assessment-answer-keys.json",
+          "verification": "automated"
+        },
+        {
+          "id": "C-E1",
+          "mandatory": true,
+          "exception": true,
+          "text_ar": "الدقة العلمية لمحتوى المقرر الفعلي مُتحقَّقة بمراجعة بشرية متخصصة",
+          "evidence": "لا يوجد بعد",
+          "verification": "independent_review"
+        },
+        {
+          "id": "C-Q1",
+          "mandatory": false,
+          "text_ar": "مختبرات تطبيقية مسندة إلى المقرر",
+          "evidence": "data/labs-review.json maps_to_courses",
+          "verification": "automated"
+        },
+        {
+          "id": "C-Q2",
+          "mandatory": false,
+          "text_ar": "اتساق سجل الساعات والتعريفات (بلا تعارض موثق)",
+          "evidence": "data/i205-conflict.json",
+          "verification": "automated"
+        }
+      ]
+    },
+    {
+      "id": "IT-LAB",
+      "name_ar": "المختبر — تقييم فردي",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "صلاحية المختبر للتدريس تتطلب تجربة ميدانية مع متعلمين حقيقيين قبل الاعتماد الداخلي الكامل",
+      "criteria": [
+        {
+          "id": "L-M1",
+          "mandatory": true,
+          "text_ar": "مخرج أداء قابل للتقييم",
+          "evidence": "data/labs-review.json assessable_output",
+          "verification": "automated"
+        },
+        {
+          "id": "L-M2",
+          "mandatory": true,
+          "text_ar": "اكتمال علمي (بيانات + خطوات مرقمة + معايير تقييم)",
+          "evidence": "data/labs-review.json completeness",
+          "verification": "automated"
+        },
+        {
+          "id": "L-M3",
+          "mandatory": true,
+          "text_ar": "معتمد للتدريس بعد مراجعة موثقة",
+          "evidence": "data/labs-review.json approved_for_teaching",
+          "verification": "automated"
+        },
+        {
+          "id": "L-E1",
+          "mandatory": true,
+          "exception": true,
+          "text_ar": "الدقة العلمية للمختبر مُتحقَّقة بمراجعة بشرية متخصصة",
+          "evidence": "لا يوجد بعد",
+          "verification": "independent_review"
+        },
+        {
+          "id": "L-Q1",
+          "mandatory": false,
+          "text_ar": "إفصاح واضح أن البيانات تدريبية/محاكاة وليست ميدانية",
+          "evidence": "data/labs-review.json provisional",
+          "verification": "automated"
+        },
+        {
+          "id": "L-Q2",
+          "mandatory": false,
+          "text_ar": "إسناد موثق إلى مقررات",
+          "evidence": "data/labs-review.json maps_to_courses",
+          "verification": "automated"
+        }
+      ]
+    },
+    {
+      "id": "IT-ASSESS",
+      "name_ar": "أدوات التقييم — تقييم فردي",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "الصدق والثبات السيكومتريان يتطلبان تجريباً ميدانياً بمجتمع حقيقي",
+      "criteria": [
+        {
+          "id": "A-M1",
+          "mandatory": true,
+          "text_ar": "مفتاح إجابة حاضر لكل بند",
+          "evidence": "data/quizzes.json + data/assessment-answer-keys.json",
+          "verification": "automated"
+        },
+        {
+          "id": "A-M2",
+          "mandatory": true,
+          "text_ar": "تغذية راجعة/معايير تصحيح موثقة (شرح للبنود أو روبريك بمستويات)",
+          "evidence": "data/quizzes.json ex + data/assessment-answer-keys.json marking_criteria",
+          "verification": "automated"
+        },
+        {
+          "id": "A-M3",
+          "mandatory": true,
+          "text_ar": "قاعدة غير تعويضية للأخطاء الحرجة موثقة",
+          "evidence": "data/assessment-answer-keys.json",
+          "verification": "automated"
+        },
+        {
+          "id": "A-E1",
+          "mandatory": true,
+          "exception": true,
+          "text_ar": "أدلة صدق وثبات مُتحقَّقة بمراجعة سيكومترية متخصصة",
+          "evidence": "لا يوجد بعد — GAP-FIELD-CAL",
+          "verification": "independent_review"
+        },
+        {
+          "id": "A-Q1",
+          "mandatory": false,
+          "text_ar": "مفاتيح محسوبة قابلة لإعادة الاشتقاق آلياً",
+          "evidence": "tests/verify.js",
+          "verification": "automated"
+        }
+      ]
+    },
+    {
+      "id": "IT-CALC",
+      "name_ar": "الحاسبات — تقييم فردي",
+      "accreditation_ceiling": "Validated",
+      "ceiling_reason_ar": "التحقق المنهجي الخارجي المستقل من المعادلات والافتراضات غير متوفر بعد",
+      "criteria": [
+        {
+          "id": "K-M1",
+          "mandatory": true,
+          "text_ar": "المعادلة صحيحة منهجياً بتدقيق موثق",
+          "evidence": "data/calculators-audit-p7c.json",
+          "verification": "automated"
+        },
+        {
+          "id": "K-M2",
+          "mandatory": true,
+          "text_ar": "مثال عملي يعيد إنتاج نتيجته حرفياً (تكافؤ 15/15)",
+          "evidence": "tests/calc_equivalence.js",
+          "verification": "automated"
+        },
+        {
+          "id": "K-E1",
+          "mandatory": true,
+          "exception": true,
+          "text_ar": "تحقق منهجي خارجي مستقل من المعادلات والافتراضات والتفسيرات",
+          "evidence": "لا يوجد بعد — التدقيق P7c داخلي",
+          "verification": "independent_review"
+        },
+        {
+          "id": "K-Q1",
+          "mandatory": false,
+          "text_ar": "فترة ثقة متاحة للطريقة",
+          "evidence": "data/calculators-p7d-ci-upgrades.json",
+          "verification": "automated"
+        },
+        {
+          "id": "K-Q2",
+          "mandatory": false,
+          "text_ar": "قيود منهجية موثقة (LIMITATIONS)",
+          "evidence": "lib/stats-ci.js + calculators-audit-p7c.json",
+          "verification": "automated"
+        }
+      ]
+    }
+  ],
+  "exception_flags_registry": [
+    "owner_ratification_pending",
+    "independent_review_required",
+    "field_testing_required",
+    "open_critical_gap_touching_component",
+    "conflicting_sources",
+    "evidence_stale"
+  ],
+  "quality_thresholds_current": {
+    "default": 0.75,
+    "IT-ASSESS": 0.8,
+    "IT-CALC": 0.8
+  },
+  "quality_thresholds_note_ar": "القيم الحالية [D] تُستخدم لهذه الدورة فقط؛ المعايَرة المقترحة من التوزيع الفعلي في data/threshold-calibration-p9.json وتسري على الدورة التالية."
+}
