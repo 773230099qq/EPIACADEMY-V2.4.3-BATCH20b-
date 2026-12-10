@@ -1,0 +1,68 @@
+section,measure,group,numerator,denominator,value,ci95_low,ci95_high,note
+1_data_management,records_in_raw_file,household_survey,431,,,,,
+1_data_management,unique_persons,household_survey,420,,,,,Records are not persons
+1_data_management,records_in_raw_file,facility_report,148,,,,,
+1_data_management,unique_persons,facility_report,144,,,,,Records are not persons
+1_data_management,audit_entries,R1_exact_duplicate,12,,,,,
+1_data_management,audit_entries,R2_conflicting_duplicate,3,,,,,
+1_data_management,audit_entries,R3_impossible_age,2,,,,,
+1_data_management,audit_entries,R4_onset_after_report,3,,,,,
+1_data_management,audit_entries,R5_case_definition,11,,,,,
+1_data_management,persons_by_derived_status,facility_report | case,141,,,,,
+1_data_management,persons_by_derived_status,facility_report | case_onset_unknown,3,,,,,
+1_data_management,persons_by_derived_status,household_survey | case,70,,,,,
+1_data_management,persons_by_derived_status,household_survey | case_onset_unknown,9,,,,,
+1_data_management,persons_by_derived_status,household_survey | not_case,341,,,,,
+2_main_analysis,attack_rate_percent,all surveyed,79,420,18.8095,,,Denominator = all persons surveyed (ill + well). Cases = case + case_onset_unknown.
+2_main_analysis,attack_rate_percent,drank_source_A=yes,54,179,30.1676,,,
+2_main_analysis,attack_rate_percent,drank_source_A=no,24,233,10.3004,,,
+2_main_analysis,risk_ratio,drank_source_A,,,2.9288,1.887,4.5457,8 persons with unknown exposure excluded
+2_main_analysis,risk_difference_percent_points,drank_source_A,,,19.8672,12.0926,27.6417,
+2_main_analysis,attack_rate_percent,drank_source_B=yes,36,205,17.561,,,
+2_main_analysis,attack_rate_percent,drank_source_B=no,43,210,20.4762,,,
+2_main_analysis,risk_ratio,drank_source_B,,,0.8576,0.5756,1.2779,5 persons with unknown exposure excluded
+2_main_analysis,risk_difference_percent_points,drank_source_B,,,-2.9152,-10.4594,4.629,
+3_confounding,risk_ratio,drank_source_B within drank_source_A=yes,18/51,36/125,1.2255,,,numerator/denominator columns show exposed and unexposed cases/persons
+3_confounding,risk_ratio,drank_source_B within drank_source_A=no,18/149,6/82,1.651,,,numerator/denominator columns show exposed and unexposed cases/persons
+3_confounding,risk_ratio_mantel_haenszel,drank_source_B adjusted for drank_source_A,,,1.3406,,,Compare with the crude risk ratio for Source B in section 2
+3_confounding,risk_ratio,drank_source_A within home_water_treatment=yes,14/65,8/78,2.1,,,Check for effect modification
+3_confounding,risk_ratio,drank_source_A within home_water_treatment=no,40/114,16/155,3.3991,,,Check for effect modification
+4_sensitivity_exclude_onset_unknown,attack_rate_percent,all surveyed,70,411,17.0316,,,Denominator = all persons surveyed (ill + well). Persons with unknown onset removed.
+4_sensitivity_exclude_onset_unknown,attack_rate_percent,drank_source_A=yes,47,172,27.3256,,,
+4_sensitivity_exclude_onset_unknown,attack_rate_percent,drank_source_A=no,22,231,9.5238,,,
+4_sensitivity_exclude_onset_unknown,risk_ratio,drank_source_A,,,2.8692,1.8,4.5735,8 persons with unknown exposure excluded
+4_sensitivity_exclude_onset_unknown,risk_difference_percent_points,drank_source_A,,,17.8018,10.1414,25.4622,
+4_sensitivity_exclude_onset_unknown,attack_rate_percent,drank_source_B=yes,31,200,15.5,,,
+4_sensitivity_exclude_onset_unknown,attack_rate_percent,drank_source_B=no,39,206,18.932,,,
+4_sensitivity_exclude_onset_unknown,risk_ratio,drank_source_B,,,0.8187,0.5328,1.2581,5 persons with unknown exposure excluded
+4_sensitivity_exclude_onset_unknown,risk_difference_percent_points,drank_source_B,,,-3.432,-10.7653,3.9013,
+5_sensitivity_exclude_needs_review,attack_rate_percent,all surveyed,73,414,17.6329,,,Denominator = all persons surveyed (ill + well). Records awaiting field review removed.
+5_sensitivity_exclude_needs_review,attack_rate_percent,drank_source_A=yes,49,174,28.1609,,,
+5_sensitivity_exclude_needs_review,attack_rate_percent,drank_source_A=no,23,232,9.9138,,,
+5_sensitivity_exclude_needs_review,risk_ratio,drank_source_A,,,2.8406,1.8027,4.476,8 persons with unknown exposure excluded
+5_sensitivity_exclude_needs_review,risk_difference_percent_points,drank_source_A,,,18.2471,10.5366,25.9576,
+5_sensitivity_exclude_needs_review,attack_rate_percent,drank_source_B=yes,33,202,16.3366,,,
+5_sensitivity_exclude_needs_review,attack_rate_percent,drank_source_B=no,40,207,19.3237,,,
+5_sensitivity_exclude_needs_review,risk_ratio,drank_source_B,,,0.8454,0.5565,1.2844,5 persons with unknown exposure excluded
+5_sensitivity_exclude_needs_review,risk_difference_percent_points,drank_source_B,,,-2.987,-10.398,4.424,
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 1 | Source A (piped borehole network) | census 2019,70,4200,16.6667,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 1 | Source A (piped borehole network) | estimate 2026,70,5600,12.5,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 2 | Source A (piped borehole network) | census 2019,38,3100,12.2581,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 2 | Source A (piped borehole network) | estimate 2026,38,3300,11.5152,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 3 | Source B (water tankers) | census 2019,22,3900,5.641,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 3 | Source B (water tankers) | estimate 2026,22,4000,5.5,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 4 | Source B (water tankers) | census 2019,14,2800,5.0,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+6_facility_cases_per_1000,reported_cases_per_1000,Zone 4 | Source B (water tankers) | estimate 2026,14,2900,4.8276,,,Reported cases only - under-reporting likely. Not comparable with survey attack rates.
+7_person_place_survey,attack_rate_percent,age_group=0-4,15,89,16.8539,,,
+7_person_place_survey,attack_rate_percent,age_group=15-49,33,176,18.75,,,
+7_person_place_survey,attack_rate_percent,age_group=5-14,23,105,21.9048,,,
+7_person_place_survey,attack_rate_percent,age_group=50+,8,48,16.6667,,,
+7_person_place_survey,attack_rate_percent,age_group=unknown,0,2,0.0,,,
+7_person_place_survey,attack_rate_percent,sex=F,41,213,19.2488,,,
+7_person_place_survey,attack_rate_percent,sex=M,38,207,18.3575,,,
+7_person_place_survey,attack_rate_percent,zone=Zone 1,30,115,26.087,,,
+7_person_place_survey,attack_rate_percent,zone=Zone 2,27,113,23.8938,,,
+7_person_place_survey,attack_rate_percent,zone=Zone 3,9,111,8.1081,,,
+7_person_place_survey,attack_rate_percent,zone=Zone 4,13,81,16.0494,,,
+8_time,cases_on_epi_curve,all sources,211,,,,,12 cases with unknown onset cannot be plotted
+8_time,peak_onset_date,all sources,25,,2026-11-03,,,

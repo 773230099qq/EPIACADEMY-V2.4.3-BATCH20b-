@@ -1,0 +1,6 @@
+zone,main_water_source,population_census_2019,population_estimate_2026,note,data_status
+Zone 1,Source A (piped borehole network),4200,5600,Displaced families settled here after the 2019 census,SYNTHETIC
+Zone 2,Source A (piped borehole network),3100,3300,,SYNTHETIC
+Zone 3,Source B (water tankers),3900,4000,,SYNTHETIC
+Zone 4,Source B (water tankers),2800,2900,,SYNTHETIC
+

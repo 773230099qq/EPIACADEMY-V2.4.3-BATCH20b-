@@ -1,0 +1,22 @@
+file,variable,type,allowed_values,definition
+outbreak_line_list.csv,record_id,text,R-0001...,"Row identifier. One row = one record, not one person."
+outbreak_line_list.csv,person_id,text,S-#### survey / F-#### facility,Person identifier. Repeated when a person was entered more than once.
+outbreak_line_list.csv,data_source,category,household_survey | facility_report,"household_survey = ill and well people interviewed at home; facility_report = cases only, reported by clinics. The two sources were not linked."
+outbreak_line_list.csv,zone,category,Zone 1-4,Zone of residence.
+outbreak_line_list.csv,age_years,integer,0-110,Age in completed years. Values outside 0-110 are errors.
+outbreak_line_list.csv,sex,category,F | M,Sex as recorded.
+outbreak_line_list.csv,loose_stools_24h,integer,0+,Highest number of loose stools in any 24 hours since 26 Oct 2026.
+outbreak_line_list.csv,onset_date,date,YYYY-MM-DD or blank,Date symptoms started. Blank = not ill or not recorded.
+outbreak_line_list.csv,report_or_interview_date,date,YYYY-MM-DD,"Facility report date, or household interview date."
+outbreak_line_list.csv,classified_as_case,category,yes | no,Classification written by the field team. May disagree with the case definition.
+outbreak_line_list.csv,outcome,category,recovered | still_ill | hospitalised | blank,Outcome at report or interview.
+outbreak_line_list.csv,entered_by,text,,Team or clinic that entered the record.
+exposure_history.csv,person_id,text,S-####,Links to household_survey records only.
+exposure_history.csv,drank_source_A,category,yes | no | blank,Drank water from Source A between 19 Oct and 15 Nov 2026. Blank = not answered.
+exposure_history.csv,drank_source_B,category,yes | no | blank,Drank water from Source B in the same period. Blank = not answered.
+exposure_history.csv,home_water_treatment,category,yes | no,Household boils or chlorinates drinking water.
+population_denominators.csv,population_census_2019,integer,,Zone population from the 2019 census (outdated).
+population_denominators.csv,population_estimate_2026,integer,,Updated 2026 estimate from the district office.
+all files,data_status,text,SYNTHETIC,Every row is synthetic training data. Never mix with real surveillance data.
+case definition,case,rule,,Resident of Zones 1-4 with 3 or more loose stools in 24 hours and symptom onset from 2026-10-26 to 2026-11-15.
+

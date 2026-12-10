@@ -1,0 +1,32 @@
+change_id,rule_id,record_id,person_id,field,old_value,new_value,action,reason,needs_field_review
+C-0001,R1_exact_duplicate,R-0481,F-0049,record,present,removed,removed_duplicate,Identical copy of R-0342,no
+C-0002,R1_exact_duplicate,R-0496,F-0064,record,present,removed,removed_duplicate,Identical copy of R-0401,no
+C-0003,R1_exact_duplicate,R-0506,F-0074,record,present,removed,removed_duplicate,Identical copy of R-0178,no
+C-0004,R1_exact_duplicate,R-0515,F-0082,record,present,removed,removed_duplicate,Identical copy of R-0476,no
+C-0005,R1_exact_duplicate,R-0349,S-0016,record,present,removed,removed_duplicate,Identical copy of R-0016,no
+C-0006,R1_exact_duplicate,R-0553,S-0075,record,present,removed,removed_duplicate,Identical copy of R-0076,no
+C-0007,R1_exact_duplicate,R-0131,S-0129,record,present,removed,removed_duplicate,Identical copy of R-0100,no
+C-0008,R2_conflicting_duplicate,R-0348,S-0166,onset_date;entered_by,2026-11-02;team_4,2026-10-30;team_2,set_aside_pending_review,Same person as R-0168 but values differ. First-entered record kept for now; not deleted - field team must confirm,yes
+C-0009,R2_conflicting_duplicate,R-0465,S-0180,onset_date;entered_by,2026-11-15;team_4,2026-11-13;team_1,set_aside_pending_review,Same person as R-0183 but values differ. First-entered record kept for now; not deleted - field team must confirm,yes
+C-0010,R1_exact_duplicate,R-0200,S-0196,record,present,removed,removed_duplicate,Identical copy of R-0061,no
+C-0011,R1_exact_duplicate,R-0508,S-0251,record,present,removed,removed_duplicate,Identical copy of R-0255,no
+C-0012,R2_conflicting_duplicate,R-0374,S-0287,onset_date;entered_by,2026-10-30;team_4,2026-11-01;team_2,set_aside_pending_review,Same person as R-0291 but values differ. First-entered record kept for now; not deleted - field team must confirm,yes
+C-0013,R1_exact_duplicate,R-0530,S-0311,record,present,removed,removed_duplicate,Identical copy of R-0315,no
+C-0014,R1_exact_duplicate,R-0390,S-0381,record,present,removed,removed_duplicate,Identical copy of R-0184,no
+C-0015,R1_exact_duplicate,R-0402,S-0392,record,present,removed,removed_duplicate,Identical copy of R-0331,no
+C-0016,R5_case_definition,R-0015,S-0015,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: fewer than 3 loose stools in 24 h,no
+C-0017,R5_case_definition,R-0065,S-0064,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: fewer than 3 loose stools in 24 h,no
+C-0018,R5_case_definition,R-0102,S-0100,case_status_derived,field: no,case,reclassified,"Case definition applied uniformly: meets clinical, time and place criteria",no
+C-0019,R4_onset_after_report,R-0162,S-0160,onset_date,2026-11-19,,set_to_missing,Onset is after the report/interview date,yes
+C-0020,R5_case_definition,R-0166,S-0164,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: fewer than 3 loose stools in 24 h,no
+C-0021,R5_case_definition,R-0179,S-0176,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: fewer than 3 loose stools in 24 h,no
+C-0022,R5_case_definition,R-0256,S-0252,case_status_derived,field: no,case,reclassified,"Case definition applied uniformly: meets clinical, time and place criteria",no
+C-0023,R3_impossible_age,R-0257,S-0253,age_years,-3,,set_to_missing,Age outside 0-110,yes
+C-0024,R5_case_definition,R-0259,S-0255,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: onset outside 2026-10-26 to 2026-11-15,no
+C-0025,R5_case_definition,R-0295,S-0291,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: onset outside 2026-10-26 to 2026-11-15,no
+C-0026,R4_onset_after_report,R-0311,S-0307,onset_date,2026-11-19,,set_to_missing,Onset is after the report/interview date,yes
+C-0027,R4_onset_after_report,R-0319,S-0315,onset_date,2026-11-19,,set_to_missing,Onset is after the report/interview date,yes
+C-0028,R5_case_definition,R-0327,S-0323,case_status_derived,field: no,case,reclassified,"Case definition applied uniformly: meets clinical, time and place criteria",no
+C-0029,R3_impossible_age,R-0336,S-0331,age_years,140,,set_to_missing,Age outside 0-110,yes
+C-0030,R5_case_definition,R-0343,S-0337,case_status_derived,field: yes,not_case,reclassified,Case definition applied uniformly: fewer than 3 loose stools in 24 h,no
+C-0031,R5_case_definition,R-0361,S-0353,case_status_derived,field: no,case,reclassified,"Case definition applied uniformly: meets clinical, time and place criteria",no
