@@ -1,0 +1,124 @@
+name: lab01-qa-tests
+
+on:
+  push:
+    branches:
+      - "qa/lab01-python-tests"
+    paths:
+      - ".github/workflows/qa-lab01.yml"
+      - "qa/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab01-qa-tests
+  cancel-in-progress: false
+
+jobs:
+  lab01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: qa/lab01-python-tests
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify test scripts integrity (SHA-256)
+        working-directory: qa
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py | tee scripts.sha256
+          grep -qx "7d288e101cacb187b6ab38617c35df1b65efef57b606eb0b4f4005df36c89ea7  analysis_script.py" scripts.sha256
+          grep -qx "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b  test_analysis.py" scripts.sha256
+          grep -qx "9122ccff54ebdb8f738485e1bf86504255f55215b124a647ac7d802d90dfedbb  generate_synthetic_data.py" scripts.sha256
+          echo "SCRIPT HASHES OK (3/3)"
+
+      - name: Lab01 step 1 - rebuild raw/ deterministically
+        working-directory: qa
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 generate_synthetic_data.py 2>&1 | tee gen.log
+          grep -Fx "RESULT: raw/ rebuilt byte-exactly (4/4 digests verified.)" gen.log
+
+      - name: Lab01 step 2 - verify raw digests against Lab-01 key
+        working-directory: qa
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum raw/outbreak_line_list.csv raw/exposure_history.csv raw/population_denominators.csv raw/data_dictionary.csv | tee raw.sha256
+          grep -qx "246bcb26dc0505bc6e04c4258ae14d492d1b85d11a139b2afdc0fb1ae8593bcd  raw/outbreak_line_list.csv" raw.sha256
+          grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" raw.sha256
+          grep -qx "d2644531b67f7b26f825e9b3452870ad8a309958b7088edcd609380ca114302a  raw/population_denominators.csv" raw.sha256
+          grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" raw.sha256
+          echo "RAW DIGESTS OK (4/4)"
+
+      - name: Lab01 step 3 - analysis script (14 checks)
+        working-directory: qa
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 analysis_script.py 2>&1 | tee analysis.log
+
+      - name: Lab01 step 4 - unittest suite
+        working-directory: qa
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest test_analysis -v 2>&1 | tee unittest.log
+
+      - name: Commit QA results back to branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-results
+          {
+            echo "# Lab01 QA results (GitHub Actions run ${GITHUB_RUN_ID})"
+            echo "- Trigger: ${GITHUB_EVENT_NAME} on ${GITHUB_REF}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Runner date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "## Script integrity"
+            echo
+            echo "```"
+            cat qa/scripts.sha256
+            echo "```"
+            echo
+            echo "## Raw digests (4/4 expected)"
+            echo
+            echo "```"
+            cat qa/raw.sha256
+            echo "```"
+            echo
+            echo "## generate_synthetic_data.py output"
+            echo
+            echo "```"
+            cat qa/gen.log
+            echo "```"
+            echo
+            echo "## analysis_script.py output"
+            echo
+            echo "```"
+            cat qa/analysis.log
+            echo "```"
+            echo
+            echo "## unittest output"
+            echo
+            echo "```"
+            cat qa/unittest.log
+            echo "```"
+          } > qa-results/RESULT.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa-results/RESULT.md
+          git commit -m "QA: lab01 python tests results (run ${GITHUB_RUN_ID})"
+          git push origin HEAD:qa/lab01-python-tests
