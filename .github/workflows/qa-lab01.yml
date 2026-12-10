@@ -27,14 +27,15 @@ jobs:
         with:
           ref: qa/lab01-python-tests
 
-      - name: Run Lab01 QA suite, commit results, and open diagnostic issue
-        if: always()
+      - name: Run Lab01 QA suite
+        id: suite
+        continue-on-error: true
+        working-directory: ${{ github.workspace }}/qa
         shell: bash
         run: |
           set -u
           S=/tmp/step_status.txt
-          echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1) pwd=$(pwd)" > "$S"
-          cd "$GITHUB_WORKSPACE/qa" 2>/dev/null || echo "cd-qa-failed" >> "$S"
+          echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1)" > "$S"
           h=0
           sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py > /tmp/scripts.sha256 2>&1 || h=1
           grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" /tmp/scripts.sha256 || { echo "MISMATCH analysis_script.py" >> "$S"; h=1; }
@@ -54,18 +55,21 @@ jobs:
           echo "analysis_exit=$a" >> "$S"
           python3 -m unittest test_analysis -v > /tmp/unittest.log 2>&1; u=$?
           echo "unittest_exit=$u" >> "$S"
-          total=$(( h + g + r + a + u ))
-          echo "total_failures=$total" >> "$S"
+          echo "total_failures=$(( h + g + r + a + u ))" >> "$S"
+
+      - name: Publish results (issue + committed file)
+        if: always()
+        shell: bash
+        run: |
+          set -u
           R=/tmp/RESULT.md
           {
             echo "# Lab01 QA results - run ${GITHUB_RUN_ID}"
             echo
-            echo "OVERALL: $([ "$total" -eq 0 ] && echo ALL-PASS || echo FAILED-with-$total-failing-steps)"
-            echo
             echo "## step_status.txt"
             echo
             echo "~~~"
-            cat "$S"
+            cat /tmp/step_status.txt 2>/dev/null || echo missing
             echo "~~~"
             echo
             echo "## scripts.sha256"
@@ -97,23 +101,11 @@ jobs:
             echo "~~~"
             tail -40 /tmp/unittest.log 2>/dev/null || echo missing
             echo "~~~"
-            echo
-            echo "## workspace listing"
-            echo
-            echo "~~~"
-            ls -la "$GITHUB_WORKSPACE" 2>&1; ls -la "$GITHUB_WORKSPACE/qa" 2>&1; git -C "$GITHUB_WORKSPACE" log --oneline -3 2>&1
-            echo "~~~"
           } > "$R"
-          if [ -d "$GITHUB_WORKSPACE/.git" ]; then
-            cd "$GITHUB_WORKSPACE"
-            mkdir -p qa-results
-            cp "$R" qa-results/RESULT.md
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add qa-results/RESULT.md
-            git commit -m "QA: lab01 python tests results (run ${GITHUB_RUN_ID})" || true
-            git push origin HEAD:qa/lab01-python-tests || echo "push-failed" >> "$S"
-          fi
-          jq -Rs --arg t "lab01 QA run ${GITHUB_RUN_ID}: $([ "$total" -eq 0 ] && echo ALL-PASS || echo FAILED)" '{title: $t, body: .}' "$R" > /tmp/issue.json
-          curl -s -X POST -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${GITHUB_REPOSITORY}/issues -d @/tmp/issue.json -o /tmp/issue_resp.json
-          grep -o '"number":[0-9]*' /tmp/issue_resp.json | head -1
+          echo "--- RESULT.md ---"
+          cat "$R"
+          jq -Rs --arg t "lab01 QA run ${GITHUB_RUN_ID}" '{title: $t, body: .}' "$R" > /tmp/issue.json
+          curl -s -X POST -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues" -d @/tmp/issue.json -o /tmp/issue_resp.json -w "issue_http=%{http_code}\n"
+          B64=$(base64 -w0 "$R")
+          jq -n --arg msg "lab01 results run ${GITHUB_RUN_ID}" --arg c "$B64" '{message: $msg, content: $c, branch: "qa/lab01-python-tests"}' > /tmp/put.json
+          curl -s -X PUT -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/qa-results/RESULT-run-${GITHUB_RUN_ID}.md" -d @/tmp/put.json -o /tmp/put_resp.json -w "put_http=%{http_code}\n"
