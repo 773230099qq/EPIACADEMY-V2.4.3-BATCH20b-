@@ -68,45 +68,45 @@ jobs:
             echo
             echo "## step_status.txt"
             echo
-            echo "```"
+            echo "~~~"
             cat qa/step_status.txt
-            echo "```"
+            echo "~~~"
             echo
             echo "## scripts.sha256"
             echo
-            echo "```"
+            echo "~~~"
             cat qa/scripts.sha256 2>/dev/null || echo missing
-            echo "```"
+            echo "~~~"
             echo
             echo "## raw.sha256"
             echo
-            echo "```"
+            echo "~~~"
             cat qa/raw.sha256 2>/dev/null || echo missing
-            echo "```"
+            echo "~~~"
             echo
             echo "## gen.log"
             echo
-            echo "```"
+            echo "~~~"
             cat qa/gen.log 2>/dev/null || echo missing
-            echo "```"
+            echo "~~~"
             echo
             echo "## analysis.log"
             echo
-            echo "```"
+            echo "~~~"
             cat qa/analysis.log 2>/dev/null || echo missing
-            echo "```"
+            echo "~~~"
             echo
             echo "## unittest.log (tail 40)"
             echo
-            echo "```"
+            echo "~~~"
             tail -40 qa/unittest.log 2>/dev/null || echo missing
-            echo "```"
+            echo "~~~"
             echo
             echo "## qa dir listing"
             echo
-            echo "```"
+            echo "~~~"
             ls -la qa
-            echo "```"
+            echo "~~~"
           } > qa-results/RESULT.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
