@@ -37,8 +37,9 @@ jobs:
           set +o pipefail
           S=/tmp/step_status.txt
           echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1)" > "$S"
+          ls -la .. >> "$S" 2>&1
           cat > /tmp/extract.py <<'PYEOF'
-          import json, hashlib, os, sys
+          import json, hashlib, os, sys, re
           EXPECTED = {
             "analysis_script.py": "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9",
             "test_analysis.py": "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b",
@@ -53,24 +54,28 @@ jobs:
           for html in cands:
               p = os.path.join("..", html)
               if not os.path.exists(p):
-                  print(f"{html}: not found"); continue
-              s = open(p, encoding="utf-8").read()
-              i = s.find("OL1_FILES=")
-              if i < 0:
-                  print(f"{html}: OL1_FILES not found"); continue
-              j = s.find("{", i)
+                  print(f"DIAG {html}: NOT-FOUND"); continue
+              s = open(p, encoding="utf-8", errors="replace").read()
+              m = re.search(r"OL1_FILES\s*=\s*", s)
+              if not m:
+                  print(f"DIAG {html}: OL1_FILES-MISSING size={len(s)}")
+                  k = s.find("generate_synthetic_data.py")
+                  print(f"DIAG {html}: gen-key-at={k} ctx={s[max(0,k-60):k+60]!r}" if k >= 0 else f"DIAG {html}: gen-key-missing")
+                  continue
+              j = s.find("{", m.end())
               try:
                   obj, end = json.JSONDecoder().raw_decode(s[j:])
               except Exception as e:
-                  print(f"{html}: JSON decode failed: {e}"); continue
+                  print(f"DIAG {html}: JSON-FAIL {e}"); continue
+              print(f"DIAG {html}: decoded {len(obj)} keys")
               all_ok = True
               for name, exp in EXPECTED.items():
                   key = name.split("/", 1)[1] if "/" in name else name
                   if key not in obj:
-                      print(f"{html} {key}: MISSING"); all_ok = False; continue
+                      print(f"DIAG {html} {key}: MISSING"); all_ok = False; continue
                   h = hashlib.sha256(obj[key].encode("utf-8")).hexdigest()
                   st = "OK" if h == exp else "MISMATCH " + h
-                  print(f"{html} {key}: {st}")
+                  print(f"DIAG {html} {key}: {st}")
                   if h != exp: all_ok = False
               if all_ok:
                   for name in EXPECTED:
@@ -83,11 +88,11 @@ jobs:
                   break
           sys.exit(0 if ok else 3)
           PYEOF
-          python3 /tmp/extract.py; ex=$?
+          python3 /tmp/extract.py > /tmp/extract.log 2>&1; ex=$?
           echo "extract_exit=$ex" >> "$S"
+          cat /tmp/extract.log >> "$S" 2>&1
           if [ "$ex" -ne 0 ]; then
             echo "EXTRACTION-GATE-FAILED" >> "$S"
-            ls -la . >> "$S" 2>&1
             exit 9
           fi
           h=0
@@ -166,6 +171,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add qa-results/ qa/
-          git commit -m "QA: lab01 results run ${GITHUB_RUN_ID} (includes platform-extracted qa files if extraction succeeded)"
+          git commit -m "QA: lab01 results run ${GITHUB_RUN_ID}"
           git push origin HEAD:qa/lab01-python-tests && echo "PUSH_OK"
           cat "$R" >> "${GITHUB_STEP_SUMMARY}"
