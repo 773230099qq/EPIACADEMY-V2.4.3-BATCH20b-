@@ -26,18 +26,15 @@ jobs:
         with:
           ref: qa/lab01-python-tests
 
-      - name: Setup Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Run Lab01 QA suite and report (single step)
+      - name: Run Lab01 QA suite and report (always, single step)
+        if: always()
         shell: bash
         run: |
           set -u
-          cd "$GITHUB_WORKSPACE/qa"
+          cd "$GITHUB_WORKSPACE/qa" 2>/dev/null || echo "cd-failed" >> step_status.txt
           S=step_status.txt
-          echo "run=${GITHUB_RUN_ID} sha=${GITHUB_SHA} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1)" > "$S"
+          echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1)" > "$S"
+          pwd >> "$S"; ls >> "$S"
           h=0
           sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py > scripts.sha256 2>&1 || h=1
           grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" scripts.sha256 || { echo "MISMATCH analysis_script.py" >> "$S"; h=1; }
@@ -111,5 +108,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add qa-results/RESULT.md
-          git commit -m "QA: lab01 python tests results (run ${GITHUB_RUN_ID})"
+          git commit -m "QA: lab01 python tests results (run ${GITHUB_RUN_ID})" || echo "commit-failed" >> qa-results/COMMIT_NOTE.txt
           git push origin HEAD:qa/lab01-python-tests
