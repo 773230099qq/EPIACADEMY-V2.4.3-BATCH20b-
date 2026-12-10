@@ -37,7 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py | tee scripts.sha256
-          grep -qx "7d288e101cacb187b6ab38617c35df1b65efef57b606eb0b4f4005df36c89ea7  analysis_script.py" scripts.sha256
+          grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" scripts.sha256
           grep -qx "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b  test_analysis.py" scripts.sha256
           grep -qx "9122ccff54ebdb8f738485e1bf86504255f55215b124a647ac7d802d90dfedbb  generate_synthetic_data.py" scripts.sha256
           echo "SCRIPT HASHES OK (3/3)"
@@ -62,7 +62,7 @@ jobs:
           grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" raw.sha256
           echo "RAW DIGESTS OK (4/4)"
 
-      - name: Lab01 step 3 - analysis script (14 checks)
+      - name: Lab01 step 3 - analysis script
         working-directory: qa
         shell: bash
         run: |

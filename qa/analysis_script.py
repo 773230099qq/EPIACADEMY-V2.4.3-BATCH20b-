@@ -30,7 +30,7 @@ def read(name):
 
 def write(name, cols, rows):
     with open(os.path.join(OUT, name), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, cols, lineterminator="x01n"); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, cols, lineterminator="\n"); w.writeheader(); w.writerows(rows)
 
 
 def pdate(s):
@@ -245,4 +245,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
