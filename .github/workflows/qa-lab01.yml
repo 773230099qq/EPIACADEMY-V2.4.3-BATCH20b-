@@ -29,57 +29,60 @@ jobs:
       - name: Decode canonical generator, verify 3 script hashes, run Lab01 suite
         id: suite
         continue-on-error: true
-        working-directory: \${{ github.workspace }}/qa
         shell: bash
         run: |
           set -u
           set +e
           set +o pipefail
+          cd "$GITHUB_WORKSPACE/qa" || exit 4
           S=/tmp/step_status.txt
-          echo "run=\${GITHUB_RUN_ID} attempt=\${GITHUB_RUN_ATTEMPT} sha=\${GITHUB_SHA} utc=\$(date -u +%Y-%m-%dT%H:%M:%SZ) python=\$(python3 -V 2>&1)" > "\$S"
-          echo "method=v13-decode-b64-payload (extraction-from-HTML path removed; root cause: OL1_FILES absent from repo HTMLs)" >> "\$S"
-          ls -la .. >> "\$S" 2>&1
+          echo "run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT sha=$GITHUB_SHA utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1)" > "$S"
+          echo "method=v14-decode-b64-payload (extraction-from-HTML path removed; root cause: OL1_FILES absent from repo HTMLs)" >> "$S"
+          ls -la .. >> "$S" 2>&1
           if [ ! -f lab01-parts/gen_full.b64 ]; then
-            echo "PAYLOAD-MISSING" >> "\$S"
-            cat "\$S"
+            echo "PAYLOAD-MISSING" >> "$S"
+            cat "$S"
             exit 8
           fi
           base64 -d lab01-parts/gen_full.b64 > generate_synthetic_data.py
-          d=\$?
-          echo "decode_exit=\${d}" >> "\$S"
-          wc -c generate_synthetic_data.py >> "\$S" 2>&1
-          if [ "\${d}" -ne 0 ]; then
-            echo "DECODE-GATE-FAILED" >> "\$S"
-            cat "\$S"
+          d=$?
+          echo "decode_exit=$d" >> "$S"
+          wc -c generate_synthetic_data.py >> "$S" 2>&1
+          if [ "$d" -ne 0 ]; then
+            echo "DECODE-GATE-FAILED" >> "$S"
+            cat "$S"
             exit 7
           fi
           h=0
           sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py > /tmp/scripts.sha256 2>&1 || h=1
-          grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" /tmp/scripts.sha256 || { echo "MISMATCH analysis_script.py" >> "\$S"; h=1; }
-          grep -qx "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b  test_analysis.py" /tmp/scripts.sha256 || { echo "MISMATCH test_analysis.py" >> "\$S"; h=1; }
-          grep -qx "9122ccff54ebdb8f738485e1bf86504255f55215b124a647ac7d802d90dfedbb  generate_synthetic_data.py" /tmp/scripts.sha256 || { echo "MISMATCH generate_synthetic_data.py" >> "\$S"; h=1; }
-          echo "hash_exit=\${h}" >> "\$S"
-          if [ "\${h}" -ne 0 ]; then
-            cat "\$S"
+          grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" /tmp/scripts.sha256 || { echo "MISMATCH analysis_script.py" >> "$S"; h=1; }
+          grep -qx "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b  test_analysis.py" /tmp/scripts.sha256 || { echo "MISMATCH test_analysis.py" >> "$S"; h=1; }
+          grep -qx "9122ccff54ebdb8f738485e1bf86504255f55215b124a647ac7d802d90dfedbb  generate_synthetic_data.py" /tmp/scripts.sha256 || { echo "MISMATCH generate_synthetic_data.py" >> "$S"; h=1; }
+          echo "hash_exit=$h" >> "$S"
+          if [ "$h" -ne 0 ]; then
+            cat "$S"
             exit 6
           fi
-          python3 generate_synthetic_data.py > /tmp/gen.log 2>&1; g=\${PIPESTATUS[0]}
-          g=\${g:-\$?}
-          echo "gen_exit=\${g}" >> "\$S"
+          python3 generate_synthetic_data.py > /tmp/gen.log 2>&1
+          g=$?
+          echo "gen_exit=$g" >> "$S"
           r=0
           sha256sum raw/outbreak_line_list.csv raw/exposure_history.csv raw/population_denominators.csv raw/data_dictionary.csv > /tmp/raw.sha256 2>&1 || r=1
-          grep -qx "246bcb26dc0505bc6e04c4258ae14d492d1b85d11a139b2afdc0fb1ae8593bcd  raw/outbreak_line_list.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/outbreak_line_list.csv" >> "\$S"; r=1; }
-          grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/exposure_history.csv" >> "\$S"; r=1; }
-          grep -qx "d2644531b67f7b26f825e9b3452870ad8a309958b7088edcd609380ca114302a  raw/population_denominators.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/population_denominators.csv" >> "\$S"; r=1; }
-          grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/data_dictionary.csv" >> "\$S"; r=1; }
-          echo "raw_exit=\${r}" >> "\$S"
-          python3 analysis_script.py > /tmp/analysis.log 2>&1; a=\$?
-          echo "analysis_exit=\${a}" >> "\$S"
-          python3 -m unittest test_analysis -v > /tmp/unittest.log 2>&1; u=\$?
-          echo "unittest_exit=\${u}" >> "\$S"
-          echo "total_failures=\$( h + g + r + a + u )" >> "\$S"
-          cat "\$S"
-          exit \$( h + g + r + a + u )
+          grep -qx "246bcb26dc0505bc6e04c4258ae14d492d1b85d11a139b2afdc0fb1ae8593bcd  raw/outbreak_line_list.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/outbreak_line_list.csv" >> "$S"; r=1; }
+          grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/exposure_history.csv" >> "$S"; r=1; }
+          grep -qx "d2644531b67f7b26f825e9b3452870ad8a309958b7088edcd609380ca114302a  raw/population_denominators.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/population_denominators.csv" >> "$S"; r=1; }
+          grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/data_dictionary.csv" >> "$S"; r=1; }
+          echo "raw_exit=$r" >> "$S"
+          python3 analysis_script.py > /tmp/analysis.log 2>&1
+          a=$?
+          echo "analysis_exit=$a" >> "$S"
+          python3 -m unittest test_analysis -v > /tmp/unittest.log 2>&1
+          u=$?
+          echo "unittest_exit=$u" >> "$S"
+          total=$(( h + g + r + a + u ))
+          echo "total_failures=$total" >> "$S"
+          cat "$S"
+          exit $total
 
       - name: Publish results (git commit + step summary)
         if: always()
@@ -90,7 +93,7 @@ jobs:
           set +o pipefail
           R=/tmp/RESULT.md
           {
-            echo "# Lab01 QA results - run \${GITHUB_RUN_ID}"
+            echo "# Lab01 QA results - run $GITHUB_RUN_ID"
             echo
             echo "## step_status.txt"
             echo
@@ -127,13 +130,13 @@ jobs:
             echo "~~~"
             tail -40 /tmp/unittest.log 2>/dev/null || echo missing
             echo "~~~"
-          } > "\$R"
-          cd "\${GITHUB_WORKSPACE}"
+          } > "$R"
+          cd "$GITHUB_WORKSPACE"
           mkdir -p qa-results
-          cp "\$R" "qa-results/RESULT-run-\${GITHUB_RUN_ID}.md"
+          cp "$R" "qa-results/RESULT-run-$GITHUB_RUN_ID.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add qa-results/ qa/
-          git commit -m "QA: lab01 results run \${GITHUB_RUN_ID}"
+          git commit -m "QA: lab01 results run $GITHUB_RUN_ID"
           git push origin HEAD:qa/lab01-python-tests && echo "PUSH_OK"
-          cat "\$R" >> "\${GITHUB_STEP_SUMMARY}"
+          cat "$R" >> "$GITHUB_STEP_SUMMARY"
