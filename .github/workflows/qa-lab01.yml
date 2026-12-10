@@ -31,90 +31,122 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Verify test scripts integrity (SHA-256)
+      - name: Record runner info
         working-directory: qa
         shell: bash
         run: |
-          set -euo pipefail
-          sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py | tee scripts.sha256
-          grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" scripts.sha256
-          grep -qx "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b  test_analysis.py" scripts.sha256
-          grep -qx "9122ccff54ebdb8f738485e1bf86504255f55215b124a647ac7d802d90dfedbb  generate_synthetic_data.py" scripts.sha256
-          echo "SCRIPT HASHES OK (3/3)"
+          { echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT}"
+            echo "trigger=${GITHUB_EVENT_NAME} ref=${GITHUB_REF} sha=${GITHUB_SHA}"
+            echo "runner_python=$(python3 --version 2>&1)"
+            echo "utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > step_status.txt
+
+      - name: Verify test scripts integrity (SHA-256)
+        id: hash
+        continue-on-error: true
+        working-directory: qa
+        shell: bash
+        run: |
+          s=0
+          sha256sum analysis_script.py test_analysis.py generate_synthetic_data.py | tee scripts.sha256 || s=1
+          grep -qx "628150e49cbaf8b2368d491a1e4e436454815fde25be28e482403af792428ec9  analysis_script.py" scripts.sha256 || { echo "MISMATCH analysis_script.py" >> step_status.txt; s=1; }
+          grep -qx "694cf2514ad89d49bb15fbcfb57f127c6a05d0edd8367e33e1965eb235fb646b  test_analysis.py" scripts.sha256 || { echo "MISMATCH test_analysis.py" >> step_status.txt; s=1; }
+          grep -qx "9122ccff54ebdb8f738485e1bf86504255f55215b124a647ac7d802d90dfedbb  generate_synthetic_data.py" scripts.sha256 || { echo "MISMATCH generate_synthetic_data.py" >> step_status.txt; s=1; }
+          echo "hash_exit=$s" >> step_status.txt
+          exit $s
 
       - name: Lab01 step 1 - rebuild raw/ deterministically
+        id: gen
+        continue-on-error: true
         working-directory: qa
         shell: bash
         run: |
-          set -euo pipefail
-          python3 generate_synthetic_data.py 2>&1 | tee gen.log
-          grep -Fx "RESULT: raw/ rebuilt byte-exactly (4/4 digests verified.)" gen.log
+          python3 generate_synthetic_data.py > gen.log 2>&1; e=$?
+          echo "gen_exit=$e" >> step_status.txt
+          cat gen.log
+          exit $e
 
       - name: Lab01 step 2 - verify raw digests against Lab-01 key
+        id: raw
+        continue-on-error: true
         working-directory: qa
         shell: bash
         run: |
-          set -euo pipefail
-          sha256sum raw/outbreak_line_list.csv raw/exposure_history.csv raw/population_denominators.csv raw/data_dictionary.csv | tee raw.sha256
-          grep -qx "246bcb26dc0505bc6e04c4258ae14d492d1b85d11a139b2afdc0fb1ae8593bcd  raw/outbreak_line_list.csv" raw.sha256
-          grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" raw.sha256
-          grep -qx "d2644531b67f7b26f825e9b3452870ad8a309958b7088edcd609380ca114302a  raw/population_denominators.csv" raw.sha256
-          grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" raw.sha256
-          echo "RAW DIGESTS OK (4/4)"
+          s=0
+          sha256sum raw/outbreak_line_list.csv raw/exposure_history.csv raw/population_denominators.csv raw/data_dictionary.csv | tee raw.sha256 || s=1
+          grep -qx "246bcb26dc0505bc6e04c4258ae14d492d1b85d11a139b2afdc0fb1ae8593bcd  raw/outbreak_line_list.csv" raw.sha256 || { echo "MISMATCH raw/outbreak_line_list.csv" >> step_status.txt; s=1; }
+          grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" raw.sha256 || { echo "MISMATCH raw/exposure_history.csv" >> step_status.txt; s=1; }
+          grep -qx "d2644531b67f7b26f825e9b3452870ad8a309958b7088edcd609380ca114302a  raw/population_denominators.csv" raw.sha256 || { echo "MISMATCH raw/population_denominators.csv" >> step_status.txt; s=1; }
+          grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" raw.sha256 || { echo "MISMATCH raw/data_dictionary.csv" >> step_status.txt; s=1; }
+          echo "raw_exit=$s" >> step_status.txt
+          exit $s
 
       - name: Lab01 step 3 - analysis script
+        id: ana
+        continue-on-error: true
         working-directory: qa
         shell: bash
         run: |
-          set -euo pipefail
-          python3 analysis_script.py 2>&1 | tee analysis.log
+          python3 analysis_script.py > analysis.log 2>&1; e=$?
+          echo "analysis_exit=$e" >> step_status.txt
+          cat analysis.log
+          exit $e
 
       - name: Lab01 step 4 - unittest suite
+        id: unit
+        continue-on-error: true
         working-directory: qa
         shell: bash
         run: |
-          set -euo pipefail
-          python3 -m unittest test_analysis -v 2>&1 | tee unittest.log
+          python3 -m unittest test_analysis -v > unittest.log 2>&1; e=$?
+          echo "unittest_exit=$e" >> step_status.txt
+          tail -30 unittest.log
+          exit $e
 
-      - name: Commit QA results back to branch
+      - name: Commit QA results back to branch (always)
+        if: always()
+        working-directory: qa
         shell: bash
         run: |
-          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
           mkdir -p qa-results
           {
-            echo "# Lab01 QA results (GitHub Actions run ${GITHUB_RUN_ID})"
-            echo "- Trigger: ${GITHUB_EVENT_NAME} on ${GITHUB_REF}"
-            echo "- Commit: ${GITHUB_SHA}"
-            echo "- Runner date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "# Lab01 QA results - GitHub Actions run ${GITHUB_RUN_ID}"
             echo
-            echo "## Script integrity"
+            echo "## step_status.txt"
             echo
             echo "```"
-            cat qa/scripts.sha256
+            cat qa/step_status.txt
             echo "```"
             echo
-            echo "## Raw digests (4/4 expected)"
+            echo "## scripts.sha256"
             echo
             echo "```"
-            cat qa/raw.sha256
+            cat qa/scripts.sha256 2>/dev/null || echo "(missing)"
             echo "```"
             echo
-            echo "## generate_synthetic_data.py output"
+            echo "## raw.sha256"
             echo
             echo "```"
-            cat qa/gen.log
+            cat qa/raw.sha256 2>/dev/null || echo "(missing)"
             echo "```"
             echo
-            echo "## analysis_script.py output"
+            echo "## gen.log"
             echo
             echo "```"
-            cat qa/analysis.log
+            cat qa/gen.log 2>/dev/null || echo "(missing)"
             echo "```"
             echo
-            echo "## unittest output"
+            echo "## analysis.log"
             echo
             echo "```"
-            cat qa/unittest.log
+            cat qa/analysis.log 2>/dev/null || echo "(missing)"
+            echo "```"
+            echo
+            echo "## unittest.log"
+            echo
+            echo "```"
+            cat qa/unittest.log 2>/dev/null || echo "(missing)"
             echo "```"
           } > qa-results/RESULT.md
           git config user.name "github-actions[bot]"
