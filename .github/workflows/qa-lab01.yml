@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 concurrency:
   group: lab01-qa-tests
@@ -27,13 +26,15 @@ jobs:
         with:
           ref: qa/lab01-python-tests
 
-      - name: Run Lab01 QA suite
+      - name: Run Lab01 QA suite (all stages recorded)
         id: suite
         continue-on-error: true
         working-directory: ${{ github.workspace }}/qa
         shell: bash
         run: |
           set -u
+          set +e
+          set +o pipefail
           S=/tmp/step_status.txt
           echo "run=${GITHUB_RUN_ID} attempt=${GITHUB_RUN_ATTEMPT} sha=${GITHUB_SHA} utc=$(date -u +%Y-%m-%dT%H:%M:%SZ) python=$(python3 -V 2>&1)" > "$S"
           h=0
@@ -47,6 +48,7 @@ jobs:
           r=0
           sha256sum raw/outbreak_line_list.csv raw/exposure_history.csv raw/population_denominators.csv raw/data_dictionary.csv > /tmp/raw.sha256 2>&1 || r=1
           grep -qx "246bcb26dc0505bc6e04c4258ae14d492d1b85d11a139b2afdc0fb1ae8593bcd  raw/outbreak_line_list.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/outbreak_line_list.csv" >> "$S"; r=1; }
+          grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" raw.sha256 2>/dev/null || true
           grep -qx "198fc2d5fecaa25fe510f891e32293bbb743a763bfb1d2f3da4dec6ffe4f7c91  raw/exposure_history.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/exposure_history.csv" >> "$S"; r=1; }
           grep -qx "d2644531b67f7b26f825e9b3452870ad8a309958b7088edcd609380ca114302a  raw/population_denominators.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/population_denominators.csv" >> "$S"; r=1; }
           grep -qx "cb5022adb44345c7863221a4c9abc008253351b37bd96a1340025dacd5322d9a  raw/data_dictionary.csv" /tmp/raw.sha256 || { echo "MISMATCH raw/data_dictionary.csv" >> "$S"; r=1; }
@@ -56,12 +58,16 @@ jobs:
           python3 -m unittest test_analysis -v > /tmp/unittest.log 2>&1; u=$?
           echo "unittest_exit=$u" >> "$S"
           echo "total_failures=$(( h + g + r + a + u ))" >> "$S"
+          cat "$S"
+          exit $(( h + g + r + a + u ))
 
-      - name: Publish results (issue + committed file)
+      - name: Publish results (git commit + step summary)
         if: always()
         shell: bash
         run: |
           set -u
+          set +e
+          set +o pipefail
           R=/tmp/RESULT.md
           {
             echo "# Lab01 QA results - run ${GITHUB_RUN_ID}"
@@ -102,10 +108,13 @@ jobs:
             tail -40 /tmp/unittest.log 2>/dev/null || echo missing
             echo "~~~"
           } > "$R"
-          echo "--- RESULT.md ---"
-          cat "$R"
-          jq -Rs --arg t "lab01 QA run ${GITHUB_RUN_ID}" '{title: $t, body: .}' "$R" > /tmp/issue.json
-          curl -s -X POST -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/issues" -d @/tmp/issue.json -o /tmp/issue_resp.json -w "issue_http=%{http_code}\n"
-          B64=$(base64 -w0 "$R")
-          jq -n --arg msg "lab01 results run ${GITHUB_RUN_ID}" --arg c "$B64" '{message: $msg, content: $c, branch: "qa/lab01-python-tests"}' > /tmp/put.json
-          curl -s -X PUT -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/qa-results/RESULT-run-${GITHUB_RUN_ID}.md" -d @/tmp/put.json -o /tmp/put_resp.json -w "put_http=%{http_code}\n"
+          cp "$R" "${GITHUB_WORKSPACE}/qa-results-RESULT-run-${GITHUB_RUN_ID}.md" 2>/dev/null
+          cd "$GITHUB_WORKSPACE"
+          mkdir -p qa-results
+          cp "$R" "qa-results/RESULT-run-${GITHUB_RUN_ID}.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add qa-results/
+          git commit -m "QA: lab01 results run ${GITHUB_RUN_ID}"
+          git push origin HEAD:qa/lab01-python-tests && echo "PUSH_OK"
+          cat "$R" >> "${GITHUB_STEP_SUMMARY}"
